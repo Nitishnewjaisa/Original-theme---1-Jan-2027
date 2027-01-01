@@ -1,0 +1,20 @@
+{%- comment -%}
+  NJ (26 Nov 2026): lightweight list of every product on the Online Store, for the instant search
+  dropdown (snippets/nj-search.liquid). Loaded by the search box when a shopper is about to search:
+  /search?q=*&type=product&options[unavailable_products]=show&view=nj-index&page=N
+  (/collections/all is not used because that collection leaves out about 55 published products.)
+  Not a page for shoppers; it outputs JSON only.
+{%- endcomment -%}
+{%- layout none -%}
+{%- paginate search.results by 250 -%}
+{"pages":{{ paginate.pages | json }},"count":{{ paginate.items | json }},"items":[
+{%- for product in search.results -%}
+  {%- if product.object_type == 'product' -%}
+  {%- capture nj_vt -%}{%- for o in product.options_with_values -%}{{ o.values | join: ' ' }} {% endfor -%}{%- endcapture -%}
+  {%- assign nj_price = product.price_min | money | replace: '.00', '' | replace: 'Rs.', '₹' -%}
+  {%- unless forloop.first -%},{%- endunless -%}
+  {"t":{{ product.title | json }},"u":{{ product.url | json }},"i":{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 | json }}{% else %}""{% endif %},"p":{{ nj_price | json }},"a":{{ product.available | json }},"y":{{ product.type | json }},"k":{{ nj_vt | strip | json }}}
+  {%- endif -%}
+{%- endfor -%}
+]}
+{%- endpaginate -%}

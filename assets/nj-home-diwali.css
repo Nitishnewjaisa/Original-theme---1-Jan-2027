@@ -1,0 +1,166 @@
+/* ==========================================================================
+   NewJaisa home page — Diwali look (27 Oct 2026 experiment)
+   Loaded only on the home page, by the first line of the live-demo Custom Liquid block
+   (custom_liquid_ND9VaB in templates/index.json), so nothing here reaches the Diwali page, other pages,
+   the header or the footer. To undo the restyle: delete that first line (the nj-home-diwali.css stylesheet tag).
+   No typeface is declared; the theme's Urbanist is inherited.
+   ========================================================================== */
+
+/* One ivory page background, the same as the Diwali page */
+body main#MainContent {
+  background: #fff8ec;
+}
+
+body [id^="shopify-section-template--"] [class*="scheme-scheme-"],
+body [id^="shopify-section-template--"] .nj-hot-deals-section,
+body [id^="shopify-section-template--"] .nj-rv,
+body [id$="__service_locator_UDxhpj"] .container-sm {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255, 214, 140, 0.32), transparent 70%),
+    linear-gradient(180deg, #fffcf6 0%, #fff8ec 100%);
+}
+
+/* Headings in the banner's royal blue */
+body [id^="shopify-section-template--"] .section-heading,
+body [id^="shopify-section-template--"] .rich-text-heading,
+body [id^="shopify-section-template--"] .nj-rv__heading,
+body [id^="shopify-section-template--"] .tsw-heading,
+body [id^="shopify-section-template--"] .main-service-heading,
+body [id^="shopify-section-template--"] .nj-deals-title-main,
+body [id^="shopify-section-template--"] .multi-column-heading,
+body [id^="shopify-section-template--"] [class*="scheme-scheme-"] h2.h2.section-heading,
+body [id$="__custom_liquid_gxBfwQ"] [class*="scheme-scheme-"] h2.h2 {
+  color: #0f4c9c;
+}
+
+/* Some theme sections force their heading colour with !important, so these must too */
+html body main#MainContent [id^="shopify-section-template--"] h2.h2.section-heading {
+  color: #0f4c9c !important;
+}
+
+/* "New Drops" sits on a photo: its heading stays white */
+html body main#MainContent [id$="__collection_tab_ty6E3Q"] .tab_bg_image h2.h2.section-heading {
+  color: #fff !important;
+}
+
+/* Statistics strip under the banner: soft divider lines in festive gold */
+body [id$="__multi_column_FLjhEF"] [class*="scheme-scheme-"] {
+  border-top: 1px solid rgba(201, 139, 43, 0.35);
+  border-bottom: 1px solid rgba(201, 139, 43, 0.35);
+}
+
+/* The home countdown strip is one big link to the Diwali Sale page (wired by the live-demo Custom Liquid block) */
+body .nj-home-cd-link {
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+body .nj-home-cd-link:hover {
+  box-shadow: 0 -1px 0 rgba(201, 139, 43, 0.6), 0 1px 0 rgba(201, 139, 43, 0.6), 0 18px 36px rgba(154, 90, 18, 0.22);
+}
+
+/* Marigold toran above selected sections (on the section wrapper only: inner blocks of some sections reuse the same id ending) */
+body .shopify-section[id$="__featured_collection_iBJPrA"]::before,
+body .shopify-section[id$="__custom_liquid_efbbmX"]::before,
+body .shopify-section[id$="__nj_video_reels_HdNnM6"]::before,
+body .shopify-section[id$="__blog_posts_khM3pz"]::before {
+  content: "";
+  display: block;
+  height: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='34' viewBox='0 0 96 34'%3E%3Cpath d='M0 3Q48 25 96 3' fill='none' stroke='%23b9832a' stroke-width='1.2'/%3E%3Cpath d='M12 7.8c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M12 8.8v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M36 13.3c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M36 14.3v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M60 13.3c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M60 14.3v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M84 7.8c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M84 8.8v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M48 19v8' stroke='%23b9832a' stroke-width='1'/%3E%3Ccircle cx='48' cy='29.5' r='2.4' fill='%23e9b44c'/%3E%3Ccircle cx='0' cy='3' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='0' cy='3' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='0' cy='3' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='0' cy='3' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='24' cy='11.25' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='24' cy='11.25' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='24' cy='11.25' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='24' cy='11.25' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='48' cy='14' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='48' cy='14' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='48' cy='14' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='48' cy='14' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='72' cy='11.25' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='72' cy='11.25' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='72' cy='11.25' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='72' cy='11.25' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='96' cy='3' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='96' cy='3' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='96' cy='3' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='96' cy='3' r='1.2' fill='%23c2410c'/%3E%3C/svg%3E") repeat-x center top / 96px 34px, #fffcf6;
+  filter: drop-shadow(0 3px 3px rgba(11, 42, 69, 0.1));
+}
+/* ---------- Red sale badges on the countdown strip ----------
+   Home only: .nj-home-cd-link is added by the live-demo Custom Liquid block, so the Diwali page's own countdown
+   (same section) is untouched. The badges are part of the strip, so a click on them opens the Diwali Sale page. */
+
+/* "Sale live now" pill above "Shubh Deepavali", with a pulsing white dot */
+body .nj-home-cd-link .nj-diwali-cd__promo::before {
+  content: "SALE LIVE NOW";
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 6px 13px 6px 25px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 13px 50%, #fff 0 3.5px, transparent 4.5px),
+    linear-gradient(135deg, #e5243a 0%, #b3121f 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  animation: nj-home-sale-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes nj-home-sale-pulse {
+  0%, 100% { box-shadow: 0 4px 12px rgba(179, 18, 31, 0.32), 0 0 0 0 rgba(229, 36, 58, 0.45); }
+  50% { box-shadow: 0 4px 12px rgba(179, 18, 31, 0.32), 0 0 0 8px rgba(229, 36, 58, 0); }
+}
+
+/* Red "SALE" seal tilted on the end of "MAHA DIWALI SALE" */
+body .nj-home-cd-link .nj-diwali-cd__title {
+  position: relative;
+}
+
+body .nj-home-cd-link .nj-diwali-cd__title::after {
+  content: "SALE";
+  position: absolute;
+  top: -34px;
+  right: -66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50.0 0.0 58.0 9.8 69.1 3.8 72.8 15.9 85.4 14.6 84.1 27.2 96.2 30.9 90.2 42.0 100.0 50.0 90.2 58.0 96.2 69.1 84.1 72.8 85.4 85.4 72.8 84.1 69.1 96.2 58.0 90.2 50.0 100.0 42.0 90.2 30.9 96.2 27.2 84.1 14.6 85.4 15.9 72.8 3.8 69.1 9.8 58.0 0.0 50.0 9.8 42.0 3.8 30.9 15.9 27.2 14.6 14.6 27.2 15.9 30.9 3.8 42.0 9.8' fill='%23d7192a'/%3E%3Ccircle cx='50' cy='50' r='33' fill='none' stroke='%23fff' stroke-width='1.6' stroke-dasharray='3 2.4' opacity='.85'/%3E%3C/svg%3E") center / contain no-repeat;
+  color: #fff;
+  /* the heading fills its text with a gradient (transparent text fill), so the seal sets its own */
+  -webkit-text-fill-color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 4px 6px rgba(179, 18, 31, 0.35));
+  animation: nj-home-seal-swing 3.2s ease-in-out infinite;
+}
+
+@keyframes nj-home-seal-swing {
+  0%, 100% { transform: rotate(-14deg) scale(1); }
+  50% { transform: rotate(-6deg) scale(1.06); }
+}
+
+/* Hovering anywhere on the strip lifts the pill, so it reads as a link */
+body .nj-home-cd-link:hover .nj-diwali-cd__promo::before {
+  background:
+    radial-gradient(circle at 13px 50%, #fff 0 3.5px, transparent 4.5px),
+    linear-gradient(135deg, #f0334a 0%, #c2141f 100%);
+}
+
+/* Phones: the seal sits inline after the heading instead of hanging off its corner */
+@media (max-width: 749px) {
+  body .nj-home-cd-link .nj-diwali-cd__promo::before {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+  body .nj-home-cd-link .nj-diwali-cd__title::after {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: inline-flex;
+    vertical-align: middle;
+    width: 46px;
+    height: 46px;
+    margin: -10px 0 -6px 6px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .nj-home-cd-link .nj-diwali-cd__promo::before,
+  body .nj-home-cd-link .nj-diwali-cd__title::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,137 @@
+{% comment %} snippets/ent-header-group.liquid — opens .ent-page wrapper {% endcomment %}
+<div class="ent-page">
+
+<div class="ent-util-bar">
+  <div class="ent-util-inner">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="ent-util-tag">NSE: NEWJAISA</span>
+      <span class="ent-util-text">India's Largest Certified Refurb IT · <strong>Est. 2020 · IIT/IIM Founded</strong></span>
+    </div>
+    <div class="ent-util-right">
+      <a href="tel:9535698866">📞 9535698866</a>
+      <a href="mailto:business@newjaisa.com">business@newjaisa.com</a>
+      {% comment %} <a href="{% render 'locale-prefix' %}/pages/partner-program">Partner Program</a> {% endcomment %}
+      {% comment %} <a href="{% render 'locale-prefix' %}/pages/support">Support</a> {% endcomment %}
+    </div>
+  </div>
+</div>
+
+<nav class="ent-navbar">
+  <div class="ent-nav-inner">
+    <a href="{{ routes.root_url }}" class="ent-nav-logo">New<span>Jaisa</span></a>
+    <div class="ent-nav-links">
+      <div class="ent-nav-link">Products <span class="ent-nav-chev">▼</span></div>
+      <div class="ent-nav-link active">Solutions <span class="ent-nav-chev">▼</span></div>
+      <div class="ent-nav-link">Industries <span class="ent-nav-chev">▼</span></div>
+      <div class="ent-nav-link">Resources <span class="ent-nav-chev">▼</span></div>
+      <div class="ent-nav-link">Company <span class="ent-nav-chev">▼</span></div>
+      <div class="ent-nav-link">Pricing</div>
+    </div>
+    <div class="ent-nav-spacer"></div>
+    <span class="ent-nav-phone">📞 9535698866</span>
+    <button class="ent-btn-ghost">Login</button>
+    <button class="ent-btn-cta">Request Quote →</button>
+    <button class="ent-nav-hamburger" id="ent-hamburger" onclick="entToggleNav()" aria-label="Open menu" aria-expanded="false">
+      <span class="ent-nav-ham-bar"></span>
+      <span class="ent-nav-ham-bar"></span>
+      <span class="ent-nav-ham-bar"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div class="ent-mobile-nav" id="ent-mobile-nav">
+  <div class="ent-mobile-overlay" onclick="entCloseNav()"></div>
+  <div class="ent-mobile-drawer">
+    <div class="ent-mob-head">
+      <a href="{{ routes.root_url }}" class="ent-mob-logo">New<span>Jaisa</span></a>
+      <button class="ent-mob-close" onclick="entCloseNav()">✕</button>
+    </div>
+    <a class="ent-mob-link" href="{{ routes.root_url }}">Home</a>
+    <a class="ent-mob-link" href="#">Products</a>
+    <a class="ent-mob-link active" href="#">Solutions</a>
+    <a class="ent-mob-link" href="#">Industries</a>
+    <a class="ent-mob-link" href="#">Resources</a>
+    <a class="ent-mob-link" href="#">Company</a>
+    <a class="ent-mob-link" href="#">Pricing</a>
+    <div class="ent-mob-cta">
+      <button class="ent-mob-cta-btn">Request Quote →</button>
+    </div>
+  </div>
+</div>
+<script>
+  function entToggleNav(){
+    var n=document.getElementById('ent-mobile-nav');
+    var h=document.getElementById('ent-hamburger');
+    var isOpen=n.classList.contains('open');
+    if(isOpen){entCloseNav();}else{n.classList.add('open');h.classList.add('is-open');document.body.style.overflow='hidden';}
+  }
+  function entCloseNav(){
+    var n=document.getElementById('ent-mobile-nav');
+    var h=document.getElementById('ent-hamburger');
+    n.classList.remove('open');h.classList.remove('is-open');document.body.style.overflow='';
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')entCloseNav();});
+</script>
+
+<div class="ent-breadcrumb">
+  <div class="ent-bc-inner">
+    <a class="ent-bc-link" href="{{ routes.root_url }}">Home</a>
+    <span class="ent-bc-sep">›</span>
+    <span class="ent-bc-cur">Solutions</span>
+  </div>
+</div>
+
+<section class="ent-hero">
+  <div class="ent-hero-inner">
+    <div class="ent-hero-eyebrow"><span class="ent-dot"></span>Enterprise IT Solutions</div>
+    <h1>Five Solutions.<br>One Trusted Partner.<br><span class="ent-hl">Zero Compromise.</span></h1>
+    <p class="ent-hero-sub">
+      From <strong>rapid 1,000-seat deployments</strong> to India's first
+      <strong>Siemens-backed refurb IT lease</strong> — NewJaisa has a battle-tested
+      solution for every enterprise IT challenge. Real deployments, real numbers, real outcomes.
+    </p>
+    <div class="ent-hero-btns">
+      <button class="ent-btn-h-primary">Get Custom Solution →</button>
+      <button class="ent-btn-h-ghost">📊 View All Case Studies</button>
+    </div>
+    <div class="ent-hero-stats">
+      <div class="ent-h-stat">
+        <div class="ent-h-stat-num">1000<sup>+</sup></div>
+        <div class="ent-h-stat-lbl">Enterprise Clients</div>
+      </div>
+      <div class="ent-h-stat">
+        <div class="ent-h-stat-num">2L<sup>+</sup></div>
+        <div class="ent-h-stat-lbl">Devices Delivered</div>
+      </div>
+      <div class="ent-h-stat">
+        <div class="ent-h-stat-num">₹18Cr<sup>+</sup></div>
+        <div class="ent-h-stat-lbl">Client Savings FY24</div>
+      </div>
+      <div class="ent-h-stat">
+        <div class="ent-h-stat-num">70<sup>%</sup></div>
+        <div class="ent-h-stat-lbl">Avg. Cost Saving</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ent-sol-nav">
+  <div class="ent-sol-nav-inner">
+    <div class="ent-sol-tab active" onclick="entNavToSol('ent-sol-scaleup',this)">
+      <span class="ent-tab-num">01</span>Rapid Scale-Up
+    </div>
+    <div class="ent-sol-tab" onclick="entNavToSol('ent-sol-leasing',this)">
+      <span class="ent-tab-num">02</span>OpEx Leasing
+    </div>
+    <div class="ent-sol-tab" onclick="entNavToSol('ent-sol-deploy',this)">
+      <span class="ent-tab-num">03</span>Remote Deployment
+    </div>
+    <div class="ent-sol-tab" onclick="entNavToSol('ent-sol-refresh',this)">
+      <span class="ent-tab-num">04</span>Device Refresh
+    </div>
+    <div class="ent-sol-tab" onclick="entNavToSol('ent-sol-esg',this)">
+      <span class="ent-tab-num">05</span>ESG &amp; Compliance
+    </div>
+  </div>
+</div>

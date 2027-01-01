@@ -1,0 +1,354 @@
+{%- assign dispatch_text = current_variant.metafields.custom.estimated_time_of_dispatch -%}
+{%- assign is_continue_selling = false -%}
+{%- if current_variant.inventory_policy == 'continue' -%}
+  {%- assign is_continue_selling = true -%}
+{%- endif -%}
+{%- comment -%}
+  Badge only for an IN-STOCK selected variant (available AND stock > 0, or untracked inventory);
+  an out-of-stock variant's dispatch value is never shown. Desktop PC products (product type
+  contains "desktop") never show the badge; laptops and everything else keep it on all screens.
+{%- endcomment -%}
+{%- assign nj_ptype = product.type | downcase -%}
+{%- assign nj_hide_dispatch = false -%}
+{%- if nj_ptype contains 'desktop' or nj_ptype contains 'mini pc' or nj_ptype == 'aio' -%}
+  {%- assign nj_hide_dispatch = true -%}
+{%- endif -%}
+{%- assign show_dispatch = false -%}
+{%- if dispatch_text != blank and current_variant.available and nj_hide_dispatch == false -%}
+  {%- comment -%} 17 Oct 2026: purchasable pre-order variants (continue selling, stock <= 0) show their dispatch too {%- endcomment -%}
+  {%- if current_variant.inventory_quantity > 0 or current_variant.inventory_policy == 'continue' or current_variant.inventory_management == blank -%}
+    {%- assign show_dispatch = true -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign dispatch_id = 'DispatchInfo-' | append: formid -%}
+
+<style>
+  /* The desktop Breeze Buy it now wrapper is the duplicate CTA for preorder
+     variants. Keep it out of the initial render and variant updates; mobile
+     deliberately has no rule here. */
+  .pdp-action-wrapper .breeze_button_desktop.nj-preorder-hide {
+    display: none !important;
+  }
+   .product-dispatch-info { display: none !important; }
+</style>
+
+<div
+  class="product-dispatch-info"
+  id="{{ dispatch_id }}"
+  {% unless show_dispatch %}
+    style="display:none;"
+  {% endunless %}
+>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="1" y="6" width="14" height="11"></rect>
+    <path d="M15 10h4l3 3v4h-7z"></path>
+    <circle cx="6" cy="19" r="2"></circle>
+    <circle cx="18" cy="19" r="2"></circle>
+  </svg>
+  <span class="product-dispatch-info-label">Expected Dispatch : Within </span>
+  <span data-dispatch-text>{{ dispatch_text }}</span>
+</div>
+
+<script type="application/json" id="{{ dispatch_id }}-data">
+  {
+    {% for variant in product.variants %}
+      "{{ variant.id }}": {
+        "text": {{ variant.metafields.custom.estimated_time_of_dispatch | json }},
+        "inventoryPolicy": {{ variant.inventory_policy | json }},
+        "inventoryQuantity": {{ variant.inventory_quantity | json }},
+        "available": {{ variant.available | json }},
+        "inventoryManagement": {{ variant.inventory_management | default: '' | json }},
+        "preOrderStatus": {{ variant.metafields.custom.pre_order_status | default: '' | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  }
+</script>
+
+<script>
+  document.body.setAttribute('data-variant-stock', {{ current_variant.available | json }} ? 'in' : 'out');
+</script>
+
+<script>
+  (function () {
+    var wrapper = document.getElementById('{{ dispatch_id }}');
+    var dataScript = document.getElementById('{{ dispatch_id }}-data');
+    var textEl = wrapper ? wrapper.querySelector('[data-dispatch-text]') : null;
+
+    var variantData = {};
+    if (dataScript) {
+      try {
+        variantData = JSON.parse(dataScript.textContent);
+      } catch (e) {}
+    }
+
+    function njDebugLog() {
+      if (window.NJ_DEBUG_PREORDER) {
+        try {
+          console.log.apply(console, ['[NJ Preorder Sync]'].concat(Array.prototype.slice.call(arguments)));
+        } catch (e) {}
+      }
+    }
+
+    function isMobileViewport() {
+      return window.matchMedia('(max-width: 768px)').matches;
+    }
+
+    /* Desktop PC products never show the badge (Liquid decides once per page). */
+    var njHideDispatch = {{ nj_hide_dispatch | json }};
+
+    /* In stock = purchasable AND stock > 0 (or inventory not tracked). Same rule as the
+       collection card; out-of-stock variants never show a dispatch value. */
+    function isInStockVariant(v) {
+      if (!v || !v.available) return false;
+      /* 17 Oct 2026: purchasable pre-order variants (continue selling) count as well */
+      return v.inventoryQuantity > 0 || v.inventoryPolicy === 'continue' || !v.inventoryManagement;
+    }
+
+    /* 8 Oct 2026: manual (ERP metafield) rule DISABLED - back on the Notify / Hengam Pre-order app
+       rule (continue selling + no stock). Old rule kept for reference:
+    function isPreorderVariant(v) {
+      if (!v || typeof v.preOrderStatus !== 'string') return false;
+      var norm = v.preOrderStatus.toLowerCase().replace(/[\s-]/g, '_').trim();
+      return norm === 'pre_order' || norm === 'preorder';
+    }
+    */
+    function isPreorderVariant(v) {
+      if (!v) return false;
+      return v.inventoryPolicy === 'continue' && Number(v.inventoryQuantity) <= 0;
+    }
+
+    function getFirstLineRect(el) {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var rects = range.getClientRects();
+        if (rects.length > 0) return rects[0];
+      } catch (e) {}
+      return el.getBoundingClientRect();
+    }
+
+    function positionWishlistIcon() {
+      var btn = document.querySelector(
+        '.nm-wishlist-button.nm-PRODUCT_PAGE-wishlist-button'
+      );
+      if (!btn) return;
+      /* When nj-mobile-pdp.js places the icon inside the rating-row .nj-img-actions
+         container, let CSS flex layout own it instead of overriding with absolute coords. */
+      if (btn.closest('.nj-img-actions')) return;
+
+      var target = btn.closest('.nm-portal') || btn.parentElement || btn;
+
+      if (isMobileViewport()) {
+        target.style.removeProperty('position');
+        target.style.removeProperty('top');
+        target.style.removeProperty('left');
+        target.removeAttribute('data-nj-wishlist-pos');
+        return;
+      }
+
+      var titleEl = document.querySelector(
+        '[data-product-title-row] .product-heading'
+      );
+      if (!titleEl) return;
+
+      var rect = getFirstLineRect(titleEl);
+      if (!rect || (rect.width === 0 && rect.height === 0)) return;
+
+      var iconSize = 28;
+
+      if (target.style.getPropertyValue('position') !== 'absolute') {
+        target.style.setProperty('position', 'absolute', 'important');
+      }
+
+      var parent = target.offsetParent || document.body;
+      var isRoot = parent === document.body || parent === document.documentElement;
+      var parentRect = parent.getBoundingClientRect();
+
+      var top = Math.round(
+        rect.top + rect.height / 2 - iconSize / 2 - parentRect.top -
+        (parent.clientTop || 0) + (isRoot ? 0 : parent.scrollTop)
+      );
+
+      var left = Math.round(
+        rect.right + 12 - parentRect.left -
+        (parent.clientLeft || 0) + (isRoot ? 0 : parent.scrollLeft)
+      );
+
+      var key = top + ':' + left;
+
+      if (target.getAttribute('data-nj-wishlist-pos') === key) return;
+
+      target.setAttribute('data-nj-wishlist-pos', key);
+      target.style.setProperty('top', top + 'px', 'important');
+      target.style.setProperty('left', left + 'px', 'important');
+    }
+
+    function updateMobileBuyNowLabel(preorder) {
+      var wrap = document.querySelector('.breeze_button_mobile');
+      if (!wrap) return;
+
+      var breezeEl = wrap.querySelector('breeze-button');
+      if (!breezeEl || !breezeEl.shadowRoot) return;
+
+      var textEl = breezeEl.shadowRoot.querySelector('.breeze-button-text');
+      if (!textEl) return;
+
+      if (!textEl.dataset.originalText) {
+        textEl.dataset.originalText = textEl.textContent.trim();
+      }
+
+      var desired = preorder ? 'Pre-order Now' : textEl.dataset.originalText;
+
+      if (textEl.textContent.trim() !== desired) {
+        textEl.textContent = desired;
+      }
+    }
+
+    function updateBuyNowVisibility(preorder) {
+      var formEl = document.getElementById('{{ formid }}');
+      var scope = formEl || document;
+
+      scope.querySelectorAll('.pdp-action-wrapper .breeze_button_desktop').forEach(function (el) {
+        el.classList.toggle('nj-preorder-hide', preorder);
+      });
+    }
+
+    function updateUI(variantId) {
+      var v = variantData[variantId];
+
+      if (v) {
+        var preorder = isPreorderVariant(v);
+
+        if (wrapper && textEl) {
+          if (v.text && !njHideDispatch && isInStockVariant(v)) {
+            textEl.textContent = v.text;
+            wrapper.style.display = 'inline-flex';
+          } else {
+            wrapper.style.display = 'none';
+          }
+        }
+
+        document.body.setAttribute(
+          'data-variant-stock',
+          v.available ? 'in' : 'out'
+        );
+
+        updateMobileBuyNowLabel(preorder);
+        updateBuyNowVisibility(preorder);
+      }
+
+      positionWishlistIcon();
+    }
+
+    function watchVariantInput() {
+      var form = document.getElementById('{{ formid }}');
+
+      var input = form
+        ? form.querySelector('input[name="id"]')
+        : document.querySelector('input[name="id"]');
+
+      if (!input) return;
+
+      var lastId = input.value;
+
+      updateUI(lastId);
+
+      var observer = new MutationObserver(function () {
+        if (input.value !== lastId) {
+          lastId = input.value;
+          updateUI(lastId);
+        }
+      });
+
+      observer.observe(input, {
+        attributes: true,
+        attributeFilter: ['value']
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener(
+        'DOMContentLoaded',
+        watchVariantInput
+      );
+    } else {
+      watchVariantInput();
+    }
+
+    document.addEventListener('change', function (e) {
+      var form = e.target.closest('form[action*="/cart/add"]');
+
+      if (!form) return;
+
+      var vidInput = form.querySelector('input[name="id"]');
+
+      if (vidInput) {
+        updateUI(vidInput.value);
+      }
+    });
+
+    /* Vryse (13 Nov 2026): run at most once per frame (before the screen updates) instead of
+       after every DOM change; it ran about 130 times while a product page loads. */
+    var reflowPending = false;
+
+    function reflowCheck() {
+      reflowPending = false;
+      positionWishlistIcon();
+
+      var form = document.getElementById('{{ formid }}');
+
+      var input = form
+        ? form.querySelector('input[name="id"]')
+        : document.querySelector('input[name="id"]');
+
+      if (input && variantData[input.value]) {
+        updateMobileBuyNowLabel(
+          isPreorderVariant(variantData[input.value])
+        );
+      }
+    }
+
+    var reflowObserver = new MutationObserver(function () {
+      if (reflowPending) return;
+      reflowPending = true;
+      window.requestAnimationFrame(reflowCheck);
+    });
+
+    reflowObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+    positionWishlistIcon();
+
+    var resizeTimeout;
+
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimeout);
+
+      resizeTimeout = setTimeout(
+        positionWishlistIcon,
+        100
+      );
+    });
+
+    var scrollTicking = false;
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (scrollTicking) return;
+
+        scrollTicking = true;
+
+        window.requestAnimationFrame(function () {
+          positionWishlistIcon();
+          scrollTicking = false;
+        });
+      },
+      {
+        passive: true
+      }
+    );
+  })();
+</script>

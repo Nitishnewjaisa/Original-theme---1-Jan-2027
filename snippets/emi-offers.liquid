@@ -1,0 +1,105 @@
+{%- comment -%}
+  NJ EMI Offers strip + EMI Plans popup (added 23 Oct 2026, re-enabled and rebuilt 27 Nov 2026).
+  Popup (Cardless EMI: Bajaj EMI Card, Snapmint | EMI on Card: Credit Card, bank-wise) is built by assets/emi-offers.js.
+
+  HOW TO CHANGE THE EMI CHARGES (no code change needed):
+    Online Store > Themes > Customize > Theme settings > EMI Offers
+    - "Default EMI charge (%)" = % added on the product price at checkout (currently 5%).
+    - Each option's "Tenures and charges" = months, optionally months:charge%  e.g. "3:0, 6:0, 9, 12:7"
+      (a tenure without a % uses the default; 0 = No Cost EMI).
+  Monthly EMI = price x (1 + charge%/100) / months. "EMI from" = the lowest monthly amount across enabled options.
+  Continue in the popup: guests get the Breeze login popup, logged-in customers go to Breeze checkout (Buy Now).
+{%- endcomment -%}
+{%- if settings.emi_enable -%}
+  {%- liquid
+    assign v = product.selected_or_first_available_variant
+    assign p = v.price | divided_by: 100.0
+    assign def = settings.emi_default_charge | default: 0 | times: 1.0
+    assign best = 0
+    assign ks = 'sm,bj' | split: ','
+    for k in ks
+      assign pre = 'emi_' | append: k
+      assign k_on = pre | append: '_on'
+      assign k_min = pre | append: '_min'
+      assign k_max = pre | append: '_max'
+      assign k_t = pre | append: '_tenures'
+      unless settings[k_on]
+        continue
+      endunless
+      if settings[k_min] and p < settings[k_min]
+        continue
+      endif
+      if settings[k_max] and p > settings[k_max]
+        continue
+      endif
+      assign ts = settings[k_t] | remove: ' ' | split: ','
+      for t in ts
+        assign parts = t | split: ':'
+        assign m = parts[0] | times: 1
+        if m > 0
+          assign r = def
+          if parts.size > 1 and parts[1] != blank
+            assign r = parts[1] | times: 1.0
+          endif
+          assign e = r | plus: 100.0 | times: p | divided_by: 100.0 | divided_by: m
+          if best == 0 or e < best
+            assign best = e
+          endif
+        endif
+      endfor
+    endfor
+    comment
+      Credit Card EMI: lowest bank rate per tenure from CC_BANKS in assets/emi-offers.js (keep in sync).
+      Reducing-balance EMI = P x i x (1+i)^m / ((1+i)^m - 1), i = rate / 1200
+    endcomment
+    assign cc_ok = settings.emi_cc_on
+    if settings.emi_cc_min and p < settings.emi_cc_min
+      assign cc_ok = false
+    endif
+    if settings.emi_cc_max and p > settings.emi_cc_max
+      assign cc_ok = false
+    endif
+    if cc_ok
+      assign cc_best = '3:11.88,6:14,9:14,12:14,15:16,18:14,24:14,36:15.99' | split: ','
+      for t in cc_best
+        assign parts = t | split: ':'
+        assign m = parts[0] | times: 1
+        assign i = parts[1] | times: 1.0 | divided_by: 1200.0
+        assign x = 1.0
+        for n in (1..m)
+          assign x = i | plus: 1.0 | times: x
+        endfor
+        assign xm1 = x | minus: 1.0
+        assign e = p | times: i | times: x | divided_by: xm1
+        if best == 0 or e < best
+          assign best = e
+        endif
+      endfor
+    endif
+    if best == 0
+      assign best = p | times: 1.05 | divided_by: 12
+    endif
+  -%}
+  {{ 'emi-offers.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'emi-offers.js' | asset_url }}" defer></script>
+  <button type="button" class="emi-strip" data-emi-open data-price="{{ v.price }}" aria-haspopup="dialog">
+    <span class="emi-strip__text">
+      <span class="emi-strip__from"><b><span data-emi-from>₹{{ best | round | times: 100 | money_without_currency | remove: '.00' }}</span>/month</b> EMI available.</span>
+      <span class="emi-strip__foot">Credit card &amp; cardless EMI options available</span>
+    </span>
+    <span class="emi-strip__logos">
+      <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Minimal_Payment_Logo_Strip_PDP_Page.webp?v=1792740186" alt="Snapmint, Bajaj Finance and CCUPI" width="866" height="288" class="emi-logo-strip" decoding="async">
+    </span>
+  </button>
+  <script type="application/json" id="emi-offers-config">
+    {
+      "def": {{ settings.emi_default_charge | default: 0 | json }},
+      "in": {% if customer %}true{% else %}false{% endif %},
+      "logo": "https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Minimal_Payment_Logo_Strip_PDP_Page.webp?v=1792740186",
+      "bj": {"on": {{ settings.emi_bj_on | json }}, "min": {{ settings.emi_bj_min | json }}, "max": {{ settings.emi_bj_max | json }}, "t": {{ settings.emi_bj_tenures | json }}, "note": {{ settings.emi_bj_note | json }}},
+      "sm": {"on": {{ settings.emi_sm_on | json }}, "min": {{ settings.emi_sm_min | json }}, "max": {{ settings.emi_sm_max | json }}, "t": {{ settings.emi_sm_tenures | json }}, "note": {{ settings.emi_sm_note | json }}},
+      "cc": {"on": {{ settings.emi_cc_on | json }}, "min": {{ settings.emi_cc_min | json }}, "max": {{ settings.emi_cc_max | json }}, "note": {{ settings.emi_cc_note | json }}},
+      "disc": {{ settings.emi_disclaimer | json }}
+    }
+  </script>
+{%- endif -%}

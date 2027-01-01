@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "bfsi_page": {
+      "type": "b2b-industry-bfsi",
+      "settings": {
+        "hero_title_line1": "Compliant, Secure IT for",
+        "hero_title_line2": "India's Financial Services Sector",
+        "hero_desc": "RBI-compliant, NBFCs and insurance companies. Branch office setups, back-office workstations, and secure deployments with full audit trails — at 70% below new hardware cost.",
+        "quote_url": "/pages/about-newjaisa?view=b2b-enterprise-quote",
+        "pricing_url": "/pages/about-newjaisa?view=b2b-pricing"
+      }
+    }
+  },
+  "order": [
+    "bfsi_page"
+  ]
+}

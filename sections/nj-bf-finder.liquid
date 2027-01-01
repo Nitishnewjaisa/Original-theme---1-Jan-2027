@@ -1,0 +1,80 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale Laptop Finder v2 (23 Nov 2026). Steps: device type, brand, budget. Products come from the source
+  collections chosen in the editor (merged, duplicates removed). Every option shows how many products match the other
+  choices, and options with no match are switched off, so a shopper never lands on an empty result.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+<section class="bf-finder" id="bf-finder" data-bf-finder data-max="{{ section.settings.max_results }}">
+  <div class="bf-wrap">
+    <div class="bf-head bf-head--center">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="bf-head__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="bf-head__title">{{ section.settings.heading_1 | escape }} <em>{{ section.settings.heading_2 | escape }}</em></h2>
+        {%- if section.settings.subheading != blank -%}<p class="bf-head__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+    <div class="bf-finder__grid">
+      <div class="bf-finder__steps">
+        <div class="bf-step"><p class="bf-step__q"><span>1</span> What are you looking for?</p><div class="bf-chips" role="group" aria-label="Device type" data-bf-f-group="kind"></div></div>
+        <div class="bf-step"><p class="bf-step__q"><span>2</span> Favourite brand</p><div class="bf-chips" role="group" aria-label="Brand" data-bf-f-group="brand"></div></div>
+        <div class="bf-step"><p class="bf-step__q"><span>3</span> Your budget</p><div class="bf-chips" role="group" aria-label="Budget" data-bf-f-group="budget"></div></div>
+      </div>
+      <div class="bf-finder__results">
+        <p class="bf-finder__count" aria-live="polite" data-bf-f-count>&nbsp;</p>
+        <div class="bf-finder__list" data-bf-f-list></div>
+        <button type="button" class="bf-pill-btn bf-pill-btn--dark bf-finder__more" data-bf-f-more hidden></button>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-bf-f-data>[
+    {%- assign bf_n = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.collection == blank -%}{%- continue -%}{%- endif -%}
+      {%- for p in block.settings.collection.products limit: 50 -%}
+        {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+        {%- include 'nj-bf-product-bits' -%}
+        {%- liquid
+          assign t = p.type | downcase
+          assign tl = p.title | downcase
+          assign k = ''
+          if t == 'aio' or tl contains 'all-in-one' or tl contains 'full set'
+            assign k = 'aio'
+          elsif t contains 'mini pc'
+            assign k = 'mini'
+          elsif t contains 'laptop' or t contains 'chromebook' or t contains 'macbook'
+            assign k = 'laptop'
+          elsif t contains 'desktop'
+            assign k = 'desktop'
+          endif
+        -%}
+        {%- if k == '' -%}{%- continue -%}{%- endif -%}
+        {%- if bf_n > 0 -%},{%- endif -%}{%- assign bf_n = bf_n | plus: 1 -%}
+        {%- comment -%} flat-coupon products show the price after the coupon, same as the product cards {%- endcomment -%}
+        {%- capture bf_cut -%}{% render 'nj-product-coupon', part: 'off', product: p %}{%- endcapture -%}
+        {%- assign bf_cut = bf_cut | strip | plus: 0 -%}
+        {%- assign bf_q = 0 -%}
+        {%- if bf_variant.inventory_management == 'shopify' and bf_variant.inventory_policy == 'deny' and bf_variant.inventory_quantity > 0 and bf_variant.inventory_quantity <= settings.nj_bf_low_stock -%}{%- assign bf_q = bf_variant.inventory_quantity -%}{%- endif -%}
+        {"t": {{ bf_title | json }}, "s": {{ bf_spec | json }}, "url": {{ p.url | json }}, "img": {% if p.featured_image != blank %}{{ p.featured_image | image_url: width: 360 | json }}{% else %}""{% endif %}, "p": {{ bf_variant.price | minus: bf_cut | at_least: 0 }}, "from": {{ p.price_varies | json }}, "k": {{ k | json }}, "b": {{ p.vendor | strip | json }}, "q": {{ bf_q }}}
+      {%- endfor -%}
+    {%- endfor -%}
+  ]</script>
+</section>
+{% schema %}
+{
+  "name": "NJ BF Laptop Finder",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Not sure what to buy?" },
+    { "type": "text", "id": "heading_1", "label": "Heading", "default": "Find your" },
+    { "type": "text", "id": "heading_2", "label": "Heading (accent)", "default": "New Year Dhamaka Sale match" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Three taps and we'll show the devices that fit, at New Year prices." },
+    { "type": "range", "id": "max_results", "label": "Results shown before 'Show more'", "min": 3, "max": 12, "step": 1, "default": 6 }
+  ],
+  "blocks": [
+    { "type": "source", "name": "Product source", "limit": 8, "settings": [
+      { "type": "collection", "id": "collection", "label": "Collection", "info": "Up to 50 products per collection; duplicates across collections are removed." } ] }
+  ],
+  "presets": [ { "name": "NJ BF Laptop Finder" } ]
+}
+{% endschema %}

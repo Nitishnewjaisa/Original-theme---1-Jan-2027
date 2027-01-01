@@ -1,0 +1,536 @@
+{{ 'nj-diwali-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-hero.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign slide_count = section.blocks.size
+  assign hero_id = 'NjDiwaliHero-' | append: section.id
+  assign carousel_label = section.settings.carousel_label | default: 'Diwali offers'
+
+  assign root_classes = 'nj-diwali-hero'
+  if section.settings.full_width == false
+    assign root_classes = root_classes | append: ' nj-diwali-hero--contained'
+  endif
+  assign root_classes = root_classes | append: ' nj-diwali-hero--mobile-' | append: section.settings.mobile_layout
+  if section.settings.enable_animation
+    assign root_classes = root_classes | append: ' nj-diwali-hero--animated'
+  endif
+  assign has_controls = false
+  if slide_count > 1
+    if section.settings.show_arrows or section.settings.show_dots or section.settings.autoplay
+      assign has_controls = true
+      assign root_classes = root_classes | append: ' nj-diwali-hero--has-controls'
+    endif
+  endif
+
+  assign lazy_all = false
+  if section.index > 2
+    assign lazy_all = true
+  endif
+-%}
+
+<nj-diwali-hero
+  id="{{ hero_id }}"
+  class="{{ root_classes }}"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ carousel_label | escape }}"
+  data-autoplay="{% if section.settings.autoplay and slide_count > 1 %}true{% else %}false{% endif %}"
+  data-interval="{{ section.settings.autoplay_interval }}"
+  style="--njdh-height-desktop: {{ section.settings.desktop_height }}px; --njdh-height-mobile: {{ section.settings.mobile_height }}px; --njdh-bg: {{ section.settings.background_color }};"
+>
+  <div class="nj-diwali-hero__viewport" id="{{ hero_id }}-slides" data-viewport aria-live="polite">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign is_first = forloop.first
+        assign primary_image = block.settings.image_desktop | default: block.settings.image_mobile
+        assign image_alt = block.settings.image_alt | default: primary_image.alt
+
+        if is_first and lazy_all == false
+          assign loading = 'eager'
+          assign fetch_priority = 'high'
+        else
+          assign loading = 'lazy'
+          assign fetch_priority = 'auto'
+        endif
+
+        assign heading_tag = 'h2'
+        if is_first and section.settings.first_heading_h1
+          assign heading_tag = 'h1'
+        endif
+
+        assign show_primary = false
+        if block.settings.button_label != blank and block.settings.button_link != blank
+          assign show_primary = true
+        endif
+        assign show_secondary = false
+        if block.settings.button2_label != blank and block.settings.button2_link != blank
+          assign show_secondary = true
+        endif
+      -%}
+      <div
+        class="nj-diwali-hero__slide nj-diwali-hero__slide--align-{{ block.settings.text_alignment }}{% if is_first %} is-active{% endif %}"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="{{ forloop.index }} of {{ slide_count }}"
+        data-slide
+        style="--njdh-text: {{ block.settings.text_color }}; --njdh-accent: {{ block.settings.accent_color }}; --njdh-btn-bg: {{ block.settings.button_bg }}; --njdh-btn-text: {{ block.settings.button_text_color }}; --njdh-overlay: {{ block.settings.overlay_color }}; --njdh-overlay-opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }}; --njdh-pos-desktop: {{ block.settings.desktop_position }}; --njdh-pos-mobile: {{ block.settings.mobile_position }};"
+        {{ block.shopify_attributes }}
+      >
+        <div class="nj-diwali-hero__media{% if primary_image == blank %} nj-diwali-hero__media--fallback{% endif %}">
+          {%- if primary_image != blank -%}
+            <picture>
+              {%- if block.settings.image_desktop != blank and block.settings.image_mobile != blank -%}
+                {%- liquid
+                  assign mobile_image = block.settings.image_mobile
+                  assign mobile_srcset = ''
+                  assign mobile_widths = '375,550,750,1100,1500' | split: ','
+                  for w in mobile_widths
+                    assign w_num = w | plus: 0
+                    if w_num <= mobile_image.width
+                      assign entry = mobile_image | image_url: width: w_num | append: ' ' | append: w | append: 'w'
+                      if mobile_srcset != ''
+                        assign mobile_srcset = mobile_srcset | append: ', '
+                      endif
+                      assign mobile_srcset = mobile_srcset | append: entry
+                    endif
+                  endfor
+                  if mobile_srcset == ''
+                    assign mobile_srcset = mobile_image | image_url
+                  endif
+                -%}
+                <source
+                  media="(max-width: 749px)"
+                  srcset="{{ mobile_srcset }}"
+                  sizes="100vw"
+                  width="{{ mobile_image.width }}"
+                  height="{{ mobile_image.height }}"
+                >
+              {%- endif -%}
+              {{
+                primary_image
+                | image_url: width: 3000
+                | image_tag:
+                  class: 'nj-diwali-hero__image',
+                  alt: image_alt,
+                  widths: '750, 1100, 1500, 1920, 2400, 3000',
+                  sizes: '100vw',
+                  loading: loading,
+                  fetchpriority: fetch_priority,
+                  decoding: 'async'
+              }}
+            </picture>
+          {%- endif -%}
+        </div>
+
+        <div class="nj-diwali-hero__content">
+          <div class="nj-diwali-hero__inner">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="nj-diwali-hero__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              <{{ heading_tag }} class="nj-diwali-hero__heading">{{ block.settings.heading | escape }}</{{ heading_tag }}>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="nj-diwali-hero__description">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.offer_text != blank -%}
+              <p class="nj-diwali-hero__offer">{{ block.settings.offer_text | escape }}</p>
+            {%- endif -%}
+            {%- if show_primary or show_secondary -%}
+              <div class="nj-diwali-hero__actions">
+                {%- if show_primary -%}
+                  <a class="nj-diwali-hero__button nj-diwali-hero__button--primary" href="{{ block.settings.button_link }}">
+                    {{- block.settings.button_label | escape -}}
+                  </a>
+                {%- endif -%}
+                {%- if show_secondary -%}
+                  <a class="nj-diwali-hero__button nj-diwali-hero__button--secondary" href="{{ block.settings.button2_link }}">
+                    {{- block.settings.button2_label | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if block.settings.disclaimer != blank -%}
+              <p class="nj-diwali-hero__disclaimer">{{ block.settings.disclaimer | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+
+    {%- if slide_count == 0 -%}
+      <div class="nj-diwali-hero__slide is-active">
+        <div class="nj-diwali-hero__media nj-diwali-hero__media--fallback"></div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_decorations -%}
+      <div class="nj-diwali-hero__decor" aria-hidden="true">
+        <span class="nj-diwali-hero__glow"></span>
+        <span class="nj-diwali-hero__diya nj-diwali-hero__diya--left">
+          <span class="nj-diwali-hero__diya-halo"></span>
+          <span class="nj-diwali-hero__diya-flame"></span>
+        </span>
+        <span class="nj-diwali-hero__diya nj-diwali-hero__diya--right">
+          <span class="nj-diwali-hero__diya-halo"></span>
+          <span class="nj-diwali-hero__diya-flame"></span>
+        </span>
+        <span class="nj-diwali-hero__sparkle nj-diwali-hero__sparkle--1"></span>
+        <span class="nj-diwali-hero__sparkle nj-diwali-hero__sparkle--2"></span>
+        <span class="nj-diwali-hero__sparkle nj-diwali-hero__sparkle--3"></span>
+        <span class="nj-diwali-hero__sparkle nj-diwali-hero__sparkle--4"></span>
+        <span class="nj-diwali-hero__sparkle nj-diwali-hero__sparkle--5"></span>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if has_controls -%}
+    <div class="nj-diwali-hero__controls">
+      {%- if section.settings.show_arrows -%}
+        <button type="button" class="nj-diwali-hero__arrow" data-prev aria-controls="{{ hero_id }}-slides" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      {%- endif -%}
+      {%- if section.settings.show_dots -%}
+        <div class="nj-diwali-hero__dots">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="nj-diwali-hero__dot"
+              data-dot="{{ forloop.index0 }}"
+              aria-label="Go to slide {{ forloop.index }}"
+              {% if forloop.first %}aria-current="true"{% endif %}
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_arrows -%}
+        <button type="button" class="nj-diwali-hero__arrow" data-next aria-controls="{{ hero_id }}-slides" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      {%- endif -%}
+      {%- if section.settings.autoplay -%}
+        <button type="button" class="nj-diwali-hero__toggle" data-toggle aria-label="Pause slideshow" hidden>
+          <svg class="nj-diwali-hero__icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <svg class="nj-diwali-hero__icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        </button>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</nj-diwali-hero>
+
+{% schema %}
+{
+  "name": "NJ Diwali hero",
+  "tag": "section",
+  "class": "nj-diwali-hero-section",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop height",
+      "min": 400,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout",
+      "options": [
+        { "value": "stacked", "label": "Image above text" },
+        { "value": "overlay", "label": "Text over image" }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile image height",
+      "info": "Image area height for 'Image above text'. Minimum slide height for 'Text over image'.",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "info": "Used behind text on mobile and when a slide has no image.",
+      "default": "#0b1730"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_heading_h1",
+      "label": "Use H1 for first slide headline",
+      "info": "Enable only if the page has no other H1.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Festive decorations"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorations",
+      "label": "Show diyas and sparkles",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Animate decorations and slide transitions",
+      "info": "Automatically disabled for visitors who prefer reduced motion.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "label": "Change slides every",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show previous/next buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show slide indicators",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "carousel_label",
+      "label": "Carousel accessible name",
+      "info": "Read by screen readers.",
+      "default": "Diwali offers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop image",
+          "info": "Recommended 2400 x 1000 px. Keep the text side of the image uncluttered."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile image",
+          "info": "Optional. Recommended 1200 x 900 px. Uses the desktop image when empty."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text",
+          "info": "Describe the image. Leave empty if it is purely decorative."
+        },
+        {
+          "type": "select",
+          "id": "desktop_position",
+          "label": "Desktop image focus",
+          "options": [
+            { "value": "left center", "label": "Left" },
+            { "value": "center center", "label": "Center" },
+            { "value": "right center", "label": "Right" },
+            { "value": "center top", "label": "Top" },
+            { "value": "center bottom", "label": "Bottom" }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "select",
+          "id": "mobile_position",
+          "label": "Mobile image focus",
+          "options": [
+            { "value": "left center", "label": "Left" },
+            { "value": "center center", "label": "Center" },
+            { "value": "right center", "label": "Right" },
+            { "value": "center top", "label": "Top" },
+            { "value": "center bottom", "label": "Bottom" }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow label",
+          "default": "Diwali Sale"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Headline",
+          "default": "Light up your Diwali with smarter tech"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Certified refurbished laptops, desktops and monitors. Quality-checked, warranty-backed and priced to celebrate."
+        },
+        {
+          "type": "text",
+          "id": "offer_text",
+          "label": "Offer text",
+          "info": "Optional highlight, e.g. a discount or coupon."
+        },
+        {
+          "type": "text",
+          "id": "disclaimer",
+          "label": "Disclaimer",
+          "info": "Optional short note, e.g. T&C apply."
+        },
+        {
+          "type": "header",
+          "content": "Buttons"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Primary button label",
+          "info": "Leave a label empty to hide that button.",
+          "default": "Shop the sale"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Primary button link",
+          "default": "/collections/all"
+        },
+        {
+          "type": "text",
+          "id": "button2_label",
+          "label": "Secondary button label"
+        },
+        {
+          "type": "url",
+          "id": "button2_link",
+          "label": "Secondary button link"
+        },
+        {
+          "type": "header",
+          "content": "Style"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text position",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent color",
+          "info": "Eyebrow, offer text and active indicator.",
+          "default": "#f6c453"
+        },
+        {
+          "type": "color",
+          "id": "button_bg",
+          "label": "Primary button color",
+          "default": "#0d77b6"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Primary button text color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Image overlay color",
+          "default": "#0b1730"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Image overlay strength",
+          "info": "Darkens the image behind the text for readability.",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "default": 60
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali hero",
+      "blocks": [
+        { "type": "slide" },
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Festive deals",
+            "heading": "Work, play and celebrate on certified tech",
+            "description": "Premium laptops, mini PCs and all-in-ones, inspected and backed by warranty.",
+            "button_label": "Explore deals"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

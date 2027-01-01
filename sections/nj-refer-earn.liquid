@@ -1,0 +1,341 @@
+{%- comment -%}
+  NewJaisa — Refer & Earn
+{%- endcomment -%}
+
+{%- assign s = section.settings -%}
+{%- assign app_blocks = section.blocks | where: "type", "@app" -%}
+
+<div class="rf">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
+  .rf{--navy:#1B3A6B;--ink:#132542;--blue:#2F6FE4;--sky:#E8F0FD;--gold:#F5B72C;--gold-d:#C6890E;--cream:#FFF4DE;--soft:#F6F9FE;--line:#E4EBF5;--mute:#5E6E88;font-family:'Urbanist',system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:#fff;display:block;overflow-x:hidden}
+  .rf *,.rf *::before,.rf *::after{box-sizing:border-box}
+  .rf-w{max-width:1120px;margin:0 auto;padding:0 20px}
+  .rf img{max-width:100%;height:auto;display:block}
+  .rf svg{display:block}
+  .rf-hero{position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;min-height:clamp(460px,40vw,640px);display:grid;align-items:center;overflow:hidden;padding:56px 0 120px;color:#fff;background:radial-gradient(circle at 82% 30%,#2F6FE4 0%,rgba(47,111,228,0) 46%),linear-gradient(118deg,#132542 0%,#1B3A6B 55%,#224C8C 100%)}
+  .rf-hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:480px;height:480px;border-radius:50%;border:70px solid rgba(245,183,44,.10)}
+  .rf-hero.has-img{background-image:var(--bg);background-size:cover;background-position:center right;background-repeat:no-repeat}
+  .rf-hero.has-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,26,51,.90) 0%,rgba(11,26,51,.70) 42%,rgba(11,26,51,.18) 72%,rgba(11,26,51,0) 100%)}
+  .rf-hero.has-img::after{display:none}
+  .rf-hero .rf-w{position:relative;z-index:2;width:100%}
+  .rf-grid{max-width:640px}
+  .rf-eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8CBCFF;font-weight:800}
+  .rf-h1{margin:0 0 18px;font-size:clamp(40px,8.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:800;color:#fff}
+  .rf-h1 b{color:var(--gold);font-weight:800}
+  .rf-lead{margin:0 0 24px;font-size:18px;line-height:1.55;color:#D6E2F5;max-width:40ch}
+  .rf-offer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 24px;max-width:520px}
+  .rf-offer div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 16px;backdrop-filter:blur(4px)}
+  .rf-offer div.me{background:rgba(245,183,44,.14);border-color:rgba(245,183,44,.45)}
+  .rf-offer small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#9FC2FF;margin:0 0 6px}
+  .rf-offer div.me small{color:#FFD470}
+  .rf-offer b{display:block;font-size:24px;line-height:1.05;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .rf-offer span{display:block;font-size:12.5px;line-height:1.4;color:#C9D8EF;margin-top:4px}
+  .rf-go{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#3B2C00;text-decoration:none;padding:15px 28px;border-radius:10px;font-size:16px;font-weight:800;margin:0 0 26px;box-shadow:0 8px 22px rgba(245,183,44,.35)}
+  .rf-go:hover{background:#FFC845}
+  .rf-badges{display:flex;flex-wrap:wrap;gap:12px 22px;margin:0;padding:0;list-style:none}
+  .rf-badge{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#E4ECF8}
+  .rf-badge i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:none}
+  .rf-badge svg{stroke:#fff}
+  .rf-note{position:absolute;right:6%;top:18%;max-width:240px;text-align:center;z-index:3;font-family:'Caveat','Segoe Script','Bradley Hand',cursive;font-size:30px;line-height:1.16;color:#FFE39A;transform:rotate(-6deg)}
+  .rf-note svg{margin:4px auto 0;stroke:#FFE39A}
+  .rf-ph{background:linear-gradient(135deg,var(--navy),var(--ink));border-radius:16px;display:grid;place-items:center;text-align:center;padding:22px;color:#9FB6DC;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;min-height:260px}
+  .rf-card{background:#fff;border-radius:18px;box-shadow:0 18px 48px rgba(19,37,66,.13);border:1px solid var(--line);margin:-68px auto 0;padding:24px 22px;max-width:800px;position:relative;z-index:5}
+  .rf-card h2{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+  .rf-card > p{margin:0 0 18px;font-size:14px;color:var(--mute)}
+  .rf-slot{border:2px dashed #C9D7EC;border-radius:12px;padding:32px 18px;text-align:center;font-size:13.5px;line-height:1.55;color:var(--mute)}
+  .rf-slot b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+  .rf-s{padding:52px 0 0}
+  .rf-s > .rf-w > h2{margin:0 0 6px;font-size:27px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+  .rf-sub{margin:0 0 26px;font-size:15px;color:var(--mute)}
+  .rf-steps{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  .rf-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px;box-shadow:0 2px 10px rgba(19,37,66,.04);position:relative}
+  .rf-ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 0 16px;background:var(--sky)}
+  .rf-step:nth-child(5) .rf-ico{background:var(--cream)}
+  .rf-num{position:absolute;right:20px;top:16px;font-size:30px;font-weight:800;letter-spacing:-.04em;color:#EDF2FA}
+  .rf-step h3{margin:0 0 7px;font-size:17.5px;font-weight:800;color:var(--navy)}
+  .rf-step p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+  .rf-arrow{display:none;align-self:center;color:#C6D6EE}
+  .rf-two{display:grid;gap:16px}
+  .rf-box{border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;min-height:176px}
+  .rf-box.them{background:var(--sky)}
+  .rf-box.you{background:var(--cream)}
+  .rf-box small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin:0 0 10px}
+  .rf-box.them small{color:var(--blue)}
+  .rf-box.you small{color:#A9741A}
+  .rf-amt{margin:0 0 8px;font-size:42px;line-height:1;letter-spacing:-.035em;font-weight:800}
+  .rf-box.them .rf-amt{color:var(--navy)}
+  .rf-box.you .rf-amt{color:var(--gold-d)}
+  .rf-box p{margin:0;font-size:14px;line-height:1.55;color:var(--mute)}
+  .rf-trust{margin:44px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+  .rf-trust ul{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px;margin:0;padding:22px 0;list-style:none}
+  .rf-trust li{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--navy)}
+  .rf-trust svg{flex:none;stroke:var(--blue)}
+  .rf-band{margin:0;background:#fff}
+  .rf-band-grid{display:grid;gap:24px;align-items:center}
+  .rf-band-txt{padding:34px 0}
+  .rf-band h2{margin:0 0 12px;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.18;color:var(--navy)}
+  .rf-band p{margin:0 0 20px;font-size:14.5px;line-height:1.65;color:var(--mute);max-width:44ch}
+  .rf-cta{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:13px 30px;border-radius:9px;font-size:14.5px;font-weight:700}
+  .rf-faq{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .rf-faq details{border-bottom:1px solid #EFF4FA}
+  .rf-faq details:last-child{border-bottom:0}
+  .rf-faq summary{padding:19px 48px 19px 22px;font-size:15px;font-weight:700;cursor:pointer;list-style:none;position:relative;color:var(--navy)}
+  .rf-faq summary::-webkit-details-marker{display:none}
+  .rf-faq summary::after{content:"+";position:absolute;right:22px;top:14px;font-size:23px;font-weight:300;color:var(--blue)}
+  .rf-faq details[open] summary::after{content:"\2013"}
+  .rf-faq p{margin:0;padding:0 22px 19px;font-size:14.5px;line-height:1.65;color:var(--mute)}
+  .rf-terms{margin:26px 0 0}
+  .rf-terms summary{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+  .rf-terms ol{margin:14px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--mute)}
+  .rf-end{margin:52px 0 0;background:linear-gradient(120deg,var(--navy) 0%,var(--ink) 100%);position:relative;overflow:hidden;text-align:center;padding:48px 0}
+  .rf-end::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--blue);opacity:.22}
+  .rf-end .rf-w{position:relative;z-index:2}
+  .rf-end h2{margin:0 0 10px;font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.03em;color:#fff}
+  .rf-end p{margin:0 auto 24px;font-size:15px;line-height:1.6;color:#C6D3EC;max-width:48ch}
+  .rf-end a{display:inline-block;background:var(--gold);color:#3B2C00;text-decoration:none;padding:14px 32px;border-radius:9px;font-size:15px;font-weight:800}
+  @media (min-width:860px){
+    .rf-hero{padding:72px 0 132px}
+    .rf-card{padding:30px 34px}
+    .rf-steps{grid-template-columns:1fr auto 1fr auto 1fr;gap:10px}
+    .rf-arrow{display:block}
+    .rf-two{grid-template-columns:1fr 1fr}
+    .rf-trust ul{grid-template-columns:repeat(4,1fr);padding:26px 0}
+    .rf-band-grid{grid-template-columns:1fr 1fr;gap:48px}
+    .rf-band-txt{padding:56px 0}
+    .rf-s{padding-top:64px}
+    .rf-end{padding:64px 0}
+  }
+  @media (max-width:759px){
+    .rf-note{display:none}
+    .rf-hero.has-img{background-image:var(--bgm,var(--bg));background-position:center top}
+    .rf-hero.has-img::before{background:linear-gradient(180deg,rgba(11,26,51,.35) 0%,rgba(11,26,51,.82) 42%,rgba(11,26,51,.94) 100%)}
+    .rf-hero{padding:40px 0 104px}
+    .rf-offer b{font-size:21px}
+    .rf-go{width:100%;justify-content:center}
+  }
+  @media (min-width:760px) and (max-width:859px){ .rf-note{display:none} }
+</style>
+
+{%- liquid
+  assign bg_style = ''
+  if s.hero_image
+    assign bg_d = s.hero_image | image_url: width: 2560
+    assign bg_style = '--bg:url(' | append: bg_d | append: ');'
+    if s.hero_image_mobile
+      assign bg_m = s.hero_image_mobile | image_url: width: 1200
+      assign bg_style = bg_style | append: '--bgm:url(' | append: bg_m | append: ');'
+    endif
+  endif
+-%}
+<section class="rf-hero{% if s.hero_image %} has-img{% endif %}"{% if bg_style != '' %} style="{{ bg_style }}"{% endif %}>
+  {%- if s.hand_note != blank -%}
+    <div class="rf-note">{{ s.hand_note }}
+      <svg width="48" height="16" viewBox="0 0 46 16" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M2 12C10 3 20 3 27 8s12 5 17 1"/><path d="M40 4l4 5-6 1"/></svg>
+    </div>
+  {%- endif -%}
+  <div class="rf-w">
+    <div class="rf-grid">
+      <p class="rf-eyebrow">Refer &amp; Earn</p>
+      <h1 class="rf-h1">Give <b>&#8377;{{ s.friend_amount }}</b>,<br>Get <b>&#8377;{{ s.you_amount }}</b>.</h1>
+      <p class="rf-lead">{{ s.lead }}</p>
+      <div class="rf-offer">
+        <div><small>Your friend gets</small><b>&#8377;{{ s.friend_amount }} off</b><span>their first order</span></div>
+        <div class="me"><small>You get</small><b>&#8377;{{ s.you_amount }} back</b><span>for every friend who buys</span></div>
+      </div>
+      <a class="rf-go" href="#rf-get">{{ s.hero_cta }}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B2C00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+      </a>
+      <ul class="rf-badges">
+        <li class="rf-badge"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg></i>{{ s.badge_1 }}</li>
+        <li class="rf-badge"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>{{ s.badge_2 }}</li>
+        <li class="rf-badge"><i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18.2 9.5a3.5 3.5 0 100 5 3.5 3.5 0 000-5zM5.8 9.5a3.5 3.5 0 110 5 3.5 3.5 0 010-5z"/><path d="M9 12h6"/></svg></i>{{ s.badge_3 }}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="rf-w">
+  <div class="rf-card" id="rf-get">
+    <h2>{{ s.form_title }}</h2>
+    <p>{{ s.form_sub }}</p>
+    {%- if app_blocks.size > 0 -%}
+      {%- for block in app_blocks -%}{%- render block -%}{%- endfor -%}
+    {%- else -%}
+      <div class="rf-slot"><b>Referral widget goes here</b>Theme editor &rarr; click this section &rarr; Add block &rarr; Onsite Referrals Widget.</div>
+    {%- endif -%}
+  </div>
+</div>
+
+<section class="rf-s">
+  <div class="rf-w">
+    <h2>How it works</h2>
+    <p class="rf-sub">Three simple steps to earn rewards.</p>
+    <ol class="rf-steps">
+      <li class="rf-step">
+        <span class="rf-num">01</span>
+        <div class="rf-ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#2F6FE4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <h3>Share your link</h3>
+        <p>Send it to your friends and family via WhatsApp, social media or anywhere.</p>
+      </li>
+      <li class="rf-arrow"><svg width="30" height="12" viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 6h24" stroke-dasharray="4 4"/><path d="M22 2l5 4-5 4"/></svg></li>
+      <li class="rf-step">
+        <span class="rf-num">02</span>
+        <div class="rf-ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#2F6FE4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+        <h3>They shop</h3>
+        <p>Your friend gets &#8377;{{ s.friend_amount }} off their first order above &#8377;{{ s.min_order }}.</p>
+      </li>
+      <li class="rf-arrow"><svg width="30" height="12" viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 6h24" stroke-dasharray="4 4"/><path d="M22 2l5 4-5 4"/></svg></li>
+      <li class="rf-step">
+        <span class="rf-num">03</span>
+        <div class="rf-ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#C6890E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div>
+        <h3>You&rsquo;re rewarded</h3>
+        <p>&#8377;{{ s.you_amount }} is emailed to you {{ s.reward_timing }}.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="rf-s">
+  <div class="rf-w">
+    <h2>What each of you gets</h2>
+    <p class="rf-sub">No hidden conditions. This is the whole deal.</p>
+    <div class="rf-two">
+      <div class="rf-box them">
+        <div>
+          <small>Your friend gets</small>
+          <p class="rf-amt">&#8377;{{ s.friend_amount }} off</p>
+          <p>On their first purchase at NewJaisa, &#8377;{{ s.min_order }} minimum.</p>
+        </div>
+        <svg width="88" height="88" viewBox="0 0 86 86" fill="none" aria-hidden="true"><rect x="12" y="38" width="62" height="38" rx="4" fill="#2F6FE4"/><rect x="8" y="28" width="70" height="14" rx="3" fill="#4A85F0"/><rect x="38" y="28" width="10" height="48" fill="#1B3A6B" opacity=".55"/><path d="M43 28c-6-2-14-6-14-12a6 6 0 0111-3c2 4 3 10 3 15z" fill="#F5B72C"/><path d="M43 28c6-2 14-6 14-12a6 6 0 00-11-3c-2 4-3 10-3 15z" fill="#FFCF5C"/></svg>
+      </div>
+      <div class="rf-box you">
+        <div>
+          <small>You get</small>
+          <p class="rf-amt">&#8377;{{ s.you_amount }} back</p>
+          <p>{{ s.you_detail }}</p>
+        </div>
+        <svg width="88" height="88" viewBox="0 0 86 86" fill="none" aria-hidden="true"><ellipse cx="43" cy="68" rx="27" ry="8" fill="#E0A31C"/><rect x="16" y="56" width="54" height="10" fill="#F5B72C"/><ellipse cx="43" cy="56" rx="27" ry="8" fill="#FFCF5C"/><ellipse cx="43" cy="44" rx="22" ry="7" fill="#E0A31C"/><rect x="21" y="34" width="44" height="10" fill="#F5B72C"/><ellipse cx="43" cy="34" rx="22" ry="7" fill="#FFCF5C"/><ellipse cx="43" cy="22" rx="16" ry="6" fill="#E0A31C"/><rect x="27" y="14" width="32" height="8" fill="#F5B72C"/><ellipse cx="43" cy="14" rx="16" ry="6" fill="#FFE39A"/><text x="43" y="19" font-family="system-ui" font-size="11" font-weight="700" fill="#A9741A" text-anchor="middle">&#8377;</text></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rf-trust">
+  <div class="rf-w">
+    <ul>
+      <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><path d="M12 2l8 4v6c0 5-3.4 8.9-8 10-4.6-1.1-8-5-8-10V6z"/></svg>{{ s.trust_1 }}</li>
+      <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.5L7 22l5-3 5 3-1.2-8.5"/></svg>{{ s.trust_2 }}</li>
+      <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>{{ s.trust_3 }}</li>
+      <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>{{ s.trust_4 }}</li>
+    </ul>
+  </div>
+</section>
+
+{%- if s.band_heading != blank -%}
+<section class="rf-band">
+  <div class="rf-w rf-band-grid">
+    <div>
+      {%- if s.band_image -%}
+        {{ s.band_image | image_url: width: 1200 | image_tag: alt: '', loading: 'lazy' }}
+      {%- else -%}
+        <div class="rf-ph">Lifestyle image<br>1200 &times; 900</div>
+      {%- endif -%}
+    </div>
+    <div class="rf-band-txt">
+      <h2>{{ s.band_heading }}</h2>
+      <p>{{ s.band_text }}</p>
+      <a class="rf-cta" href="#rf-get">{{ s.band_cta }} &rarr;</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+<section class="rf-s">
+  <div class="rf-w">
+    <h2>Frequently asked questions</h2>
+    <p class="rf-sub">&nbsp;</p>
+    <div class="rf-faq">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq' -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.q }}</summary>
+            <p>{{ block.settings.a }}</p>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <details class="rf-terms">
+      <summary>Terms &amp; conditions</summary>
+      <ol>
+        <li>Open to customers with at least one delivered NewJaisa order.</li>
+        <li>A referral counts when your friend is a first-time customer, orders &#8377;{{ s.min_order }} or more, receives delivery, and does not return it.</li>
+        <li>Rewards are issued as a NewJaisa discount code {{ s.reward_timing }}. You may instead request a &#8377;{{ s.you_amount }} Amazon gift voucher by emailing {{ s.support_email }}; vouchers are sent 14 days after your friend&rsquo;s delivery and the discount code is then cancelled. Each reward can be taken once, either way.</li>
+        <li>Self-referrals and orders sharing your phone, email or delivery address do not qualify.</li>
+        <li>Referral links must not be posted on coupon or deal websites.</li>
+        <li>Cancelled or returned orders reverse the referral.</li>
+        <li>NewJaisa may change or close this programme with notice on this page. Confirmed referrals are honoured.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section class="rf-end">
+  <div class="rf-w">
+    <h2>{{ s.end_heading }}</h2>
+    <p>{{ s.end_text }}</p>
+    <a href="#rf-get">{{ s.end_cta }} &rarr;</a>
+  </div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Refer & Earn",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Offer" },
+    { "type": "text", "id": "friend_amount", "label": "Friend gets", "default": "499" },
+    { "type": "text", "id": "you_amount", "label": "You get", "default": "499" },
+    { "type": "text", "id": "min_order", "label": "Minimum order", "default": "6,000" },
+    { "type": "text", "id": "reward_timing", "label": "When the reward is sent", "default": "as soon as your friend's order ships" },
+    { "type": "text", "id": "support_email", "label": "Email for voucher requests", "default": "support@newjaisa.com" },
+    { "type": "header", "content": "Hero banner" },
+    { "type": "image_picker", "id": "hero_image", "label": "Banner image — desktop" },
+    { "type": "image_picker", "id": "hero_image_mobile", "label": "Banner image — mobile (optional)" },
+    { "type": "textarea", "id": "lead", "label": "Lead line", "default": "Invite friends to NewJaisa. They save on their first laptop, and you earn a reward for every friend who buys." },
+    { "type": "text", "id": "hero_cta", "label": "Hero button", "default": "Get my referral link" },
+    { "type": "text", "id": "hand_note", "label": "Handwritten note", "default": "Good tech travels further together." },
+    { "type": "text", "id": "badge_1", "label": "Badge 1", "default": "Easy to share" },
+    { "type": "text", "id": "badge_2", "label": "Badge 2", "default": "Valid on all products" },
+    { "type": "text", "id": "badge_3", "label": "Badge 3", "default": "No referral limit" },
+    { "type": "header", "content": "Referral link card" },
+    { "type": "text", "id": "form_title", "label": "Title", "default": "Get your referral link" },
+    { "type": "text", "id": "form_sub", "label": "Sub-line", "default": "Enter your name and email — your link arrives instantly." },
+    { "type": "header", "content": "Reward cards" },
+    { "type": "textarea", "id": "you_detail", "label": "Your reward detail", "default": "Use it at NewJaisa, or swap it for an Amazon gift voucher." },
+    { "type": "header", "content": "Trust strip" },
+    { "type": "text", "id": "trust_1", "label": "Item 1", "default": "72+ quality checks" },
+    { "type": "text", "id": "trust_2", "label": "Item 2", "default": "1 year warranty" },
+    { "type": "text", "id": "trust_3", "label": "Item 3", "default": "14-day easy return" },
+    { "type": "text", "id": "trust_4", "label": "Item 4", "default": "Certified refurbished" },
+    { "type": "header", "content": "Story band" },
+    { "type": "text", "id": "band_heading", "label": "Heading (empty to hide)", "default": "Better tech spreads further" },
+    { "type": "textarea", "id": "band_text", "label": "Text", "default": "Good machines are meant to be shared. Help someone you know get reliable tech for less, and keep one more laptop out of landfill." },
+    { "type": "text", "id": "band_cta", "label": "Button text", "default": "Start referring" },
+    { "type": "image_picker", "id": "band_image", "label": "Band image (1200 x 900)" },
+    { "type": "header", "content": "Closing CTA" },
+    { "type": "text", "id": "end_heading", "label": "Heading", "default": "Good tech is better together." },
+    { "type": "textarea", "id": "end_text", "label": "Text", "default": "Share NewJaisa with someone looking for reliable refurbished tech." },
+    { "type": "text", "id": "end_cta", "label": "Button text", "default": "Get your referral link" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "faq", "name": "FAQ", "settings": [
+      { "type": "text", "id": "q", "label": "Question" },
+      { "type": "textarea", "id": "a", "label": "Answer" }
+    ]}
+  ],
+  "presets": [{ "name": "Refer & Earn" }]
+}
+{% endschema %}

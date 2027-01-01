@@ -1,0 +1,58 @@
+{%- comment -%} Refer & Earn — 3. How it works (01 → 02 → 03 on a thin line) {%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+{%- assign s = section.settings -%}
+
+<section class="re re-steps" aria-labelledby="re-steps-title-{{ section.id }}">
+  <div class="re-steps__bg" aria-hidden="true">
+    <div class="re-geo re-geo--chamfer re-steps__shape re-steps__shape--l"></div>
+    <div class="re-geo re-geo--line re-steps__shape re-steps__shape--r">{%- render 'refer-earn-icon', name: 'chamfer-outline' -%}</div>
+  </div>
+  <div class="re-w">
+    <div class="re-steps__head">
+      <span class="re-eye" data-re-rv>{{ s.eyebrow }}</span>
+      <h2 class="re-h2" id="re-steps-title-{{ section.id }}" data-re-rv data-re-d="80">{{ s.heading }}</h2>
+      {%- if s.sub != blank -%}<p class="re-lead" data-re-rv data-re-d="140">{{ s.sub }}</p>{%- endif -%}
+    </div>
+    <ol class="re-steps__list">
+      {%- for block in section.blocks -%}
+        <li class="re-step" {{ block.shopify_attributes }} data-re-rv data-re-d="{{ forloop.index0 | times: 140 | plus: 100 }}">
+          <span class="re-step__dot" aria-hidden="true"><span class="re-step__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span></span>
+          <h3 class="re-step__title">{{ block.settings.title }}</h3>
+          <p class="re-step__text">{{ block.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: Steps",
+  "tag": "div",
+  "class": "re-section re-section--steps",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From a link to a brighter tomorrow." },
+    { "type": "text", "id": "sub", "label": "Supporting text", "default": "Three simple steps. No codes. No complications." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Get your link" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Refer & Earn: Steps",
+    "blocks": [
+      { "type": "step", "settings": { "title": "Get your link", "text": "Enter your details and generate your unique referral link." } },
+      { "type": "step", "settings": { "title": "Share it", "text": "Send it to friends and family via WhatsApp, email or anywhere you normally share." } },
+      { "type": "step", "settings": { "title": "Get rewarded", "text": "When their eligible order ships, you receive your ₹1,000 reward." } }
+    ]
+  }]
+}
+{% endschema %}

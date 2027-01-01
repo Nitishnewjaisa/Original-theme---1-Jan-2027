@@ -1,0 +1,851 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_XCCwLW": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_cdxVQA": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Diwali_Desktop.webp",
+            "image_mobile": "shopify://shop_images/Diwali_Mobile.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0B0E0D",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5C5B5B",
+            "btn_hover_color": "#0B0E0D",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5C5B5B",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#B3B3B3",
+            "m_description_color": "#B3B3B3",
+            "m_btn_bg_color": "#0B0E0D",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#B3B3B3"
+          }
+        },
+        "slide_cRdHXY": {
+          "type": "slide",
+          "settings": {
+            "subheading": "",
+            "heading": "Heading",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "Use this text to share information about your brand with your customers.",
+            "button_size": "large",
+            "btn_text": "Button text",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "Button text",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0B0E0D",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5C5B5B",
+            "btn_hover_color": "#0B0E0D",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5C5B5B",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#B3B3B3",
+            "m_description_color": "#B3B3B3",
+            "m_btn_bg_color": "#0B0E0D",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#B3B3B3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_cdxVQA",
+        "slide_cRdHXY"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "section_visibility": "always",
+        "section_style": "section_fullwidth",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "slider_thumbnail": "only-arrow",
+        "slider_transition": "slide",
+        "desktop_height": "adapt_image",
+        "mobile_height": "adapt_image",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "festive_hero": {
+      "type": "nj-diwali-festive-hero",
+      "blocks": {
+        "chip_quality": {
+          "type": "chip",
+          "settings": {
+            "icon": "quality",
+            "label": "Quality checked"
+          }
+        },
+        "chip_returns": {
+          "type": "chip",
+          "settings": {
+            "icon": "return",
+            "label": "14-day returns"
+          }
+        },
+        "chip_warranty": {
+          "type": "chip",
+          "settings": {
+            "icon": "shield",
+            "label": "6-month warranty"
+          }
+        }
+      },
+      "block_order": [
+        "chip_quality",
+        "chip_returns",
+        "chip_warranty"
+      ],
+      "settings": {
+        "badge": "Sale is live",
+        "eyebrow": "Shubh Deepavali",
+        "title_line_1": "Maha Diwali",
+        "title_line_2": "Sale",
+        "offer_prefix": "Up to",
+        "offer": "70% OFF",
+        "text": "Certified refurbished laptops, desktops and MacBooks for every celebration.",
+        "button_label": "Shop Diwali Deals",
+        "button_link": "shopify://collections/all",
+        "button2_label": "",
+        "button2_link": "",
+        "showcase_collection": "top-selling-products",
+        "showcase_limit": 4,
+        "showcase_interval": 4,
+        "showcase_label": "Diwali pick",
+        "show_crackers": true
+      }
+    },
+    "diwali_countdown": {
+      "type": "nj-diwali-countdown",
+      "blocks": {
+        "b_returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "title": "14 Days Easy Return",
+            "text": "Hassle-free returns"
+          }
+        },
+        "b_warranty": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Free Additional 6 Months Warranty",
+            "text": "Reliable protection included"
+          }
+        },
+        "b_quickheal": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lock",
+            "title": "Free Quick Heal Security",
+            "text": "Added protection included"
+          }
+        },
+        "b_delivery": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Fast & Safe Delivery",
+            "text": "Pan India delivery"
+          }
+        }
+      },
+      "block_order": [
+        "b_returns",
+        "b_warranty",
+        "b_quickheal",
+        "b_delivery"
+      ],
+      "settings": {
+        "eyebrow": "Shubh Deepavali",
+        "countdown_label": "DIWALI SALE ENDS IN",
+        "end_date": "2026-11-08T00:00:00",
+        "promo_title": "MAHA DIWALI SALE",
+        "discount_prefix": "Up to",
+        "discount_text": "70% OFF",
+        "button_text": "Shop Now",
+        "sale_page_url": "",
+        "coupon_code": "NJ-6MTH",
+        "bottom_note": "Apply at checkout to unlock extra savings",
+        "tnc_url": "",
+        "benefits_heading": "Diwali Dhamaka, Tech Upgrade Ka Mauka!"
+      }
+    },
+    "slideshow_paAHta": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_GXHP3U": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Dussehra_Desktops_11zon.webp",
+            "image_mobile": "shopify://shop_images/Dussehra_Mobiles_11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        },
+        "slide_i8gCPW": {
+          "type": "slide",
+          "settings": {
+            "subheading": "",
+            "heading": "Heading",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "Use this text to share information about your brand with your customers.",
+            "button_size": "large",
+            "btn_text": "Button text",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "Button text",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_GXHP3U",
+        "slide_i8gCPW"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "section_visibility": "always",
+        "section_style": "section_fullwidth",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "slider_thumbnail": "dots",
+        "slider_transition": "slide",
+        "desktop_height": "adapt_image",
+        "mobile_height": "adapt_image",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "countdown_sale_strip_PAwarb": {
+      "type": "countdown-sale-strip",
+      "disabled": true,
+      "name": "Ganesh Chaturthi Sale",
+      "settings": {
+        "promo_title": "MAHA DIWALI SALE",
+        "discount_text": "70% OFF",
+        "countdown_label": "Celebrate Diwali with Amazing Deals",
+        "end_date": "2026-09-25T23:59:59",
+        "coupon_code": "NJ-6MTH",
+        "button_text": "Shop Now",
+        "sale_page_url": "",
+        "benefits_heading": "Diwali Dhamaka, Tech Upgrade Ka Mauka!",
+        "bottom_note": "Apply at checkout to unlock extra savings",
+        "tnc_url": "",
+        "top_margin": 10,
+        "bottom_margin": 20
+      }
+    },
+    "categories": {
+      "type": "nj-diwali-categories",
+      "blocks": {
+        "cat_laptops": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-refurbished-laptops-online-in-india-1",
+            "link": "",
+            "title": "Refurbished Laptops",
+            "subtitle": "",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_desktops": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-high-quality-refurbished-desktops",
+            "link": "",
+            "title": "Refurbished Desktops",
+            "subtitle": "",
+            "art": "desktop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_mini": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-refurbished-mini-pcs-online-at-best-price",
+            "link": "",
+            "title": "Mini PCs",
+            "subtitle": "",
+            "art": "mini-pc",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_aio": {
+          "type": "category",
+          "settings": {
+            "collection": "refurbished-all-in-one-desktops-set",
+            "link": "",
+            "title": "All-in-One PCs",
+            "subtitle": "",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_mac": {
+          "type": "category",
+          "settings": {
+            "collection": "refurbished-macbook",
+            "link": "",
+            "title": "Refurbished MacBooks",
+            "subtitle": "",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_deals": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "link": "",
+            "title": "Best Deals",
+            "subtitle": "",
+            "art": "gift",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "cat_laptops",
+        "cat_desktops",
+        "cat_mini",
+        "cat_aio",
+        "cat_mac",
+        "cat_deals"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Category",
+        "subheading": "Certified refurbished tech for every celebration",
+        "tone": "ivory",
+        "mobile_columns": "2"
+      }
+    },
+    "budget": {
+      "type": "nj-diwali-budget-banners",
+      "blocks": {
+        "budget_9999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹9,999",
+            "caption": "",
+            "collection": "under-9-999",
+            "link": "",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_14999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹14,999",
+            "caption": "",
+            "collection": "under-14-999",
+            "link": "",
+            "art": "desktop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_24999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹24,999",
+            "caption": "",
+            "collection": "under-24-999",
+            "link": "",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_30000": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Above",
+            "amount": "₹30,000",
+            "caption": "",
+            "collection": "more-than-30000",
+            "link": "",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "budget_9999",
+        "budget_14999",
+        "budget_24999",
+        "budget_30000"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Budget",
+        "subheading": "Great Devices for Every Celebration",
+        "show_crackers": true,
+        "tone": "blue"
+      }
+    },
+    "brands": {
+      "type": "nj-diwali-brands",
+      "blocks": {
+        "brand_hp": {
+          "type": "brand",
+          "settings": {
+            "title": "HP",
+            "collection": "hp-laptop",
+            "link": "",
+            "text": "Laptops",
+            "tint": "sky",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_dell": {
+          "type": "brand",
+          "settings": {
+            "title": "Dell",
+            "collection": "dell-laptops",
+            "link": "",
+            "text": "Laptops",
+            "tint": "gold",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_lenovo": {
+          "type": "brand",
+          "settings": {
+            "title": "Lenovo",
+            "collection": "lenovo-laptops",
+            "link": "",
+            "text": "Laptops",
+            "tint": "ivory",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_apple": {
+          "type": "brand",
+          "settings": {
+            "title": "Apple",
+            "collection": "refurbished-macbook",
+            "link": "",
+            "text": "MacBooks",
+            "tint": "lilac",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_acer": {
+          "type": "brand",
+          "settings": {
+            "title": "Acer",
+            "collection": "acer-all-in-one-desktop-computer-set",
+            "link": "",
+            "text": "All-in-One PCs",
+            "tint": "mint",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_asus": {
+          "type": "brand",
+          "settings": {
+            "title": "Asus",
+            "collection": "asus-refurbished-laptops",
+            "link": "",
+            "text": "Laptops",
+            "tint": "peach",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "brand_hp",
+        "brand_dell",
+        "brand_lenovo",
+        "brand_apple",
+        "brand_acer",
+        "brand_asus"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Top Brands",
+        "subheading": "Trusted Brands. Amazing Value.",
+        "desktop_columns": "6",
+        "tone": "white"
+      }
+    },
+    "sky": {
+      "type": "nj-diwali-sky",
+      "settings": {
+        "eyebrow": "Shubh Deepavali",
+        "heading": "Celebrate the festival of lights with NewJaisa",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "show_crackers": true,
+        "height": "standard"
+      }
+    },
+    "deals": {
+      "type": "nj-diwali-deals",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Featured Diwali Deals",
+        "subheading": "Top Picks for a Smarter Celebration",
+        "collection": "top-selling-products",
+        "products_to_show": 8,
+        "quick_add": "single",
+        "show_compare": true,
+        "show_discount": true,
+        "show_badge": true,
+        "desktop_columns": "4",
+        "image_ratio": "1 / 1",
+        "tone": "ivory",
+        "view_all_label": "View All Deals",
+        "view_all_url": ""
+      }
+    },
+    "custom_liquid_PA3bta": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<div >\n<img style=\"border-radius:17px;\" alt=\"offer-image\" src={{'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Dussehra_Snapmint.webp?v=1791220289'}} />\n</div>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "trust": {
+      "type": "nj-diwali-trust",
+      "blocks": {
+        "trust_quality": {
+          "type": "benefit",
+          "settings": {
+            "icon": "quality",
+            "title": "Quality Checked Devices",
+            "text": "Every device goes through strict quality checks and is tested for performance under real-world conditions.",
+            "link_label": "Quality checks",
+            "link": "/pages/fqc-criteria"
+          }
+        },
+        "trust_warranty": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Warranty Included",
+            "text": "6-month NewJaisa warranty from the invoice date, covering functional hardware defects under normal use.",
+            "link_label": "Warranty policy",
+            "link": "/pages/warranty-policy-1"
+          }
+        },
+        "trust_returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "title": "14-Day Return Policy",
+            "text": "Return or replace within 14 days of delivery if your device is damaged, defective, not as described or missing parts.",
+            "link_label": "Return policy",
+            "link": "/pages/cancellation-and-return-policy"
+          }
+        },
+        "trust_buyback": {
+          "type": "benefit",
+          "settings": {
+            "icon": "buyback",
+            "title": "Buyback Program",
+            "text": "Ready to upgrade or no longer need your device? Our Buyback Program has you covered, as per the Buyback Policy.",
+            "link_label": "Buyback policy",
+            "link": "/pages/buy-back-policy"
+          }
+        },
+        "trust_support": {
+          "type": "benefit",
+          "settings": {
+            "icon": "support",
+            "title": "Expert Support",
+            "text": "Talk to our sales experts before you buy, and reach our support team whenever you need help after.",
+            "link_label": "Contact us",
+            "link": "/pages/get-in-touch-with-newjaisa"
+          }
+        }
+      },
+      "block_order": [
+        "trust_quality",
+        "trust_warranty",
+        "trust_returns",
+        "trust_buyback",
+        "trust_support"
+      ],
+      "settings": {
+        "eyebrow": "HexaTrust by NewJaisa",
+        "heading": "Why Choose NewJaisa?",
+        "subheading": "Because your peace of mind should be the standard.",
+        "action_label": "",
+        "action_link": "",
+        "desktop_columns": "5",
+        "tone": "ivory"
+      }
+    },
+    "happy": {
+      "type": "nj-diwali-happy-diwali",
+      "settings": {
+        "eyebrow": "Wishing you light, joy and prosperity",
+        "heading_highlight": "Happy Diwali",
+        "heading_rest": "from NewJaisa",
+        "text": "May this festival of lights bring you brighter days, smarter tech and happy moments with your loved ones.",
+        "button_label": "Shop All Deals",
+        "button_link": "shopify://collections/all",
+        "animate": true,
+        "tone": "white"
+      }
+    },
+    "faq": {
+      "type": "nj-diwali-faq",
+      "blocks": {
+        "faq_warranty": {
+          "type": "faq",
+          "settings": {
+            "question": "What warranty comes with my device?",
+            "answer": "<p>Devices bought directly from NewJaisa carry a 6-month warranty from the invoice date, covering hardware malfunction under normal use. Battery and charger are covered for six months against functional failure. Extended warranty applies only if purchased.</p>",
+            "link_label": "Read the warranty policy",
+            "link": "/pages/warranty-policy-1"
+          }
+        },
+        "faq_returns": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I return or replace a product?",
+            "answer": "<p>You can request a return or replacement within 14 days of receiving your order if the product is damaged, defective, significantly different from its description, or missing parts or accessories. Contact our support team to start a return. After 14 days, requests are handled under the Buyback Program and applicable deductions apply.</p>",
+            "link_label": "Read the return policy",
+            "link": "/pages/cancellation-and-return-policy"
+          }
+        },
+        "faq_delivery": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are processed within 2–3 business days (excluding holidays). Delivery typically takes 7–8 business days and may vary by location. You will receive a shipping confirmation email with a tracking ID once your order is dispatched. Shipping charges are calculated and shown at checkout.</p>",
+            "link_label": "Read the shipping policy",
+            "link": "/pages/shipping-policy-1"
+          }
+        },
+        "faq_quality": {
+          "type": "faq",
+          "settings": {
+            "question": "How are refurbished devices checked?",
+            "answer": "<p>Every device goes through NewJaisa's Final Quality Checks and is tested for performance before it reaches you.</p>",
+            "link_label": "See the quality criteria",
+            "link": "/pages/fqc-criteria"
+          }
+        },
+        "faq_buyback": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the Buyback Program?",
+            "answer": "<p>When you are ready to upgrade or no longer need your device, the Buyback Program lets you return it to NewJaisa, with depreciation applied as set out in the Buyback Policy.</p>",
+            "link_label": "Read the buyback policy",
+            "link": "/pages/buy-back-policy"
+          }
+        },
+        "faq_payment": {
+          "type": "faq",
+          "settings": {
+            "question": "Which payment options can I use?",
+            "answer": "<p>The payment options available for your order are shown at checkout. Where EMI options such as Snapmint are offered, availability, tenure and approval are subject to the provider's eligibility checks.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "faq_support": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I contact NewJaisa support?",
+            "answer": "<p>Reach our team through the Contact Us page or email support@newjaisa.com. For warranty issues, our support team aims to resolve the problem remotely within 24–48 hours of your complaint.</p>",
+            "link_label": "Contact us",
+            "link": "/pages/get-in-touch-with-newjaisa"
+          }
+        }
+      },
+      "block_order": [
+        "faq_warranty",
+        "faq_returns",
+        "faq_delivery",
+        "faq_quality",
+        "faq_buyback",
+        "faq_payment",
+        "faq_support"
+      ],
+      "settings": {
+        "eyebrow": "Need help?",
+        "heading": "Frequently Asked Questions",
+        "subheading": "Everything you need to know before you shop this Diwali.",
+        "open_first": true,
+        "single_open": false,
+        "tone": "ivory"
+      }
+    }
+  },
+  "order": [
+    "slideshow_XCCwLW",
+    "festive_hero",
+    "diwali_countdown",
+    "slideshow_paAHta",
+    "countdown_sale_strip_PAwarb",
+    "categories",
+    "budget",
+    "brands",
+    "sky",
+    "deals",
+    "custom_liquid_PA3bta",
+    "trust",
+    "happy",
+    "faq"
+  ]
+}

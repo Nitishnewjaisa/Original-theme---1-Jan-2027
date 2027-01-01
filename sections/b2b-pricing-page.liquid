@@ -1,0 +1,106 @@
+{{ 'b2b-component-pricing.css' | asset_url | stylesheet_tag }}
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%} ── TOPBAR ─────────────────────────────────────── {%- endcomment -%}
+   {% render 'b2b-header-enterprise' %}
+{% comment %} <header class="prc-topbar">
+  <div class="prc-wrap">
+    <a href="{% render 'locale-url', url: section.settings.back_url, fallback: '/' %}" class="prc-topbar-back">← Back to Home</a>
+    <a href="{{ routes.root_url }}" class="prc-topbar-logo">New<span>Jaisa</span></a>
+    <a href="#prc-quote" class="prc-topbar-cta">Get a Quote →</a>
+  </div>
+</header> {% endcomment %}
+
+{%- comment -%} ── HERO ───────────────────────────────────────── {%- endcomment -%}
+<section class="prc-hero" aria-labelledby="prc-hero-h1">
+  <div class="prc-wrap">
+    <div class="prc-hero-pill">💰 Enterprise Pricing</div>
+    <h1 id="prc-hero-h1">
+      {{ section.settings.hero_title_line1 | default: 'Half the Price.' }}<br>
+      <span>{{ section.settings.hero_title_line2 | default: 'Same Performance.' }}</span>
+    </h1>
+    <p class="prc-hero-desc">{{ section.settings.hero_desc | default: 'Enterprise-grade certified refurbished hardware starting at ₹14,999. All prices include 1-year pan-India warranty, and 70-point QC.' }}</p>
+    <div class="prc-hero-stats">
+      <div class="prc-hs-pill"><span class="prc-dot"></span> Desktops from ₹14,999</div>
+      <div class="prc-hs-pill"><span class="prc-dot"></span> Laptops from ₹16,000</div>
+      <div class="prc-hs-pill"><span class="prc-dot"></span> ISO & R2 Certified</div>
+      <div class="prc-hs-pill"><span class="prc-dot"></span> Lease from ₹700/seat/mo</div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ── TABS + ALL PANELS ──────────────────────────── {%- endcomment -%}
+{% render 'b2b-pricing-tabs' %}
+
+{%- comment -%} ── QUOTE FORM ─────────────────────────────────── {%- endcomment -%}
+{% render 'b2b-pricing-quote-form' %}
+
+{%- comment -%} ── FINAL CTA ──────────────────────────────────── {%- endcomment -%}
+{% comment %} <section class="prc-final-cta" aria-labelledby="prc-cta-h">
+  <div class="prc-wrap">
+    <h2 id="prc-cta-h">Not Sure What You Need?<br><span>We'll Figure It Out Together.</span></h2>
+    <p>Use our ROI Calculator to estimate your savings, or talk to an enterprise specialist — 30-minute call, no obligation.</p>
+    <div class="prc-cta-btns">
+      <a href="{% render 'locale-url', url: section.settings.roi_url, fallback: '#' %}" class="prc-btn-cta-white">Try ROI Calculator →</a>
+      <a href="tel:+919535698866" class="prc-btn-cta-outline">📞 Call 9535698866</a>
+      <a href="https://wa.me/919535698866" target="_blank" rel="noopener" class="prc-btn-cta-outline">💬 WhatsApp Us</a>
+    </div>
+    <div class="prc-cta-trust">
+      <div class="prc-ct-item"><span class="prc-ct-dot"></span>NSE Listed</div>
+      <div class="prc-ct-item"><span class="prc-ct-dot"></span>ISO & R2 Certified</div>
+      <div class="prc-ct-item"><span class="prc-ct-dot"></span>1-Year Warranty Included</div>
+      <div class="prc-ct-item"><span class="prc-ct-dot"></span>Siemens Lease Partner</div>
+      <div class="prc-ct-item"><span class="prc-ct-dot"></span>4.4★ Google</div>
+    </div>
+  </div>
+</section> {% endcomment %}
+
+{%- comment -%} ── FOOTER ─────────────────────────────────────── {%- endcomment -%}
+
+
+<script src="{{ 'b2b-component-pricing.js' | asset_url }}" defer></script>
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+  {% render 'b2b-footer-enterprise' %}
+
+{% schema %}
+{
+  "name": "Pricing Page",
+  "tag": "section",
+  "class": "prc-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "Half the Price."
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted)",
+      "default": "Same Performance."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "Enterprise-grade certified refurbished hardware starting at ₹14,999. All prices include 1-year pan-India warranty and 72+ point QC."
+    },
+    {
+      "type": "url",
+      "id": "back_url",
+      "label": "Back Button URL"
+    },
+    {
+      "type": "url",
+      "id": "roi_url",
+      "label": "ROI Calculator URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pricing Page"
+    }
+  ]
+}
+{% endschema %}

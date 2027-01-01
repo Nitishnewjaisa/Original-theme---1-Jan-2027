@@ -1,0 +1,8 @@
+<div class="b2b-field {% if full_width %}b2b-field-full{% endif %}">
+  <label for="{{ id }}">{{ label }}</label>
+  {% if type == 'textarea' %}
+    <textarea id="{{ id }}" name="contact[{{ name }}]" rows="{{ rows | default: 4 }}" {% if required %}required{% endif %}>{{ value }}</textarea>
+  {% else %}
+    <input id="{{ id }}" type="{{ type | default: 'text' }}" name="contact[{{ name }}]" value="{{ value }}" {% if required %}required{% endif %}>
+  {% endif %}
+</div>

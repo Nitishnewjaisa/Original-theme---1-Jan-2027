@@ -1,0 +1,56 @@
+{%- comment -%}
+  NewJaisa Warranty Selector
+  - Lives inside the main "Build your laptop" configurator container (Memory -> Storage -> Warranty -> Condition)
+    via [data-nj-cfg-warranty-mount], eliminating duplicate warranty presentation.
+  - Falls back to its standalone card container on single-variant products without the configurator.
+  - Renders all 4 single-select options (Included Free 6 Months + dynamic paid extensions) directly,
+    with zero hardcoded prices.
+  - Starts hidden: nj-product-addons.js shows it once it is in its final place, so nothing flashes on page load.
+{%- endcomment -%}
+<section
+  class="nj-addon-card nj-wty nj-wty--highlighted"
+  aria-labelledby="nj-wty-heading-{{ section.id }}"
+  data-nj-warranty-section
+  hidden
+>
+  <details class="nj-acc nj-acc--wty" data-nj-warranty-details open>
+    <summary class="nj-acc__sum nj-wty__sum">
+      <span class="nj-acc__icon nj-wty__shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="nj-acc__head">
+        <span class="nj-wty__title-row">
+          <span class="nj-acc__title" id="nj-wty-heading-{{ section.id }}">
+            {{ section.settings.warranty_included_title | default: 'Free 6 Months Warranty' | escape }}
+          </span>
+          <span class="nj-pill nj-pill--included" data-nj-wty-status-pill>
+            {{ section.settings.warranty_included_badge | default: 'Included' | escape }}
+          </span>
+        </span>
+        <span class="nj-acc__sub nj-wty__sub" data-nj-wty-sub>
+        </span>
+      </span>
+      <span class="nj-wty__right">
+        <span class="nj-acc__badge" data-nj-wty-badge hidden></span>
+        <span class="nj-cfg-sum__btn nj-wty__btn">
+          <span class="nj-wty__btn-open">Customise <span aria-hidden="true">›</span></span>
+          <span class="nj-wty__btn-close">Hide options <span aria-hidden="true">⌃</span></span>
+        </span>
+      </span>
+    </summary>
+
+    <div class="nj-wty__body nj-acc__body" data-nj-warranty-upgrade-box>
+      <div
+        class="nj-wty__options"
+        role="radiogroup"
+        aria-labelledby="nj-wty-heading-{{ section.id }}"
+        data-nj-warranty-options
+      >
+        {%- comment -%} All 4 warranty options (Included Free 6 Months + configured paid extensions) injected dynamically by nj-product-addons.js {%- endcomment -%}
+      </div>
+    </div>
+  </details>
+</section>

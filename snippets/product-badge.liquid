@@ -1,0 +1,262 @@
+{%- if cardProduct.available -%}
+
+  {% comment %} PERSONA BADGE {% endcomment %}
+{% assign current_variant = cardProduct.selected_or_first_available_variant %}
+{% assign qc = current_variant.metafields.qcreports.report_json.value %}
+
+{% assign persona_primary_label = '' %}
+{% if qc and qc.persona %}
+  {% assign persona_primary_label = qc.persona.title | strip %}
+{% endif %}
+
+{% assign persona_secondary_label = cardProduct.metafields.custom.best_seller.value 
+  | default: cardProduct.metafields.custom.bestSeller.value 
+  | strip %}
+  {% assign persona_primary = persona_primary_label | downcase | handleize %}
+  {% assign persona_secondary = persona_secondary_label | downcase | handleize %}
+  {% if persona_primary_label != blank or persona_secondary_label != blank %}
+    <span class="persona-stack">
+      {% if persona_primary_label != blank %}
+        <span class="product-badge persona-badge persona-{{ persona_primary }}">
+          {{ persona_primary_label }}
+        </span>
+      {% endif %}
+      {% if persona_secondary_label != blank and persona_secondary_label != persona_primary_label %}
+        <span class="product-badge persona-badge persona-{{ persona_secondary }}">
+          {{ persona_secondary_label }}
+        </span>
+      {% endif %}
+    </span>
+  {% endif %}
+
+  {% if settings.new_label %}
+    {% if settings.new_collection_label %}
+      {% for collection in settings.add_new_collection %}
+        {% for collection_product in collection.products %}
+          {% if collection_product.handle == cardProduct.handle %}
+            <span class="product-badge new">
+              {{ 'products.product.badges.new' | t }}
+            </span>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% elsif settings.new_date_tag %}
+      {% assign days = settings.days_ago_created %}
+      {% assign date_now = 'now' | date:'%s' | divided_by:86400 %}
+      {% assign date_finished = cardProduct.published_at | date:'%s' | divided_by:86400 %}
+      {% assign dayDifference = date_now | minus: date_finished %}
+      {% if dayDifference <= days %}
+        <span class="product-badge new">
+          {{ 'products.product.badges.new' | t }}
+        </span>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+
+  {% if settings.sale_label_with_percentage and settings.sale_label_type == 'percent-off' and cardProduct.compare_at_price_max %}
+    {% if cardProduct.compare_at_price_max > cardProduct.price %}
+      <span class="product-badge sale-percentage">
+        {{ 'products.product.badges.sale' | t }}
+        <span class="sale-percentage-off">
+          {{ cardProduct.compare_at_price_min | minus: cardProduct.price_min | times: 100 | divided_by: cardProduct.compare_at_price_min | append: '%' }}
+        </span>
+      </span>
+    {% endif %}
+  {% elsif settings.sale_label and cardProduct.compare_at_price_max %}
+    {% if cardProduct.compare_at_price_max > cardProduct.price %}
+      <span class="product-badge sale">
+        {{ 'products.product.badges.sale' | t }}
+      </span>
+    {% endif %}
+  {% endif %}
+
+  {% if settings.preorder_label %}
+    {% if cardProduct.selected_or_first_available_variant.inventory_quantity <= 0
+      and cardProduct.selected_or_first_available_variant.inventory_policy == 'continue' %}
+      <span class="product-badge preorder-badge">
+        {{ 'products.product.badges.preorder' | t }}
+      </span>
+    {% endif %}
+  {% endif %}
+
+{% else %}
+  {% if settings.soldout_label %}
+    <span class="product-badge sold-badge">
+      {{ 'products.product.badges.soldout' | t }}
+    </span>
+  {% endif %}
+{% endif %}
+
+{%- comment -%} hideBadgeStyle: set by the collection priority grid so this stylesheet is printed once per page, not once per card. Every other caller leaves it unset and gets the style as before. {%- endcomment -%}
+{%- unless hideBadgeStyle -%}
+<style>
+    /* product badge start */
+
+/* ---------- Badge base: container must be positioned (relative) in the card */
+.product-media-container { position: relative; }
+
+/* Container of badges (stacked by default) */
+.product-card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none; /* lets clicks pass through except on the badges themselves */
+}
+
+/* General badge style */
+.product-card-badges .product-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0,0,0,0.85);
+  border-radius: 999px;                /* pill */
+  box-shadow: 0 6px 18px rgba(11,18,26,0.12);
+  transition: transform .18s ease, opacity .18s ease;
+  transform: translateY(0);
+  opacity: 1;
+  white-space: nowrap;
+}
+
+/* Hover/keyboard focus micro lift */
+.product-card-badges .product-badge:hover,
+.product-card-badges .product-badge:focus {
+  transform: translateY(-4px);
+}
+
+/* ---------- Adjacent (horizontal) style (your original use) ---------- */
+.product-card-badges.adjacent-badge {
+  flex-direction: row;
+  align-items: flex-start;
+  margin: 108px 20px 20px 20px;
+}
+
+/* Make each badge have the half-pill adjacent look */
+.product-card-badges.adjacent-badge .product-badge {
+  border-radius: 0 20px 20px 0;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* Sale percentage badge — compose of label + number */
+.product-card-badges .product-badge.sale-percentage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18,18,18,0.95);
+}
+
+/* inner percent pill (smaller contrasting pill) */
+.product-badge .sale-percentage-off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  padding: 4px 8px;
+  font-weight: 700;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+/* Sold-out badge style — matches screenshot look, change via variable */
+:root {
+  --badge-sold-bg: #0f1720;   /* default soldout background (change as needed) */
+  --badge-sold-color: #fff;
+  --badge-persona-gaming: #E10600;
+  --badge-persona-business: #0047ab;
+  --badge-persona-student:rgb(17, 250, 28);
+  --badge-persona-designer: #00897b;
+  --badge-persona-office-use: #1976d2;
+  --badge-persona-coding:rgb(125, 38, 38);
+  --badge-custom-bg: #222;
+}
+
+/* dedicated sold badge */
+.product-card-badges .product-badge.sold-badge {
+  background: var(--badge-sold-bg);
+  color: var(--badge-sold-color);
+  box-shadow: 0 8px 22px rgba(15,23,32,0.18);
+}
+
+/* persona badges (useful defaults, override via CSS variables or classes) */
+.product-card-badges .persona-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.product-card-badges .persona-stack .product-badge.persona-badge {
+  pointer-events: auto;
+  padding: 4px 9px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.product-card-badges .product-badge.persona-badge { background: var(--badge-custom-bg); }
+.product-card-badges .product-badge.persona-gaming  { background: var(--badge-persona-gaming); }
+.product-card-badges .product-badge.persona-office-use{ background: var(--badge-persona-office-use); }
+.product-card-badges .product-badge.persona-student { background: var(--badge-persona-student); }
+.product-card-badges .product-badge.persona-designer { background: var(--badge-persona-designer); }
+.product-card-badges .product-badge.persona-coding { background: var(--badge-persona-coding); }
+
+/* custom tag badges */
+.product-card-badges .product-badge.custom-badge {
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Preorder styling */
+.product-card-badges .product-badge.preorder-badge {
+  background: linear-gradient(90deg, #ffb100, #ff8a00);
+  color: #111;
+  box-shadow: 0 6px 24px rgba(255,138,0,0.14);
+}
+
+/* spacing for multi badges inside the same row so they don't overlap */
+.product-card-badges.adjacent-badge .product-badge + .product-badge {
+  margin-left: 0px;
+}
+
+/* make sure long product titles don’t push the badge visually - keep badges above image */
+.product-card { overflow: visible; }
+
+/* Responsive: reduce size on smaller screens */
+@media (max-width: 600px) {
+  .product-card-badges {
+    top: 8px;
+    left: 8px;
+    gap: 6px;
+  }
+  .product-card-badges .product-badge {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .product-badge .sale-percentage-off { padding: 3px 6px; font-size: 10px; }
+}
+@media (max-width: 768px) {
+  .product-card-badges.adjacent-badge {
+    margin: 85px 0px 0px 10px;
+  }
+
+  .product-card-badges.adjacent-badge .product-badge {
+
+  font-size: 10px;
+}
+}
+/* product badge end */
+</style>
+{%- endunless -%}

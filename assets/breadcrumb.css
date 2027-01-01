@@ -1,0 +1,125 @@
+/* Desktop default */
+li.breadcrumb-item.breadcrumb-desktop {
+  display: inline-flex;
+}
+
+li.breadcrumb-item.breadcrumb-mobile {
+  display: none;
+}
+
+
+.breadcrumb {
+    color: rgb(var(--textColor));
+    border-bottom: 1px solid rgb(var(--borderColor));
+}
+
+.breadcrumb-item {
+    position: relative;
+    display: inline-flex;
+    padding-right: 10px;
+    margin-right: 10px;
+}
+
+/* .breadcrumb-item:after {
+    position: absolute;
+    content: "/";
+    right: -3px;
+    top: 0;
+    height: 100%;
+    display: flex;
+    font-size: 12px;
+    align-items: center;
+    color: currentColor;
+    opacity: 0.7;
+} */
+
+.breadcrumb-item:last-of-type:after {
+    display: none;
+}
+
+.breadcrumb-link {
+    color: rgb(var(--linkColor));
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.breadcrumb-link.breadcrumb-text {
+    color: rgb(var(--textColor));
+}
+
+/* Desktop breadcrumb trail: Home > Category > Vendor > Product */
+li.breadcrumb-item.breadcrumb-desktop .breadcrumb-link {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgb(var(--textColor));
+    opacity: 0.6;
+}
+
+li.breadcrumb-item.breadcrumb-desktop .breadcrumb-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+li.breadcrumb-item.breadcrumb-desktop.breadcrumb-current .breadcrumb-link {
+    opacity: 1;
+    font-weight: 600;
+    color: rgb(var(--textColor));
+}
+
+li.breadcrumb-item.breadcrumb-desktop:after {
+    position: absolute;
+    content: ">";
+    right: -2px;
+    top: 0;
+    height: 100%;
+    display: flex;
+    font-size: 12px;
+    align-items: center;
+    color: currentColor;
+    opacity: 0.4;
+}
+
+li.breadcrumb-item.breadcrumb-desktop:last-of-type:after {
+    display: none;
+}
+
+
+@media (max-width: 768px) {
+  li.breadcrumb-item.breadcrumb-desktop {
+    display: none !important;
+  }
+
+  li.breadcrumb-item.breadcrumb-mobile {
+    display: inline-flex !important;
+  }   
+.breadcrumb {
+    color: rgb(var(--textColor));
+    border-bottom: 1px solid rgb(var(--borderColor));
+}
+
+.breadcrumb-item {
+    position: relative;
+    display: inline-flex;
+    padding-right: -2px;
+    margin-right: -12px;
+}
+
+.breadcrumb-item:after {
+    content: none;        /* removes slash */
+    display: none;
+}
+
+.breadcrumb-item:last-of-type:after {
+    display: none;
+}
+
+.breadcrumb-link {
+    color: rgb(var(--linkColor));
+    font-size: 16px;
+    /* font-weight:bold; */
+}
+
+.breadcrumb-link.breadcrumb-text {
+    color: rgb(var(--textColor));
+}
+}

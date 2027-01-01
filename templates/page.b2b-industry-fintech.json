@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "fintech_page": {
+      "type": "b2b-industry-fintech",
+      "settings": {
+        "hero_title_line1": "Secure, Compliant IT for",
+        "hero_title_line2": "India's Fastest-Growing Fintech Sector",
+        "hero_desc": "From payment gateway ops to neo-banking centres, NewJaisa delivers certified refurbished workstations with documentation that meets PCI-DSS and RBI mandates — at 70% less than new hardware, with OpEx lease options designed for your burn rate.",
+        "quote_url": "/pages/about-newjaisa?view=b2b-enterprise-quote",
+        "pricing_url": "/pages/about-newjaisa?view=b2b-pricing"
+      }
+    }
+  },
+  "order": ["fintech_page"]
+}

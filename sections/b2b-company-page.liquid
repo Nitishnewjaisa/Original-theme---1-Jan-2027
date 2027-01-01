@@ -1,0 +1,71 @@
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+{{ 'b2b-company.css' | asset_url | stylesheet_tag }}
+
+
+{% render 'b2b-company-top' %}
+{% render 'b2b-company-bottom' %}
+
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+<script src="{{ 'b2b-company.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Company Page",
+  "tag": "section",
+  "class": "b2b-company-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Hero Eyebrow Text",
+      "default": "🏢 NSE-Listed · IIT/IIM Founded · Est. 2020"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "India's Largest"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted)",
+      "default": "Refurbished IT Company"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "Founded by IIT and IIM alumni. NSE-listed. 1,000+ enterprise clients. 2L+ devices delivered. 300 units/day from our 50,000 sq ft Bengaluru facility."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary CTA Label",
+      "default": "Download Company Profile"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_ghost_label",
+      "label": "Ghost CTA Label",
+      "default": "📖 View Case Studies →"
+    },
+    {
+      "type": "text",
+      "id": "quote_url",
+      "label": "Get Quote URL",
+      "default": "/pages/about-newjaisa?view=b2b-enterprise-quote"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Company Page"
+    }
+  ]
+}
+{% endschema %}

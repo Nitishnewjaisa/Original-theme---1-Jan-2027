@@ -1,0 +1,1199 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nj_sale_refresh_css": {
+      "type": "custom-liquid",
+      "name": "NJ Black Friday styles",
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "{{ 'nj-sale-refresh.css' | asset_url | stylesheet_tag }}\n{{ 'nj-black-friday.css' | asset_url | stylesheet_tag }}\n<style>body [id$=\"__nj_sale_refresh_css\"] [class*=\"scheme-scheme-\"]{padding:0;min-height:0}</style>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "bf_hero": {
+      "type": "nj-bf-hero",
+      "blocks": {
+        "p1": {
+          "type": "perk",
+          "settings": {
+            "icon": "bag",
+            "title": "Free laptop bag",
+            "text": "with laptops"
+          }
+        },
+        "p2": {
+          "type": "perk",
+          "settings": {
+            "icon": "lock",
+            "title": "Free QuickHeal",
+            "text": "worth ₹1,900"
+          }
+        },
+        "p3": {
+          "type": "perk",
+          "settings": {
+            "icon": "shield",
+            "title": "Extra 6-month warranty",
+            "text": "worth ₹1,500"
+          }
+        },
+        "p4": {
+          "type": "perk",
+          "settings": {
+            "icon": "emi",
+            "title": "0% interest EMI",
+            "text": "Bajaj · Snapmint · UPI"
+          }
+        },
+        "p5": {
+          "type": "perk",
+          "settings": {
+            "icon": "return",
+            "title": "14-day returns",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "settings": {
+        "eyebrow": "Black Friday Week · 23 Nov–02 Dec",
+        "title": "Black Friday",
+        "title_2": "Sale",
+        "offer": "Up to 70% off certified refurbished laptops & desktops",
+        "text": "Quality checked, backed by warranty, delivered across India.",
+        "button_label": "See today's deal",
+        "button_link": "",
+        "button2_label": "Shop all deals",
+        "button2_link": "shopify://collections/top-selling-products",
+        "timer_label": "Sale ends in",
+        "tag_note": "Free laptop bag, QuickHeal & extra 6-month warranty with the code",
+        "tnc_url": "/pages/black-friday-sale-policy"
+      }
+    },
+    "bf_drops": {
+      "type": "nj-bf-drops",
+      "blocks": {
+        "d1": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-7420-core-i7-11th-gen-14-hd-windows-11-refurbished",
+            "label": "Mon 23 Nov",
+            "teaser": "11th Gen i7 business laptop",
+            "open_at": "2026-11-23T12:00:00+05:30",
+            "close_at": "2026-11-24T11:59:59+05:30"
+          }
+        },
+        "d2": {
+          "type": "drop",
+          "settings": {
+            "product": "lenovo-thinkpad-t14s-gen1-touch-core-i5-10th-gen-14-hd-windows-11-refurbished",
+            "label": "Tue 24 Nov",
+            "teaser": "Slim touchscreen ThinkPad",
+            "open_at": "2026-11-24T12:00:00+05:30",
+            "close_at": "2026-11-25T11:59:59+05:30"
+          }
+        },
+        "d3": {
+          "type": "drop",
+          "settings": {
+            "product": "hp-elitebook-laptop-elitebook-840-g5-core-i7-8th-gen-14-hd-windows-11-refurbished",
+            "label": "Wed 25 Nov",
+            "teaser": "8th Gen i7 EliteBook",
+            "open_at": "2026-11-25T12:00:00+05:30",
+            "close_at": "2026-11-26T11:59:59+05:30"
+          }
+        },
+        "d4": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-7410-core-i7-10th-gen-14-hd-windows-11-refurbished-1",
+            "label": "Thu 26 Nov",
+            "teaser": "10th Gen i7 for power users",
+            "open_at": "2026-11-26T12:00:00+05:30",
+            "close_at": "2026-11-27T11:59:59+05:30"
+          }
+        },
+        "d5": {
+          "type": "drop",
+          "settings": {
+            "product": "lenovo-thinkpad-l13-gen-3touch-core-i5-12th-gen-13-3-hd-windows-11-refurbished",
+            "label": "Fri 27 Nov · Black Friday",
+            "teaser": "12th Gen touch laptop",
+            "open_at": "2026-11-27T12:00:00+05:30",
+            "close_at": "2026-11-28T11:59:59+05:30"
+          }
+        },
+        "d6": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-5420-intel-i5-11th-gen-14-hd-win-11-pro-refurbished",
+            "label": "Sat 28 Nov",
+            "teaser": "11th Gen business laptop",
+            "open_at": "2026-11-28T12:00:00+05:30",
+            "close_at": "2026-11-29T11:59:59+05:30"
+          }
+        },
+        "d7": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-3410-intel-i5-10th-gen-14-hd-win-11-pro-refurbished",
+            "label": "Sun 29 Nov · Last deal",
+            "teaser": "An i7 Latitude",
+            "open_at": "2026-11-29T12:00:00+05:30",
+            "close_at": "2026-11-30T23:59:59+05:30"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7"
+      ],
+      "settings": {
+        "eyebrow": "Black Friday Week · a new pick every day at 12 PM",
+        "heading_1": "Today's Black Friday",
+        "heading_2": "Pick",
+        "subheading": "One handpicked device each day from 23 Nov to 1 Dec, live for 24 hours.",
+        "next_label": "Next pick in",
+        "cta_label": "Shop this pick",
+        "show_stock": true,
+        "ticker": ""
+      }
+    },
+    "bf_finder": {
+      "type": "nj-bf-finder",
+      "blocks": {
+        "s1": {
+          "type": "source",
+          "settings": {
+            "collection": "buy-refurbished-laptops-online-in-india"
+          }
+        },
+        "s2": {
+          "type": "source",
+          "settings": {
+            "collection": "buy-high-quality-refurbished-desktops"
+          }
+        },
+        "s3": {
+          "type": "source",
+          "settings": {
+            "collection": "buy-refurbished-mini-pcs-online-at-best-price"
+          }
+        },
+        "s4": {
+          "type": "source",
+          "settings": {
+            "collection": "refurbished-all-in-one-desktops-set"
+          }
+        },
+        "s5": {
+          "type": "source",
+          "settings": {
+            "collection": "top-selling-products"
+          }
+        },
+        "s6": {
+          "type": "source",
+          "settings": {
+            "collection": "budget-student-laptops"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "settings": {
+        "eyebrow": "Not sure what to buy?",
+        "heading_1": "Find your",
+        "heading_2": "Black Friday match",
+        "subheading": "Three taps and we'll show the devices that fit, at Black Friday prices.",
+        "max_results": 6
+      }
+    },
+    "bf_bill": {
+      "type": "nj-bf-bill",
+      "settings": {
+        "eyebrow": "See what you really get",
+        "heading_1": "Your Black Friday",
+        "heading_2": "bill",
+        "subheading": "Tap a device to see the price and the free gifts that come with it this Black Friday.",
+        "collection": "top-selling-products",
+        "count": 8,
+        "bag_label": "Laptop bag",
+        "bag_value": 999,
+        "qh_label": "QuickHeal Total Security, 1 yr",
+        "qh_value": 1900,
+        "warranty_label": "Extra 6-month warranty",
+        "warranty_value": 1500,
+        "button_label": "View this device",
+        "tnc_url": "/pages/black-friday-sale-policy"
+      }
+    },
+    "budget": {
+      "type": "nj-diwali-budget-banners",
+      "blocks": {
+        "budget_9999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹9,999",
+            "caption": "",
+            "collection": "under-9-999",
+            "link": "",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_14999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹19,999",
+            "caption": "",
+            "collection": "14-inch-refurbished-laptops",
+            "link": "",
+            "art": "desktop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_24999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹24,999",
+            "caption": "",
+            "collection": "under-24-999",
+            "link": "",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_30000": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Above",
+            "amount": "₹30,000",
+            "caption": "",
+            "collection": "more-than-30000",
+            "link": "",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "budget_9999",
+        "budget_14999",
+        "budget_24999",
+        "budget_30000"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Budget",
+        "subheading": "Black Friday prices for every budget",
+        "show_crackers": false,
+        "tone": "blue"
+      }
+    },
+    "bf_builder": {
+      "type": "nj-bf-builder",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Build it in 4 steps",
+        "heading_1": "Build your",
+        "heading_2": "Black Friday desk",
+        "subheading": "Pick a device, add a screen, keyboard and mouse, and see your total as you go.",
+        "device_collection": "top-selling-products",
+        "device_label": "Choose your laptop or desktop",
+        "device_count": 12,
+        "monitor_collection": "refurbished-high-performance-monitors-for-work-and-play",
+        "monitor_label": "Add a monitor",
+        "keyboard_collection": "keyboards",
+        "keyboard_label": "Add a keyboard",
+        "mouse_collection": "mouse",
+        "mouse_label": "Add a mouse",
+        "button_label": "Add setup to cart",
+        "note": "Each item is added in the configuration shown. To change RAM or storage, open the product page."
+      }
+    },
+    "deals": {
+      "type": "nj-diwali-deals",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Black Friday Deals",
+        "subheading": "Top picks at Black Friday prices",
+        "collection": "top-selling-products",
+        "products_to_show": 8,
+        "quick_add": "single",
+        "show_compare": true,
+        "show_discount": true,
+        "show_badge": true,
+        "desktop_columns": "4",
+        "image_ratio": "1 / 1",
+        "tone": "ivory",
+        "view_all_label": "View All Deals",
+        "view_all_url": ""
+      }
+    },
+    "brands": {
+      "type": "nj-diwali-brands",
+      "blocks": {
+        "brand_hp": {
+          "type": "brand",
+          "settings": {
+            "title": "HP",
+            "collection": "hp-laptop",
+            "link": "",
+            "text": "Laptops",
+            "tint": "sky",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_dell": {
+          "type": "brand",
+          "settings": {
+            "title": "Dell",
+            "collection": "dell-laptops",
+            "link": "",
+            "text": "Laptops",
+            "tint": "gold",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_lenovo": {
+          "type": "brand",
+          "settings": {
+            "title": "Lenovo",
+            "collection": "lenovo-laptops",
+            "link": "",
+            "text": "Laptops",
+            "tint": "ivory",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_apple": {
+          "type": "brand",
+          "settings": {
+            "title": "Apple",
+            "collection": "refurbished-macbook",
+            "link": "",
+            "text": "MacBooks",
+            "tint": "lilac",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_acer": {
+          "type": "brand",
+          "settings": {
+            "title": "Acer",
+            "collection": "acer-all-in-one-desktop-computer-set",
+            "link": "",
+            "text": "All-in-One PCs",
+            "tint": "mint",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "brand_asus": {
+          "type": "brand",
+          "settings": {
+            "title": "Asus",
+            "collection": "asus-refurbished-laptops",
+            "link": "",
+            "text": "Laptops",
+            "tint": "peach",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "brand_hp",
+        "brand_dell",
+        "brand_lenovo",
+        "brand_apple",
+        "brand_acer",
+        "brand_asus"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Top Brands",
+        "subheading": "Trusted Brands. Amazing Value.",
+        "desktop_columns": "6",
+        "tone": "ivory"
+      }
+    },
+    "categories": {
+      "type": "nj-diwali-categories",
+      "blocks": {
+        "cat_laptops": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-refurbished-laptops-online-in-india-1",
+            "link": "",
+            "title": "Refurbished Laptops",
+            "subtitle": "",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_desktops": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-high-quality-refurbished-desktops",
+            "link": "",
+            "title": "Refurbished Desktops",
+            "subtitle": "",
+            "art": "desktop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_mini": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-refurbished-mini-pcs-online-at-best-price",
+            "link": "",
+            "title": "Mini PCs",
+            "subtitle": "",
+            "art": "mini-pc",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_aio": {
+          "type": "category",
+          "settings": {
+            "collection": "refurbished-all-in-one-desktops-set",
+            "link": "",
+            "title": "All-in-One PCs",
+            "subtitle": "",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_mac": {
+          "type": "category",
+          "settings": {
+            "collection": "refurbished-macbook",
+            "link": "",
+            "title": "Refurbished MacBooks",
+            "subtitle": "",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_deals": {
+          "type": "category",
+          "settings": {
+            "collection": "budget-student-laptops",
+            "link": "",
+            "title": "Best Deals",
+            "subtitle": "",
+            "art": "gift",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "cat_laptops",
+        "cat_desktops",
+        "cat_mini",
+        "cat_aio",
+        "cat_mac",
+        "cat_deals"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Category",
+        "subheading": "Certified refurbished tech for every need",
+        "tone": "ivory",
+        "mobile_columns": "2"
+      }
+    },
+    "snapmint_emi": {
+      "type": "nj-diwali-snapmint",
+      "blocks": {
+        "snap_simple": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "label": "Simple Process"
+          }
+        },
+        "snap_flexible": {
+          "type": "benefit",
+          "settings": {
+            "icon": "calendar",
+            "label": "Flexible EMIs"
+          }
+        },
+        "snap_instalments": {
+          "type": "benefit",
+          "settings": {
+            "icon": "card",
+            "label": "Easy Instalments"
+          }
+        }
+      },
+      "block_order": [
+        "snap_simple",
+        "snap_flexible",
+        "snap_instalments"
+      ],
+      "settings": {
+        "layout": "image",
+        "image": "shopify://shop_images/Snapmint_Black_Friday.webp",
+        "image_alt": "0% Interest EMI with Bajaj Finance, Snapmint and UPI Credit Line",
+        "eyebrow": "Pay your way, your pace",
+        "heading": "Easy EMIs with",
+        "brand_name": "Bajaj Finance & Snapmint",
+        "offer_text": "0% Interest EMI",
+        "text": "Spread the cost of your upgrade into easy instalments on eligible orders.",
+        "cta_label": "Know More",
+        "cta_link": "",
+        "terms": "",
+        "tone": "ivory"
+      }
+    },
+    "trust": {
+      "type": "nj-diwali-trust",
+      "blocks": {
+        "trust_quality": {
+          "type": "benefit",
+          "settings": {
+            "icon": "quality",
+            "title": "Quality Checked Devices",
+            "text": "Every device goes through strict quality checks and is tested for performance under real-world conditions.",
+            "link_label": "Quality checks",
+            "link": "/pages/fqc-criteria"
+          }
+        },
+        "trust_warranty": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Warranty Included",
+            "text": "6-month NewJaisa warranty from the invoice date, covering functional hardware defects under normal use.",
+            "link_label": "Warranty policy",
+            "link": "/pages/warranty-policy-1"
+          }
+        },
+        "trust_returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "title": "14-Day Return Policy",
+            "text": "Return or replace within 14 days of delivery if your device is damaged, defective, not as described or missing parts.",
+            "link_label": "Return policy",
+            "link": "/pages/cancellation-and-return-policy"
+          }
+        },
+        "trust_buyback": {
+          "type": "benefit",
+          "settings": {
+            "icon": "buyback",
+            "title": "Buyback Program",
+            "text": "Ready to upgrade or no longer need your device? Our Buyback Program has you covered, as per the Buyback Policy.",
+            "link_label": "Buyback policy",
+            "link": "/pages/buy-back-policy"
+          }
+        },
+        "trust_support": {
+          "type": "benefit",
+          "settings": {
+            "icon": "support",
+            "title": "Expert Support",
+            "text": "Talk to our sales experts before you buy, and reach our support team whenever you need help after.",
+            "link_label": "Contact us",
+            "link": "/pages/get-in-touch-with-newjaisa"
+          }
+        }
+      },
+      "block_order": [
+        "trust_quality",
+        "trust_warranty",
+        "trust_returns",
+        "trust_buyback",
+        "trust_support"
+      ],
+      "settings": {
+        "eyebrow": "HexaTrust by NewJaisa",
+        "heading": "Why Choose NewJaisa?",
+        "subheading": "Because your peace of mind should be the standard.",
+        "action_label": "",
+        "action_link": "",
+        "desktop_columns": "5",
+        "tone": "ivory"
+      }
+    },
+    "faq": {
+      "type": "nj-diwali-faq",
+      "blocks": {
+        "faq_warranty": {
+          "type": "faq",
+          "settings": {
+            "question": "What warranty comes with my device?",
+            "answer": "<p>Devices bought directly from NewJaisa carry a 6-month warranty from the invoice date, covering hardware malfunction under normal use. Battery and charger are covered for six months against functional failure. Extended warranty applies only if purchased.</p>",
+            "link_label": "Read the warranty policy",
+            "link": "/pages/warranty-policy-1"
+          }
+        },
+        "faq_returns": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I return or replace a product?",
+            "answer": "<p>You can request a return or replacement within 14 days of receiving your order if the product is damaged, defective, significantly different from its description, or missing parts or accessories. Contact our support team to start a return. After 14 days, requests are handled under the Buyback Program and applicable deductions apply.</p>",
+            "link_label": "Read the return policy",
+            "link": "/pages/cancellation-and-return-policy"
+          }
+        },
+        "faq_delivery": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are processed within 2–3 business days (excluding holidays). Delivery typically takes 7–8 business days and may vary by location. You will receive a shipping confirmation email with a tracking ID once your order is dispatched. Shipping charges are calculated and shown at checkout.</p>",
+            "link_label": "Read the shipping policy",
+            "link": "/pages/shipping-policy-1"
+          }
+        },
+        "faq_quality": {
+          "type": "faq",
+          "settings": {
+            "question": "How are refurbished devices checked?",
+            "answer": "<p>Every device goes through NewJaisa's Final Quality Checks and is tested for performance before it reaches you.</p>",
+            "link_label": "See the quality criteria",
+            "link": "/pages/fqc-criteria"
+          }
+        },
+        "faq_buyback": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the Buyback Program?",
+            "answer": "<p>When you are ready to upgrade or no longer need your device, the Buyback Program lets you return it to NewJaisa, with depreciation applied as set out in the Buyback Policy.</p>",
+            "link_label": "Read the buyback policy",
+            "link": "/pages/buy-back-policy"
+          }
+        },
+        "faq_payment": {
+          "type": "faq",
+          "settings": {
+            "question": "Which payment options can I use?",
+            "answer": "<p>The payment options available for your order are shown at checkout. Where EMI options such as Snapmint are offered, availability, tenure and approval are subject to the provider's eligibility checks.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "faq_support": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I contact NewJaisa support?",
+            "answer": "<p>Reach our team through the Contact Us page or email support@newjaisa.com. For warranty issues, our support team aims to resolve the problem remotely within 24–48 hours of your complaint.</p>",
+            "link_label": "Contact us",
+            "link": "/pages/get-in-touch-with-newjaisa"
+          }
+        }
+      },
+      "block_order": [
+        "faq_warranty",
+        "faq_returns",
+        "faq_delivery",
+        "faq_quality",
+        "faq_buyback",
+        "faq_payment",
+        "faq_support"
+      ],
+      "settings": {
+        "eyebrow": "Need help?",
+        "heading": "Frequently Asked Questions",
+        "subheading": "Everything you need to know before you shop the sale.",
+        "open_first": true,
+        "single_open": false,
+        "tone": "ivory"
+      }
+    },
+    "slideshow_XCCwLW": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_cdxVQA": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/black_friday_sale_Desktop.webp",
+            "image_mobile": "shopify://shop_images/black_friday_sale_mobile.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/top-selling-products",
+            "slide_as_link": true,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        },
+        "slide_cRdHXY": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "subheading": "",
+            "heading": "Heading",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "Use this text to share information about your brand with your customers.",
+            "button_size": "large",
+            "btn_text": "Button text",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "Button text",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_cdxVQA",
+        "slide_cRdHXY"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "section_visibility": "always",
+        "section_style": "section_fullwidth",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "slider_thumbnail": "dots",
+        "slider_transition": "slide",
+        "desktop_height": "adapt_image",
+        "mobile_height": "adapt_image",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "festive_hero": {
+      "type": "nj-diwali-festive-hero",
+      "blocks": {
+        "chip_bag": {
+          "type": "chip",
+          "settings": {
+            "icon": "gift",
+            "label": "Free laptop bag"
+          }
+        },
+        "chip_quality": {
+          "type": "chip",
+          "settings": {
+            "icon": "quality",
+            "label": "Quality checked"
+          }
+        },
+        "chip_returns": {
+          "type": "chip",
+          "settings": {
+            "icon": "return",
+            "label": "14-day returns"
+          }
+        },
+        "chip_warranty": {
+          "type": "chip",
+          "settings": {
+            "icon": "shield",
+            "label": "Additional 6-month warranty"
+          }
+        }
+      },
+      "block_order": [
+        "chip_bag",
+        "chip_quality",
+        "chip_returns",
+        "chip_warranty"
+      ],
+      "disabled": true,
+      "settings": {
+        "badge": "Sale is live",
+        "eyebrow": "Black Friday",
+        "title_line_1": "Black Friday",
+        "title_line_2": "Sale",
+        "offer_prefix": "Up to",
+        "offer": "70% OFF",
+        "text": "Certified refurbished laptops, desktops and MacBooks for every celebration.",
+        "button_label": "Shop Black Friday Deals",
+        "button_link": "shopify://collections/all",
+        "button2_label": "",
+        "button2_link": "",
+        "showcase_collection": "top-selling-products",
+        "showcase_limit": 4,
+        "showcase_interval": 4,
+        "showcase_label": "Black Friday pick",
+        "show_crackers": false
+      }
+    },
+    "diwali_countdown": {
+      "type": "nj-diwali-countdown",
+      "blocks": {
+        "b_bag": {
+          "type": "benefit",
+          "settings": {
+            "icon": "gift",
+            "title": "Free Laptop Bag",
+            "text": "With every purchase"
+          }
+        },
+        "b_quickheal": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lock",
+            "title": "Free QuickHeal Total Security",
+            "text": "Worth ₹1,900"
+          }
+        },
+        "b_warranty": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Free Additional 6 Months Warranty",
+            "text": "Reliable protection included"
+          }
+        },
+        "b_returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "title": "14 Days Easy Return",
+            "text": "Hassle-free returns"
+          }
+        },
+        "b_delivery": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Fast & Safe Delivery",
+            "text": "Pan India delivery"
+          }
+        }
+      },
+      "block_order": [
+        "b_bag",
+        "b_quickheal",
+        "b_warranty",
+        "b_returns",
+        "b_delivery"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "The Biggest Sale of the Year",
+        "countdown_label": "SALE ENDS IN",
+        "end_date": "2026-12-01T23:59:59",
+        "promo_title": "BLACK FRIDAY SALE",
+        "discount_prefix": "Up to",
+        "discount_text": "70% OFF",
+        "button_text": "Shop Now",
+        "sale_page_url": "/collections/top-selling-products",
+        "coupon_code": "NJBFS26",
+        "bottom_note": "Apply at checkout to unlock extra savings",
+        "tnc_url": "/pages/black-friday-sale-policy",
+        "tnc_label": "T&C apply",
+        "benefits_heading": "Black Friday Special Offers"
+      }
+    },
+    "slideshow_paAHta": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_GXHP3U": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Dussehra_Desktops_11zon.webp",
+            "image_mobile": "shopify://shop_images/Dussehra_Mobiles_11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        },
+        "slide_i8gCPW": {
+          "type": "slide",
+          "settings": {
+            "subheading": "",
+            "heading": "Heading",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "Use this text to share information about your brand with your customers.",
+            "button_size": "large",
+            "btn_text": "Button text",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "Button text",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_GXHP3U",
+        "slide_i8gCPW"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "section_visibility": "always",
+        "section_style": "section_fullwidth",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "slider_thumbnail": "dots",
+        "slider_transition": "slide",
+        "desktop_height": "adapt_image",
+        "mobile_height": "adapt_image",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "countdown_sale_strip_PAwarb": {
+      "type": "countdown-sale-strip",
+      "disabled": true,
+      "name": "Ganesh Chaturthi Sale",
+      "settings": {
+        "promo_title": "BLACK FRIDAY SALE",
+        "discount_text": "70% OFF",
+        "countdown_label": "Black Friday deals end soon",
+        "end_date": "2026-11-30T23:59:59",
+        "coupon_code": "NJBFS26",
+        "button_text": "Shop Now",
+        "sale_page_url": "",
+        "benefits_heading": "Black Friday Special Offers",
+        "bottom_note": "Apply at checkout to unlock extra savings",
+        "tnc_url": "/pages/black-friday-sale-policy",
+        "top_margin": 10,
+        "bottom_margin": 20
+      }
+    },
+    "sky": {
+      "type": "nj-diwali-sky",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Black Friday",
+        "heading": "Upgrade smarter this Black Friday with NewJaisa",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "show_crackers": true,
+        "height": "standard"
+      }
+    },
+    "custom_liquid_PA3bta": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<div >\n<img style=\"border-radius:17px;\" alt=\"offer-image\" src={{'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Dussehra_Snapmint.webp?v=1791220289'}} />\n</div>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "happy": {
+      "type": "nj-diwali-happy-diwali",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Thank you for shopping with us",
+        "heading_highlight": "Black Friday",
+        "heading_rest": "with NewJaisa",
+        "text": "Certified refurbished laptops and desktops, quality checked and backed by warranty.",
+        "button_label": "Shop All Deals",
+        "button_link": "shopify://collections/all",
+        "animate": true,
+        "tone": "ivory"
+      }
+    }
+  },
+  "order": [
+    "nj_sale_refresh_css",
+    "bf_hero",
+    "bf_drops",
+    "bf_finder",
+    "bf_bill",
+    "budget",
+    "bf_builder",
+    "deals",
+    "brands",
+    "categories",
+    "snapmint_emi",
+    "trust",
+    "faq",
+    "slideshow_XCCwLW",
+    "festive_hero",
+    "diwali_countdown",
+    "slideshow_paAHta",
+    "countdown_sale_strip_PAwarb",
+    "sky",
+    "custom_liquid_PA3bta",
+    "happy"
+  ]
+}

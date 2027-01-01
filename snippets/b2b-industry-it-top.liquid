@@ -1,0 +1,298 @@
+{% comment %}
+  snippets/b2b-industry-it-top.liquid
+  hero · stats bar · solutions + perks strip · products · case studies · trust strip
+{% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+ {{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+ {% render 'b2b-header-enterprise' %}
+<section class="it-hero" aria-labelledby="it-h1">
+  <div class="it-wrap">
+    <div class="it-hero-layout">
+
+      <div class="it-hero-copy">
+        <div class="it-hero-pill">💻 IT &amp; Tech Companies · Developers, SaaS &amp; Product</div>
+        <h1 id="it-h1" class="it-h1">
+          {{ section.settings.hero_title_line1 | default: 'High-Performance Certified IT' }}<br>
+          <span>{{ section.settings.hero_title_line2 | default: 'for Teams That Know Hardware' }}</span>
+        </h1>
+        <p class="it-hero-desc">{{ section.settings.hero_desc | default: 'IT companies demand the most from their hardware. We deliver enterprise-grade ThinkPads, EliteBooks, and OptiPlex workstations, performance-benchmarked, pre-configured to your exact build — for dev, QA, ops and remote teams.' }}</p>
+        <div class="it-bullets">
+          <span><b class="it-chk">✔</b> i7 16GB+ developer configs in stock</span>
+          <span><b class="it-chk">✔</b> PCMark + MemTest86 benchmarked</span>
+          <span><b class="it-chk">✔</b> Pre-configured to your OS image</span>
+          <span><b class="it-chk">✔</b> Home delivery across 20,000+ pincodes</span>
+        </div>
+        <div class="it-btn-row">
+          <a href="#it-cta" class="it-btn-primary">Get IT &amp; Tech Quote →</a>
+          <button class="it-btn-ghost" id="it-dl-guide">Download Tech Procurement Guide</button>
+        </div>
+      </div>
+
+      <div class="it-spec-card it-reveal">
+        <div class="it-spec-title">Team Config Estimator</div>
+
+        <div class="it-spec-group">
+          <div class="it-spec-sublabel">Team Role</div>
+          <div class="it-role-pills">
+            <div class="it-role-pill it-on" data-role="dev">👨‍💻 Developers</div>
+            <div class="it-role-pill" data-role="qa">🧪 QA / Testing</div>
+            <div class="it-role-pill" data-role="ops">⚙️ Ops / Support</div>
+            <div class="it-role-pill" data-role="remote">🌍 Remote Team</div>
+          </div>
+        </div>
+
+        <div class="it-spec-row">
+          <label for="it-spec-config">Hardware Specification</label>
+          <select class="it-spec-input" id="it-spec-config">
+            <option value="i5-16-512">i5 · 16GB RAM · 512GB SSD</option>
+            <option value="i7-16-512" selected>i7 · 16GB RAM · 512GB SSD</option>
+            <option value="i7-32-1tb">i7 · 32GB RAM · 1TB SSD</option>
+            <option value="i9-32-1tb">i9 · 32GB RAM · 1TB SSD</option>
+          </select>
+        </div>
+
+        <div class="it-spec-row">
+          <label for="it-spec-qty">Number of Devices</label>
+          <input class="it-spec-input" id="it-spec-qty" type="number" min="1" value="50">
+        </div>
+
+        <div class="it-spec-result" aria-live="polite">
+          <div class="it-sr-row">
+            <span class="it-sr-label">NewJaisa Total</span>
+            <span class="it-sr-val" id="it-sr-nj">—</span>
+          </div>
+          <div class="it-sr-row">
+            <span class="it-sr-label">Buying New</span>
+            <span class="it-sr-val it-strike" id="it-sr-new">—</span>
+          </div>
+          <div class="it-sr-row it-sr-last">
+            <span class="it-sr-label">You Save</span>
+            <span class="it-sr-val it-green" id="it-sr-save">—</span>
+          </div>
+        </div>
+
+        <div id="it-sr-disc" class="it-sr-disc" style="display:none;"></div>
+
+        <a href="#it-cta" class="it-spec-cta">Get Detailed Quote →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="it-stats-bar" role="region" aria-label="Key numbers">
+  <div class="it-stats-inner it-wrap">
+    <div class="it-stat-item"><div class="it-stat-num">i7 32GB</div><div class="it-stat-lbl">Max spec available</div></div>
+    <div class="it-stat-item"><div class="it-stat-num">70%</div><div class="it-stat-lbl">Savings vs new</div></div>
+    <div class="it-stat-item"><div class="it-stat-num">300/day</div><div class="it-stat-lbl">Production capacity</div></div>
+    <div class="it-stat-item"><div class="it-stat-num">1–3 yr</div><div class="it-stat-lbl">Warranty options</div></div>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="it-section" aria-labelledby="it-sol-h">
+  <div class="it-wrap">
+    <div class="it-sec-head it-center it-reveal">
+      <div class="it-eyebrow">What We Deliver</div>
+      <h2 class="it-sec-h2" id="it-sol-h">End-to-End IT Solutions<br><span>for Tech Teams</span></h2>
+      <p class="it-sec-sub">Every solution built around the real procurement challenges of IT services, SaaS products, and consulting firms.</p>
+    </div>
+
+    <div class="it-sol-grid">
+      <div class="it-sol-card it-reveal">
+        <div class="it-sc-icon">👨‍💻</div>
+        <div class="it-sc-title">Developer Laptop Programme</div>
+        <div class="it-sc-desc">ThinkPad T-series and EliteBook configs with i7/i9, 16–32GB RAM, 512GB–1TB SSD. Performance-benchmarked via PCMark and MemTest86. Pre-configured to your dev build. Team packs from 10 to 500+ units.</div>
+        <span class="it-sc-tag it-tag-cyan">Dev Teams</span>
+      </div>
+      <div class="it-sol-card it-reveal">
+        <div class="it-sc-icon">🌍</div>
+        <div class="it-sc-title">Remote Team Home Delivery</div>
+        <div class="it-sc-desc">Ship directly to employee home addresses across 20,000+ pincodes. Pre-configured, asset-tagged, plug-and-work on arrival. New hire in Pune gets their configured laptop before day one.</div>
+        <span class="it-sc-tag it-tag-purple">Remote-First</span>
+      </div>
+      <div class="it-sol-card it-reveal">
+        <div class="it-sc-icon">🧪</div>
+        <div class="it-sc-title">QA &amp; Testing Workstation Kits</div>
+        <div class="it-sc-desc">Standardised desktop kits for QA, test and support teams. Identical specs across the entire bench. Single SKU, bulk pricing, advance replacement SLA so your test cycles never skip a beat.</div>
+        <span class="it-sc-tag it-tag-cyan">QA Teams</span>
+      </div>
+      <div class="it-sol-card it-reveal">
+        <div class="it-sc-icon">🔄</div>
+        <div class="it-sc-title">Device Lifecycle Management</div>
+        <div class="it-sc-desc">2–3 year planned refresh cycles with trade-in credit. We track your fleet age, alert you before warranty expiry, and plan budget-neutral refreshes so you're never caught scrambling.</div>
+        <span class="it-sc-tag it-tag-green">Lifecycle</span>
+      </div>
+      <div class="it-sol-card it-reveal">
+        <div class="it-sc-icon">💰</div>
+        <div class="it-sc-title">OpEx Lease for Funded Companies</div>
+        <div class="it-sc-desc">12–36 month leases via Siemens Financial Services. Convert hardware CapEx to predictable monthly OpEx — preferred by Series A–C companies managing burn rate.</div>
+        <span class="it-sc-tag it-tag-purple">Series A–C</span>
+      </div>
+      <div class="it-sol-card it-reveal">
+        <div class="it-sc-icon">♻️</div>
+        <div class="it-sc-title">ISO & R2 Certified</div>
+        <div class="it-sc-desc">Certified e-waste disposal with globally recognized ISO and R2 standards. Ensures secure data destruction, responsible recycling, and full compliance with environmental regulations. Complete chain-of-custody and audit-ready documentation for enterprise needs.</div>
+        <span class="it-sc-tag it-tag-green">ISO / R2 / ESG</span>
+      </div>
+    </div>
+
+    <div class="it-perks-strip it-reveal">
+      <div class="it-perk-item">
+        <div class="it-perk-icon">⚡</div>
+        <div class="it-perk-title">Performance Benchmarked</div>
+        <div class="it-perk-sub">PCMark + CrystalDiskMark + MemTest86 on every device. Report available on request.</div>
+      </div>
+      <div class="it-perk-item">
+        <div class="it-perk-icon">🔧</div>
+        <div class="it-perk-title">Pre-Configured to Your Build</div>
+        <div class="it-perk-sub">OS image, dev tools, network profiles, BIOS settings — loaded per your spec before dispatch.</div>
+      </div>
+      <div class="it-perk-item">
+        <div class="it-perk-icon">📦</div>
+        <div class="it-perk-title">Asset Tagged + Tracked</div>
+        <div class="it-perk-sub">Every device asset-tagged with your codes. Per-employee delivery report + CMDB-ready inventory export.</div>
+      </div>
+      <div class="it-perk-item">
+        <div class="it-perk-icon">♻️</div>
+        <div class="it-perk-title"> ESG Certified Operations</div>
+        <div class="it-perk-sub">Drive sustainability with certified e-waste management, reduced carbon footprint, and full regulatory compliance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── RECOMMENDED PRODUCTS ────────────────────{%- endcomment -%}
+{% comment %} <section class="it-section it-alt" aria-labelledby="it-prod-h">
+  <div class="it-wrap">
+    <div class="it-sec-head it-reveal">
+      <div class="it-eyebrow">Recommended Devices</div>
+      <h2 class="it-sec-h2" id="it-prod-h">Developer &amp; Power User <span>Favourites</span></h2>
+      <p class="it-sec-sub">Certified, performance-benchmarked, and deployment-ready. Every device carries 1-year warranty.</p>
+    </div>
+
+    <div class="it-prod-grid">
+      <div class="it-prod-card it-reveal">
+        <div class="it-pc-img"><span class="it-badge it-badge-cyan">Dev Favourite</span>💻</div>
+        <div class="it-pc-body">
+          <div class="it-pc-name">Lenovo ThinkPad T480s</div>
+          <div class="it-pc-spec">Intel i7 · 16GB · 512GB SSD · 14"</div>
+          <div class="it-pc-bench"><span>PCMark ✓</span><span class="it-bench-green">MemTest ✓</span></div>
+          <div class="it-pc-price"><span class="it-from">from</span> ₹38,000 <span class="it-newp">₹90,000 new</span></div>
+          <a href="#it-cta" class="it-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="it-prod-card it-reveal">
+        <div class="it-pc-img" style="background:linear-gradient(135deg,#fffbeb,#fef3c7)"><span class="it-badge it-badge-blue">Premium</span>💻</div>
+        <div class="it-pc-body">
+          <div class="it-pc-name">HP EliteBook 850 G6</div>
+          <div class="it-pc-spec">Intel i7 · 16GB · 1TB SSD · 15.6"</div>
+          <div class="it-pc-bench"><span>PCMark ✓</span><span class="it-bench-green">MemTest ✓</span></div>
+          <div class="it-pc-price"><span class="it-from">from</span> ₹42,000 <span class="it-newp">₹1.05L new</span></div>
+          <a href="#it-cta" class="it-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="it-prod-card it-reveal">
+        <div class="it-pc-img" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe)"><span class="it-badge it-badge-purple">Value Pick</span>💻</div>
+        <div class="it-pc-body">
+          <div class="it-pc-name">Dell Latitude 5490</div>
+          <div class="it-pc-spec">Intel i5 · 16GB · 512GB SSD · 14"</div>
+          <div class="it-pc-bench"><span>PCMark ✓</span><span class="it-bench-green">MemTest ✓</span></div>
+          <div class="it-pc-price"><span class="it-from">from</span> ₹28,000 <span class="it-newp">₹70,000 new</span></div>
+          <a href="#it-cta" class="it-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="it-prod-card it-reveal">
+        <div class="it-pc-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)"><span class="it-badge it-badge-navy">Power WS</span>🖥️</div>
+        <div class="it-pc-body">
+          <div class="it-pc-name">Dell OptiPlex 7070 MT</div>
+          <div class="it-pc-spec">Intel i7 · 32GB · 1TB SSD · Tower</div>
+          <div class="it-pc-bench"><span>PCMark ✓</span><span class="it-bench-green">32GB RAM</span></div>
+          <div class="it-pc-price"><span class="it-from">from</span> ₹45,000 <span class="it-newp">₹1.10L new</span></div>
+          <a href="#it-cta" class="it-btn-add">Add to Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="it-prod-more">
+      <a href="#it-cta" class="it-btn-primary">View Full Tech Product Catalogue →</a>
+    </div>
+  </div>
+</section> {% endcomment %}
+
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+
+{%- comment -%}── CASE STUDIES ────────────────────────────{%- endcomment -%}
+{% comment %} <section class="it-section" aria-labelledby="it-cs-h">
+  <div class="it-wrap">
+    <div class="it-sec-head it-reveal">
+      <div class="it-eyebrow">Client Success Stories</div>
+      <h2 class="it-sec-h2" id="it-cs-h">How Tech Teams <span>Cut Hardware Costs</span></h2>
+      <p class="it-sec-sub">Real results from IT services firms, SaaS companies and product teams across India.</p>
+    </div>
+
+    <div class="it-case-grid">
+      <div class="it-case-card it-reveal">
+        <div class="it-cc-head">
+          <div class="it-cc-co">CGS Inc India · Hyderabad · Global BPO-Tech</div>
+          <div class="it-cc-tags"><span class="it-cc-tag">Remote Closure</span><span class="it-cc-tag">Compliance</span></div>
+          <div class="it-cc-stat">100%</div>
+          <div class="it-cc-stat-lbl">Remote contract — zero physical meetings</div>
+        </div>
+        <div class="it-cc-body">
+          <div class="it-cc-title">International compliance team approved vendor entirely remotely on the strength of NSE listing + ISO & R2 certs.</div>
+          <div class="it-cc-outcome">✅ Contract signed remotely. Devices deployed pan-India. No physical meetings required.</div>
+          <div class="it-cc-quote">"NSE listing and compliance documentation built instant confidence for our global compliance team."</div>
+          <a href="#" class="it-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="it-case-card it-reveal">
+        <div class="it-cc-head">
+          <div class="it-cc-co">IT Services Firm · Hyderabad · 3 Delivery Centres</div>
+          <div class="it-cc-tags"><span class="it-cc-tag">Dev Laptops</span><span class="it-cc-tag">Multi-City</span></div>
+          <div class="it-cc-stat">500</div>
+          <div class="it-cc-stat-lbl">Developer laptops deployed in 3 weeks</div>
+        </div>
+        <div class="it-cc-body">
+          <div class="it-cc-title">500 ThinkPad T-series laptops configured to standard dev build — deployed across 3 delivery centres simultaneously.</div>
+          <div class="it-cc-outcome">✅ All 500 devices benchmarked, configured, asset-tagged. Developers started work on day one.</div>
+          <div class="it-cc-quote">"Benchmarked performance matched our dev team's requirements exactly. Pre-config saved our IT team two weeks of work."</div>
+          <a href="#" class="it-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="it-case-card it-reveal">
+        <div class="it-cc-head">
+          <div class="it-cc-co">SaaS Company · Remote-First · 400 Staff</div>
+          <div class="it-cc-tags"><span class="it-cc-tag">Remote Delivery</span><span class="it-cc-tag">CapEx Saved</span></div>
+          <div class="it-cc-stat">₹52L</div>
+          <div class="it-cc-stat-lbl">Saved vs new laptops for pan-India team</div>
+        </div>
+        <div class="it-cc-body">
+          <div class="it-cc-title">400 remote employees across 12 cities. Each received a pre-configured, asset-tagged laptop at home before joining.</div>
+          <div class="it-cc-outcome">✅ ₹52L saved. Zero IT team overhead. Remote onboarding completed in 7 days for new batch hires.</div>
+          <div class="it-cc-quote">"Pre-configured and shipped to 12 cities. Zero IT overhead from our side. Employees just open the box and log in."</div>
+          <a href="#" class="it-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> {% endcomment %}
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="it-trust-strip">
+  <div class="it-trust-inner it-wrap">
+    <div class="it-ti"><div class="it-ti-icon">⚡</div><div><div class="it-ti-title">Performance Benchmarked</div><div class="it-ti-sub">PCMark + MemTest on every device</div></div></div>
+    <div class="it-ti-sep"></div>
+    <div class="it-ti"><div class="it-ti-icon">♻️</div><div><div class="it-ti-title">ISO & R2 Certified</div><div class="it-ti-sub">ESG Certified Operations</div></div></div>
+    <div class="it-ti-sep"></div>
+    <div class="it-ti"><div class="it-ti-icon">📈</div><div><div class="it-ti-title">NSE Listed · NEWJAISA</div><div class="it-ti-sub">Institutional credibility</div></div></div>
+    <div class="it-ti-sep"></div>
+    <div class="it-ti"><div class="it-ti-icon">🌍</div><div><div class="it-ti-title">20,000+ Pincodes</div><div class="it-ti-sub">Remote home delivery anywhere</div></div></div>
+    <div class="it-ti-sep"></div>
+    <div class="it-ti"><div class="it-ti-icon">⭐</div><div><div class="it-ti-title">4.4★ Google Rating</div><div class="it-ti-sub">1,200+ verified reviews</div></div></div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+{% comment %}
+  snippets/case-studies-hub.liquid
+  Hub index view: hero · filter bar · card grid · why us strip · final CTA
+  ❌ No topbar  ❌ No footer  ❌ No back button
+{% endcomment %}
+
+<div class="cs-view cs-active" id="cs-view-hub">
+
+  {%- comment -%}── HERO ───────────────────────────────────{%- endcomment -%}
+  <section class="cs-hub-hero" aria-labelledby="cs-hub-h1">
+    <div class="cs-wrap">
+      <div class="cs-hub-eyebrow">📖 Real Deployments · Real Results</div>
+      <h1 id="cs-hub-h1" class="cs-hub-h1">NewJaisa <span>Case Studies</span></h1>
+      <p class="cs-hub-desc">Every case study is a real deployment — real companies, real numbers, real timelines. See how India's enterprises cut IT CapEx by 60–70% without compromising on quality.</p>
+      <div class="cs-hub-stats">
+        <div class="cs-hs-pill"><span class="cs-dot"></span>1,000+ Clients Served</div>
+        <div class="cs-hs-pill"><span class="cs-dot"></span>₹50 Cr+ Saved for Clients</div>
+        <div class="cs-hs-pill"><span class="cs-dot"></span>7 Industries</div>
+        <div class="cs-hs-pill"><span class="cs-dot"></span>20,000+ Pincodes Reached</div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}── FILTER BAR ──────────────────────────────{%- endcomment -%}
+  <nav class="cs-filter-bar" aria-label="Filter case studies">
+    <div class="cs-filter-inner">
+      <button class="cs-filter-btn cs-active" data-filter="all">All Industries</button>
+      <button class="cs-filter-btn" data-filter="bpo">📞 BPO &amp; Call Centers</button>
+      <button class="cs-filter-btn" data-filter="bfsi">🏦 BFSI</button>
+      <button class="cs-filter-btn" data-filter="industrial-manufacturing">🏭 Industrial/Manufacturing</button>
+      <button class="cs-filter-btn" data-filter="healthcare">💻 Healthcare</button>
+      <button class="cs-filter-btn" data-filter="startups">💳 Startups</button>
+       <button class="cs-filter-btn" data-filter="retail">🏬 Retail</button>
+    </div>
+  </nav>
+
+  {%- comment -%}── CARD GRID ──────────────────────────────{%- endcomment -%}
+  <section class="cs-section" aria-label="Case study cards">
+    <div class="cs-wrap">
+      <div class="cs-hub-grid" id="cs-hub-grid">
+        {{- '' -}}{{- '<!-- Built by JS -->' -}}
+      </div>
+      <div id="cs-empty" class="cs-empty-state" style="display:none;">
+        <div class="cs-empty-icon">🔍</div>
+        <div class="cs-empty-title">No case studies yet in this category</div>
+        <div class="cs-empty-sub">We're adding more regularly. Check back soon or view all.</div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}── WHY NEWJAISA STRIP ──────────────────────{%- endcomment -%}
+  <section class="cs-section cs-alt">
+    <div class="cs-wrap cs-center">
+      <span class="cs-eyebrow">The NewJaisa Difference</span>
+      <h2 class="cs-sec-h2">Why 1,000+ Indian Enterprises<br>Choose NewJaisa</h2>
+      <p class="cs-sec-sub">Not just lower cost. Faster delivery, better compliance documentation, and a vendor that treats your go-live date as non-negotiable.</p>
+      <div class="cs-why-grid">
+        <div class="cs-why-card cs-reveal">
+          <span class="cs-wc-icon">⚡</span>
+          <span class="cs-wc-title">Speed</span>
+          <span class="cs-wc-desc">1,000 seats in 15 days. 300 workstations to 3 plants in 10 days. We treat your deadline as our deadline.</span>
+        </div>
+        <div class="cs-why-card cs-reveal">
+          <span class="cs-wc-icon">💰</span>
+          <span class="cs-wc-title">Savings</span>
+          <span class="cs-wc-desc">₹2.4 Cr saved for ResultsCX. ₹96L for Sona BLW. 60–70% below new on every deployment.</span>
+        </div>
+        <div class="cs-why-card cs-reveal">
+          <span class="cs-wc-icon">📋</span>
+          <span class="cs-wc-title">Compliance</span>
+          <span class="cs-wc-desc">ISO & R2 Certified, NSE listing — documentation that satisfies CAG, ESG, and global compliance audits.</span>
+        </div>
+        <div class="cs-why-card cs-reveal">
+          <span class="cs-wc-icon">🤝</span>
+          <span class="cs-wc-title">Innovation</span>
+          <span class="cs-wc-desc">India's first refurb IT lease (Siemens). India's first 100% remote enterprise contract closure. We push the market forward.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}── FINAL CTA ──────────────────────────────{%- endcomment -%}
+  {% comment %} <section class="cs-final-cta" aria-labelledby="cs-hub-cta-h">
+    <div class="cs-wrap">
+      <h2 id="cs-hub-cta-h">Want Results Like These<br><span>for Your Business?</span></h2>
+      <p>Custom proposal in 4 hours. Delivery in 5–7 days. No obligation.</p>
+      <div class="cs-cta-btns">
+        <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="cs-btn-cta-w">Get an Enterprise Quote →</a>
+        <a href="tel:+919535698866" class="cs-btn-cta-o">📞 Call 9535698866</a>
+        <a href="https://wa.me/919535698866" target="_blank" rel="noopener" class="cs-btn-cta-o">💬 WhatsApp Us</a>
+      </div>
+      <div class="cs-cta-trust">
+        <div class="cs-ct-item"><span class="cs-ct-dot"></span>NSE Listed</div>
+        <div class="cs-ct-item"><span class="cs-ct-dot"></span>ISO & R2</div>
+        <div class="cs-ct-item"><span class="cs-ct-dot"></span>1,000+ Clients</div>
+        <div class="cs-ct-item"><span class="cs-ct-dot"></span>4.4★ Google</div>
+      </div>
+    </div>
+  </section> {% endcomment %}
+
+</div>

@@ -1,0 +1,1234 @@
+  <!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" color-mode="light">
+  <head>
+<!-- n-identify START -->
+{% if customer %}<script>(function(){var s=window.nitroSettings=window.nitroSettings||{},p=typeof s.ready==='function'?s.ready:null;s.ready=function(a,b,c){if(p){try{p.call(this,a,b,c)}catch(e){}}try{window.nitro.identify({{ customer.email | base64_encode | base64_encode | json }},null,null,{source:'shfp'})}catch(e){}}})();</script>{% endif %}
+<!-- n-identify END --><!-- SEOAnt Speed Up Script -->{%- if shop.metafields.seoantAppSiteSpeedUpV2.switch == 1 -%}{% include 'SEOAnt-SpeedUp' %}{%- endif -%}<!-- /SEOAnt Speed Up Script -->
+{% comment %} Shopflo removed 08-Aug-2026 — replaced by Breeze checkout. The only caller,
+   handleFloCheckoutBtn(), is commented out in sections/cart.liquid:458.
+<script src='https://d24sh1msnqkirc.cloudfront.net/shopflo.bundle.js' async></script>
+{% endcomment %}
+
+<script src="https://sdk.breeze.in/configs/newjaisa/crt.js" async></script>
+<script src="https://sdk.breeze.in/nexus/ctrl/shopify/mods/184.0.1/mod.js" async></script>
+
+    {% comment %}
+      {% include 'booster-seo' %}
+    {% endcomment %}
+
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="dark light">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+
+     {% comment %} Start 2nd July 2026 Change for SEO NoIndex  {% endcomment %}
+          {% comment %} <meta name="robots" content="index,follow"> {% endcomment %}
+             {% if template contains 'search' %}
+             <meta name="robots" content="noindex, nofollow">
+             {% else %}
+             <meta name="robots" content="index, follow">
+             {% endif %}
+    {% comment %} End 2nd July 2026 Change for SEO NoIndex  {% endcomment %}
+
+    {% render 'meta-tags' %}
+
+{% comment %} <link rel="canonical" href="{{ canonical_url }}"> {% endcomment %}
+
+{% if template contains 'search' %}
+  <link rel="canonical" href="{{ shop.url }}">
+{% else %}
+  {% if request.page_type == 'collection' %}
+    <link rel="canonical" href="{{ shop.url }}{{ collection.url }}">
+  {% else %}
+    <link rel="canonical" href="{{ canonical_url }}">
+  {% endif %}
+{% endif %}
+
+{% comment %} End 2nd July 2026 Change for SEO NoIndex {% endcomment %}
+
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {%- unless settings.header_font.system? and settings.body_font.system? -%}
+      <!-- <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin> -->
+      <link
+        rel="preload"
+        as="font"
+        href="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Urbanist-VariableFont_wght.woff?v=1721214287"
+        type="font/woff2"
+        crossorigin
+      >
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %}
+        &ndash; tagged "{{ current_tags | join: ', ' }}"
+      {%- endif -%}
+      {%- if current_page != 1 %}
+        &ndash; Page {{ current_page -}}
+      {%- endif -%}
+      {% comment %}
+        {%- unless page_title contains shop.name %}
+          &ndash; {{ shop.name -}}
+        {%- endunless -%}
+      {% endcomment %}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {% comment %} Custom overrides (badges, wishlist button) — see snippets/custom-style-overrides.liquid {% endcomment %}
+    {% render 'custom-style-overrides' %}
+
+    {% render 'style-variables' %}
+    {% render 'theme-variables' %}
+    {% render 'nj-search-suggestions-css' %}
+    {% render 'vc-cookie' %}
+    {%- unless settings.type_body_font.system? -%}
+      <!--
+        <link
+          rel="preload"
+          as="font"
+          href="{{ settings.type_body_font | font_url }}"
+          type="font/woff2"
+          crossorigin
+        >
+      -->
+      <link
+        rel="preload"
+        as="font"
+        href="{{ settings.type_header_font | font_url }}"
+        type="font/woff2"
+        crossorigin
+      >
+    {%- endunless -%}
+    {%- unless settings.type_header_font.system? -%}
+      <link
+        rel="preload"
+        as="font"
+        href="{{ settings.type_header_font | font_url }}"
+        type="font/woff2"
+        crossorigin
+      >
+    {%- endunless -%}
+    <style>
+      @font-face { font-family: 'Urbanist'; src:
+      url(https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Urbanist-VariableFont_wght.woff?v=1721214287)
+      format('woff2'); }
+    </style>
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+    
+       <script
+      src="https://sdk.breeze.in/kavach/902.0.1/index.js"
+      type="module"
+      id="breeze-login-script"
+      data-header="NewJaisa"
+      data-privacy="/policies/privacy-policy"
+      data-tnc="/policies/terms-of-service"
+      data-marketing-consent-text="Opt in for important updates on WhatsApp"
+      data-logo="https://newjaisa.com/cdn/shop/files/logo.png?v=1685340950"
+      data-shop-id="newjaisa"
+      data-subHeader="Sign In"
+      do-it-later-text="Do it Later"
+      async
+    ></script> 
+    <script
+      type="module"
+      src="https://sdk.breeze.in/electron/241.0.5/index.js"
+      id="breeze-script-tag"
+      data-environment="release"
+      data-platform="shopify"
+      data-enable-external-trackers="true"
+      data-enable-snap-tracker="true"
+      data-enable-ga="true"
+      data-enable-fbp="true"
+      data-emit-tracker-events="true"
+      data-ga4-measurement-id="G-X381V1JVPL"
+      data-ga-version="new"
+      data-merchantid="newjaisa"
+      ghost-mode="false"
+      data-app-version="v2"
+      data-enable-product-payment-locking="true"
+      async
+    ></script>
+    <script>
+      window.addEventListener("breeze-signed-in", (event) => {
+        let eventData = event.detail;
+        let phoneNumber = "91" + eventData.data.phoneNumber;
+        console.log("logging >> ", phoneNumber);
+        smartech('identify', phoneNumber );
+        smartech('dispatch', 'mobile_added', {
+        'mobile': phoneNumber
+        });
+      });
+    </script>
+    <script src="{{ 'breeze-google-ads.js' | asset_url }}" defer="defer"></script>
+    <script>
+      (function () {
+        function getUidAndSid(cookieName) {
+          var cookieName = cookieName || '_sp_';
+          var matcher = new RegExp(cookieName + 'id\\.[a-f0-9]+=([^;]+);?');
+          var match = document.cookie.match(matcher);
+          if (match && match[1]) {
+            var split = match[1].split('.');
+            return {
+              domain_userid: split[0],
+              domain_sessionidx: split[2],
+              domain_sessionid: split[5],
+            };
+          } else {
+            return false;
+          }
+        }
+
+        // Extract values from Snowplow cookie
+        var uidAndSidData = getUidAndSid();
+
+        // Populate cartAttributesData with the extracted values if available
+        window.cartAttributesData = uidAndSidData
+          ? {
+              domain_userid: uidAndSidData.domain_userid || null,
+              domain_sessionid: uidAndSidData.domain_sessionid || null,
+            }
+          : {};
+      })();
+    </script>
+    <script>
+    {% comment %} function clickBreezeButton_productPage(page) {
+        console.log("button clicked >><< 123 123");
+        let productQuantityInput = document.getElementsByClassName("quantity-input product-quantity")[0];
+        let currentProductQuantity = productQuantityInput ? parseInt(productQuantityInput.value, 10) : 0;
+        if (currentProductQuantity <= 4) {
+          let button = document
+            .getElementsByClassName("breeze_button")[0]
+            ?.getElementsByTagName("breeze-button")[0];
+          if (button) {
+            const breezeButtonElement = button.shadowRoot.querySelector("button");
+            breezeButtonElement.click();
+          } else {
+            console.error("Breeze button not found.");
+          }
+        } else {
+          showError("You cannot add more than 4 items of this product.", page);
+        }
+      }
+       function clickBreezeButton_productPage(page) {
+        console.log("button clicked >><< 123 1231234567890");
+        let productQuantityInput = document.getElementsByClassName("quantity-inputs product-quantitys")[0];
+        let currentProductQuantity = productQuantityInput ? parseInt(productQuantityInput.value, 10) : 0;
+        if (currentProductQuantity <= 4) {
+          let button = document
+            .getElementsByClassName("breeze_button")[0]
+            ?.getElementsByTagName("breeze-button")[0];
+          if (button) {
+            const breezeButtonElement = button.shadowRoot.querySelector("button");
+            breezeButtonElement.click();
+          } else {
+            console.error("Breeze button not found.");
+          }
+        } else {
+          showError("You cannot add more than 4 items of this product.", page);
+        }
+      }  {% endcomment %}
+
+      function clickBreezeButton_productPage(page) {
+  console.log("button clicked >><<");
+
+  const productQuantityInput =
+    document.querySelector(".quantity-input.product-quantity") ||
+    document.querySelector(".quantity-inputs.product-quantitys");
+
+  const currentProductQuantity = productQuantityInput
+    ? parseInt(productQuantityInput.value, 10)
+    : 0;
+
+  /* NJ (22 Oct 2026, updated 23 Oct): Buy Now / Pre-order Now use the same per-variant limit as Add to Cart
+     (in-stock = its inventory, pre-order = 4, assets/nj-qty-limit.js), which also shows the red PDP warning. */
+  const njWithinLimit =
+    window.NJQtyLimit && productQuantityInput
+      ? window.NJQtyLimit.checkQuantity(productQuantityInput, currentProductQuantity, "buttons")
+      : currentProductQuantity <= 4;
+
+  if (njWithinLimit) {
+    const button = document.querySelector(".breeze_button breeze-button");
+
+    /* NJ: never start a Breeze checkout for an unavailable variant (theme.js sets enable="false"). */
+    if (button && button.getAttribute("enable") === "false") {
+      console.warn("Selected variant is unavailable - Buy Now / Pre-order blocked.");
+      return;
+    }
+
+    if (button?.shadowRoot) {
+      button.shadowRoot.querySelector("button")?.click();
+    } else {
+      console.error("Breeze button not found.");
+    }
+  } else if (!window.NJQtyLimit) {
+    showError("You cannot add more than 4 items of this product.", page);
+  }
+}
+
+
+
+      function clickBreezeButton(place) {
+        console.log("button clicked >><<");
+        let totalItemsInCart = 0;
+        fetch("/cart.js", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Failed to fetch cart data");
+            }
+            return response.json();
+          })
+          .then((cart) => {
+            cart.items.forEach((item) => {
+              totalItemsInCart += item.quantity;
+            });
+            let productQuantityInput = document.getElementsByClassName("quantity-input product-quantity")[0];
+            let currentProductQuantity = (productQuantityInput && place !== "cart_drawer") ? parseInt(productQuantityInput.value, 10) : 0;
+            console.log("totalItemsInCart >><<", totalItemsInCart, cart);
+            /* NJ (22 Oct 2026, updated 23 Oct): no checkout while a variant is over its per-order limit
+               (in-stock = its inventory, pre-order = 4). Those per-variant limits replace the old
+               whole-cart cap of 4 items, which now only applies if assets/nj-qty-limit.js is missing. */
+            const njViolation = window.NJQtyLimit && window.NJQtyLimit.cartViolation(cart);
+            if (njViolation) {
+              showError(njViolation, place);
+              return;
+            }
+            if (window.NJQtyLimit || totalItemsInCart <= 4) {
+              let button = document
+                .getElementsByClassName("breeze_button")[0]
+                ?.getElementsByTagName("breeze-button")[0];
+              if(place === "cart_drawer") {
+                button = document.getElementsByClassName("cart_drawer-form_breezeButton")[0]?.getElementsByTagName("breeze-button")[0];
+              }
+              const breezeButtonElement = button.shadowRoot.querySelector("button");
+              breezeButtonElement.click();
+            } else {
+              showError("You cannot add more than 4 items to the cart.", place);
+            }
+          })
+          .catch((error) => {
+            console.error("Error fetching cart data:", error);
+          });
+      }
+
+      function showError(message, place) {
+        let breezeButtons;
+        if (place === "cart_drawer") {
+          const cartButtonContainer = document.querySelector(".cart-btn-container");
+          breezeButtons = cartButtonContainer ? [cartButtonContainer] : [];
+        } else {
+          breezeButtons = Array.from(document.getElementsByClassName("breeze_button"));
+        }
+
+        if (breezeButtons.length === 0) {
+          return;
+        }
+
+        for (let button of breezeButtons) {
+          let errorMessage = button.nextElementSibling;
+          if (!errorMessage || errorMessage.id !== "cart-error-message") {
+            errorMessage = document.createElement("div");
+            errorMessage.id = "cart-error-message";
+            errorMessage.style.color = "red";
+            errorMessage.style.marginTop = "10px";
+            errorMessage.style.transition = "opacity 0.5s ease";
+            errorMessage.textContent = message;
+            button.insertAdjacentElement("afterend", errorMessage);
+
+            // Add timeout to remove the message
+            setTimeout(() => {
+              errorMessage.style.opacity = "0"; // Smooth fade-out
+              setTimeout(() => {
+                errorMessage.remove(); // Remove element after fade-out
+              }, 500); // Match the transition duration
+            }, 3000);
+          } else {
+            errorMessage.textContent = message;
+          }
+        }
+      }
+    </script>
+
+    <!-- payu -->
+    <script defer src="https://jssdk.payu.in/widget/affordability-widget.min.js"></script>
+
+    <!-- Meta Pixel Code -->
+   {% comment %} <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '584790013572003');
+      fbq('track', 'PageView');
+    </script>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=584790013572003&ev=PageView&noscript=1"
+    ></noscript>  {% endcomment %}
+    <!-- End Meta Pixel Code -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics + Google Ads -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X381V1JVPL"></script>
+
+    <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PL4GVD58');</script>
+    <!-- End Google Tag Manager -->
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+
+      // Initialize gtag or Loads the global tag script
+      gtag('js', new Date());
+
+      // GA4 Configuration or Tracks automatic page views for GA4
+      gtag('config', 'G-X381V1JVPL');
+
+      // Google Ads Configuration or Initializes Google Ads
+      // old
+      gtag('config', 'AW-10849848868');
+      // new google id
+      {% comment %} gtag('config', 'AW-17009293754'); {% endcomment %}
+    </script> 
+
+    <!-- MICROSOFT CLARITY -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "qo3bpfhh03");
+    </script>
+    <script src="{{ 'taboola-breeze.js' | asset_url }}" defer="defer"></script>
+  </head>
+  <body class="btn-hover-effect-{{ settings.button_hover_effect }}">
+    <a
+      class="unstyled-link skip-to-content-link button focus-inside{% if settings.enable_button_shadow %} button-shadow{% endif %}"
+      href="#MainContent"
+    >
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+    <div class="body-wrapper">
+
+      <!-------+++++++++++++++++++++Start 12th March hide the Header++++++++++++++------------->
+
+         {% unless 
+             template == 'page.b2b-enterprise' or
+              template == 'page.b2b-enterprise-solutions' or
+              template == 'page.b2b-company' or 
+              template == 'page.b2b-pricing' or
+              template == 'page.b2b-industry-bpo' or 
+              template == 'page.b2b-industry-it' or 
+              template == 'page.b2b-industry-bfsi' or
+              template == 'page.b2b-industry-edtech' or 
+              template == 'page.b2b-industry-fintech' or 
+              template == 'page.b2b-industry-healthcare' or 
+              template == 'page.b2b-enterprise-quote' or 
+              template == 'page.b2b-industry-govt' or 
+              template == 'page.b2b-industry-manufacturing' or 
+              template == 'page.b2b-industry-private' or 
+              template == 'page.b2b-industry-startup' or 
+              template == 'page.b2b-case-studies' or
+              template == 'page.b2b-resource-playbook'
+          %}
+
+          {% sections 'header-group' %}
+
+       {% endunless %}
+
+<!-------+++++++++++++++++++++End 12th March hide the Header++++++++++++++------------->
+
+      {% if settings.enable_dl_mode_toggle %}
+        <script>
+          if (localStorage.darkMode == 'true') {
+            document.querySelector('html').setAttribute('color-mode', 'dark');
+            const dlTogglecheckboxes = document.querySelectorAll('[data-dark-toggle]');
+            Array.from(dlTogglecheckboxes).forEach(function(checkbox){
+              checkbox.checked = true;
+            })
+          }
+        </script>
+      {% endif %}
+
+      <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+        {{ content_for_layout }}
+      </main>
+
+ {% comment %} 13th March Footer Code {% endcomment %}
+
+{% if template == 'page.b2b-enterprise' 
+   or template == 'page.b2b-enterprise-solutions' 
+   or template == 'page.b2b-company'
+   or template == 'page.b2b-pricing' 
+   or template == 'page.b2b-industry-bpo'
+   or template == 'page.b2b-industry-it'
+   or template == 'page.b2b-industry-bfsi'
+   or template == 'page.b2b-industry-edtech'
+   or template == 'page.b2b-industry-fintech'
+   or template == 'page.b2b-industry-healthcare'
+   or template == 'page.b2b-enterprise-quote'
+   or template == 'page.b2b-industry-govt'
+   or template == 'page.b2b-industry-manufacturing'
+   or template == 'page.b2b-industry-private'
+   or template == 'page.b2b-industry-startup'
+   or template == 'page.b2b-case-studies'
+   or template == 'page.b2b-resource-playbook'
+  %}
+
+  {%- comment -%} Footer hidden for these B2B pages {%- endcomment -%}
+
+{% else %}
+
+  {% sections 'footer-group' %}
+  {% section 'age-verification' %}
+  {% section 'newsletter-offer-popup' %}
+
+  {% if settings.quickview %}
+    {% section 'product-quick-view' %}
+  {% endif %}
+
+  {% section 'compare-products-content' %}
+  {% section 'information-drawer' %}
+
+  {% if template != 'cart' %}
+    {% render 'cart-drawer' %}
+  {% endif %}
+
+  {% render 'scroll-top' %}
+
+{% endif %}
+
+{% comment %} 13th March Footer Code End {% endcomment %}
+
+
+
+      {% unless settings.atc_alert == 'none' %}
+        <audio id="cartAlert">
+          {% assign tuneURL = settings.atc_alert | append: '.mp3' | asset_url %}
+          <source src="{{ tuneURL }}" type="audio/mpeg">
+        </audio>
+      {% endunless %}
+    </div>
+    {% if template == 'cart' and settings.enable_confetti_effect %}
+      <div class="confetti-container-wrapper">
+        <div class="confetti-container"></div>
+      </div>
+    {% endif %}
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        AOS.init({
+          easing: 'ease',
+          once: true,
+          duration: 1000,
+          offset: 60
+        });
+        setTimeout(function () {
+          if (AOS) {
+            AOS.refresh();
+          }
+        }, 1000);
+        if (typeof universalParallax !== 'undefined') new universalParallax().init({
+          speed:10
+        });
+      })
+    </script>
+
+    <!-- Google tags -->
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript defer
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PL4GVD58"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe
+    ></noscript>
+
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Google tags end -->
+
+    <!-- +++++++++++++++++++POPIN STARTS+++++++++++++++++++++++ -->
+
+    {% comment %}
+      Vryse 12 Nov 2026 (page weight): the Popin widget now loads on the visitor's first
+      scroll / tap / key press instead of on page load. Until it has loaded, Popin() is a
+      small stand-in that loads the widget and then runs the call, so every existing
+      onclick="Popin('open')" button keeps working. widget.js declares the real
+      function Popin(), which replaces the stand-in when it loads.
+    {% endcomment %}
+    <script>
+      (function () {
+        var njPopinState = 'idle';
+        var njPopinQueue = [];
+        var njEvents = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+        function njPopinFlush() {
+          var q = njPopinQueue;
+          njPopinQueue = [];
+          q.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
+        }
+        function njLoadPopin(cb) {
+          if (cb) njPopinQueue.push(cb);
+          if (njPopinState === 'ready') { njPopinFlush(); return; }
+          if (njPopinState === 'loading') return;
+          njPopinState = 'loading';
+          njEvents.forEach(function (ev) { window.removeEventListener(ev, njOnFirstInteraction, true); });
+          var popIn = document.createElement('script');
+          popIn.setAttribute('src', 'https://widget01.popin.to/js/widget.js');
+          popIn.onload = function () {
+            popInWidgetInit({
+              token: "11700",
+              mode: 'hidden'
+            });
+            njPopinState = 'ready';
+            njPopinFlush();
+          };
+          document.body.appendChild(popIn);
+        }
+        function njOnFirstInteraction() { njLoadPopin(); }
+        window.njLoadPopin = njLoadPopin;
+        window.Popin = function () {
+          var args = arguments;
+          njLoadPopin(function () {
+            if (typeof window.Popin === 'function' && !window.Popin.njStub) window.Popin.apply(window, args);
+          });
+        };
+        window.Popin.njStub = true;
+        njEvents.forEach(function (ev) { window.addEventListener(ev, njOnFirstInteraction, { capture: true, passive: true }); });
+      })();
+    </script>
+
+    <!-- +++++++++++++++++++POPIN ENDS+++++++++++++++++++++++ -->
+<!-- +++++++++++++++++++POPIN ENDS+++++++++++++++++++++++ -->
+
+    <!-- Popin Button -->
+    {% unless request.path contains 'b2b' %}
+      <div class="popin-floating-container">
+        <div class="popin-floating-navigation" id="popin-floating-navigation">
+         
+           <button
+            onclick="window.open('https://wa.me/919026265699', '_blank');"
+            class="popin-floating-action"
+            style="display:flex;align-items:center;gap:8px;"
+            >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+
+          Sales Expert
+             </button>
+    
+          <button class="popin-floating-action" onclick="Popin('open')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2z"/>
+            </svg>
+            &nbsp;Live Demo
+          </button>
+
+          {% comment %} Support Widget {% endcomment %}
+                    <button
+            class="popin-floating-action js-bolddesk-toggle-btn"
+            onclick="toggleBoldDeskSupportChat()"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-6"
+            >
+              <path fill-rule="evenodd" d="M4.848 2.771A49.144 49.144 0 0 1 12 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 0 1-3.476.383.39.39 0 0 0-.297.17l-2.755 4.133a.75.75 0 0 1-1.248 0l-2.755-4.133a.39.39 0 0 0-.297-.17 48.9 48.9 0 0 1-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97Z" clip-rule="evenodd" />
+            </svg>
+            &nbsp;Support Team
+          </button>
+         
+        </div>
+
+        <button class="popin-floating-button" id="popin-floating-button">
+          <span>
+            <img
+              class="flip-image"
+              style="width:36px !important;height:36px !important;"
+              src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/video-chat.png?v=1732697803"
+              alt="Chat with NewJaisa support"
+            >
+          </span>
+        </button>
+      </div>
+    {% comment %}  {% endcomment %}
+         <script>
+        // Initialise the command queue immediately, before the widget
+        // script itself has loaded — this is the standard pattern for
+        // this kind of async widget: the array just needs to exist so
+        // the widget can find and replay it once it does load.
+        window.$boldChat = window.$boldChat || [];
+
+        window.boldChatSettings = {
+          maintainIsOpen: false,
+          isLauncherVisible: false
+        };
+
+        // (2026-08-06) State tracking + close/toggle for the "Support
+        // Team" button, plus click-outside-to-close.
+        //
+        // Correction from the previous version: this widget does NOT
+        // render in a cross-origin iframe (confirmed against BoldDesk's
+        // docs) — like most modern embeddable widgets it most likely
+        // uses Shadow DOM for style isolation, which does NOT block
+        // click events from bubbling up to this page's document. That
+        // was the bug: clicks *inside* the widget (switching tabs,
+        // typing, sending a message) were bubbling up and being
+        // wrongly treated as "outside" clicks, closing it inconsistently.
+        //
+        // Fix: rather than guessing at BoldDesk's internal class/id
+        // names (which we can't verify), watch document.body for
+        // whatever top-level node(s) the widget itself adds to the
+        // page — whatever it calls them internally, they're the only
+        // thing that should be appearing there — and use those for an
+        // exact "is this click inside the widget" check.
+        var isBoldDeskChatOpen = false;
+        var boldDeskOpenedAt = 0;
+        var boldDeskWidgetNodes = [];
+
+        if (window.MutationObserver && document.body) {
+          new MutationObserver(function (mutations) {
+            mutations.forEach(function (m) {
+              m.addedNodes.forEach(function (node) {
+                if (node.nodeType === 1) boldDeskWidgetNodes.push(node);
+              });
+            });
+          }).observe(document.body, { childList: true });
+        }
+
+        function openBoldDeskSupportChat() {
+          // Vryse 12 Nov 2026 (page weight): the widget script now loads on the
+          // visitor's first interaction (see njLoadBoldDesk below). If it has not
+          // finished loading yet, load it and run this function again once it has,
+          // so the open + retry logic below behaves exactly as before.
+          if (window.njBoldDeskState !== 'ready') {
+            if (window.njLoadBoldDesk) window.njLoadBoldDesk(openBoldDeskSupportChat);
+            return;
+          }
+          window.$boldChat = window.$boldChat || [];
+          var nodeCountBeforeOpen = boldDeskWidgetNodes.length;
+          window.$boldChat.push(['do:setIsOpen', true]);
+          isBoldDeskChatOpen = true;
+          boldDeskOpenedAt = Date.now();
+
+          // (2026-08-06) Fix: the retry loop below used to keep firing
+          // "open" every 350ms for ~2s regardless of whether the widget
+          // had already appeared. If the widget's own script creates a
+          // fresh instance each time it receives the open command
+          // (instead of just toggling an existing one), those repeated
+          // pushes were spawning duplicate widgets — which is exactly
+          // what showed up as "two widgets" on screen. Now the retry
+          // stops the moment we detect a new node has actually been
+          // added to the page (via the MutationObserver above), so at
+          // most one "open" command ever reaches an already-created
+          // widget.
+          var attempts = 0;
+          var maxAttempts = 6; // ~2.1s total at 350ms apart, worst case
+          var retryTimer = setInterval(function () {
+            attempts++;
+            var widgetHasAppeared = boldDeskWidgetNodes.length > nodeCountBeforeOpen;
+            if (widgetHasAppeared || !isBoldDeskChatOpen || attempts >= maxAttempts) {
+              clearInterval(retryTimer);
+              return;
+            }
+            window.$boldChat.push(['do:setIsOpen', true]);
+          }, 350);
+        }
+
+        function closeBoldDeskSupportChat() {
+          window.$boldChat = window.$boldChat || [];
+          window.$boldChat.push(['do:setIsOpen', false]);
+          isBoldDeskChatOpen = false;
+        }
+
+        function toggleBoldDeskSupportChat() {
+          if (isBoldDeskChatOpen) {
+            closeBoldDeskSupportChat();
+          } else {
+            openBoldDeskSupportChat();
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          if (!isBoldDeskChatOpen) return;
+          // Small grace period so the same click that opens the widget
+          // (which also bubbles to this document) doesn't immediately
+          // count as "outside" and close it again.
+          if (Date.now() - boldDeskOpenedAt < 400) return;
+          if (e.target.closest('.js-bolddesk-toggle-btn')) return;
+          // Only "outside" if the click isn't inside any node the
+          // widget itself has added to the page.
+          for (var i = 0; i < boldDeskWidgetNodes.length; i++) {
+            if (boldDeskWidgetNodes[i].contains(e.target)) return;
+          }
+          closeBoldDeskSupportChat();
+        });
+      </script>
+          {% comment %}
+            Vryse 12 Nov 2026 (page weight): the BoldDesk widget (about 440 KB of scripts,
+            styles and images) loads on the visitor's first scroll / tap / key press, or when
+            "Support Team" is clicked, instead of on page load. Its launcher is hidden, so the
+            page looks the same. Before: <script src="...chatwidget-api/widget/v1/b55716a1-..." defer async>
+          {% endcomment %}
+          <script>
+            (function () {
+              var njEvents = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+              var njPending = null;
+              window.njBoldDeskState = 'idle';
+              function njOnFirstInteraction() { window.njLoadBoldDesk(); }
+              window.njLoadBoldDesk = function (cb) {
+                if (cb) njPending = cb;
+                if (window.njBoldDeskState === 'ready') {
+                  if (njPending) { var run = njPending; njPending = null; run(); }
+                  return;
+                }
+                if (window.njBoldDeskState === 'loading') return;
+                window.njBoldDeskState = 'loading';
+                njEvents.forEach(function (ev) { window.removeEventListener(ev, njOnFirstInteraction, true); });
+                var s = document.createElement('script');
+                s.src = 'https://newjaisa.bolddesk.com/chatwidget-api/widget/v1/b55716a1-2e1a-443c-b1a2-9dd3646c5adf';
+                s.async = true;
+                s.onload = function () {
+                  // The loader script pulls in the rest of the widget; wait until the chat
+                  // window (#bc-widget) exists before sending "open", so commands never reach
+                  // the widget while it is still setting itself up (max ~10s, then carry on).
+                  var tries = 0;
+                  (function njWaitForWidget() {
+                    var host = document.getElementById('boldchat-host');
+                    var built = host && host.shadowRoot && host.shadowRoot.getElementById('bc-widget');
+                    if (built || ++tries > 66) {
+                      window.njBoldDeskState = 'ready';
+                      if (njPending) { var run = njPending; njPending = null; run(); }
+                      return;
+                    }
+                    setTimeout(njWaitForWidget, 150);
+                  })();
+                };
+                s.onerror = function () { window.njBoldDeskState = 'error'; };
+                document.body.appendChild(s);
+              };
+              njEvents.forEach(function (ev) { window.addEventListener(ev, njOnFirstInteraction, { capture: true, passive: true }); });
+            })();
+          </script>
+    {% endunless %}
+
+   {% comment %}  {% endcomment %}
+
+    <!--
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          document.getElementById('popin-floating-button').addEventListener("click", ()=>{
+            document.getElementById('popin-floating-navigation').classList.toggle("show");
+          });
+        });
+      </script>
+    -->
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const nav = document.getElementById("popin-floating-navigation");
+  const toggleBtn = document.getElementById("popin-floating-button");
+
+  if (!nav || !toggleBtn) return;
+
+  // 1. Set timing: 1000ms (1s) for mobile, 2000ms (2s) for desktop
+  const isMobile = window.innerWidth <= 768;
+  const displayTime = isMobile ? 1000 : 2000;
+
+  // 2. Open the menu immediately on load
+  nav.classList.add("show");
+
+  // 3. Auto-hide after your specified delay
+  let autoHideTimeout = setTimeout(() => {
+    nav.classList.remove("show");
+  }, displayTime);
+
+  // 4. Manual toggle logic
+  toggleBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation(); // Stops the click from bubbling to the document
+    
+    // If the user clicks, we stop the automatic timer immediately
+    clearTimeout(autoHideTimeout); 
+    
+    nav.classList.toggle("show");
+  });
+
+  // 5. UX Improvement: Close the menu if user clicks outside of it
+  document.addEventListener("click", function (e) {
+    if (!nav.contains(e.target) && !toggleBtn.contains(e.target)) {
+      nav.classList.remove("show");
+    }
+  });
+});
+</script>
+    <!-- Popin Button Ends -->
+
+    <!-- OFFER BANNER JS -->
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const timer = document.querySelector(".countdown-timer-2");
+  if (!timer) return;
+
+  const launchDateStr = timer.getAttribute("data-launch-date");
+  if (!launchDateStr) return;
+
+  const launchDate = new Date(launchDateStr);
+  if (isNaN(launchDate.getTime())) {
+    console.error("Countdown: Invalid launch date", launchDateStr);
+    return;
+  }
+
+  const daysEl = timer.querySelector(".days");
+  const hoursEl = timer.querySelector(".hours");
+  const minutesEl = timer.querySelector(".minutes");
+  const secondsEl = timer.querySelector(".seconds");
+
+  function pad(num) {
+    return String(num).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = launchDate.getTime() - now.getTime();
+
+    if (diff <= 0) {
+      daysEl.textContent = "00";
+      hoursEl.textContent = "00";
+      minutesEl.textContent = "00";
+      secondsEl.textContent = "00";
+      clearInterval(interval);
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    daysEl.textContent = pad(days);
+    hoursEl.textContent = pad(hours);
+    minutesEl.textContent = pad(minutes);
+    secondsEl.textContent = pad(seconds);
+  }
+
+  // Initial render
+  updateCountdown();
+
+  // Update every second
+  const interval = setInterval(updateCountdown, 1000);
+});
+</script>
+
+
+    <!-- Begin Shopify–payment-cart JavaScript -->
+    <script type="text/javascript">
+      var mid = '4270';
+    </script>
+     {% comment %} <script src="https://checkout-merchant.snapmint.com/js/v1/4270" defer></script> 
+     <script src="{{ 'investor-relation.js' | asset_url }}" defer></script>
+      <script src="{{ 'empower-page.js' | asset_url }}" defer></script>{% endcomment %}
+      <script src="{{ 'common-queries.js' | asset_url }}" defer></script>
+     {% comment %} <script src="{{ 'amazon-price-sticky.js' | asset_url }}" defer></script>
+      <script src="{{ 'amazon-price-block.js' | asset_url }}" defer></script>{% endcomment %}
+      <script src="{{ 'BB.js' | asset_url }}" defer></script>
+      <script src="{{ 'contactForms.js' | asset_url }}" defer></script>
+      <script src="{{ 'deltaX-measurement.js' | asset_url }}" defer></script>
+
+
+
+    <!-- End Shopify-payment JavaScript -->
+
+    <!-- PINCH ZOOM AFFECT ON MOBILE -->
+    {% comment %} <script>
+    // Select all image containers
+    if (window.matchMedia("(max-width: 768px)").matches) {
+    const imageContainers = document.querySelectorAll('.product-media-popup-slider-item-img');
+
+    imageContainers.forEach((imageContainer) => {
+      const image = imageContainer.querySelector('img');
+      let scale = 1;
+      let startDistance = 0;
+      let startScale = 1;
+
+    function getDistance(touches) {
+      const [touch1, touch2] = touches;
+      const dx = touch2.pageX - touch1.pageX;
+      const dy = touch2.pageY - touch1.pageY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    imageContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        startDistance = getDistance(e.touches);
+        startScale = scale;
+      }
+    });
+
+    imageContainer.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault(); // Prevent default scrolling
+
+        const currentDistance = getDistance(e.touches);
+        scale = startScale * (currentDistance / startDistance);
+
+        // Clamp scale to a sensible range
+        scale = Math.max(1, Math.min(scale, 3));
+
+        image.style.transform = `scale(${scale})`;
+      }
+    });
+
+    imageContainer.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) {
+        startDistance = 0;
+      }
+    });
+  });
+}
+</script> 
+    <!-- ZOOM FEATURE -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+           if (window.matchMedia("(min-width: 768px)").matches) {
+        const imageContainers2 = document.querySelectorAll('.product-media-popup-slider-item-img');
+
+        imageContainers2.forEach(function (container) {
+          const image = container.querySelector('img');
+
+          image.addEventListener("click", function () {
+            if (this.classList.contains("zoomed")) {
+              // If already zoomed, reset to normal
+              this.classList.remove("zoomed");
+              this.style.transform = "scale(1)";
+              this.style.cursor = "zoom-in";
+              this.parentElement.style.overflow = "hidden";
+            } else {
+              // Zoom the image
+              this.classList.add("zoomed");
+              this.style.transform = "scale(2)"; // Adjust scale as needed
+              this.style.cursor = "grab";
+              this.parentElement.style.overflow = "auto";
+            }
+          });
+
+          // Enable dragging to scroll when zoomed
+          let isDragging = false;
+          let startX, startY, scrollLeft, scrollTop;
+
+          image.addEventListener("mousedown", function (e) {
+            if (!this.classList.contains("zoomed")) return; // Only allow dragging when zoomed
+
+            isDragging = true;
+            startX = e.pageX - this.offsetLeft;
+            startY = e.pageY - this.offsetTop;
+            scrollLeft = this.parentElement.scrollLeft;
+            scrollTop = this.parentElement.scrollTop;
+            this.style.cursor = "grabbing";
+          });
+
+          image.addEventListener("mouseleave", function () {
+            isDragging = false;
+            this.style.cursor = "grab";
+          });
+
+          image.addEventListener("mouseup", function () {
+            isDragging = false;
+            this.style.cursor = "grab";
+          });
+
+          image.addEventListener("mousemove", function (e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            let x = e.pageX - this.offsetLeft;
+            let y = e.pageY - this.offsetTop;
+            let walkX = (x - startX) * 1.5;
+            let walkY = (y - startY) * 1.5;
+            this.parentElement.scrollLeft = scrollLeft - walkX;
+            this.parentElement.scrollTop = scrollTop - walkY;
+          });
+        });
+      }
+    }
+    );
+    </script> {% endcomment %}
+
+    {% comment %} BuyBack Calculator {% endcomment %}
+<script>
+function validateAndCalculate() {
+    let purchaseDate = document.getElementById("purchaseDate").value;
+    let systemPrice = document.getElementById("systemPrice").value;
+
+    if (!purchaseDate || !systemPrice) {
+        alert("Please fill in all required fields before calculating.");
+        return;
+    }
+
+    let enteredDate = new Date(purchaseDate);
+    let today = new Date();
+    // normalize time so comparisons are date-only
+    enteredDate.setHours(0,0,0,0);
+    today.setHours(0,0,0,0);
+
+    if (enteredDate > today) {
+        alert("Purchase date cannot be in the future.");
+        return;
+    }
+
+    calculateBuyback();
+}
+
+function calculateBuyback() {
+    // read inputs
+    let purchaseDate = new Date(document.getElementById("purchaseDate").value);
+    let systemPrice = parseFloat(document.getElementById("systemPrice").value);
+    let today = new Date();
+
+    // normalize times (midnight) so difference uses whole days
+    purchaseDate.setHours(0,0,0,0);
+    today.setHours(0,0,0,0);
+
+    if (isNaN(systemPrice) || systemPrice <= 0) {
+        document.getElementById("result").innerHTML = "Please enter a valid price.";
+        return;
+    }
+
+    // total days elapsed
+    let daysElapsed = Math.floor((today - purchaseDate) / (1000 * 60 * 60 * 24));
+    if (daysElapsed < 0) daysElapsed = 0;
+
+ 
+    let fullMonths = Math.floor(daysElapsed / 30);
+    let remainingDays = daysElapsed % 30;
+
+ 
+    let valueAfter12 = systemPrice * 0.88;
+
+   
+    let monthlyFactor = Math.pow(0.95, fullMonths);
+  
+    let dailyFactor = Math.pow(0.95, remainingDays / 30);
+
+    let valueAfterReducing = systemPrice * monthlyFactor * dailyFactor;
+
+   
+    let finalBuyback = Math.min(valueAfter12, valueAfterReducing);
+
+    if (finalBuyback < 0) finalBuyback = 0;
+
+  
+    document.getElementById("result").innerHTML = `
+        <div>
+            <span style="color:#0D77B6;"><strong>Total Days:</strong></span> ${daysElapsed}, 
+            <span style="color:#0D77B6;"><strong>Months:</strong></span> ${fullMonths}, 
+            <span style="color:#0D77B6;"><strong>Remaining Days:</strong></span> ${remainingDays}<br>
+            <span style="color:#0D77B6;"><strong>Maximum Buyback Value:</strong></span> ₹${finalBuyback.toFixed(2)}
+        </div>
+    `;
+}
+</script>
+    <!--
+      <script>
+      const tabs = document.querySelectorAll('.policy-tab-n span');
+      const sections = document.querySelectorAll('.policy-content-n > div');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // Remove active class from all tabs
+          tabs.forEach(t => t.classList.remove('active-n'));
+          // Hide all sections
+          sections.forEach(section => section.classList.remove('active-n'));
+
+          // Add active class to clicked tab
+          tab.classList.add('active-n');
+
+          // Show the corresponding section
+          const targetClass = tab.getAttribute('data-target');
+          document.querySelector(`.${targetClass}`).classList.add('active-n');
+        });
+      });
+        </script>
+    -->
+    <breeze-login-module></breeze-login-module>
+    {% render 'nj-referral-banner' %}
+
+    <!---------------------LimeChat Script-------------------->
+    {% comment %} <script>
+const url = 'https://s3.ap-south-1.amazonaws.com/cdn.limechat.ai/packs/js/whatsapp_widget/lc_wa_widget.js';
+    const s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.defer = true;
+    s.src = url;
+    s.onload = function () {
+      const widgetConfig = {
+        accessToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwaG9uZSI6IjkxOTAyNjI2NTY5OSIsImlhdCI6MTc3MjE2OTAwMn0.G2joenSSBEzMv94OBJ8l7asX3kNngiVRdYxw3Fmsaow',
+        phoneNumber: '919026265699',
+      };
+
+      const widget = new LimeChatWhatsapp(widgetConfig);
+      widget.initializeWidget();
+    };
+    const x = document.getElementsByTagName('script')[0];
+    x.parentNode.insertBefore(s, x);
+</script> {% endcomment %}
+
+  <!-- LimeChat widget -->
+  {% comment %} <script>
+    (function(d,t) {
+      var BASE_URL="https://app.limechat.ai";
+      var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+      g.src="https://s3.ap-south-1.amazonaws.com/cdn.limechat.ai/packs/js/LC_sdk/v1/sdk.js";
+      g.defer = true;
+      s.parentNode.insertBefore(g,s);
+      g.onload=function(){
+        window.chatwootSDK.run({
+          websiteToken: 'TP67oYoZPqfNLFzejY4vrVPA',
+          baseUrl: BASE_URL
+        })
+      }
+    })(document,"script");
+  </script> {% endcomment %}
+    
+    {% render 'nj-product-coupon', part: 'global' %}{% comment %} NJ product coupon (10 Dec 2026) {% endcomment %}
+  </body>
+</html>
+

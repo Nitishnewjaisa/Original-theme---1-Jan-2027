@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "pricing_page": {
+      "type": "b2b-pricing-page",
+      "settings": {
+        "hero_title_line1": "Half the Price.",
+        "hero_title_line2": "Same Performance.",
+        "hero_desc": "Enterprise-grade certified refurbished hardware starting at ₹14,999. All prices include 1-year pan-India warranty, and 72+ point QC. Volume discounts up to 15%.",
+        "back_url": "",
+        "roi_url": ""
+      }
+    }
+  },
+  "order": [
+    "pricing_page"
+  ]
+}

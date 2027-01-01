@@ -1,0 +1,20 @@
+{%- comment -%}
+  NJ (27 Oct 2026): assets for the shared main collection card (snippets/collection-card-grid.liquid) in sections
+  outside the main collection and search grids (featured collection, collection tabs, related products, Diwali deals).
+  The stylesheets can repeat harmlessly; the two scripts are added once per page even when several sections
+  render this snippet.
+{%- endcomment -%}
+{{ 'nj-collection-card.css' | asset_url | stylesheet_tag }}
+{{ 'nj-diwali-cards.css' | asset_url | stylesheet_tag }}
+<script>
+  (function () {
+    if (window.__njCardAssets) return;
+    window.__njCardAssets = true;
+    [{{ 'nj-collection-card.js' | asset_url | json }}, {{ 'nj-diwali-cards.js' | asset_url | json }}].forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.defer = true;
+      document.head.appendChild(s);
+    });
+  })();
+</script>

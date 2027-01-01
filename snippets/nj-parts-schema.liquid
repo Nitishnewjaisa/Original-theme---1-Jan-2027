@@ -1,0 +1,88 @@
+{%- comment -%}
+  Structured data for the Parts & Accessories PDP. Accepts: product, brand, part, fru, models, grade, condition_type.
+  Replaces the shared Product data in snippets/meta-tags.liquid, which skips the "parts" template so Google sees one Product.
+  No rating here: the shared one is a fixed store-wide number, not reviews of this product.
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign s_brand = brand | default: product.vendor | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+  assign s_part = part | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+  assign s_fru = fru | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+  assign s_models = models | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+  assign s_grade = grade | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+  assign s_mpn = s_fru | split: ',' | first | strip
+  assign s_desc = page_description | default: product.title | strip_html | strip_newlines | strip
+
+  assign vendor_handle = product.vendor | handleize
+  assign crumb = blank
+  for c in product.collections
+    if c.handle contains vendor_handle
+      assign crumb = c
+      break
+    endif
+  endfor
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": {{ request.origin | append: product.url | append: '#product' | json }},
+  "name": {{ product.title | json }},
+  "url": {{ request.origin | append: product.url | json }},
+  "description": {{ s_desc | json }},
+  {%- if product.media.size > 0 %}
+  "image": [
+    {%- for media in product.media limit: 6 -%}
+      {{ media.preview_image | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  {%- endif %}
+  {%- if variant.sku != blank %}
+  "sku": {{ variant.sku | json }},
+  {%- endif %}
+  {%- if s_mpn != blank %}
+  "mpn": {{ s_mpn | json }},
+  {%- endif %}
+  {%- if s_part != blank %}
+  "category": {{ s_part | json }},
+  {%- endif %}
+  "brand": { "@type": "Brand", "name": {{ s_brand | json }} },
+  {%- if s_models != blank or s_fru != blank or s_grade != blank %}
+  "additionalProperty": [
+    {%- assign s_sep = '' -%}
+    {%- if s_models != blank -%}{ "@type": "PropertyValue", "name": "Compatible model", "value": {{ s_models | json }} }{%- assign s_sep = ',' -%}{%- endif -%}
+    {%- if s_fru != blank -%}{{ s_sep }}{ "@type": "PropertyValue", "name": "FRU / Part number", "value": {{ s_fru | json }} }{%- assign s_sep = ',' -%}{%- endif -%}
+    {%- if s_grade != blank -%}{{ s_sep }}{ "@type": "PropertyValue", "name": "Grade", "value": {{ s_grade | json }} }{%- endif -%}
+  ],
+  {%- endif %}
+  "offers": [
+    {%- for v in product.variants -%}
+      {
+        "@type": "Offer",
+        "url": {{ request.origin | append: v.url | json }},
+        {%- if v.sku != blank %}"sku": {{ v.sku | json }},{% endif %}
+        {%- if s_grade != blank and condition_type != blank %}"itemCondition": "https://schema.org/{{ condition_type }}",{% endif %}
+        "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+        "price": {{ v.price | divided_by: 100.0 | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "seller": { "@type": "Organization", "name": {{ shop.name | json }} }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ request.origin | append: '/' | json }} },
+    {%- assign s_pos = 2 -%}
+    {%- if crumb != blank %}
+    { "@type": "ListItem", "position": 2, "name": {{ product.vendor | prepend: 'Buy Refurbished ' | json }}, "item": {{ request.origin | append: crumb.url | json }} },
+    {%- assign s_pos = 3 -%}
+    {%- endif %}
+    { "@type": "ListItem", "position": {{ s_pos }}, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
+  ]
+}
+</script>

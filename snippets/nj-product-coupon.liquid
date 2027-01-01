@@ -1,0 +1,474 @@
+{%- comment -%}
+  NJ Product Coupons (10 Dec 2026): coupons that each work on ONE product only (2 slots).
+  Settings: Theme settings > NJ Product Coupon (on/off, auto-apply delay, then product / code / rupees off per slot).
+  Each code is a normal Shopify discount (Admin > Discounts) limited to the same product,
+  so keep code, amount and product here in step with that discount.
+  part = 'card'    "Extra Rs off" chip on that product's card (no code shown on cards)
+         'pdp'     coupon ticket under the price on that product's page: auto-applies after a few seconds,
+                   shows the reduced price, Remove brings the original price back
+         'off'     prints the coupon amount in paise for a coupon product (card shows the price after coupon)
+         'code'    prints the coupon code for a coupon product (used by the sale bills)
+         'flag'    prints 1 for a coupon product (used to hide the sale free-gift offers on it)
+         'global'  loads assets/nj-product-coupon.js on every page: it keeps each code on the cart and on the
+                   Breeze checkout buttons only while its product is in the cart, and takes it off otherwise.
+{%- endcomment -%}
+{%- liquid
+  assign pc_match = false
+  assign pc_code = ''
+  assign pc_off = 0
+  assign pc_json = ''
+  if settings.nj_pc_enable
+
+    assign pc_more = 'dell-latitude-laptop-3410-intel-i5-10th-gen-14-hd-win-11-pro-refurbished'
+    assign pc_more = pc_more | append: ',dell-latitude-laptop-3420-intel-i5-11th-gen-14-hd-win-11-pro-refurbished'
+    assign pc_more = pc_more | append: ',macbook-pro-2019-touchbar-four-thunderbolt-3-ports-16-retina-display-intel-i7-refurbished'
+    assign pc_more = pc_more | append: ',lenovo-thinkpad-laptop-l13-gen-2-intel-i5-11th-gen-13-3-hd-win-11-pro-refurbished'
+    assign pc_more = pc_more | append: ',hp-notebook-348-g7-core-i5-10th-gen-14-hd-windows-11-24h2-refurbished'
+    assign pc_more = pc_more | append: ',hp-notebook-240-g8-core-i3-11th-gen-14-hd-windows-10-refurbished'
+    assign pc_more = pc_more | append: ',dell-latitude-laptop-5400-core-i7-8th-gen-14-hd-windows-10-refurbished'
+    assign pc_more = pc_more | append: ',dell-latitude-laptop-5430-core-i5-12th-gen-14-hd-windows-11-refurbished'
+    assign pc_more = pc_more | split: ','
+    assign pc_last = pc_more.size | plus: 2
+    for pc_i in (1..pc_last)
+      if pc_i == 1
+        assign pc_h = settings.nj_pc_product.handle | default: 'apple-macbook-pro-14-macbook-m4-pro-m4-chip-14-fhd-macos-refurbished'
+        assign pc_c = settings.nj_pc_code | default: 'MAC-M4NJ'
+        assign pc_a = settings.nj_pc_amount | default: 5000
+      elsif pc_i == 2
+        assign pc_h = settings.nj_pc2_product.handle | default: 'dell-latitude-7410-core-i7-10th-gen-14-hd-windows-11-refurbished-1'
+        assign pc_c = settings.nj_pc2_code | default: 'DELL-7410NJ'
+        assign pc_a = settings.nj_pc2_amount | default: 2500
+      else
+        assign pc_x = pc_i | minus: 3
+        assign pc_h = pc_more[pc_x]
+        assign pc_c = 'NJ2500OFF'
+        assign pc_a = 2500
+      endif
+
+      assign pc_c = pc_c | strip | upcase
+      assign pc_a = pc_a | plus: 0
+      if pc_c == blank or pc_a <= 0
+        continue
+      endif
+      assign pc_cents = pc_a | times: 100
+      if pc_json != ''
+        assign pc_json = pc_json | append: ','
+      endif
+      assign pc_cj = pc_c | json
+      assign pc_hj = pc_h | json
+      assign pc_json = pc_json | append: '{"code":' | append: pc_cj | append: ',"handle":' | append: pc_hj | append: ',"off":' | append: pc_cents | append: '}'
+      if product != blank and product.handle == pc_h and pc_match == false
+        assign pc_match = true
+        assign pc_code = pc_c
+        assign pc_off = pc_cents
+      endif
+    endfor
+  endif
+  assign pc_off_txt = pc_off | money | replace: '.00', '' | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+-%}
+{%- case part -%}
+  {%- when 'card' -%}
+    {%- if pc_match -%}
+      <div class="nj-pc-card" title="Extra {{ pc_off_txt }} off with coupon, applied automatically">
+        <span class="nj-pc-card__chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4V7a2 2 0 0 0-2-2H5z"/></svg>
+          Extra {{ pc_off_txt }} off<span class="nj-pc-card__w">&nbsp;with coupon</span>
+        </span>
+      </div>
+      <style>
+        .nj-pc-card { display: flex; align-items: center; gap: 6px; min-width: 0; height: 22px; margin: 6px 0 2px; overflow: hidden; white-space: nowrap; text-align: left; }
+        .nj-pc-card__chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px 0 7px; border-radius: 6px; background: #e50047; color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1; letter-spacing: .01em; }
+        .nj-pc-card__chip svg { width: 13px !important; height: 13px !important; flex: 0 0 auto; }
+        .nj-pc-pricebox { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 10px; border-radius: 8px; background: #ffe9ef; box-shadow: inset 0 0 0 1.5px #e50047; }
+        .nj-card__price.nj-pc-cardprice { color: #e50047; }
+        .nj-card__mrp.nj-pc-cardwas { font-size: 13px; }
+        /* whole card of a flat-coupon product: brand-red (#E50047) frame and a "Special offer" tag (11 Dec 2026) */
+        .nj-card-item .product-card.nj-card:has(.nj-pc-card) { border-color: #e50047 !important; box-shadow: 0 0 0 1.5px #e50047 !important; }
+        .nj-card-item .product-card.nj-card:has(.nj-pc-card):hover { box-shadow: 0 0 0 1.5px #e50047, 0 6px 20px rgba(16, 24, 40, .08) !important; }
+        .nj-card-item .product-card.nj-card:has(.nj-pc-card)::before { content: "SPECIAL OFFER" !important; display: block !important; position: absolute; top: 12px; left: 0; right: auto; bottom: auto; width: auto; height: auto; opacity: 1; z-index: 3; padding: 5px 12px 5px 10px; border-radius: 0 50px 50px 0; background: #e50047 !important; box-shadow: none; color: #fff !important; transform: none !important; font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: .08em; pointer-events: none; }
+        @media (max-width: 767px) { .nj-card-item .product-card.nj-card:has(.nj-pc-card)::before { top: 8px; padding: 4px 9px 4px 7px; font-size: 9px; } }
+        @media (max-width: 767px) { .nj-pc-card { height: 20px; } .nj-pc-card__chip { height: 20px; padding: 0 7px 0 6px; font-size: 10.5px; } .nj-pc-card__w { display: none; } }
+      </style>
+    {%- endif -%}
+
+  {%- when 'pdp' -%}
+    {%- if pc_match -%}
+      {%- liquid
+        assign pc_cur = current_variant | default: product.selected_or_first_available_variant
+        assign pc_final = pc_cur.price | minus: pc_off | at_least: 0
+        assign pc_final_txt = pc_final | money | replace: '.00', '' | replace: 'Rs.', '₹'
+        assign pc_delay = settings.nj_pc_delay | default: 4
+      -%}
+      {%- comment -%} 21 Dec 2026: special-offer products show ONE combined offer card (flat coupon + the New Year
+        free benefits) instead of the coupon ticket plus the separate New Year Dhamaka Sale card (that card is hidden
+        for these products in snippets/ott-warrenty.liquid). Free benefits are not shown for Apple / MacBook,
+        same rule as the New Year card. {%- endcomment -%}
+      {%- liquid
+        assign pc_apple = false
+        assign pc_vendor = product.vendor | downcase
+        assign pc_ptype = product.type | downcase
+        assign pc_ptitle = product.title | downcase
+        if pc_vendor contains 'apple' or pc_ptype contains 'mac' or pc_ptitle contains 'macbook'
+          assign pc_apple = true
+        endif
+      -%}
+      {%- liquid
+        assign pco_total = pc_off | divided_by: 100
+        unless pc_apple
+          assign pco_total = pco_total | plus: 4500 | plus: 1900
+        endunless
+        assign pco_total_txt = pco_total | times: 100 | money_without_currency | replace: '.00', ''
+      -%}
+      <div class="nj-pco" data-nj-pco role="group" aria-label="New Year special deal on this product">
+        <div class="nj-pco__hd">
+          <span class="nj-pco__shine" aria-hidden="true"></span>
+          <div class="nj-pco__r1">
+            <span class="nj-pco__badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>New Year Special Deal</span>
+            {%- liquid
+              assign pco_low = settings.nj_bf_low_stock | default: 5
+              assign pco_left = 0
+              if pc_cur.inventory_management == 'shopify' and pc_cur.inventory_policy == 'deny' and pc_cur.inventory_quantity > 0 and pc_cur.inventory_quantity <= pco_low
+                assign pco_left = pc_cur.inventory_quantity
+              endif
+            -%}
+            <span class="nj-pco__fomo"><i aria-hidden="true"></i>{% if pco_left > 0 %}Only {{ pco_left }} left<span class="nj-pco__long"> at this price</span>{% else %}Limited units<span class="nj-pco__long"> at this price</span>{% endif %}</span>
+          </div>
+          {% comment %} <div class="nj-pco__r2">
+            <span class="nj-pco__title">{% if pc_apple %}Extra <mark>{{ pc_off_txt }} off</mark> on this product{% else %}Extra <mark>{{ pc_off_txt }} off</mark> + <mark>2 Year Warranty</mark> FREE{% endif %}</span>
+            {%- if settings.nj_bf_end != blank -%}<span class="nj-pco__timer" data-bf-countdown="{{ settings.nj_bf_end | escape }}">Ends in <b data-bf-text>--:--:--</b></span>{%- endif -%}
+          </div> {% endcomment %}
+
+         <div class="nj-pco__r2">
+  <span class="nj-pco__title">
+    {% if pc_apple %}
+      Extra <mark>{{ pc_off_txt }} off</mark> on this product
+    {% else %}
+      Extra <mark>{{ pc_off_txt }} off</mark> +
+      <mark>2 Yr. Warranty (₹5,000)</mark> +
+      <mark>1 Yr. QuickHeal (₹1,999)</mark> - <strong>FREE</strong>
+    {% endif %}
+  </span>
+
+  {%- if settings.nj_bf_end != blank -%}
+    <span class="nj-pco__timer" data-bf-countdown="{{ settings.nj_bf_end | escape }}">
+      Ends in <b data-bf-text>--:--:--</b>
+    </span>
+  {%- endif -%}
+</div>
+
+        </div>
+        <div class="nj-pco__bd">
+          {%- assign pco_was_txt = pc_cur.price | money | replace: '.00', '' | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' -%}
+          <div class="nj-pco__px" data-nj-pco-px data-off="{{ pc_off }}">
+            <span class="nj-pco__px-col"><small>Price<span class="nj-pco__long"> before offer</span></small><s data-nj-pco-was>{{ pco_was_txt }}</s></span>
+            <svg class="nj-pco__px-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <span class="nj-pco__px-col"><small><span class="nj-pco__long">Your&nbsp;</span>offer price</small><b data-nj-pco-now>{{ pc_final_txt }}</b></span>
+            <span class="nj-pco__px-save"><span class="nj-pco__long">You&nbsp;</span>Save {{ pc_off_txt }}</span>
+          </div>
+          <script>
+            (function () {
+              var px = document.currentScript && document.currentScript.previousElementSibling;
+              if (!px || px.__njPx) return;
+              px.__njPx = true;
+              var card = px.closest('[data-nj-pco]'), off = Number(px.getAttribute('data-off')) / 100;
+              function num(t) { var m = String(t).replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : NaN; }
+              function inr(n) { return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
+              function sync() {
+                var fin = card && card.querySelector('[data-nj-pc-final]');
+                var now = fin ? num(fin.textContent) : NaN;
+                if (isNaN(now)) return;
+                var w = px.querySelector('[data-nj-pco-was]'), n = px.querySelector('[data-nj-pco-now]');
+                if (n.textContent !== inr(now)) n.textContent = inr(now);
+                if (w.textContent !== inr(now + off)) w.textContent = inr(now + off);
+              }
+              function go() { sync(); if (card) new MutationObserver(sync).observe(card, { childList: true, characterData: true, subtree: true }); }
+              if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+            })();
+          </script>
+          {%- unless pc_apple -%}
+          <ul class="nj-pco__perks">
+            <li class="nj-pco__perk nj-pco__perk--off" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4V7a2 2 0 0 0-2-2H5z"/></svg>{{ pc_off_txt }} off</li>
+            <li class="nj-pco__perk" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg>+1.5 Yr Warranty <em>FREE</em></li>
+            <li class="nj-pco__perk" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>1 Yr QuickHeal <em>FREE</em></li>
+          </ul>
+          {%- endunless -%}
+      <div class="nj-pc" data-nj-pc-widget data-state="off" data-pid="{{ product.id }}" data-code="{{ pc_code | escape }}" data-base="{{ pc_cur.price }}" data-off="{{ pc_off }}" style="--nj-pc-delay: {{ pc_delay }}s">
+        <div class="nj-pc__stub" aria-hidden="true">
+          <span class="nj-pc__stub-amt">{{ pc_off_txt }}</span>
+          <span class="nj-pc__stub-off">OFF</span>
+        </div>
+        <div class="nj-pc__body">
+          <div class="nj-pc__txt" aria-live="polite">
+            <strong class="nj-pc__title">
+              <span data-s="wait">Applying your {{ pc_off_txt }} coupon&hellip;</span>
+              <span data-s="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Coupon applied &middot; you save {{ pc_off_txt }}</span>
+              <span data-s="off">Flat {{ pc_off_txt }} off with coupon</span>
+            </strong>
+            <span class="nj-pc__sub">
+              <b class="nj-pc__code">{{ pc_code | escape }}</b>
+              <span data-s="wait">Special price for this laptop</span>
+              <span data-s="on">You pay <b data-nj-pc-final>{{ pc_final_txt }}</b> &middot; stays on at checkout</span>
+              <span data-s="off">Apply to pay <b data-nj-pc-final>{{ pc_final_txt }}</b></span>
+            </span>
+          </div>
+          <button type="button" class="nj-pc__btn" data-nj-pc-apply aria-label="Apply coupon {{ pc_code | escape }}"><span data-s="wait">Apply now</span><span data-s="off">Apply</span></button>
+          <button type="button" class="nj-pc__rm" data-nj-pc-remove aria-label="Remove coupon {{ pc_code | escape }}">Remove</button>
+          <span class="nj-pc__bar" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+          <a class="nj-pco__tnc" href="/pages/clearance-sale-policy">T&amp;C apply</a>
+        </div>
+      </div>
+      <style>
+        .nj-pco { --ny-red: #e5323b; --ny-sky: #3cc8f5; --ny-navy: #0f2a57; container: njpco / inline-size; position: relative; width: 100%; box-sizing: border-box; margin: 10px 0 12px; border-radius: 14px; background: #fff; box-shadow: 0 4px 16px rgba(15, 42, 87, .16); overflow: hidden; }
+        .nj-pco__hd { position: relative; padding: 9px 12px 8px; color: #fff; overflow: hidden; background: radial-gradient(circle at 18% 30%, rgba(255,255,255,.85) 0 .9px, transparent 1.6px) 0 0 / 97px 41px, radial-gradient(circle at 70% 60%, rgba(200,235,255,.7) 0 .8px, transparent 1.5px) 0 0 / 61px 37px, linear-gradient(180deg, #0f2a57 0%, #1a427c 100%); }
+        .nj-pco__shine { position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); pointer-events: none; opacity: 0; }
+        .nj-pco.is-in .nj-pco__shine { animation: nj-pco-shine 1.4s .3s ease-out 1 both; }
+        .nj-pco__r1, .nj-pco__r2 { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .nj-pco__r2 { margin-top: 5px; }
+        .nj-pco__badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px 0 7px; border-radius: 50px; background: var(--ny-red); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+        .nj-pco__badge svg { width: 11px; height: 11px; }
+        .nj-pco__fomo { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; border-radius: 50px; background: rgba(255, 199, 44, .16); box-shadow: inset 0 0 0 1px rgba(255, 199, 44, .55); color: #FFC72C; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+        .nj-pco__fomo i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #ff4d57; }
+        .nj-pco__fomo i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #ff4d57; animation: nj-pco-ping 1.4s ease-out infinite; }
+        @keyframes nj-pco-ping { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+        .nj-pco__title mark { display: inline-block; padding: 0 6px; border-radius: 5px; background: #FFC72C; color: #0f2a57; font-weight: 900; line-height: 1.35; }
+        @media (prefers-reduced-motion: reduce) { .nj-pco__fomo i::after { animation: none; display: none; } }
+        .nj-pco__val { font-size: 12px; font-weight: 600; color: #cfe6f7; white-space: nowrap; }
+        .nj-pco__val b { margin-left: 3px; font-size: 17px; font-weight: 900; color: var(--ny-sky); font-variant-numeric: tabular-nums; display: inline-block; }
+        .nj-pco__title { font-size: 15px; font-weight: 800; line-height: 1.2; color: #fff; }
+        .nj-pco__timer { flex: 0 0 auto; font-size: 11.5px; color: #cfe6f7; white-space: nowrap; }
+        .nj-pco__timer b { color: var(--ny-sky); font-variant-numeric: tabular-nums; }
+        .nj-pco__bd { position: relative; padding: 9px 12px 10px; background: #fff; }
+        .nj-pco__px { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 9px; padding: 8px 12px; border-radius: 10px; background: #eefaff; box-shadow: inset 0 0 0 1.5px #3cc8f5; }
+        .nj-pco__px-col { display: flex; flex-direction: column; gap: 1px; line-height: 1.15; }
+        .nj-pco__px-col small { font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #1a427c; }
+        .nj-pco__px-col s { font-size: 15px; font-weight: 700; color: #7b8791; }
+        .nj-pco__px-col b { font-size: 19px; font-weight: 900; color: #0f2a57; font-variant-numeric: tabular-nums; }
+        .nj-pco__px ~ .nj-pco__perks .nj-pco__perk--off { display: none; }
+        .nj-pco__px-arr { width: 18px; height: 18px; color: #3cc8f5; flex: 0 0 auto; }
+        .nj-pco__px-save { margin-left: auto; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 50px; background: linear-gradient(135deg, #e5323b, #b3161f); box-shadow: 0 4px 12px rgba(217, 35, 45, .25); color: #fff; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+        .nj-pco__perks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+        .nj-pco__perk { display: inline-flex; align-items: center; gap: 5px; height: 28px; margin: 0; padding: 0 10px 0 8px; border-radius: 8px; background: #f4f8fd; border: 1px solid #dce7f3; color: #0e2650; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+        .nj-pco__perk svg { width: 14px; height: 14px; color: #1a427c; flex: 0 0 auto; }
+        .nj-pco__perk em { font-style: normal; font-weight: 900; color: #12803f; }
+        .nj-pco .nj-pc { margin: 0; box-shadow: none; background: transparent; border-radius: 10px; }
+        .nj-pco .nj-pc__stub { display: none; }
+        .nj-pco .nj-pc__body { padding: 7px 8px 7px 12px; gap: 8px; border: 1.5px dashed var(--ny-sky); border-left: 1.5px dashed var(--ny-sky); border-radius: 10px; background: #f2fbff; }
+        .nj-pco .nj-pc[data-state="on"] .nj-pc__body { border-color: #12803f; background: #effaf3; }
+        .nj-pco .nj-pc__txt { gap: 3px; }
+        .nj-pco .nj-pc__title { font-size: 13px; line-height: 1.25; color: #0e2650; }
+        .nj-pco .nj-pc[data-state="on"] .nj-pc__title { color: #0c6431; }
+        .nj-pco .nj-pc__sub { font-size: 12px; gap: 3px 6px; }
+        .nj-pco .nj-pc__code { font-size: 12px; padding: 1px 7px; border-color: var(--ny-navy); color: var(--ny-navy) !important; }
+        .nj-pco .nj-pc__btn { min-height: 34px; padding: 0 16px; background: linear-gradient(135deg, #e5323b, #b3161f); box-shadow: 0 4px 12px rgba(217, 35, 45, .25); font-size: 13px; font-weight: 800; }
+        .nj-pco .nj-pc__btn:hover { background: #b3161f; }
+        .nj-pco .nj-pc__rm { min-height: 34px; }
+        .nj-pco .nj-pc__bar { background: rgba(60, 200, 245, .2); }
+        .nj-pco .nj-pc__bar i { background: var(--ny-red); }
+        .nj-pco__tnc { position: absolute; right: 12px; bottom: 2px; font-size: 10.5px; color: #8a959e; text-decoration: underline; }
+        .nj-pco__tnc:focus-visible { outline: 2px solid #14212b; outline-offset: 2px; }
+        .nj-pco__bd { padding-bottom: 16px; }
+        .nj-pco.js-anim { opacity: 0; transform: translateY(8px); }
+        .nj-pco.js-anim.is-in { opacity: 1; transform: none; transition: opacity .4s ease, transform .4s ease; }
+        .nj-pco.js-anim .nj-pco__perk { opacity: 0; transform: scale(.9); }
+        .nj-pco.js-anim.is-in .nj-pco__perk { opacity: 1; transform: none; transition: opacity .35s ease, transform .35s ease; transition-delay: calc(.3s + var(--i, 0) * .12s); }
+        .nj-pco.is-in .nj-pco__val b.is-done { animation: nj-pco-bump .5s ease 1; }
+        @keyframes nj-pco-shine { 0% { left: -40%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
+        @keyframes nj-pco-bump { 0% { transform: scale(1); } 45% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        @container njpco (max-width: 400px) {
+          .nj-pco__val { font-size: 11px; }
+          .nj-pco__val b { font-size: 15px; }
+          .nj-pco__title { font-size: 14px; }
+          .nj-pco__long, .nj-pco__timer { display: none; }
+          .nj-pco__title { font-size: 13.5px; }
+          .nj-pco__badge { font-size: 10.5px; }
+          .nj-pco__fomo { font-size: 10.5px; padding: 0 8px; }
+          .nj-pco__perk { height: 26px; padding: 0 8px 0 6px; font-size: 11.5px; gap: 4px; }
+          .nj-pco .nj-pc__btn { padding: 0 12px; }
+          .nj-pco__px { padding: 7px 10px; gap: 4px 8px; flex-wrap: nowrap; }
+          .nj-pco__px-col s { font-size: 14px; }
+          .nj-pco__px-arr { width: 15px; height: 15px; }
+          .nj-pco__px-col b { font-size: 17px; }
+          .nj-pco__px-save { font-size: 11.5px; height: 24px; padding: 0 8px; }
+        }
+        /* mobile alignment of the offer card (22 Dec 2026) */
+        @container njpco (max-width: 400px) {
+          .nj-pco__title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+          .nj-pco__title mark { white-space: nowrap; }
+          .nj-pco__r2 { margin-top: 8px; }
+          .nj-pco__px { justify-content: space-between; }
+          .nj-pco__px-col { gap: 2px; white-space: nowrap; }
+          .nj-pco__px-col s, .nj-pco__px-col b { line-height: 22px; }
+          .nj-pco__px-save { margin-left: 0; }
+          .nj-pco__perk { flex: 1 1 auto; justify-content: center; padding: 0 5px; font-size: 11px; }
+          .nj-pco .nj-pc__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 9px 10px; }
+          .nj-pco .nj-pc__txt, .nj-pco .nj-pc__sub { display: contents; }
+          .nj-pco .nj-pc__title { grid-column: 1 / -1; grid-row: 1; }
+          .nj-pco .nj-pc__code { grid-column: 1; grid-row: 2; justify-self: start; }
+          .nj-pco .nj-pc__btn, .nj-pco .nj-pc__rm { grid-column: 2; grid-row: 2; }
+          .nj-pco .nj-pc__rm { padding: 0; }
+          .nj-pco .nj-pc__sub > [data-s] { grid-column: 1 / -1; grid-row: 3; font-size: 12px; line-height: 1.35; color: #4a5863; }
+          .nj-pco__bd { padding-bottom: 8px; }
+          .nj-pco__tnc { position: static; display: block; width: fit-content; margin: 5px 0 0 auto; line-height: 1.3; }
+        }
+        @container njpco (max-width: 300px) {
+          .nj-pco__badge { font-size: 9px; padding: 0 7px 0 5px; letter-spacing: 0; }
+          .nj-pco__fomo { font-size: 9.5px; padding: 0 6px; gap: 5px; }
+          .nj-pco__px { padding: 7px 8px; gap: 4px 5px; }
+          .nj-pco__px-col b { font-size: 15px; }
+          .nj-pco__px-col s { font-size: 12.5px; }
+          .nj-pco__px-save { font-size: 10px; padding: 0 6px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .nj-pco.js-anim, .nj-pco.js-anim .nj-pco__perk { opacity: 1 !important; transform: none !important; transition: none !important; } .nj-pco__shine { display: none; } .nj-pco.is-in .nj-pco__val b.is-done { animation: none; } }
+      </style>
+      <script>
+        (function () {
+          var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.querySelectorAll('[data-nj-pco]').forEach(function (card) {
+            if (card.__njPco) return;
+            card.__njPco = true;
+            var tot = card.querySelector('[data-nj-pco-total]');
+            var to = tot ? Number(tot.getAttribute('data-to')) || 0 : 0;
+            function fmt(n) { return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
+            function play() {
+              card.classList.add('is-in');
+              if (!tot || reduce) return;
+              var t0 = null;
+              tot.textContent = fmt(0);
+              setTimeout(function () {
+                requestAnimationFrame(function step(t) {
+                  t0 = t0 || t;
+                  var k = Math.min(1, (t - t0) / 1100);
+                  tot.textContent = fmt(to * (1 - Math.pow(1 - k, 3)));
+                  if (k < 1) requestAnimationFrame(step); else tot.classList.add('is-done');
+                });
+              }, 250);
+            }
+            if (reduce || !('IntersectionObserver' in window)) { card.classList.add('is-in'); return; }
+            card.classList.add('js-anim');
+            var io = new IntersectionObserver(function (en) {
+              en.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); play(); } });
+            }, { threshold: 0.35 });
+            io.observe(card);
+          });
+        })();
+      </script>
+      <style>
+        .nj-pc { --pc: #0d77b6; --pc-d: #0a5a8a; --pc-bg: #f2f8fc; position: relative; display: flex; align-items: stretch; width: 100%; box-sizing: border-box; margin: 12px 0 14px; border-radius: 14px; background: var(--pc-bg); box-shadow: 0 2px 10px rgba(13, 60, 97, .08); overflow: hidden; transition: background .35s ease; }
+        .nj-pc[data-state="on"] { --pc: #12803f; --pc-d: #0c6431; --pc-bg: #effaf3; }
+        .nj-pc__stub { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 92px; padding: 10px 14px; background: linear-gradient(135deg, var(--pc), var(--pc-d)); color: #fff; line-height: 1; transition: background .35s ease; }
+        .nj-pc__stub::before, .nj-pc__stub::after { content: ""; position: absolute; right: -8px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+        .nj-pc__stub::before { top: -8px; }
+        .nj-pc__stub::after { bottom: -8px; }
+        .nj-pc__stub-amt { font-size: 21px; font-weight: 900; letter-spacing: -.01em; white-space: nowrap; }
+        .nj-pc__stub-off { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .22em; text-indent: .22em; opacity: .92; }
+        .nj-pc__body { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 11px 14px 13px 18px; border: 1.5px dashed var(--pc); border-left: 0; border-radius: 0 14px 14px 0; }
+        .nj-pc__txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left; }
+        .nj-pc__title { font-size: 14.5px; font-weight: 800; line-height: 1.3; color: #14212b; }
+        .nj-pc[data-state="on"] .nj-pc__title { color: var(--pc-d); }
+        .nj-pc__title svg { width: 15px; height: 15px; margin-right: 5px; vertical-align: -2px; }
+        .nj-pc__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; line-height: 1.35; color: #4a5863; }
+        .nj-pc__sub b { color: #14212b; }
+        .nj-pc__code { padding: 2px 8px; border: 1.5px dashed var(--pc); border-radius: 6px; background: #fff; color: var(--pc-d) !important; font-size: 12px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+        .nj-pc [data-s] { display: none; }
+        .nj-pc[data-state="wait"] [data-s="wait"], .nj-pc[data-state="on"] [data-s="on"], .nj-pc[data-state="off"] [data-s="off"] { display: inline; }
+        .nj-pc__btn { flex: 0 0 auto; min-height: 38px; padding: 0 18px; border: 0; border-radius: 50px; background: var(--pc); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background .2s ease; }
+        .nj-pc__btn:hover { background: var(--pc-d); }
+        .nj-pc__rm { flex: 0 0 auto; min-height: 38px; padding: 0 6px; border: 0; background: none; color: #5b6770; font-size: 12.5px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+        .nj-pc__rm:hover { color: #14212b; }
+        .nj-pc__btn:focus-visible, .nj-pc__rm:focus-visible { outline: 2px solid #14212b; outline-offset: 2px; }
+        .nj-pc[data-state="on"] .nj-pc__btn, .nj-pc:not([data-state="on"]) .nj-pc__rm { display: none; }
+        .nj-pc__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(13, 119, 182, .15); display: none; }
+        .nj-pc__bar i { display: block; width: 0; height: 100%; background: var(--pc); }
+        .nj-pc[data-state="wait"] .nj-pc__bar { display: block; }
+        .nj-pc[data-state="wait"] .nj-pc__bar i { animation: nj-pc-fill var(--nj-pc-delay, 4s) linear forwards; }
+        .nj-pc--pop .nj-pc__stub-amt { animation: nj-pc-pop .6s ease; }
+        @keyframes nj-pc-fill { to { width: 100%; } }
+        @keyframes nj-pc-pop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+        /* reduced price next to the original one */
+        .price-rating-row.nj-pc-row { justify-content: flex-start; flex-wrap: wrap; gap: 4px 10px; }
+        .price-rating-row.nj-pc-row .loox-link { margin-left: auto; }
+        .nj-pc-now { margin-right: 0 !important; color: #12803f; animation: nj-pc-in .45s ease; }
+        .price-rating-row .nj-pc-was { margin-right: 0 !important; font-size: 15px !important; font-weight: 500 !important; color: #7b8791 !important; text-decoration: line-through; }
+        .nj-pc-save { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 6px; background: #12803f; color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+        @keyframes nj-pc-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+        @media (max-width: 480px) {
+          .nj-pc__stub { min-width: 76px; padding: 10px 10px; }
+          .nj-pc__stub-amt { font-size: 18px; }
+          .nj-pc__body { padding: 10px 10px 12px 15px; gap: 8px; }
+          .nj-pc__title { font-size: 13.5px; }
+          .nj-pc__sub { font-size: 12px; }
+          .nj-pc__btn { padding: 0 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .nj-pc, .nj-pc__stub { transition: none; } .nj-pc--pop .nj-pc__stub-amt, .nj-pc-now { animation: none; } }
+      </style>
+      {%- comment -%} New product page price block (snippets/nj-pdp-a.liquid, 12 Dec 2026): while the coupon is on, the main price
+        is replaced by the price after coupon (same size), and "% off" / "You save" are worked out from that price. {%- endcomment -%}
+      <style>
+        .nj-pp__row .nj-pc-now, .nj-pp__row .nj-pc-save, .nj-pp__row .nj-pc-was { display: none !important; }
+      </style>
+      <script>
+        (function () {
+          if (window.__njPcPdpA) return;
+          window.__njPcPdpA = true;
+          var busy = false;
+          function num(t) { var m = String(t).replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : NaN; }
+          function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+          function put(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+          function sync() {
+            busy = false;
+            Array.prototype.forEach.call(document.querySelectorAll('[data-nj-pc-widget]'), function (w) {
+              var box = w.parentNode.closest('[data-price]');
+              var row = box ? box.querySelector('.nj-pp__row') : null;
+              var span = row ? row.querySelector('[data-regular-price]') : null;
+              if (!span) return;
+              if (!w.__njPcA) {
+                w.__njPcA = true;
+                new MutationObserver(queue).observe(w, { attributes: true, attributeFilter: ['data-state'] });
+                new MutationObserver(queue).observe(box, { childList: true, characterData: true, subtree: true });
+              }
+              var on = w.getAttribute('data-state') === 'on';
+              var price = num(span.firstChild ? span.firstChild.nodeValue : span.textContent);
+              if (isNaN(price)) return;
+              var pay = on ? Math.max(0, price - Number(w.getAttribute('data-off')) / 100) : price;
+              var main = row.querySelector('.nj-pc-main');
+              if (on) {
+                if (!main) {
+                  main = document.createElement('span');
+                  main.className = 'price-item actual-price nj-pdp-a-price__now nj-pc-main';
+                  row.insertBefore(main, row.firstChild);
+                }
+                put(main, inr(pay));
+              } else if (main) {
+                main.remove();
+              }
+              var cmpEl = box.querySelector('[data-compare-price]');
+              var mrp = cmpEl ? num(cmpEl.textContent) : NaN;
+              if (!isNaN(mrp) && mrp > pay) {
+                put(box.querySelector('[data-nj-pdp-off]'), Math.floor((mrp - pay) * 100 / mrp) + '% off');
+                put(box.querySelector('[data-nj-pdp-save]'), inr(mrp - pay));
+              }
+            });
+          }
+          function queue() { if (!busy) { busy = true; setTimeout(sync, 60); } }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queue); else queue();
+        })();
+      </script>
+    {%- endif -%}
+
+  {%- when 'off' -%}
+    {%- if pc_match -%}{{ pc_off }}{%- endif -%}
+
+  {%- when 'code' -%}
+    {%- if pc_match -%}{{ pc_code }}{%- endif -%}
+
+  {%- when 'flag' -%}
+    {%- if pc_match -%}1{%- endif -%}
+
+  {%- when 'global' -%}
+    {%- if pc_json != '' -%}
+      <script>window.NJProductCoupon = { offers: [{{ pc_json }}], delay: {{ settings.nj_pc_delay | default: 4 | plus: 0 }}, inCart: [{%- for item in cart.items -%}{{ item.product.handle | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] };</script>
+      <script src="{{ 'nj-product-coupon.js' | asset_url }}" defer></script>
+    {%- endif -%}
+{%- endcase -%}

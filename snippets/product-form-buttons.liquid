@@ -1,0 +1,430 @@
+{% liquid
+  comment
+    Preorder state is rendered SERVER-SIDE so the very first paint is
+    already correct - no "Add to cart" -> "Pre-order Now" flash while the
+    Hengam Pre-order app's script loads. Intentionally NOT gated on
+    settings.enable_preorder: that Theme Setting is off in this store,
+    but the store DOES sell preorder variants through the app.
+    Definition matches assets/theme.js ProductButtonText():
+    inventory_policy 'continue' + inventory_quantity <= 0.
+
+    The nj-preorder-hide class on the two Breeze "Buy it now" wrappers
+    below hides them completely for preorder variants (display:none -
+    not clickable, no layout gap), server-rendered for the initial
+    variant. snippets/estimated-dispatch.liquid owns the CSS rule and
+    toggles the same class on variant changes.
+  endcomment
+  comment
+    ERP rule (Sep 2026): pre-order = variant metafield custom.pre_order_status is "pre-order"
+    (any case, "-" or "_" or space). Inventory quantity is NOT used any more because the ERP
+    now sends stock for pre-order variants. theme.js ProductButtonText() and
+    snippets/estimated-dispatch.liquid apply the same rule on variant change.
+  endcomment
+  comment
+    8 Oct 2026: manual (ERP metafield) pre-order rule DISABLED - the store is back on the
+    Notify / Hengam Pre-order app, which works on the variant's "Continue selling when out of
+    stock" flag. Original rule restored below. Old metafield rule kept for reference:
+      assign nj_po_status = current_variant.metafields.custom.pre_order_status | append: '' | downcase | strip | replace: '-', '_' | replace: ' ', '_'
+      if nj_po_status == 'pre_order'
+        assign preorder = true
+      endif
+  endcomment
+  assign preorder = false
+  if current_variant.inventory_policy == 'continue' and current_variant.inventory_quantity <= 0
+    assign preorder = true
+  endif
+%}
+<style>
+  /* NJ: theme.js ProductButtonText() adds nj-unavailable-hide to every Breeze Buy Now / Pre-order Now
+     wrapper when the selected variant is unavailable, so it disappears (and cannot be tapped) at once.
+     Specificity (0,4,0) beats the "keep mobile Buy Now visible for pre-order" rule in
+     snippets/custom-style-overrides.liquid (body:has(.hengam-preorder-badge) ..., (0,3,1)). */
+  .pdp-action-wrapper .breeze_button.nj-unavailable-hide.nj-unavailable-hide {
+    display: none !important;
+  }
+  /* NJ: per-order quantity limit warning (assets/nj-qty-limit.js). */
+  .nj-qty-limit-msg {
+    margin: 8px 0 0;
+    color: rgb(var(--error, 220, 38, 38));
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .nj-qty-limit-msg[hidden] {
+    display: none;
+  }
+  /* Phones: the buttons are a fixed bottom bar (assets/base.css, max-width 768px), so
+     nj-qty-limit.js adds this class and sets `bottom` to the bar's height. Tap to dismiss. */
+  .nj-qty-limit-msg.nj-qty-limit-msg--bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    margin: 0;
+    padding: 8px 16px;
+    background: #fff;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  }
+</style>
+<div><input name="checkout" style="display: none;" pvc-override="true" pvc-atc-override="true" /><input name="checkout" style="display: none;" pvc-override="true" pvc-atc-override="true" /></div> 
+{% comment %} <div
+  style="cursor:pointer;color:blue;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:25px;background-color:white !important;border:1px solid #0d77b6;border-radius:50px;padding:10px 20px;min-height:42px;display:none;"
+  class="live-pdp-btn"
+  onclick="Popin('open')"
+>
+  <img
+    style="width:24px;height:24px;"
+    src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/zoom.png?v=1747300866"
+  >
+  &nbsp;&nbsp;
+  <span>|</span>
+  &nbsp;&nbsp;
+  <img
+    class="live-icon"
+    style="width:50px;"
+    src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/live_2.png?v=1747463063"
+  >
+  &nbsp;&nbsp;
+  <span style="color:#0d77b6;font-size:14px;font-weight:800;"> Store</span>
+</div> {% endcomment %}
+<div class="pdp-action-wrapper">
+  <!-- Add to Cart button - MOBILE VERSION (Emoji only) -->
+  {% comment %} <button
+    style="font-size:14px !important;"
+    id="AddToCart-mobile-{{ formid }}"
+    type="submit"
+    name="add"
+    class="ATC ATC-mobile mobile-only-button {% if stickyProduct %}large-btn button{% else %} medium-btn button{% endif %}{% if settings.enable_button_shadow %} button-shadow{% endif %}"
+    {% if stickyProduct %}
+      data-form="{{ formid }}"
+    {% endif %}
+    data-add-to-cart
+    {% if settings.Cart_type == 'drawer' %}
+      data-side-drawer-open
+    {% endif %}
+    {% if current_variant.available == false %}
+      disabled="true"
+      data-sold-out
+    {% endif %}
+    {% unless current_variant.available %}
+      disabled
+    {% elsif settings.enable_terms_checkbox and settings.terms_conditions_text != blank %}
+      disabled
+    {% endunless %}
+    data-product-title-atc="{{ product.title }}"
+    data-product-id-atc="{{ product.id }}"
+    data-product-price-atc="{{ current_variant.price | divided_by: 100 }}"
+    data-shop-currency-atc="{{ shop.currency }}"
+  {% if preorder %}data-nj-preorder="pre-order"{% endif %}
+  data-nj-etd="{{ current_variant.metafields.custom.estimated_time_of_dispatch | escape }}"
+    form="{{formid}}"
+  >
+    <span>🛒</span>
+  </button> 
+  <!-- Add to Cart button - DESKTOP VERSION (With text) -->
+  <button
+    style="font-size:14px !important;"
+    {% unless stickyProduct %}
+      id="AddToCart-{{ formid }}"
+    {% endunless %}
+    type="submit"
+    name="add"
+    class="ATC ATC-desktop desktop-only-button {% if stickyProduct %}large-btn button{% else %} medium-btn button{% endif %}{% if settings.enable_button_shadow %} button-shadow{% endif %}"
+    {% if stickyProduct %}
+      data-form="{{ formid }}"
+    {% endif %}
+    data-add-to-cart
+    {% if settings.Cart_type == 'drawer' %}
+      data-side-drawer-open
+    {% endif %}
+    {% if current_variant.available == false %}
+      disabled="true"
+      data-sold-out
+    {% endif %}
+    {% unless current_variant.available %}
+      disabled
+    {% elsif settings.enable_terms_checkbox and settings.terms_conditions_text != blank %}
+      disabled
+    {% endunless %}
+    data-product-title-atc="{{ product.title }}"
+    data-product-id-atc="{{ product.id }}"
+    data-product-price-atc="{{ current_variant.price | divided_by: 100 }}"
+    data-shop-currency-atc="{{ shop.currency }}"
+  {% if preorder %}data-nj-preorder="pre-order"{% endif %}
+  data-nj-etd="{{ current_variant.metafields.custom.estimated_time_of_dispatch | escape }}"
+    form="{{formid}}"
+  >
+    {%- unless current_variant.available -%}
+      <span>{{ 'products.product.sold_out' | t }}</span>
+    {%- else -%}
+      {%- if preorder -%}
+        <span>{{ 'products.product.preorder' | t }}</span>
+      {%- else -%}
+        <span class="add-to-cart-text">
+        {{ 'products.product.add_to_cart' | t }}
+          </span>
+
+      {%- endif -%}
+    {%- endunless -%}
+  </button> {% endcomment %}
+ <!-- Add to Cart button - MOBILE VERSION (With emoji icon for available products) -->
+ <button
+  style="font-size:14px !important;"
+  id="ShareProduct-mobile-{{ formid }}"
+  type="button"
+  class="Share Share-mobile mobile-only-button {% if stickyProduct %}large-btn button{% else %} medium-btn button{% endif %}{% if settings.enable_button_shadow %} button-shadow{% endif %}"
+  {% if stickyProduct %}
+    data-form="{{ formid }}"
+  {% endif %}
+  data-share-product
+  data-product-title="{{ product.title }}"
+  data-product-url="{{ shop.url }}{{ product.url }}"
+  onclick="shareProduct()"
+>
+  <span class="share-icon-mobile">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2"/>
+      <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+      <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2"/>
+      <line x1="8.5" y1="13.5" x2="15.5" y2="17.5" stroke="currentColor" stroke-width="2"/>
+      <line x1="8.5" y1="10.5" x2="15.5" y2="6.5" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </span>
+</button>
+
+<script>
+  function shareProduct() {
+    const productTitle = document.querySelector('[data-share-product]').dataset.productTitle;
+    const productUrl = document.querySelector('[data-share-product]').dataset.productUrl;
+    
+    if (navigator.share) {
+      // Use native share API if available
+      navigator.share({
+        title: productTitle,
+        url: productUrl
+      }).catch(err => console.log('Error sharing:', err));
+    } else {
+      // Fallback: Copy to clipboard
+      navigator.clipboard.writeText(productUrl).then(() => {
+        alert('Product link copied to clipboard!');
+      }).catch(err => {
+        console.error('Could not copy text: ', err);
+      });
+    }
+  }
+</script>
+<button
+  style="font-size:14px !important;"
+  id="AddToCart-mobile-{{ formid }}"
+  type="submit"
+  name="add"
+  class="ATC ATC-mobile mobile-only-button {% if stickyProduct %}large-btn button{% else %} medium-btn button{% endif %}{% if settings.enable_button_shadow %} button-shadow{% endif %}"
+  {% if stickyProduct %}
+    data-form="{{ formid }}"
+  {% endif %}
+  data-add-to-cart
+  {% if settings.Cart_type == 'drawer' %}
+    data-side-drawer-open
+  {% endif %}
+  {% if current_variant.available == false %}
+    disabled="true"
+    data-sold-out
+  {% endif %}
+  {% unless current_variant.available %}
+    disabled
+  {% elsif settings.enable_terms_checkbox and settings.terms_conditions_text != blank %}
+    disabled
+  {% endunless %}
+  data-product-title-atc="{{ product.title }}"
+  data-product-id-atc="{{ product.id }}"
+  data-product-price-atc="{{ current_variant.price | divided_by: 100 }}"
+  data-shop-currency-atc="{{ shop.currency }}"
+  {% if preorder %}data-nj-preorder="pre-order"{% endif %}
+  data-nj-etd="{{ current_variant.metafields.custom.estimated_time_of_dispatch | escape }}"
+  form="{{formid}}"
+>
+  {%- unless current_variant.available -%}
+    <span>{{ 'products.product.sold_out' | t }}</span>
+  {%- else -%}
+    {%- if preorder -%}
+      {%- comment -%} Exact same text the Hengam Pre-order app applies later, so its script causes no visible change {%- endcomment -%}
+      <span>Pre-order Now</span>
+    {%- else -%}
+      <span class="cart-icon-mobile">🛒</span>
+    {%- endif -%}
+  {%- endunless -%}
+</button>
+
+<!-- Add to Cart button - DESKTOP VERSION (With text) -->
+<button
+  style="font-size:14px !important;"
+  {% unless stickyProduct %}
+    id="AddToCart-{{ formid }}"
+  {% endunless %}
+  type="submit"
+  name="add"
+  class="ATC ATC-desktop desktop-only-button {% if stickyProduct %}large-btn button{% else %} medium-btn button{% endif %}{% if settings.enable_button_shadow %} button-shadow{% endif %}"
+  {% if stickyProduct %}
+    data-form="{{ formid }}"
+  {% endif %}
+  data-add-to-cart
+  {% if settings.Cart_type == 'drawer' %}
+    data-side-drawer-open
+  {% endif %}
+  {% if current_variant.available == false %}
+    disabled="true"
+    data-sold-out
+  {% endif %}
+  {% unless current_variant.available %}
+    disabled
+  {% elsif settings.enable_terms_checkbox and settings.terms_conditions_text != blank %}
+    disabled
+  {% endunless %}
+  data-product-title-atc="{{ product.title }}"
+  data-product-id-atc="{{ product.id }}"
+  data-product-price-atc="{{ current_variant.price | divided_by: 100 }}"
+  data-shop-currency-atc="{{ shop.currency }}"
+  {% if preorder %}data-nj-preorder="pre-order"{% endif %}
+  data-nj-etd="{{ current_variant.metafields.custom.estimated_time_of_dispatch | escape }}"
+  form="{{formid}}"
+>
+  {%- unless current_variant.available -%}
+    <span>{{ 'products.product.sold_out' | t }}</span>
+  {%- else -%}
+    {%- if preorder -%}
+      {%- comment -%} Exact same text the Hengam Pre-order app applies later, so its script causes no visible change {%- endcomment -%}
+      <span>Pre-order Now</span>
+    {%- else -%}
+      <span class="add-to-cart-text">
+        {{ 'products.product.add_to_cart' | t }}
+      </span>
+    {%- endif -%}
+  {%- endunless -%}
+</button>
+  <!-- Quantity input - SECOND -->
+ {% comment %} <div class="product-quantity-inner" data-quantity-wrapper> {% endcomment %}
+  {%- liquid
+    # NJ (23 Oct 2026): selector max = per-order limit, same rules as assets/nj-qty-limit.js
+    # (pre-order = 4, in stock = its inventory, not tracked = no max)
+    assign nj_qty_max = ''
+    if current_variant.inventory_policy == 'continue' and current_variant.inventory_quantity <= 0
+      assign nj_qty_max = 4
+    elsif current_variant.inventory_management == 'shopify'
+      assign nj_qty_max = current_variant.inventory_quantity | at_least: 1
+    endif
+  -%}
+  <input
+    type="number"
+    class="quantity-inputs product-quantitys mobile-only-button"
+    name="quantity"
+    min="1"
+    {% if nj_qty_max != '' %}max="{{ nj_qty_max }}"{% endif %}
+    step="1"
+    value="1"
+    data-quantity-input
+    form="{{ formid }}"
+  >
+{% comment %} </div> {% endcomment %}
+
+  {% unless stickyProduct %}
+    
+    {%- if block.settings.show_dynamic_checkout and current_variant.available -%}
+      {% if product.selected_or_first_available_variant.available %}
+        
+        <!-- Buy Now button - MOBILE VERSION -->
+        <div class="breeze_button breeze_button_mobile mobile-only-button{% if preorder %} nj-preorder-hide{% endif %}" style="position: relative;">
+          <breeze-button
+            class="product-form_breezeButton beginCheckoutBuyNow"
+            data-product-title-check="{{ product.title }}"
+            data-product-id-check="{{ product.id }}"
+            data-product-price-check="{{ current_variant.price | divided_by: 100 }}"
+            data-shop-currency-check="{{ shop.currency }}"
+            productdata="{{ product | json | base64_encode }}"
+            selectedproductvariantdata="{{ product.selected_or_first_available_variant | json | base64_encode }}"
+            buttonradius="12px"
+            buttoncolor="#EB7555"
+            buttonhovercolor="#0a5a8a"
+            buttonborder="1px solidrgb(241, 152, 19)"
+            buttontextcolor="#ffffff"
+            texthovercolor="#ffffff"
+            buttonborder="none"
+            checkouttext="{% if preorder %}Pre-order Now{% else %}Buy Now{% endif %}"
+            buynowtext="{% if preorder %}Pre-order Now{% else %}Buy Now{% endif %}"
+            buttonfontsize="14px"
+            letterspacing="0.01em"
+            fontfamily="Inter, sans-serif"
+            buttonfontweight="600"
+            buttonminheight="48px"
+            buttonminwidth="60px"
+            buttonpadding="0px 16px 0px 16px"
+            enable="{{ product.selected_or_first_available_variant.available }}"
+            showlogo="false"
+            logocolor="#ffffff"
+            logohovercolor="#ffffff"
+          >
+          </breeze-button>
+          <div
+            id="breeze-area-cover"
+            onclick="clickBreezeButton_productPage('product_page')"
+            style="position: absolute; cursor: pointer;height:100%; width:100%; display:block; top:0; z-index: 10;"
+          ></div>
+        </div>
+
+        <!-- Buy Now button - DESKTOP VERSION (Original) -->
+        <div class="breeze_button breeze_button_desktop desktop-only-button{% if preorder %} nj-preorder-hide{% endif %}" style="position: relative;">
+          <breeze-button
+            class="product-form_breezeButton beginCheckoutBuyNow"
+            data-product-title-check="{{ product.title }}"
+            data-product-id-check="{{ product.id }}"
+            data-product-price-check="{{ current_variant.price | divided_by: 100 }}"
+            data-shop-currency-check="{{ shop.currency }}"
+            productdata="{{ product | json | base64_encode }}"
+            selectedproductvariantdata="{{ product.selected_or_first_available_variant | json | base64_encode }}"
+            buttonradius="12px"
+            buttoncolor="#ffffff"
+            buttonhovercolor="#0D77B6"
+            buttontextcolor="#0D77B6"
+            texthovercolor="#f7ede2"
+            buttonborder="1px solid #0D77B6"
+            checkouttext="Buy it now"
+            buynowtext="Buy it now"
+            buttonfontsize="14px"
+            letterspacing="0.01em"
+            fontfamily="Inter, sans-serif"
+            buttonfontweight="600"
+            buttonminheight="50px"
+            buttonminwidth="90px"
+            buttonpadding="11px 20px 11px 20px"
+            enable="{{ product.selected_or_first_available_variant.available }}"
+            showlogo="false"
+            logocolor="#ffffff"
+            logohovercolor="#ffffff"
+          >
+          </breeze-button>
+          <div
+            id="breeze-area-cover-desktop"
+            onclick="clickBreezeButton_productPage('product_page')"
+            style="position: absolute; cursor: pointer;height:100%; width:100%; display:block; top:0; z-index: 10;"
+          ></div>
+        </div>
+        
+      {%- endif -%}
+    {%- endif -%}
+  {% endunless %}
+  
+  <!-- Chat button - LAST -->
+<button class="popin-floating-button-mobile mobile-only-button" >
+    <span>
+
+    </span>
+  </button>
+</div>
+{%- unless stickyProduct -%}
+  {%- comment -%}
+    NJ (22 Oct 2026): per-order quantity limit warning (in-stock = inventory, pre-order = 4).
+    Filled and shown only by assets/nj-qty-limit.js when a customer tries to go over the limit.
+  {%- endcomment -%}
+  <p class="nj-qty-limit-msg" data-nj-qty-limit-msg="buttons" role="alert" aria-live="polite" hidden></p>
+{%- endunless -%}
+
+

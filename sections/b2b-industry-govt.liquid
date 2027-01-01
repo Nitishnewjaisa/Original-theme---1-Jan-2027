@@ -1,0 +1,55 @@
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+{% comment %} {{ 'b2b-industry-govt.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+{% render 'b2b-header-enterprise' %}
+
+{% render 'b2b-industry-govt-top' %}
+{% render 'b2b-industry-govt-bottom' %}
+
+{% render 'b2b-footer-enterprise' %}
+
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+{% comment %} <script src="{{ 'b2b-industry-govt.js' | asset_url }}" defer></script> {% endcomment %}
+
+{% schema %}
+{
+  "name": "Government & PSU Industry",
+  "tag": "section",
+  "class": "gov-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "Documented, Compliant IT for"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted)",
+      "default": "Government & Public Sector Organisations"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "GFR-compatible procurement, complete CAG audit documentation, and NSE-listed vendor credibility — NewJaisa is structured to serve central government, state departments, and PSUs with full transparency at every step."
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Page URL"
+    },
+    {
+      "type": "url",
+      "id": "pricing_url",
+      "label": "Pricing Page URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Government & PSU Industry Page"
+    }
+  ]
+}
+{% endschema %}

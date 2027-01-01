@@ -1,0 +1,185 @@
+{%- comment -%}
+  NJ Diwali — Phase 2.3 Why Choose NewJaisa (page.diwali). Copy must match the live policy pages.
+  Flex rows so an incomplete last row stays centred.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign desktop_cols = section.settings.desktop_columns | plus: 0
+  if section.blocks.size > 0
+    assign desktop_cols = desktop_cols | at_most: section.blocks.size
+  endif
+  assign tablet_cols = desktop_cols | at_most: 3
+-%}
+
+<section
+  class="nj-diwali-section nj-diwali-trust nj-diwali-tone--{{ section.settings.tone }}"
+  id="NjDiwaliTrust-{{ section.id }}"
+  style="--nj-diwali-cols: {{ desktop_cols }}; --nj-diwali-cols-tablet: {{ tablet_cols }};"
+>
+  <div class="nj-diwali-container">
+    {%- render 'nj-diwali-heading',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      subheading: section.settings.subheading,
+      action_label: section.settings.action_label,
+      action_url: section.settings.action_link
+    -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="nj-diwali-trust__grid" role="list" data-nj-reveal>
+        {%- for block in section.blocks -%}
+          <li class="nj-diwali-trust__item" {{ block.shopify_attributes }}>
+            <span class="nj-diwali-trust__icon">{% render 'nj-diwali-icon', name: block.settings.icon %}</span>
+            {%- if block.settings.title != blank -%}
+              <h3 class="nj-diwali-trust__title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="nj-diwali-trust__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+              <a class="nj-diwali-trust__link" href="{% render 'locale-url', url: block.settings.link %}">{{ block.settings.link_label | escape }} {% render 'nj-diwali-icon', name: 'arrow' %}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali trust",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Only use verified policy wording. Warranty, return and buyback terms must match the live policy pages."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "HexaTrust by NewJaisa"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Choose NewJaisa?"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting copy",
+      "default": "Because your peace of mind should be the standard."
+    },
+    {
+      "type": "text",
+      "id": "action_label",
+      "label": "Button label",
+      "info": "Optional."
+    },
+    {
+      "type": "url",
+      "id": "action_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Items per row on desktop",
+      "info": "Tablet shows up to 3, mobile shows 2. Incomplete rows are centred.",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" },
+        { "value": "6", "label": "6" }
+      ],
+      "default": "5"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "ivory", "label": "Festive ivory" },
+        { "value": "white", "label": "Clean white" }
+      ],
+      "default": "ivory"
+    },
+  {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":72},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":60},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":58},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Trust benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "quality", "label": "Quality seal" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "return", "label": "Return" },
+            { "value": "buyback", "label": "Buyback" },
+            { "value": "support", "label": "Support" },
+            { "value": "lock", "label": "Security" },
+            { "value": "performance", "label": "Performance" },
+            { "value": "tag", "label": "Price tag" },
+            { "value": "sparkle", "label": "Sparkle" }
+          ],
+          "default": "quality"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Quality Checked Devices"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Learn more"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Usually the matching policy page."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali trust",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "quality", "title": "Quality Checked Devices" } },
+        { "type": "benefit", "settings": { "icon": "shield", "title": "Warranty Included" } },
+        { "type": "benefit", "settings": { "icon": "return", "title": "14-Day Return Policy" } },
+        { "type": "benefit", "settings": { "icon": "buyback", "title": "Buyback Program" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

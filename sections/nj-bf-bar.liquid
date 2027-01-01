@@ -1,0 +1,54 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale sitewide bar + floating countdown (23 Nov 2026). Lives in the header group, so it is on every
+  page and also loads the New Year Dhamaka Sale styles/script sitewide (product cards use them). Everything is driven by
+  Theme settings > NJ New Year Dhamaka Sale; the bar and pill hide themselves after the sale end.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+{%- liquid
+  assign bf_end = settings.nj_bf_end | default: '2026-12-05T23:59:59+05:30'
+  assign bf_url = settings.nj_bf_url | default: '/pages/clearance-sale'
+  assign bf_code = settings.nj_bf_code
+  assign bf_now = 'now' | date: '%s' | plus: 0
+  assign bf_end_s = bf_end | date: '%s' | plus: 0
+  assign bf_live = false
+  if settings.nj_bf_enable and bf_now < bf_end_s
+    assign bf_live = true
+  endif
+-%}
+{%- if bf_live and section.settings.show_bar and template.suffix != 'spare-parts' and template.suffix != 'spare-collection' and template.suffix != 'spare-parts-policy' -%}
+  <a class="bf-bar" href="{{ bf_url }}" data-bf-bar data-bf-countdown="{{ bf_end | escape }}">
+    <span class="bf-bar__in">
+      <span class="bf-bar__tag">NEW YEAR SALE</span>
+      {%- if section.settings.message != blank -%}<span class="bf-bar__msg">{{ section.settings.message }}</span>{%- endif -%}
+      <span class="bf-bar__time" role="timer" aria-live="off">Ends in <b data-bf-text>--:--:--</b></span>
+      {%- if bf_code != blank -%}
+        <button type="button" class="bf-bar__code" data-bf-copy="{{ bf_code | escape }}" aria-label="Copy coupon code {{ bf_code | escape }}">{{ bf_code | escape }} <span data-bf-copy-label>Copy</span></button>
+      {%- endif -%}
+      <span class="bf-bar__go">{{ section.settings.link_label | escape }}</span>
+    </span>
+  </a>
+{%- endif -%}
+{%- if bf_live and section.settings.show_float and template.name != 'product' and template.name != 'cart' and template.suffix != 'spare-collection' and template.suffix != 'spare-parts-policy' -%}
+  <div class="bf-float" data-bf-float data-bf-countdown="{{ bf_end | escape }}" role="region" aria-label="New Year Dhamaka Sale countdown">
+    <span class="bf-live-dot" aria-hidden="true"></span>
+    <span class="bf-float__txt">New Year Dhamaka Sale ends in<b data-bf-text>--:--:--</b></span>
+    <a class="bf-float__go" href="{{ bf_url }}">Shop</a>
+    <button type="button" class="bf-float__x" data-bf-float-close aria-label="Hide countdown">&times;</button>
+  </div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "NJ BF Sitewide bar",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "End date, coupon and sale page come from Theme settings > NJ New Year Dhamaka Sale. Turn the whole New Year Dhamaka Sale look off there after the sale." },
+    { "type": "checkbox", "id": "show_bar", "label": "Show top bar", "default": true },
+    { "type": "inline_richtext", "id": "message", "label": "Message", "default": "Up to <strong>70% off</strong> + free laptop bag, QuickHeal & extra 1.5-year warranty" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop the sale" },
+    { "type": "checkbox", "id": "show_float", "label": "Show floating countdown after scrolling", "info": "Hidden on product and cart pages.", "default": true }
+  ],
+  "presets": [ { "name": "NJ BF Sitewide bar" } ]
+}
+{% endschema %}
+{%- comment -%}bf-v2{%- endcomment -%}

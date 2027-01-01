@@ -1,0 +1,55 @@
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+{{ 'b2b-industry-healthcare.css' | asset_url | stylesheet_tag }}
+
+{% render 'b2b-header-enterprise' %}
+
+{% render 'b2b-industry-healthcare-top' %}
+{% render 'b2b-industry-healthcare-bottom' %}
+
+{% render 'b2b-footer-enterprise' %}
+
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+<script src="{{ 'b2b-industry-healthcare.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Healthcare Industry Page",
+  "tag": "section",
+  "class": "hc-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "Reliable, Sanitised IT for"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted)",
+      "default": "Healthcare Facilities Across India"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "From hospital admin workstations to pharmacy counters, diagnostic lab PCs and pharma field force laptops — NewJaisa delivers certified, sanitised refurbished hardware with full NABH/NABL compliance documentation at 70% below new hardware cost."
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Page URL"
+    },
+    {
+      "type": "url",
+      "id": "pricing_url",
+      "label": "Pricing Page URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Healthcare Industry Page"
+    }
+  ]
+}
+{% endschema %}

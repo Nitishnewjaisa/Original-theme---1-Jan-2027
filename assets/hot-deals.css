@@ -1,0 +1,653 @@
+/* NewJaisa Hot Deals Section Stylesheet - Compact Version */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+.nj-hot-deals-section {
+  /* Color Palette */
+  --nj-bg-color: #F8F9FD;
+  --nj-primary-blue: #03B4D7;
+  --nj-dark-blue: #0D77B6;
+  --nj-navy: #061D3A;
+  --nj-green: #0DD688;
+  --nj-yellow: #FFC72C;
+  --nj-heading-black: #111111;
+  --nj-white: #FFFFFF;
+  --nj-gray-text: #718096;
+  --nj-gray-light: #EDF2F7;
+  --nj-border-color: #E2E8F0;
+  
+  /* Fonts & Shadows */
+  --nj-font-family: 'Urbanist', 'Poppins', sans-serif;
+  --nj-shadow-premium: 0 10px 25px rgba(13, 119, 182, 0.03), 0 1px 2px rgba(0, 0, 0, 0.01);
+  --nj-shadow-premium-hover: 0 20px 40px rgba(13, 119, 182, 0.06), 0 3px 8px rgba(0, 0, 0, 0.02);
+  
+  background-color: var(--nj-bg-color);
+  font-family: var(--nj-font-family);
+  padding: 25px 0;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nj-hot-deals-section * {
+  box-sizing: border-box;
+}
+
+.nj-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 3.5fr 6.5fr;
+  grid-template-areas:
+    "promo    products"
+    "features products";
+  column-gap: 30px;
+  row-gap: 16px;
+  align-items: start;
+}
+
+/* Background Decorative Elements */
+.nj-decor-shape {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nj-decor-dots-top-left {
+  top: 20px;
+  left: 2%;
+  opacity: 0.12;
+  width: 90px;
+  height: 90px;
+}
+
+.nj-decor-dots-top-right {
+  top: 20px;
+  right: 2%;
+  opacity: 0.12;
+  width: 90px;
+  height: 90px;
+}
+
+.nj-decor-triangle-1 {
+  top: 20%;
+  right: 32%;
+  width: 16px;
+  height: 16px;
+  color: var(--nj-primary-blue);
+  opacity: 0.3;
+  transform: rotate(15deg);
+}
+
+.nj-decor-triangle-2 {
+  bottom: 20%;
+  right: 5%;
+  width: 14px;
+  height: 14px;
+  color: var(--nj-primary-blue);
+  opacity: 0.2;
+  transform: rotate(-25deg);
+}
+
+/* This element no longer creates its own box or grid — .nj-container
+   (above) is the real grid now. display: contents lets its two children
+   (.nj-promo-column, .nj-products-column) act as direct grid items of
+   .nj-container, which is what lets .nj-bottom-features-bar slot in
+   underneath the promo column further down. */
+.nj-hot-deals-grid {
+  display: contents;
+}
+
+/* Left promotional column */
+.nj-promo-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  grid-area: promo;
+}
+
+/* Exclusive / Doodle Heading */
+.nj-heading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  position: relative;
+  width: 100%;
+}
+
+.nj-exclusive-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.nj-exclusive-text {
+  font-family: 'Urbanist', cursive, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--nj-navy);
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+.nj-deals-title-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  line-height: 0.85;
+}
+
+.nj-deals-text-hot {
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  /* Solid, always-visible fallback color. Some mobile browsers and in-app
+     webviews (Instagram/Facebook browser, older Samsung Internet, etc.)
+     don't support the gradient-text technique below, which previously
+     left this word blank on those devices. */
+  color: var(--nj-dark-blue);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Gradient fill only applied when the browser actually supports it,
+   so there's never a case where the text renders invisible. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .nj-deals-text-hot {
+    background: linear-gradient(135deg, var(--nj-primary-blue) 0%, var(--nj-dark-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.nj-fire-emoji-wrapper {
+  display: inline-flex;
+  align-items: center;
+  animation: nj-fire-breath 2.5s infinite ease-in-out;
+  transform-origin: bottom center;
+}
+
+.nj-fire-emoji-wrapper svg {
+  width: 44px;
+  height: 44px;
+}
+
+.nj-deals-text-deals {
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--nj-navy);
+  text-transform: uppercase;
+  margin-top: -3px;
+  width: 100%;
+}
+
+/* Ribbons / Banner */
+.nj-promo-banner-ribbon {
+  background: linear-gradient(95deg, var(--nj-primary-blue) 0%, var(--nj-dark-blue) 100%);
+  color: var(--nj-white);
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(3, 180, 215, 0.12);
+  display: inline-block;
+}
+
+/* Trust Badges Grid */
+.nj-trust-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+  padding-bottom: 12px;
+}
+
+.nj-trust-badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nj-trust-badge-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.01);
+  margin-bottom: 5px;
+  color: var(--nj-dark-blue);
+  border: 1px solid rgba(226, 232, 240, 0.4);
+  transition: all 0.3s ease;
+}
+
+.nj-trust-badge-item:hover .nj-trust-badge-icon {
+  transform: translateY(-2px);
+  color: var(--nj-primary-blue);
+  border-color: rgba(3, 180, 215, 0.25);
+}
+
+.nj-trust-badge-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.nj-trust-badge-text {
+  font-size: 10px;
+  font-weight: 700;
+  color: #4A5568;
+  line-height: 1.25;
+}
+
+/* Right side products grid */
+.nj-products-column {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+  grid-area: products;
+}
+
+/* Product Card */
+.nj-product-card {
+  background: var(--nj-white);
+  border-radius: 14px;
+  padding: 20px 12px 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--nj-shadow-premium);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.nj-product-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: var(--nj-shadow-premium-hover);
+  border-color: rgba(3, 180, 215, 0.2);
+}
+
+/* Hanging Red Ribbon */
+.nj-discount-tag-ribbon {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  background: #D92D20;
+  color: var(--nj-white);
+  font-weight: 800;
+  font-size: 11px;
+  text-align: center;
+  padding: 6px 6px 10px;
+  width: 36px;
+  z-index: 5;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 86%, 0% 100%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.nj-discount-tag-ribbon span {
+  display: block;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.nj-discount-tag-ribbon .nj-ribbon-percent {
+  font-size: 12px;
+  margin-bottom: 0px;
+}
+
+.nj-discount-tag-ribbon .nj-ribbon-off {
+  font-size: 7.5px;
+  letter-spacing: 0.3px;
+}
+
+/* Image section */
+.nj-card-image-box {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 8px;
+}
+
+.nj-card-image-circle-bg {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(3, 180, 215, 0.07) 0%, rgba(3, 180, 215, 0.005) 75%);
+  z-index: 1;
+}
+
+.nj-card-image-box img {
+  max-width: 90%;
+  max-height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.04));
+}
+
+.nj-product-card:hover .nj-card-image-box img {
+  transform: scale(1.04) translateY(-3px);
+}
+
+/* Card Decorative Shape Elements */
+.nj-card-decor-triangle {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 10px;
+  height: 10px;
+  color: var(--nj-primary-blue);
+  opacity: 0.3;
+  transform: rotate(30deg);
+}
+
+.nj-card-decor-triangle-2 {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  width: 7px;
+  height: 7px;
+  color: var(--nj-primary-blue);
+  opacity: 0.2;
+  transform: rotate(-15deg);
+}
+
+/* Details Section */
+.nj-card-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: auto;
+}
+
+.nj-card-product-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nj-heading-black);
+  margin: 0 0 3px;
+  line-height: 1.2;
+}
+
+.nj-card-product-specs {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nj-gray-text);
+  margin-bottom: 6px;
+  line-height: 1.3;
+  letter-spacing: 0.1px;
+}
+
+/* Rating Stars */
+.nj-card-ratings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.nj-star-icon {
+  width: 16px;
+  height: 16px;
+  fill: var(--nj-yellow);
+}
+
+.nj-rating-count-text {
+  font-size: 9.5px;
+  color: #A0AEC0;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+/* Price block */
+.nj-card-pricing {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.nj-price-sale {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--nj-dark-blue);
+}
+
+.nj-price-compare {
+  font-size: 12px;
+  font-weight: 600;
+  color: #A0AEC0;
+  text-decoration: line-through;
+}
+
+/* Savings info badge */
+.nj-card-savings {
+  display: inline-block;
+  border: 1px dashed rgba(13, 214, 136, 0.35);
+  background: rgba(13, 214, 136, 0.03);
+  color: var(--nj-green);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Primary Button (Quick View) */
+.nj-btn-quickview {
+  width: 75%;
+  background-color: var(--nj-dark-blue);
+  color: var(--nj-white);
+  border: none;
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 3px 8px rgba(13, 119, 182, 0.1);
+}
+
+.nj-btn-quickview:hover {
+  background-color: var(--nj-navy);
+  box-shadow: 0 5px 12px rgba(6, 29, 58, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Bottom Bar section — now sits directly under the trust badges, inside
+   the promo column's width, instead of centered under both columns */
+.nj-bottom-features-bar {
+  background-color: var(--nj-white);
+  border-radius: 50px;
+  padding: 8px 16px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.015);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  grid-area: features;
+}
+
+.nj-bottom-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--nj-heading-black);
+}
+
+.nj-bottom-feature-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--nj-dark-blue);
+}
+
+.nj-bottom-feature-divider {
+  width: 1px;
+  height: 12px;
+  background-color: #E2E8F0;
+  margin: 0 12px;
+}
+
+/* Keyframes */
+@keyframes nj-fire-breath {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(3deg);
+  }
+}
+
+/* ==========================================================================
+   Responsive Design & Mobile Compatibility
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .nj-container {
+    column-gap: 25px;
+  }
+  .nj-deals-text-hot,
+  .nj-deals-text-deals {
+    font-size: 48px;
+  }
+  .nj-fire-emoji-wrapper svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 991px) {
+  .nj-hot-deals-section {
+    padding: 30px 0;
+  }
+  .nj-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "promo"
+      "products"
+      "features";
+    row-gap: 30px;
+  }
+  .nj-promo-column {
+    align-items: center;
+    text-align: center;
+  }
+  .nj-heading-container {
+    align-items: center;
+  }
+  .nj-exclusive-wrapper {
+    justify-content: center;
+  }
+  .nj-deals-title-main {
+    justify-content: center;
+  }
+  .nj-deals-text-deals {
+    text-align: center;
+  }
+  .nj-promo-banner-ribbon {
+    margin-bottom: 14px;
+  }
+  .nj-trust-badges-grid {
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .nj-bottom-features-bar {
+    max-width: 550px;
+    padding: 8px 18px;
+    margin: 0 auto;
+  }
+  .nj-bottom-feature-divider {
+    margin: 0 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nj-products-column {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  
+  .nj-product-card {
+    padding: 20px 14px;
+  }
+
+  /* The 3-badge bar (Unbeatable Prices / Certified Refurbished / Trust of
+     Thousands) is hidden on mobile — it was landing below the product
+     cards and looked out of place at this width. */
+  .nj-bottom-features-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nj-hot-deals-section {
+    padding: 25px 0;
+  }
+  .nj-deals-text-hot,
+  .nj-deals-text-deals {
+    font-size: 38px;
+    letter-spacing: -1.5px;
+  }
+  .nj-fire-emoji-wrapper svg {
+    width: 28px;
+    height: 28px;
+  }
+  .nj-exclusive-text {
+    font-size: 30px;
+  }
+  .nj-trust-badge-text {
+    font-size: 12px;
+  }
+  .nj-trust-badges-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .nj-btn-quickview {
+    width: 85%;
+  }
+}

@@ -1,0 +1,380 @@
+{% assign fallback_collection = collections['b2b-featured-devices'] %}
+{% assign b2b_collection = collection %}
+{% if b2b_collection == blank %}
+  {% assign b2b_collection = fallback_collection %}
+{% endif %}
+
+<style>
+  .b2b-device-showcase {
+    background: linear-gradient(180deg, #eef7fd 0%, #f5fbff 100%);
+    padding: 28px 0 40px;
+    color: #22365f;
+  }
+
+  .b2b-device-showcase__wrap {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 0 46px;
+  }
+
+  .b2b-device-showcase__heading {
+    margin: 0 0 18px;
+    color: #6f86a1;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .b2b-device-showcase__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .b2b-device-card {
+    display: flex;
+    min-height: 510px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #cfe4f4;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 14px 34px rgba(73, 120, 167, 0.08);
+  }
+
+  .b2b-device-card__media {
+    position: relative;
+    min-height: 144px;
+    padding: 16px 16px 12px;
+    background: linear-gradient(180deg, #edf7fe 0%, #e6f2fb 100%);
+  }
+
+  .b2b-device-card__badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #2b537d;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    border: 1px solid #d5e8f6;
+    box-shadow: 0 4px 12px rgba(88, 145, 196, 0.12);
+  }
+
+  .b2b-device-card__image-wrap {
+    display: flex;
+    min-height: 92px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .b2b-device-card__image {
+    display: block;
+    max-width: 125%;
+    max-height: 125px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(78, 114, 154, 0.14));
+  }
+
+  .b2b-device-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding: 18px 18px 18px;
+    border-top: 1px solid #e4eef7;
+  }
+
+  .b2b-device-card__content {
+    flex: 1 1 auto;
+  }
+
+  .b2b-device-card__title {
+    margin: 0 0 10px;
+    color: #16253d;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .b2b-device-card__subtitle {
+    margin: 2px 0 14px;
+    color: #44556e;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .b2b-device-card__specs {
+    display: grid;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .b2b-device-card__spec {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .b2b-device-card__spec-label {
+    color: #4d5d73;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .b2b-device-card__spec-value {
+    color: #111827;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .b2b-device-card__rule {
+    margin: 10px 0 5px;
+    border: 0;
+    border-top: 0.6px solid #000000;
+  }
+
+  .b2b-device-card__description {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .b2b-device-card__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    margin-top: 16px;
+    padding: 10px 14px;
+    border: 1px solid #63b0d5;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #67b7da 0%, #58aacd 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(88, 170, 205, 0.2);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .b2b-device-card__cta:hover {
+    border-color: #55a4c8;
+    background: linear-gradient(180deg, #5fb0d4 0%, #4ea1c7 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(88, 170, 205, 0.25);
+  }
+
+  .b2b-device-showcase__empty {
+    margin: 0;
+    color: #60758d;
+    font-size: 14px;
+  }
+
+  @media (max-width: 1100px) {
+    .b2b-device-showcase__wrap {
+      padding: 0 24px;
+    }
+
+    .b2b-device-showcase__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .b2b-device-showcase__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .b2b-device-showcase {
+      padding: 18px 0 24px;
+    }
+
+    .b2b-device-showcase__wrap {
+      padding: 0 16px;
+    }
+
+    .b2b-device-showcase__grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .b2b-device-card {
+      min-height: 0;
+    }
+
+    .b2b-device-card__media {
+      min-height: 136px;
+      padding: 14px 14px 12px;
+    }
+
+    .b2b-device-card__body {
+      padding: 16px 16px 16px;
+    }
+
+    .b2b-device-card__title {
+      font-size: 17px;
+      line-height: 1.24;
+    }
+
+    .b2b-device-card__spec {
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .b2b-device-card__spec-label,
+    .b2b-device-card__spec-value {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="b2b-device-showcase" aria-label="Product collection">
+  <div class="b2b-device-showcase__wrap">
+    {% if b2b_collection != blank %}
+      <h2 class="b2b-device-showcase__heading">{{ b2b_collection.title }}</h2>
+
+      <div class="b2b-device-showcase__grid">
+        {% for product in b2b_collection.products limit: 4 %}
+          {% assign badge_label = product.metafields.custom.badge_label.value | default: product.metafields.custom.role_label.value | default: product.metafields.custom.card_badge.value %}
+          {% assign b2b_product_text = product.metafields.custom['b2b-product'].value %}
+          {% assign b2b_description_text = product.metafields.custom['b2b-description'].value %}
+
+          {% assign spec_label_1 = product.metafields.custom.spec_label_1.value %}
+          {% assign spec_value_1 = product.metafields.custom.spec_value_1.value %}
+          {% assign spec_label_2 = product.metafields.custom.spec_label_2.value %}
+          {% assign spec_value_2 = product.metafields.custom.spec_value_2.value %}
+          {% assign spec_label_3 = product.metafields.custom.spec_label_3.value %}
+          {% assign spec_value_3 = product.metafields.custom.spec_value_3.value %}
+          {% assign spec_label_4 = product.metafields.custom.spec_label_4.value %}
+          {% assign spec_value_4 = product.metafields.custom.spec_value_4.value %}
+          {% assign spec_label_5 = product.metafields.custom.spec_label_5.value %}
+          {% assign spec_value_5 = product.metafields.custom.spec_value_5.value %}
+
+          {% if spec_label_1 == blank and spec_value_1 == blank %}
+            {% assign spec_label_1 = 'Processor' %}
+            {% assign spec_value_1 = product.metafields.custom.gen.value | default: product.metafields.custom.cpu.value %}
+          {% endif %}
+          {% if spec_label_2 == blank and spec_value_2 == blank %}
+            {% assign spec_label_2 = 'RAM' %}
+            {% assign spec_value_2 = product.metafields.custom.laptop_ram_type.value | default: product.metafields.custom.memory.value %} 
+          {% endif %}
+          {% if spec_label_3 == blank and spec_value_3 == blank %}
+            {% assign spec_label_3 = 'Storage' %}
+            {% assign spec_value_3 = product.metafields.custom.storage_capacity.value | default: product.metafields.custom.ssd.value %}
+          {% endif %}
+          {% if spec_label_4 == blank and spec_value_4 == blank %}
+            {% assign spec_label_4 = 'Display' %}
+            {% assign spec_value_4 = product.metafields.custom.display_size.value | default: product.metafields.custom.screen.value %}  
+          {% endif %}
+          {% if spec_label_5 == blank and spec_value_5 == blank %}
+            {% if product.metafields.custom.brand.value != blank %}
+              {% assign spec_label_5 = 'Brand' %}
+              {% assign spec_value_5 = product.metafields.custom.brand.value %}
+            {% elsif product.metafields.custom.battery.value != blank %}
+              {% assign spec_label_5 = 'Battery' %}
+              {% assign spec_value_5 = product.metafields.custom.battery.value %}
+            {% elsif product.metafields.custom.os.value != blank %}
+              {% assign spec_label_5 = 'OS' %}
+              {% assign spec_value_5 = product.metafields.custom.os.value %}
+            {% endif %}
+          {% endif %}
+
+          <article class="b2b-device-card">
+            <div class="b2b-device-card__media">
+              {% if badge_label != blank %}
+                <div class="b2b-device-card__badge">{{ badge_label }}</div>
+              {% endif %}
+
+              <div class="b2b-device-card__image-wrap">
+                {% if product.featured_media != blank %}
+                  <img
+                    class="b2b-device-card__image"
+                    src="{{ product.featured_media.preview_image | image_url: width: 320 }}"
+                    alt="{{ product.featured_media.alt | default: product.title | escape }}"
+                    loading="lazy"
+                    width="320"
+                    height="120">
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="b2b-device-card__body">
+              <div class="b2b-device-card__content">
+                {% if b2b_product_text != blank %}
+                  <div class="b2b-device-card__title">{{ b2b_product_text | newline_to_br }}</div>
+                {% endif %}
+
+                <div class="b2b-device-card__specs">
+                  {% if spec_value_1 != blank %}
+                    <div class="b2b-device-card__spec">
+                      <div class="b2b-device-card__spec-label">{{ spec_label_1 }}</div>
+                      <div class="b2b-device-card__spec-value">{{ spec_value_1 }}</div>
+                    </div>
+                  {% endif %}
+
+                  {% if spec_value_2 != blank %}
+                    <div class="b2b-device-card__spec">
+                      <div class="b2b-device-card__spec-label">{{ spec_label_2 }}</div>
+                      <div class="b2b-device-card__spec-value">{{ spec_value_2 }}</div>
+                    </div>
+                  {% endif %}
+
+                  {% if spec_value_3 != blank %}
+                    <div class="b2b-device-card__spec">
+                      <div class="b2b-device-card__spec-label">{{ spec_label_3 }}</div>
+                      <div class="b2b-device-card__spec-value">{{ spec_value_3 }}</div>
+                    </div>
+                  {% endif %}
+
+                  {% if spec_value_4 != blank %}
+                    <div class="b2b-device-card__spec">
+                      <div class="b2b-device-card__spec-label">{{ spec_label_4 }}</div>
+                      <div class="b2b-device-card__spec-value">{{ spec_value_4 }}</div>
+                    </div>
+                  {% endif %}
+
+                  {% if spec_value_5 != blank %}
+                    <div class="b2b-device-card__spec">
+                      <div class="b2b-device-card__spec-label">{{ spec_label_5 }}</div>
+                      <div class="b2b-device-card__spec-value">{{ spec_value_5 }}</div>
+                    </div>
+                  {% endif %}
+                </div>
+
+                {% if b2b_description_text != blank %}
+                  <hr class="b2b-device-card__rule">
+                  <div class="b2b-device-card__description">{{ b2b_description_text | newline_to_br }}</div>
+                {% endif %}
+              </div>
+
+              <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote" class="b2b-device-card__cta">Request a Quote</a>
+            </div>
+          </article>
+        {% else %}
+          <p class="b2b-device-showcase__empty">No products found in this collection.</p>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="b2b-device-showcase__empty">Collection not found.</p>
+    {% endif %}
+  </div>
+</section>

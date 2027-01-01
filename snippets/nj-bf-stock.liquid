@@ -1,0 +1,23 @@
+{%- comment -%}
+  NJ Black Friday low-stock meter (23 Nov 2026). Shows ONLY real, low stock: the variant is tracked by Shopify,
+  does not continue selling when out of stock (so pre-orders never show it) and has 1..threshold units.
+  Threshold = theme setting "Low-stock meter shows at or below". Accepts: variant (required), class (optional).
+{%- endcomment -%}
+{%- liquid
+  assign nj_bf_t = settings.nj_bf_low_stock | default: 5
+  assign nj_bf_q = variant.inventory_quantity | default: 0
+  assign nj_bf_show = false
+  if settings.nj_bf_enable and variant.available and variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
+    if nj_bf_q > 0 and nj_bf_q <= nj_bf_t
+      assign nj_bf_show = true
+    endif
+  endif
+-%}
+{%- if nj_bf_show -%}
+  {%- assign nj_bf_fill = nj_bf_q | times: 100 | divided_by: nj_bf_t -%}
+  <div class="nj-bf-stock {{ class }}">
+    <span class="nj-bf-stock__text"><b>Only {{ nj_bf_q }} left</b> in stock</span>
+    <span class="nj-bf-stock__bar" aria-hidden="true"><i style="width: {{ nj_bf_fill }}%"></i></span>
+  </div>
+{%- endif -%}
+{%- comment -%}bf-v2{%- endcomment -%}

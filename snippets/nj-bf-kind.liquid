@@ -1,0 +1,15 @@
+{%- comment -%} Sets bf_kind ('laptop' | 'desktop' | 'other') and bf_apple (boolean) for product p. Use with include. {%- endcomment -%}
+{%- liquid
+  assign bf_ptype = p.type | downcase
+  assign bf_kind = 'other'
+  if bf_ptype contains 'laptop' or bf_ptype contains 'chromebook' or bf_ptype contains 'macbook'
+    assign bf_kind = 'laptop'
+  elsif bf_ptype contains 'desktop' or bf_ptype contains 'mini pc' or bf_ptype == 'aio'
+    assign bf_kind = 'desktop'
+  endif
+  assign bf_apple = false
+  assign bf_vendor = p.vendor | downcase
+  if bf_vendor contains 'apple' or bf_ptype contains 'mac'
+    assign bf_apple = true
+  endif
+-%}

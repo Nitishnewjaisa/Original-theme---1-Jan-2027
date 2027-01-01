@@ -1,0 +1,500 @@
+{{ 'nj-ewaste.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign tel = s.phone | remove: ' ' | remove: '-'
+  assign wa = s.whatsapp | remove: ' ' | remove: '-' | remove: '+'
+-%}
+<div class="nj-ew{% if s.palette == 'brand' %} nj-ew--blue{% endif %}">
+
+  <div class="nj-ew__topbar">
+    <div class="nj-ew__wrap nj-ew__topin">
+      <span class="nj-ew__why-line"><b>WHY NEWJAISA</b> More than recycling. We extend the life of your IT assets.</span>
+      <span class="nj-ew__pan">Pan India Service</span>
+    </div>
+  </div>
+  <section class="nj-zh" aria-labelledby="nj-ew-h1">
+    <div class="nj-ew__wrap nj-zh__grid">
+      <div class="nj-zh__copy">
+        {%- assign hp = s.heading | split: "|" -%}
+        <p class="nj-zh__tag"><span aria-hidden="true">♻</span> E-Waste Recycling</p>
+        <h1 class="nj-ew__h1" id="nj-ew-h1">{{ hp[0] | strip }} {{ hp[1] | strip }} <span>{{ hp[2] | strip }}</span></h1>
+        <h2 class="nj-zh__sub">{{ s.hero_tagline }}</h2>
+        <p class="nj-zh__lead">{{ s.lead }}</p>
+        <div class="nj-ew__cta">
+          <a class="nj-ew__btn nj-ew__btn--accent" href="#nj-ewaste-contact">{{ s.cta_primary }}</a>
+      <a class="nj-ew__btn nj-ew__btn--val" href="#nj-ewaste-contact">Get Free Assets Valuation</a>
+        </div>
+        {%- if s.phone != blank -%}
+          <a class="nj-ew__call" href="tel:{{ tel }}">{{ s.call_label }} <strong>{{ s.phone }}</strong></a>
+        {%- endif -%}
+      </div>
+      <div class="nj-zh__art">
+        {%- if s.hero_main_file != blank -%}
+          <img src="{{ s.hero_main_file | file_url }}&width=1200" alt="Responsible e-waste recycling of laptops, desktops, phones and circuit boards" loading="eager" fetchpriority="high" width="1200" height="1200">
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- assign badges = s.badges | newline_to_br | split: '<br />' -%}
+  <div class="nj-ew__badges"><div class="nj-ew__wrap"><ul>
+    {%- for b in badges limit: 5 -%}{%- assign t = b | strip -%}{%- if t != blank -%}
+    <li><span class="nj-ew__bico" aria-hidden="true">
+      {%- case forloop.index -%}
+        {%- when 1 -%}<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.400 3.200 8 8 9 4.800-1 8-4.600 8-9V6zm-1 12-3-3 1.400-1.400L11 12.200l3.600-3.600L16 10z"/></svg>
+        {%- when 2 -%}<svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>
+        {%- when 3 -%}<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.300 8.800l1.500 1.500A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.300-8.800L5.200 7.700A8 8 0 0 0 12 20v3l4-4-4-4z"/></svg>
+        {%- when 4 -%}<svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5l2 4-4-2-4 2 2-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 4v2h8V7zm0 4v2h5v-2z"/></svg>
+        {%- else -%}<svg viewBox="0 0 24 24"><path d="M20 3c-8 0-14 3.500-14 10 0 1.300.3 2.400.8 3.400L4 19.200 5.400 20.600l2.700-2.700c1 .7 2.300 1.100 3.900 1.100 6 0 8-6 8-16z"/></svg>
+      {%- endcase -%}
+    </span><span class="nj-ew__blab">{{ t }}</span></li>
+    {%- endif -%}{%- endfor -%}
+  </ul></div></div>
+  <div class="nj-ew__wrap"><div class="nj-ew__ban">
+    <svg class="nj-ew__ban-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3c-8 0-14 3.500-14 10 0 1.300.3 2.400.8 3.400L4 19.200 5.400 20.600l2.700-2.700c1 .7 2.300 1.100 3.900 1.100 6 0 8-6 8-16z"/></svg>
+    <span class="nj-ew__ban-a">{{ s.banner_top }}</span><strong class="nj-ew__ban-b">{{ s.banner_bottom }}</strong>
+  </div></div>
+  <section class="nj-ew__sec nj-ew__story" aria-labelledby="nj-ew-story">
+    <div class="nj-ew__wrap nj-ew__story-in">
+      <div class="nj-ew__story-txt">
+        <h2 class="nj-ew__h2" id="nj-ew-story">{%- assign shp = s.story_heading | split: 'Start to Finish' -%}{%- if shp.size > 1 -%}{{ shp[0] }}<span class="nj-steps__hl">Start to Finish</span>{{ shp[1] }}{%- else -%}{{ s.story_heading }}{%- endif -%}</h2>
+        <p class="nj-ew__sub">{{ s.story_text }}</p>
+        {%- assign sp = s.story_points | newline_to_br | split: '<br />' -%}
+<div class="nj-steps">
+{%- for p in sp -%}{%- assign t = p | strip -%}{%- if t != blank -%}<div class="nj-steps__card"><span class="nj-steps__ico"><svg viewBox="0 0 24 24" aria-hidden="true">{%- case forloop.index -%}{%- when 2 -%}<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19"/><path d="M9 10.5l2 2 4-4"/>{%- when 4 -%}<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 14.5l1.8 1.8 3.2-3.4"/>{%- else -%}<path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>{%- endcase -%}</svg></span><p>{{ t }}</p></div>{%- endif -%}{%- endfor -%}
+</div>
+      </div>
+      <div class="nj-ew__collage">
+        <div class="nj-ew__tile nj-ew__tile--1">
+          {%- if s.hero_img_1 != blank -%}{{ s.hero_img_1 | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', alt: 'Old laptops and keyboards in an office e-waste recycling bin', sizes: '(min-width: 990px) 280px, 60vw' }}
+          {%- elsif s.hero_file_1 != blank -%}<img src="{{ s.hero_file_1 | file_url }}" alt="Old laptops and keyboards in an office e-waste recycling bin" loading="eager" width="800" height="800">
+          {%- else -%}<span class="nj-ew__ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10H3V6a1 1 0 0 1 1-1zm-2 13h20v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></span>{%- endif -%}
+        </div>
+        <div class="nj-ew__tile nj-ew__tile--2">
+          {%- if s.hero_img_2 != blank -%}{{ s.hero_img_2 | image_url: width: 700 | image_tag: loading: 'eager', alt: 'Circuit boards and parts recovered from e-waste', sizes: '(min-width: 990px) 220px, 45vw' }}
+          {%- elsif s.hero_file_2 != blank -%}<img src="{{ s.hero_file_2 | file_url }}" alt="Circuit boards and parts recovered from e-waste" loading="eager" width="800" height="600">
+          {%- else -%}<span class="nj-ew__ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h2v3h2V2h2v3h1a2 2 0 0 1 2 2v1h3v2h-3v2h3v2h-3v2h3v2h-3v1a2 2 0 0 1-2 2h-1v3h-2v-3h-2v3H9v-3H8a2 2 0 0 1-2-2v-1H3v-2h3v-2H3v-2h3V9H3V7h3a2 2 0 0 1 2-2h1zM8 7v10h8V7z"/></svg></span>{%- endif -%}
+        </div>
+        <div class="nj-ew__tile nj-ew__tile--3">
+          {%- if s.hero_img_3 != blank -%}{{ s.hero_img_3 | image_url: width: 700 | image_tag: loading: 'eager', alt: 'Technician with a certified refurbished laptop', sizes: '(min-width: 990px) 200px, 40vw' }}
+          {%- elsif s.hero_file_3 != blank -%}<img src="{{ s.hero_file_3 | file_url }}" alt="Technician with a certified refurbished laptop" loading="eager" width="800" height="800">
+          {%- else -%}<span class="nj-ew__ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.300 8.800l1.500 1.500A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.300-8.800L5.200 7.700A8 8 0 0 0 12 20v3l4-4-4-4z"/></svg></span>{%- endif -%}
+        </div>
+        <span class="nj-ew__loopbadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.300 8.800l1.500 1.500A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.300-8.800L5.200 7.700A8 8 0 0 0 12 20v3l4-4-4-4z"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="nj-ew__sec" aria-labelledby="nj-ew-impact">
+    <div class="nj-ew__wrap">
+      <h2 class="nj-ew__h2" id="nj-ew-impact">{{ s.impact_heading }}</h2>
+      <p class="nj-ew__sub">{{ s.impact_sub }}</p>
+      <div class="nj-ew__win">
+        <div class="nj-ew__wincard">
+          <span class="nj-ew__winicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 3c-8 0-14 3.5-14 10 0 1.3.3 2.4.8 3.4L4 19.2 5.4 20.6l2.7-2.7c1 .7 2.3 1.1 3.9 1.1 6 0 8-6 8-16zm-8 13c-.9 0-1.7-.2-2.4-.5l6-6-1.4-1.4-6 6c-.1-.4-.2-.7-.2-1.1 0-4.300 3.800-7 9.900-7.800C17.400 12.400 15.600 16 12 16z"/></svg></span>
+          <h3>{{ s.planet_heading }}</h3>
+          <ul>
+            {%- assign l = s.planet_points | newline_to_br | split: '<br />' -%}
+            {%- for i in l -%}{%- assign t = i | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        </div>
+        <div class="nj-ew__winplus" aria-hidden="true">+</div>
+        <div class="nj-ew__wincard nj-ew__wincard--you">
+          <span class="nj-ew__winicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7h-2.200A3 3 0 0 0 12 5.200 3 3 0 0 0 6.200 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm6 0a1 1 0 1 1 1-1 1 1 0 0 1-1 1zM4 13v7a1 1 0 0 0 1 1h6v-8zm9 8h6a1 1 0 0 0 1-1v-7h-7z"/></svg></span>
+          <h3>{{ s.you_heading }}</h3>
+          <ul>
+            {%- assign l = s.you_points | newline_to_br | split: '<br />' -%}
+            {%- for i in l -%}{%- assign t = i | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        </div>
+      </div>
+      <div class="nj-ew__pick">
+        <h3>{{ s.pick_heading }}</h3>
+        <div class="nj-ew__chips" role="group" aria-label="{{ s.pick_heading | escape }}">
+          {%- assign items = 'Laptops,Desktops,Servers,Mobiles,Printers,Other' | split: ',' -%}
+          {%- for it in items -%}<button type="button" class="nj-ew__chip" aria-pressed="false" data-ew-item="{{ it }}">{{ it }}</button>{%- endfor -%}
+        </div>
+        <p class="nj-ew__pickmsg" aria-live="polite" data-default="{{ s.pick_hint | escape }}">{{ s.pick_hint }}</p>
+        <a class="nj-ew__btn nj-ew__btn--accent" href="#nj-ewaste-contact">{{ s.pick_button }}</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="nj-ew__sec nj-ew__process" aria-labelledby="nj-ew-process-h">
+    <div class="nj-ew__wrap">
+      <h2 class="nj-ew__h2" id="nj-ew-process-h">Our Proven ITAD Process</h2>
+      <p class="nj-ew__sub">Six steps, from pickup to final report.</p>
+      <ol class="nj-ew__steps">
+        <li><span class="nj-ew__sn">1</span><h3>Collection &amp; Logistics</h3><p class="nj-ew__tls">Secure pickup with chain-of-custody records.</p><details class="nj-ew__more"><summary>Learn more</summary><p>Secure pickup of IT assets from your facilities, with complete chain-of-custody documentation and GPS-tracked transport.</p></details></li>
+        <li><span class="nj-ew__sn">2</span><h3>Automated Documentation</h3><p class="nj-ew__tls">Every device gets a unique ID and a tracked record.</p><details class="nj-ew__more"><summary>Learn more</summary><p>Each device gets a unique identifier, captured through our proprietary system for real-time tracking and compliance reporting.</p></details></li>
+        <li><span class="nj-ew__sn">3</span><h3>Functional Testing</h3><p class="nj-ew__tls">Testing decides whether a device is reused or recycled.</p><details class="nj-ew__more"><summary>Learn more</summary><p>Comprehensive diagnostics decide reuse potential. Working units enter refurbishment, and non-functional units go to recycling.</p></details></li>
+        <li><span class="nj-ew__sn">4</span><h3>Certified Data Destruction</h3><p class="nj-ew__tls">Data wiped to NIST 800-88 standards.</p><details class="nj-ew__more"><summary>Learn more</summary><p>Data wiping to NIST 800-88 standards, with certificates of destruction issued.</p></details></li>
+        <li><span class="nj-ew__sn">5</span><h3>Refurbishment or Recycling</h3><p class="nj-ew__tls">Working units refurbished. End-of-life units recycled.</p><details class="nj-ew__more"><summary>Learn more</summary><p>Viable devices are refurbished to like-new condition. End-of-life units are dismantled and recycled through CPCB-authorised facilities.</p></details></li>
+        <li><span class="nj-ew__sn">6</span><h3>Value Recovery &amp; Reporting</h3><p class="nj-ew__tls">Transparent settlement and ESG impact reports.</p><details class="nj-ew__more"><summary>Learn more</summary><p>Transparent financial settlement, with ESG impact reports covering CO2 reduction, EPR credits and compliance documentation.</p></details></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <section class="nj-ew__sec nj-ew__alt nj-ew__cases" aria-labelledby="nj-ew-cases-h">
+    <div class="nj-ew__wrap">
+      <h2 class="nj-ew__h2" id="nj-ew-cases-h">Case Studies</h2>
+      {%- for block in section.blocks -%}{%- if block.type == 'case' -%}
+      <div class="nj-ew__band" {{ block.shopify_attributes }}>
+        <div class="nj-ew__bandnum">{{ block.settings.stat }}<span>{{ block.settings.stat_label }}</span></div>
+        <div>
+          <h3 class="nj-ew__bandt">{{ block.settings.title }}</h3>
+          <p class="nj-ew__bandq">{{ block.settings.summary }}</p>
+          <details class="nj-ew__more"><summary>Read the full case study</summary><p class="nj-ew__bandd">{{ block.settings.details | newline_to_br }}</p></details>
+        </div>
+      </div>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </section>
+
+  <section class="nj-ew__sec nj-ew__sec--tight">
+    <div class="nj-ew__wrap">
+      <div class="nj-ew__duo">
+        <div class="nj-ew__panel" id="nj-ewaste-epr">
+          <h2>{{ s.epr_heading }}</h2>
+          <p>{{ s.epr_sub }}</p>
+          <ul>
+            {%- assign l = s.epr_points | newline_to_br | split: '<br />' -%}
+            {%- for i in l -%}{%- assign t = i | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        </div>
+        <div class="nj-ew__panel" id="nj-ewaste-residential">
+          <h2>{{ s.res_heading }}</h2>
+          <p>{{ s.res_sub }}</p>
+          <ul>
+            {%- assign l = s.res_points | newline_to_br | split: '<br />' -%}
+            {%- for i in l -%}{%- assign t = i | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+        </div>
+      </div>
+      <div class="nj-ew__band">
+        <div><h2>{{ s.band_heading }}</h2><p>{{ s.band_text }}</p></div>
+        <a class="nj-ew__btn nj-ew__btn--accent" href="#nj-ewaste-contact">{{ s.band_button }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="nj-ew__sec nj-ew__sec--tight nj-ew__contact" id="nj-ewaste-contact" aria-labelledby="nj-ew-contact-h">
+    <a class="nj-ew__modal-x" href="#nj-ew-h1" aria-label="Close consultation form">&times;</a>
+    <div class="nj-ew__wrap">
+      <h2 class="nj-ew__h2" id="nj-ew-contact-h">{{ s.form_heading }}</h2>
+      <p class="nj-ew__sub">{{ s.form_sub }}</p>
+      <div class="nj-ew__cgrid">
+        {%- form 'contact', id: 'nj-ewaste-form', class: 'nj-ew__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="nj-ew__msg nj-ew__msg--ok" role="status" tabindex="-1" id="nj-ew-ok">{{ s.form_success }} <span id="nj-ew-ref-out"></span></p>
+          {%- elsif form.errors -%}
+            <p class="nj-ew__msg nj-ew__msg--err" role="alert">{{ form.errors.translated_fields.email | default: 'Email' }}: {{ form.errors.messages.email | default: 'Please check the details and try again.' }}</p>
+          {%- endif -%}
+          <input type="hidden" name="contact[Enquiry type]" value="E-Waste / ITAD">
+          <input type="hidden" name="contact[Reference]" id="nj-ew-ref" value="">
+          <div class="nj-ew__fields">
+            <div class="nj-ew__f"><label for="nj-ew-name">Full name *</label><input id="nj-ew-name" type="text" name="contact[name]" autocomplete="name" placeholder="Your name" required></div>
+            <div class="nj-ew__f"><label for="nj-ew-company">Company name</label><input id="nj-ew-company" type="text" name="contact[Company]" autocomplete="organization" placeholder="Optional"></div>
+            <div class="nj-ew__f"><label for="nj-ew-email">Email *</label><input id="nj-ew-email" type="email" name="contact[email]" autocomplete="email" placeholder="you@company.com" required></div>
+            <div class="nj-ew__f"><label for="nj-ew-phone">Phone *</label><input id="nj-ew-phone" type="tel" name="contact[phone]" autocomplete="tel" placeholder="+91" pattern="[0-9+ \-]{10,16}" required></div>
+            <div class="nj-ew__f"><label for="nj-ew-city">City *</label><input id="nj-ew-city" type="text" name="contact[City]" autocomplete="address-level2" placeholder="Bengaluru, Hyderabad..." required></div>
+            <div class="nj-ew__f"><label for="nj-ew-qty">Approx. quantity</label>
+              <select id="nj-ew-qty" name="contact[Approx quantity]">
+                <option value="">Select range</option>
+                <option>1 - 10 devices</option><option>11 - 50 devices</option><option>51 - 200 devices</option><option>201 - 1,000 devices</option><option>More than 1,000 devices</option>
+              </select>
+            </div>
+            <fieldset class="nj-ew__f nj-ew__f--full"><legend>I am a *</legend>
+              <div class="nj-ew__types">
+                <label class="nj-ew__tcard"><input type="radio" name="contact[I am a]" value="Business" checked required> Business</label>
+                <label class="nj-ew__tcard"><input type="radio" name="contact[I am a]" value="Residential"> Residential</label>
+                <label class="nj-ew__tcard"><input type="radio" name="contact[I am a]" value="EPR / Producer"> EPR / Producer</label>
+              </div>
+            </fieldset>
+            <fieldset class="nj-ew__f nj-ew__f--full"><legend>E-waste items</legend>
+              <div class="nj-ew__opts">
+                {%- assign items = 'Laptops,Desktops,Servers,Mobiles,Printers,Other' | split: ',' -%}
+                {%- for it in items -%}
+                  <label class="nj-ew__opt"><input type="checkbox" name="contact[Item - {{ it }}]" value="Yes"> {{ it }}</label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+            <div class="nj-ew__f nj-ew__f--full"><label for="nj-ew-msg">Message</label><textarea id="nj-ew-msg" rows="1" name="contact[body]" placeholder="Tell us about your e-waste, location and timelines"></textarea></div>
+            <div class="nj-ew__f nj-ew__f--full"><label class="nj-ew__opt nj-ew__consent"><input type="checkbox" name="contact[Consent to contact]" value="Yes" required> I agree to be contacted about my enquiry.</label></div>
+            <div class="nj-ew__f nj-ew__f--full"><button type="submit" class="nj-ew__btn nj-ew__btn--mid">{{ s.form_button }}</button></div>
+          </div>
+        {%- endform -%}
+        <aside class="nj-ew__side">
+          <div>
+            <h3>{{ s.next_heading }}</h3>
+            <ol class="nj-ew__next">
+              {%- assign l = s.next_points | newline_to_br | split: '<br />' -%}
+              {%- assign n = 0 -%}
+              {%- for i in l -%}{%- assign t = i | strip -%}{%- if t != blank -%}{%- assign n = n | plus: 1 -%}<li><i aria-hidden="true">{{ n }}</i><span>{{ t }}</span></li>{%- endif -%}{%- endfor -%}
+            </ol>
+          </div>
+          <ul class="nj-ew__promise">
+            {%- assign l = s.side_points | newline_to_br | split: '<br />' -%}
+            {%- for i in l -%}{%- assign t = i | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+          <hr>
+          <div class="nj-ew__talk">
+            <h3>{{ s.talk_heading }}</h3>
+            {%- if s.phone != blank -%}<p><a class="nj-ew__tel" href="tel:{{ tel }}">{{ s.phone }}</a></p>{%- endif -%}
+            {%- if s.email != blank -%}<p>Email: <a href="mailto:{{ s.email }}">{{ s.email }}</a></p>{%- endif -%}
+            {%- if s.address != blank -%}<p>{{ s.address }}</p>{%- endif -%}
+            {%- if s.hours != blank -%}<p>{{ s.hours }}</p>{%- endif -%}
+            {%- if s.phone != blank -%}<a class="nj-ew__btn nj-ew__btn--accent" href="tel:{{ tel }}">Call our e-waste team</a>{%- endif -%}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {%- assign faq_count = section.blocks | where: 'type', 'faq' | size -%}
+  {%- if faq_count > 0 -%}
+  <section class="nj-ew__sec nj-ew__alt" aria-labelledby="nj-ew-faq-h">
+    <div class="nj-ew__wrap">
+      <h2 class="nj-ew__h2" id="nj-ew-faq-h">{{ s.faq_heading }}</h2>
+      <div class="nj-ew__faq">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq' -%}
+            <details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {%- assign first = true -%}
+  {%- for block in section.blocks -%}{%- if block.type == 'faq' -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+  {"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | json }}}}
+  {%- endif -%}{%- endfor -%}
+  ]}
+  </script>
+  {%- endif -%}
+
+  {%- if s.seo_text != blank -%}
+  <section class="nj-ew__sec"><div class="nj-ew__wrap"><div class="nj-ew__seo">
+    {%- if s.seo_heading != blank -%}<h2 class="nj-ew__h2" style="margin-bottom:14px">{{ s.seo_heading }}</h2>{%- endif -%}
+    {{ s.seo_text }}
+  </div></div></section>
+  {%- endif -%}
+
+  <div class="nj-ew__float">
+    {%- if s.phone != blank -%}<a class="nj-ew__float-call" href="tel:{{ tel }}">Call us</a>{%- endif -%}
+    {%- if wa != blank -%}<a class="nj-ew__float-wa" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">WhatsApp</a>{%- endif -%}
+    <a class="nj-ew__float-cta" href="#nj-ewaste-contact">{{ s.float_cta }}</a>
+  </div>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('nj-ewaste-form');
+  if(f){f.addEventListener('submit',function(){
+    try{var d=new Date(),p=function(n){return ('0'+n).slice(-2)};
+      var r='EW-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+      document.getElementById('nj-ew-ref').value=r;sessionStorage.setItem('njEwRef',r);}catch(e){}
+  });}
+  var ok=document.getElementById('nj-ew-ok');
+  if(ok){try{var r=sessionStorage.getItem('njEwRef');if(r){document.getElementById('nj-ew-ref-out').textContent='Your reference number: '+r+'.';sessionStorage.removeItem('njEwRef');}}catch(e){}ok.focus();}
+})();
+</script>
+<script>
+(function(){
+  var root=document.querySelector('.nj-ew');
+  if(!root){return}
+  var chips=root.querySelectorAll('.nj-ew__chip'),msg=root.querySelector('.nj-ew__pickmsg');
+  function box(n){return root.querySelector('input[name="contact[Item - '+n+']"]')}
+  function say(){
+    if(!msg){return}
+    var c=root.querySelectorAll('.nj-ew__chip[aria-pressed="true"]').length;
+    msg.textContent=c?('Nice one. '+c+(c>1?' kinds of devices':' kind of device')+' on the way to a second life, and added to your enquiry.'):msg.getAttribute('data-default');
+  }
+  Array.prototype.forEach.call(chips,function(ch){
+    var b=box(ch.getAttribute('data-ew-item'));
+    ch.addEventListener('click',function(){
+      var on=ch.getAttribute('aria-pressed')!=='true';
+      ch.setAttribute('aria-pressed',on?'true':'false');
+      if(b){b.checked=on}
+      say();
+    });
+    if(b){b.addEventListener('change',function(){ch.setAttribute('aria-pressed',b.checked?'true':'false');say()})}
+  });
+  if(!('IntersectionObserver' in window)){return}
+  var els=root.querySelectorAll('.nj-ew__h2,.nj-ew__card,.nj-ew__steps li,.nj-ew__box,.nj-ew__note,.nj-ew__why li,.nj-ew__panel,.nj-ew__wincard,.nj-ew__pick,.nj-ew__band,.nj-ew__form,.nj-ew__side,.nj-ew__faq details');
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  Array.prototype.forEach.call(els,function(el){
+    var i=Array.prototype.indexOf.call(el.parentNode.children,el);
+    el.classList.add('ew-rv');
+    el.style.transitionDelay=Math.min(i,5)*70+'ms';
+    io.observe(el);
+  });
+  root.classList.add('nj-ew--js');
+})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('nj-ewaste-contact');
+  if(!sec){return}
+  sec.addEventListener('click',function(e){
+    if(e.target!==sec){return}
+    var x=sec.querySelector('.nj-ew__modal-x');
+    if(x){x.click()}
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('nj-ewaste-form');
+  if(!f){return}
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxcyYjKaCudXC78xW4ToVakRtvzKTLyP-gNSMEgo26P7N5A1m7PkAZ6DdVRckPWFB18/exec';
+  var SECRET='nj-ew-Q7x2mR9pL4';
+  f.addEventListener('submit',function(){
+    try{
+      var v=function(id){var el=document.getElementById(id);return el?el.value:''};
+      var fd=new URLSearchParams();
+      fd.append('secret',SECRET);
+      fd.append('ref',v('nj-ew-ref'));
+      fd.append('name',v('nj-ew-name'));
+      fd.append('company',v('nj-ew-company'));
+      fd.append('email',v('nj-ew-email'));
+      fd.append('phone',v('nj-ew-phone'));
+      fd.append('city',v('nj-ew-city'));
+      fd.append('qty',v('nj-ew-qty'));
+      var t=f.querySelector('input[name="contact[I am a]"]:checked');
+      fd.append('type',t?t.value:'');
+      var items=[];
+      f.querySelectorAll('input[name^="contact[Item - "]:checked').forEach(function(b){items.push(b.name.replace('contact[Item - ','').replace(']',''))});
+      fd.append('items',items.join(', '));
+      fd.append('message',v('nj-ew-msg'));
+      if(navigator.sendBeacon){navigator.sendBeacon(ENDPOINT,fd)}else{fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body:fd})}
+    }catch(e){}
+  });
+})();
+</script>
+{% schema %}
+{
+  "name": "NJ E-Waste page",
+  "tag": "div",
+  "settings": [
+    {"type":"select","id":"palette","label":"Colour style","options":[{"value":"green","label":"E-waste green with brand blue"},{"value":"brand","label":"NewJaisa brand blue only"}],"default":"green"},
+    {"type":"header","content":"Contact details"},
+    {"type":"text","id":"phone","label":"E-waste phone number","default":"+91 72598 26200"},
+    {"type":"text","id":"whatsapp","label":"WhatsApp number (optional, shows mobile button)"},
+    {"type":"text","id":"email","label":"Email (optional)"},
+    {"type":"text","id":"address","label":"Address (optional)"},
+    {"type":"text","id":"hours","label":"Working hours","default":"Mon - Sat, business hours"},
+    {"type":"header","content":"Hero"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"E-Waste & ITAD Services"},
+    {"type":"text","id":"heading","label":"Heading (H1) - use | between lines","default":"Recycle|E-Waste|Responsibly"},
+    {"type":"textarea","id":"lead","label":"Intro","default":"Give your old laptops, desktops and phones a second life. We refurbish what can be reused, responsibly recycle the rest and pay you fair value for it, with free consultation, onsite data destruction and full paperwork."},
+    {"type":"text","id":"cta_primary","label":"Primary button","default":"Get Free Consultation"},
+    {"type":"text","id":"cta_secondary","label":"Secondary button","default":"EPR & Compliance"},
+    {"type":"image_picker","id":"hero_img_1","label":"Hero image 1 - large circle (square 1:1, 1600x1600 px)"},
+    {"type":"image_picker","id":"hero_img_2","label":"Hero image 2 - top right (4:3, 1600x1200 px)"},
+    {"type":"image_picker","id":"hero_img_3","label":"Hero image 3 - bottom right circle (square 1:1, 1200x1200 px)"},
+    {"type":"text","id":"hero_file_1","label":"Hero image 1 file name (from Content > Files)","default":"1797657231611_image.png"},
+    {"type":"text","id":"hero_file_2","label":"Hero image 2 file name (from Content > Files)","default":"1797657229494_image.png"},
+    {"type":"text","id":"hero_file_3","label":"Hero image 3 file name (from Content > Files)","default":"1797657224661_image.png"},
+    {"type":"text","id":"hero_main_file","label":"Main hero image file name (from Content > Files)","default":"1797658207646_image.png"},
+    {"type":"text","id":"hero_tagline","label":"Hero tagline","default":"Building a Greener Future Through Sustainable Recycling"},
+    {"type":"text","id":"story_heading","label":"Photo section heading","default":"Responsible Recycling, Start to Finish"},
+    {"type":"textarea","id":"story_text","label":"Photo section text","default":"From office pickup to certified recycling, every device is tracked, tested and handled by trained teams."},
+    {"type":"textarea","id":"story_points","label":"Photo section points (one per line)","default":"Secure collection with chain of custody\nFree QC and fair value for reusable assets\nCertified onsite data destruction\nProper Documentation"},
+    {"type":"text","id":"band_file","label":"Wide photo file name (Content > Files)","default":"1797657222457_image.png"},
+    {"type":"text","id":"band_caption","label":"Wide photo caption","default":"Sorted, tested and processed responsibly"},
+    {"type":"textarea","id":"badges","label":"Five circle badges (one per line)","default":"Responsible E-Waste Disposal\nData Security\nCircular Economy\nCertified & Compliant\nPAN India Pickup"},
+    {"type":"text","id":"banner_top","label":"Banner top line","default":"SECURE • SUSTAINABLE • CERTIFIED"},
+    {"type":"text","id":"banner_bottom","label":"Banner bottom line","default":"E-WASTE RECYCLING"},
+    {"type":"text","id":"call_label","label":"Call label","default":"Or call our e-waste team:"},
+    {"type":"text","id":"certs","label":"Certification line (optional)"},
+    {"type":"textarea","id":"hero_chips","label":"Floating hero labels (3 lines)","default":"Old devices in\nParts get reused\nValue back to you"},
+    {"type":"textarea","id":"strip","label":"Highlights (one per line)","default":"Free Consultation\nFree QC & Valuation\nOnsite Data Destruction\nComplete Paperwork"},
+    {"type":"header","content":"Two wins"},
+    {"type":"text","id":"impact_heading","label":"Heading","default":"One Pickup. Two Wins."},
+    {"type":"text","id":"impact_sub","label":"Subheading","default":"Recycling your old electronics is a good deed that also pays you back."},
+    {"type":"text","id":"planet_heading","label":"Planet card heading","default":"Good for the planet"},
+    {"type":"textarea","id":"planet_points","label":"Planet points (one per line)","default":"Reusable parts get a second life instead of becoming scrap\nOnly what cannot be reused goes to certified recycling\nLess e-waste ends up in landfills"},
+    {"type":"text","id":"you_heading","label":"You card heading","default":"Good for you"},
+    {"type":"textarea","id":"you_points","label":"You points (one per line)","default":"Fair value for working and claimable assets\nSecure data destruction with certificates\nComplete paperwork for compliance and peace of mind"},
+    {"type":"text","id":"pick_heading","label":"Item picker heading","default":"What would you like to give a second life?"},
+    {"type":"text","id":"pick_hint","label":"Item picker hint","default":"Tap what you have and we will carry it into your enquiry."},
+    {"type":"text","id":"pick_button","label":"Item picker button","default":"Start My Good Deed"},
+    {"type":"textarea","id":"side_points","label":"Form side panel promises (one per line)","default":"No cost and no obligation\nYour data is destroyed securely\nYou get paid for reusable assets\nEvery device is handled responsibly"},
+    {"type":"header","content":"Services"},
+    {"type":"text","id":"services_heading","label":"Heading","default":"Our E-Waste Recycling & ITAD Services"},
+    {"type":"text","id":"services_sub","label":"Subheading","default":"Everything you need to dispose of old IT assets safely, legally and profitably."},
+    {"type":"header","content":"How it works"},
+    {"type":"text","id":"steps_heading","label":"Heading","default":"How Our E-Waste Collection Works"},
+    {"type":"text","id":"steps_sub","label":"Subheading"},
+    {"type":"header","content":"Why NewJaisa"},
+    {"type":"text","id":"why_heading","label":"Heading","default":"Why NewJaisa? Better E-Waste Pricing Through Reuse"},
+    {"type":"text","id":"why_sub","label":"Subheading","default":"Claimable parts go to refurbishment. Only what's left goes to recycling, so more value comes back to you."},
+    {"type":"text","id":"flow_src","label":"Flow: source","default":"Your E-Waste"},
+    {"type":"text","id":"flow_src_sub","label":"Flow: source note","default":"Laptops, desktops, servers, phones"},
+    {"type":"text","id":"flow_a","label":"Flow: box 1","default":"Claimable parts"},
+    {"type":"text","id":"flow_a_sub","label":"Flow: box 1 note","default":"Working, reusable components"},
+    {"type":"text","id":"flow_b","label":"Flow: box 2","default":"Refurbishment"},
+    {"type":"text","id":"flow_b_sub","label":"Flow: box 2 note","default":"and resale"},
+    {"type":"text","id":"flow_c","label":"Flow: box 3","default":"Remaining material"},
+    {"type":"text","id":"flow_c_sub","label":"Flow: box 3 note","default":"Non-reusable scrap"},
+    {"type":"text","id":"flow_d","label":"Flow: box 4","default":"Certified recycling"},
+    {"type":"text","id":"flow_d_sub","label":"Flow: box 4 note","default":"Responsible e-waste disposal"},
+    {"type":"text","id":"why_note","label":"Highlight line","default":"Value recovered from refurbishment = better pricing for you"},
+    {"type":"textarea","id":"why_points","label":"Points (Title | text, one per line)","default":"Higher value | Reusable parts are priced, not scrapped.\nLess waste | Only non-reusable material is recycled.\nFull transparency | Itemised valuation report for every lot."},
+    {"type":"header","content":"EPR and residential"},
+    {"type":"text","id":"epr_heading","label":"EPR heading","default":"EPR Support"},
+    {"type":"text","id":"epr_sub","label":"EPR subheading","default":"For producers, importers and brand owners"},
+    {"type":"textarea","id":"epr_points","label":"EPR points (one per line)","default":"E-waste collection and channelisation support\nRecycling certificates and documentation\nAudit-ready records and reports"},
+    {"type":"text","id":"res_heading","label":"Residential heading","default":"Residential E-Waste Pickup"},
+    {"type":"text","id":"res_sub","label":"Residential subheading","default":"For homes and small offices"},
+    {"type":"textarea","id":"res_points","label":"Residential points (one per line)","default":"Doorstep e-waste pickup, easy booking\nData wiping for personal laptops and phones\nGet value for working devices"},
+    {"type":"text","id":"band_heading","label":"CTA band heading","default":"Ready to recycle your e-waste responsibly?"},
+    {"type":"text","id":"band_text","label":"CTA band text","default":"Get a free consultation and valuation today."},
+    {"type":"text","id":"band_button","label":"CTA band button","default":"Contact Us"},
+    {"type":"header","content":"Contact form"},
+    {"type":"text","id":"form_heading","label":"Heading","default":"Contact Our E-Waste Team"},
+    {"type":"text","id":"form_sub","label":"Subheading","default":"Tell us what you need to dispose of. Our team will get back to you with a free consultation."},
+    {"type":"text","id":"form_button","label":"Button","default":"Request Free Consultation"},
+    {"type":"text","id":"form_success","label":"Success message","default":"Thank you for doing your bit for the planet. Your e-waste enquiry has been received and our team will contact you shortly."},
+    {"type":"text","id":"next_heading","label":"Side panel heading","default":"What happens next"},
+    {"type":"textarea","id":"next_points","label":"Next steps (one per line)","default":"Our team contacts you to understand your requirement\nFree QC and asset valuation with a clear quote\nPickup, data destruction and full paperwork"},
+    {"type":"text","id":"talk_heading","label":"Talk to us heading","default":"Talk to us"},
+    {"type":"text","id":"float_cta","label":"Mobile floating button","default":"Free Consultation"},
+    {"type":"header","content":"FAQ and SEO text"},
+    {"type":"text","id":"faq_heading","label":"FAQ heading","default":"E-Waste Recycling FAQs"},
+    {"type":"text","id":"seo_heading","label":"SEO text heading","default":"E-Waste Management for Businesses and Homes"},
+    {"type":"richtext","id":"seo_text","label":"SEO text","default":"<p>NewJaisa helps companies, institutions and households dispose of electronic waste the right way. Our e-waste management and IT asset disposition (ITAD) service covers old laptops, desktops, servers, mobiles, printers and other IT equipment, with secure data destruction, reverse logistics and complete documentation.</p><p>Because reusable parts are refurbished before the rest is recycled, you get better value for your old IT assets and less material ends up as scrap.</p>"}
+  ],
+  "blocks": [
+    {"type":"service","name":"Service card","settings":[
+      {"type":"select","id":"icon","label":"Icon","options":[{"value":"chat","label":"Chat"},{"value":"check","label":"Check"},{"value":"shield","label":"Shield"},{"value":"doc","label":"Document"},{"value":"truck","label":"Truck"},{"value":"home","label":"Home"}],"default":"check"},
+      {"type":"text","id":"title","label":"Title","default":"Service"},
+      {"type":"textarea","id":"text","label":"Text","default":"Describe the service."},
+      {"type":"text","id":"link_label","label":"Link label","default":"Learn more"},
+      {"type":"url","id":"link","label":"Link (blank = contact form)"}
+    ]},
+    {"type":"step","name":"Step","settings":[
+      {"type":"text","id":"title","label":"Title","default":"Step"},
+      {"type":"text","id":"text","label":"Text","default":"Describe the step."}
+    ]},
+    {"type":"faq","name":"FAQ","settings":[
+      {"type":"text","id":"question","label":"Question","default":"Question"},
+      {"type":"richtext","id":"answer","label":"Answer","default":"<p>Answer</p>"}
+    ]},
+    {"type":"case","name":"Case study","settings":[
+      {"type":"text","id":"stat","label":"Headline number","default":"50+"},
+      {"type":"text","id":"stat_label","label":"Number label","default":"government schools"},
+      {"type":"text","id":"title","label":"Title","default":"Improving Educational Outcomes"},
+      {"type":"textarea","id":"summary","label":"Summary","default":"Refurbished laptops and learning software brought to students who had little access to technology."},
+      {"type":"textarea","id":"details","label":"Full details","default":"The problem: Many government schools in states such as Bihar, Punjab and Himachal Pradesh lacked resources and technology.\nThe solution: Funded by corporate CSR, NewJaisa supplied refurbished laptops to over 50 schools. EI-Shiksha deployed its MindSpark learning software.\nThe outcomes: Higher student engagement, test score improvements reported by schools, a repeatable model for other regions, and teachers trained on the new tools."}
+    ]}
+  ],
+  "presets": [{"name":"NJ E-Waste page"}]
+}
+{% endschema %}

@@ -1,0 +1,140 @@
+{%- comment -%}
+  Product card for sections/nj-diwali-deals.liquid.
+  A dedicated card is used because snippets/product-card-grid.liquid has no add-to-cart action and carries inline
+  styles that clash with the Diwali design. Add to cart reuses the theme's own flow: assets/cart.js binds every
+  [data-add-to-cart] button inside a form within [data-product-wrapper] and opens the existing cart drawer.
+
+  Accepts:
+    card_product   (product)  required
+    section_id     (string)   required, keeps form ids unique
+    quick_add      'single' (only products without variant choices) | 'default' (adds the cheapest available variant) | 'none'
+    show_compare   (boolean)
+    show_discount  (boolean)
+    show_badge     (boolean)  metafield custom.best_seller badge
+    sizes          (string)   image sizes attribute
+    eager          (boolean)
+{%- endcomment -%}
+{%- liquid
+  # Pick the variant whose price is shown: the cheapest available one, so "From" prices are honest.
+  assign variant = card_product.selected_or_first_available_variant
+  if card_product.price_varies
+    for v in card_product.variants
+      if v.available and v.price < variant.price
+        assign variant = v
+      endif
+    endfor
+  endif
+
+  assign price = variant.price
+  assign compare_price = variant.compare_at_price | default: 0
+  assign has_discount = false
+  if compare_price > price
+    assign has_discount = true
+  endif
+  # Floor (not round) so the advertised percentage never exceeds the real saving.
+  assign discount_percent = 0
+  if has_discount
+    assign discount_percent = compare_price | minus: price | times: 100 | divided_by: compare_price
+  endif
+
+  assign badge_text = card_product.metafields.custom.best_seller.value | default: card_product.metafields.custom.bestSeller.value | strip
+
+  assign can_quick_add = false
+  if card_product.available and variant.available
+    if quick_add == 'default'
+      assign can_quick_add = true
+    elsif quick_add == 'single' and card_product.has_only_default_variant
+      assign can_quick_add = true
+    endif
+  endif
+
+  assign image = card_product.featured_media.preview_image
+  assign hover_image = card_product.media[1].preview_image
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign form_id = 'NjDiwaliForm-' | append: section_id | append: '-' | append: card_product.id
+-%}
+<article class="nj-diwali-pcard{% unless card_product.available %} nj-diwali-pcard--soldout{% endunless %}" data-product-wrapper>
+  <a class="nj-diwali-pcard__media{% if hover_image != blank %} nj-diwali-pcard__media--hover{% endif %}" href="{{ card_product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 1200
+        | image_tag:
+          class: 'nj-diwali-pcard__img',
+          alt: '',
+          widths: '360, 480, 600, 800, 1000, 1200',
+          sizes: sizes,
+          loading: loading
+      }}
+      {%- if hover_image != blank -%}
+        {{
+          hover_image
+          | image_url: width: 1200
+          | image_tag:
+            class: 'nj-diwali-pcard__img nj-diwali-pcard__img--alt',
+            alt: '',
+            widths: '360, 480, 600, 800, 1000, 1200',
+            sizes: sizes,
+            loading: 'lazy'
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {% render 'nj-diwali-icon', name: 'laptop', art: true %}
+    {%- endif -%}
+  </a>
+
+  <div class="nj-diwali-pcard__badges">
+    {%- unless card_product.available -%}
+      <span class="nj-diwali-pcard__badge nj-diwali-pcard__badge--muted">Sold out</span>
+    {%- else -%}
+      {%- if show_badge and badge_text != blank -%}
+        <span class="nj-diwali-pcard__badge">{{ badge_text | escape }}</span>
+      {%- endif -%}
+      {%- if show_discount and discount_percent >= 1 -%}
+        <span class="nj-diwali-pcard__badge nj-diwali-pcard__badge--gold">{{ discount_percent }}% OFF</span>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+
+  <div class="nj-diwali-pcard__body">
+    <h3 class="nj-diwali-pcard__title">
+      <a href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
+    </h3>
+
+    <div class="nj-diwali-pcard__price">
+      {%- if card_product.price_varies -%}<span class="nj-diwali-pcard__from">From</span>{%- endif -%}
+      <span class="nj-diwali-visually-hidden">{% if has_discount %}Sale price{% else %}Price{% endif %}</span>
+      <span class="nj-diwali-pcard__now">{{ price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</span>
+      {%- if show_compare and has_discount -%}
+        <span class="nj-diwali-visually-hidden">Regular price</span>
+        <s class="nj-diwali-pcard__was">{{ compare_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</s>
+      {%- endif -%}
+    </div>
+
+    <p class="nj-diwali-pcard__stock{% unless card_product.available %} is-out{% endunless %}">
+      <span aria-hidden="true"></span>{% if card_product.available %}In stock{% else %}Currently unavailable{% endif %}
+    </p>
+
+    <div class="nj-diwali-pcard__actions">
+      {%- if can_quick_add -%}
+        {%- form 'product', card_product, id: form_id, class: 'nj-diwali-pcard__form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" name="add" class="nj-diwali-btn nj-diwali-btn--blue nj-diwali-btn--block" data-add-to-cart>
+            {% render 'nj-diwali-icon', name: 'cart' %}
+            <span>Add to Cart</span>
+          </button>
+        {%- endform -%}
+        <p class="nj-diwali-pcard__error hidden" data-form-error role="alert"></p>
+      {%- else -%}
+        <a class="nj-diwali-btn nj-diwali-btn--blue nj-diwali-btn--block" href="{{ card_product.url }}">
+          <span>{% if card_product.available and card_product.has_only_default_variant == false %}Choose Options{% else %}View Details{% endif %}</span>
+          {% render 'nj-diwali-icon', name: 'arrow' %}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

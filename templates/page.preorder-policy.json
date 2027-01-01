@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-page": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "desktop_height": "300px",
+        "mobile_height": "200px",
+        "heading_size": "h1",
+        "seo_heading": "h2",
+        "heading_alignment": "text-center",
+        "page_content": true,
+        "color_scheme": "",
+        "enable_gradient": false,
+        "banner_background_color": "#b3b3b3",
+        "text_color": "",
+        "background_color": "#b3b3b3",
+        "background_opacity": 0.6,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 40
+      }
+    },
+    "images_banner_DLzdFe": {
+      "type": "images-banner",
+      "blocks": {
+        "image_Y8yBT6": {
+          "type": "image",
+          "settings": {
+            "heading": "Revive tech with refurbished laptops",
+            "description": "join our journey, innovation adopts!",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0.5
+          }
+        }
+      },
+      "block_order": [
+        "image_Y8yBT6"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_visibility": "always",
+        "desktop_image_height": "600px",
+        "mobile_image_height": "400px",
+        "enable_shape": false,
+        "shape_pattern": "shape1",
+        "shape_color": "#ffffff",
+        "shape_opacity": 0,
+        "heading_color": "#000000",
+        "heading_hover_color": "#ffffff",
+        "color_scheme": "",
+        "enable_gradient": false,
+        "top_space_desktop": 70,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 40
+      }
+    },
+    "rich_text_xEk8LA": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_RkpFpP": {
+          "type": "heading",
+          "settings": {
+            "heading": "[Pre-Order] – Terms & Conditions",
+            "highlight_style": "no_shape",
+            "bg__color": "gradient",
+            "heading_animation": false,
+            "heading_size": "h2",
+            "seo_heading": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RkpFpP"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "section_visibility": "always",
+        "content_width": "large",
+        "content_alignment": "text-center",
+        "content_postion": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 30,
+        "bottom_space_desktop": 5,
+        "top_space_mobile": 35,
+        "bottom_space_mobile": 5
+      }
+    },
+    "custom_liquid_bEfPcg": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".policy-container {width: 90%; margin: 0 auto; text-align: left;}",
+        ".policy-title {font-size: 20px; font-weight: 700; margin-top: 2%;}",
+        ".policy-content {margin-top: 1%;}",
+        "@media (max-width: 600px) {.policy-title {font-size: 14px; font-weight: 700; margin-top: 2%; }}"
+      ],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<div class=\"policy-container\"> \n \n  <p class=\"policy-content\"> \n    At NewJaisa, selected products may be available for <b>Pre-Order</b>.  \n    Pre-Order products are not immediately available for dispatch and will be dispatched once they become available. \n    Please read the following policy carefully before placing a Pre-Order. \n  </p> \n \n  <br> \n \n  <p class=\"policy-title\" style=\"text-transform:uppercase;\"> \n    Pre-Order Information \n  </p> \n \n  <ul class=\"policy-content\"> \n    <li> \n      <b>1.</b> Products available for Pre-Order will be clearly marked as <b>“Pre-Order”</b> on the product page. \n    </li> \n    <li> \n      <b>2.</b> The expected dispatch timeline will be displayed on the respective product page wherever applicable. \n    </li> \n    <li> \n      <b>3.</b> Customers should carefully review the Pre-Order status and expected dispatch timeline before placing the order. \n    </li> \n  </ul> \n \n  <br> \n \n  <p class=\"policy-title\" style=\"text-transform:uppercase;\"> \n    Pre-Order Processing & Dispatch \n  </p> \n \n  <ul class=\"policy-content\"> \n    <li> \n      <b>1.</b> Unlike regular orders, Pre-Order products are not processed for immediate dispatch. \n    </li> \n    <li> \n      <b>2.</b> The Pre-Order will be processed once the product ready to ship. \n    </li> \n    <li> \n      <b>3.</b> Once the product is ready, it will be dispatched through our courier partners. \n    </li> \n    <li> \n      <b>4.</b> The dispatch timeline displayed on the product page is an <b>estimated timeframe</b> and may vary depending on product availability and other operational circumstances. \n    </li> \n  </ul> \n \n  <br> \n \n  <p class=\"policy-title\" style=\"text-transform:uppercase;\"> \n    Delivery & Tracking \n  </p> \n \n  <ul class=\"policy-content\"> \n    <li> \n      <b>1.</b> Once your Pre-Order is dispatched, it will be shipped through our courier partners. \n    </li> \n    <li> \n      <b>2.</b> After your order is shipped, you will receive a <b>shipping confirmation email</b> along with your <b>tracking ID</b>. \n    </li> \n    <li> \n      <b>3.</b> The tracking details may include the <b>courier name, tracking number and tracking URL</b>, where available. \n    </li> \n    <li> \n      <b>4.</b> Delivery timelines may vary depending on your location and courier service. \n    </li> \n  </ul> \n \n  <br> \n \n  <p class=\"policy-title\" style=\"text-transform:uppercase;\"> \n    Pre-Order Delays \n  </p> \n \n  <ul class=\"policy-content\"> \n    <li> \n      <b>1.</b> The expected Pre-Order dispatch date is an <b>estimate and not a guaranteed delivery date</b>. \n    </li> \n    <li> \n      <b>2.</b> Dispatch may be delayed due to product availability, procurement, quality checks, courier operations or other circumstances beyond our control. \n    </li> \n    <li> \n      <b>3.</b> In case of a significant delay, we will make reasonable efforts to keep customers informed using their registered contact details. \n    </li> \n  </ul> \n \n  <br> \n \n  <p class=\"policy-title\" style=\"text-transform:uppercase;\"> \n    Cancellation & Refund \n  </p> \n \n  <ul class=\"policy-content\"> \n    <li> \n      <b>1.</b> If you wish to cancel a Pre-Order, please contact our customer service team with your name and order number. \n    </li> \n    <li> \n      <b>2.</b> Cancellation requests will be handled according to our applicable <b><a href=\"https://newjaisa.com/pages/cancellation-and-return-policy\">Refund and Return Policy</a></b>. \n    </li> \n    <li> \n      <b>3.</b> If NewJaisa is unable to fulfil a Pre-Order, the customer will be informed and the applicable refund will be processed according to our refund policy. \n    </li> \n  </ul> \n \n  <br> \n \n  <p class=\"policy-title\" style=\"text-transform:uppercase;\"> \n    Important Note \n  </p> \n \n  <p class=\"policy-content\"> \n    Pre-Order products follow a different processing and dispatch timeline from regular in-stock products. \n    Please make sure you check the expected dispatch information displayed on the product page before placing your order. \n  </p> \n \n  <br> \n \n  <p class=\"policy-content\"> \n    If you haven’t received your order within the applicable delivery timeframe after receiving your shipping confirmation email, please contact us with your <b>name and order number</b>. \n  </p> \n \n  <p class=\"policy-content\"> \n    <b>Email ID :</b> <a href=\"mailto:support@newjaisa.com\">support@newjaisa.com</a> \n  </p> \n \n  <p class=\"policy-content\"> \n    If, for any reason, you are not completely satisfied with a purchase, please review our  \n    <b><a href=\"https://newjaisa.com/pages/cancellation-and-return-policy\">Refund and Return Policy</a></b>. \n  </p> \n \n  <br> \n \n  <p class=\"policy-title\" style=\"text-transform:uppercase;\"> \n    Changes to the Pre-Order Policy \n  </p> \n \n  <ul> \n    <li> \n      <b>1.</b> NewJaisa reserves the right to modify or update this policy at any time. \n      Any changes will be effective immediately upon posting on our website. \n    </li> \n  </ul> \n \n  <hr style=\"margin-top:30px;\"> \n \n  <p style=\"font-size: 14px; color: #555; margin-bottom: 20px;margin-top:30px;\"> \n    <strong>Last Updated:</strong> August 31, 2026 \n  </p> \n \n</div>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 5,
+        "bottom_space_desktop": 60,
+        "top_space_mobile": 5,
+        "bottom_space_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "main-page",
+    "images_banner_DLzdFe",
+    "rich_text_xEk8LA",
+    "custom_liquid_bEfPcg"
+  ]
+}

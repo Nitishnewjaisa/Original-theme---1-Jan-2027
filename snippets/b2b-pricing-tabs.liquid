@@ -1,0 +1,439 @@
+{% comment %}
+  snippets/pricing-tabs.liquid
+  Contains: sticky tab nav + all 5 tab content panels
+  (desktops · laptops · volume · leasing · included)
+{% endcomment %}
+
+{%- comment -%} ── TAB NAV ────────────────────────────────────── {%- endcomment -%}
+<nav class="prc-tab-nav" aria-label="Pricing categories" id="prc-tab-nav">
+  <div class="prc-tab-nav-inner">
+    <button class="prc-tab-btn active" data-tab="laptops">💻 Laptops</button>
+    <button class="prc-tab-btn"        data-tab="desktops">🖥️ Desktops &amp; AiO</button>
+    {% comment %} <button class="prc-tab-btn"        data-tab="volume">📦 Volume Discounts</button> {% endcomment %}
+    <button class="prc-tab-btn"        data-tab="leasing">💰 OpEx Leasing</button>
+    <button class="prc-tab-btn"        data-tab="included">✅ What's Included</button>
+    {% comment %}  {% endcomment %}
+     <div class="prc-dropdown">
+    <button class="prc-tab-btn prc-dropdown-toggle" id="prc-policy-toggle">📄 Policies ▾</button>
+     <div class="prc-dropdown-menu" id="prc-policy-menu">
+            <a href="javascript:void(0)" onclick="PricingPage.switchTab('warranty')">Warranty</a>
+            <a href="javascript:void(0)" onclick="PricingPage.switchTab('shipping')">Shipping</a>
+            <a href="javascript:void(0)" onclick="PricingPage.switchTab('privacy')">Privacy Policy</a>
+       </div>
+      </div>
+     {% comment %}  {% endcomment %}
+  </div>
+</nav>
+
+{%- comment -%} ── TAB: DESKTOPS & AiO ────────────────────────── {%- endcomment -%}
+<div class="prc-tab-panel" id="prc-tab-desktops" role="tabpanel">
+  <div class="prc-section">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center prc-reveal">
+        <div class="prc-sec-eyebrow">Desktops &amp; All-in-Ones</div>
+        <h2 class="prc-sec-title">Starting Prices — Desktops &amp; AiOs</h2>
+        <p class="prc-sec-sub">All prices per unit. 1-year warranty included. GST extra. Bulk pricing from 10 units.</p>
+      </div>
+      <div class="prc-table-wrap prc-reveal">
+        <table class="prc-pricing-table" aria-label="Desktop and AiO pricing">
+          <thead>
+            <tr>
+              <th>Configuration</th>
+              <th class="prc-right">Spec</th>
+              <th class="prc-right">NewJaisa Price</th>
+              <th class="prc-right prc-muted">New Price</th>
+              <th class="prc-right prc-th-save">You Save</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="prc-td-name">Desktop — Entry</div><div class="prc-td-brand">Dell OptiPlex / HP ProDesk SFF</div></td>
+              <td class="prc-td-spec">i3 · 4GB · 256GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹14,999</span></td>
+              <td class="prc-td-new">₹40,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹25,001 · 63%</span></td>
+            </tr>
+            <tr>
+              <td><div class="prc-td-name">Desktop — Standard <span class="prc-td-badge prc-badge-popular">Popular</span></div><div class="prc-td-brand">Dell OptiPlex / HP ProDesk SFF</div></td>
+              <td class="prc-td-spec">i5 · 8GB · 256GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹18,500</span></td>
+              <td class="prc-td-new">₹50,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹31,500 · 63%</span></td>
+            </tr>
+            <tr>
+              <td><div class="prc-td-name">Desktop — Professional</div><div class="prc-td-brand">Dell / HP / Lenovo SFF</div></td>
+              <td class="prc-td-spec">i5 · 8GB · 512GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹22,000</span></td>
+              <td class="prc-td-new">₹55,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹33,000 · 60%</span></td>
+            </tr>
+            <tr>
+              <td><div class="prc-td-name">All-in-One — Standard <span class="prc-td-badge prc-badge-popular">Popular</span></div><div class="prc-td-brand">Dell OptiPlex AiO / HP ProOne 19–21"</div></td>
+              <td class="prc-td-spec">i5 · 8GB · 256GB SSD · 19"</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹14,999</span></td>
+              <td class="prc-td-new">₹40,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹25,001 · 63%</span></td>
+            </tr>
+            <tr>
+              <td><div class="prc-td-name">Desktop — Power User</div><div class="prc-td-brand">Dell Precision / HP Z-series</div></td>
+              <td class="prc-td-spec">i7 · 16GB · 512GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹32,000</span></td>
+              <td class="prc-td-new">₹85,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹53,000 · 62%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- comment -%} ── TAB: LAPTOPS ───────────────────────────────── {%- endcomment -%}
+<div class="prc-tab-panel active" id="prc-tab-laptops" role="tabpanel">
+  <div class="prc-section">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center prc-reveal">
+        <div class="prc-sec-eyebrow">Business Laptops</div>
+        <h2 class="prc-sec-title">Starting Prices — Laptops</h2>
+        <p class="prc-sec-sub">Enterprise-grade ThinkPad, EliteBook, Latitude series. 72+ QC checks, 1-year warranty included.</p>
+      </div>
+      <div class="prc-table-wrap prc-reveal">
+        <table class="prc-pricing-table" aria-label="Laptop pricing">
+          <thead>
+            <tr>
+              <th>Configuration</th>
+              <th class="prc-right">Spec</th>
+              <th class="prc-right">NewJaisa Price</th>
+              <th class="prc-right prc-muted">New Price</th>
+              <th class="prc-right prc-th-save">You Save</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="prc-td-name">Laptop — Budget</div><div class="prc-td-brand">HP 250 / Dell Inspiron / Lenovo IdeaPad</div></td>
+              <td class="prc-td-spec">i3 · 4GB · 256GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹16,000</span></td>
+              <td class="prc-td-new">₹42,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹26,000 · 62%</span></td>
+            </tr>
+            <tr>
+              <td><div class="prc-td-name">Laptop — Standard <span class="prc-td-badge prc-badge-popular">Popular</span></div><div class="prc-td-brand">Dell Latitude / HP ProBook / Lenovo ThinkPad E</div></td>
+              <td class="prc-td-spec">i5 · 8GB · 256GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹22,000</span></td>
+              <td class="prc-td-new">₹55,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹33,000 · 60%</span></td>
+            </tr>
+            <tr>
+              <td><div class="prc-td-name">Laptop — Business</div><div class="prc-td-brand">Dell Latitude 5xxx / HP EliteBook 6xx / ThinkPad T</div></td>
+              <td class="prc-td-spec">i5 · 8GB · 512GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹26,000</span></td>
+              <td class="prc-td-new">₹65,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹39,000 · 60%</span></td>
+            </tr>
+            <tr>
+              <td><div class="prc-td-name">Laptop — Developer <span class="prc-td-badge prc-badge-new">New</span></div><div class="prc-td-brand">ThinkPad T480s / EliteBook 840 / Latitude 7xxx</div></td>
+              <td class="prc-td-spec">i7 · 16GB · 512GB SSD</td>
+              <td class="prc-td-price"><span class="prc-price-val">₹36,000</span></td>
+              <td class="prc-td-new">₹90,000</td>
+              <td class="prc-td-save"><span class="prc-save-val">₹54,000 · 60%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- comment -%} ── TAB: VOLUME DISCOUNTS ──────────────────────── {%- endcomment -%}
+{% comment %} <div class="prc-tab-panel" id="prc-tab-volume" role="tabpanel">
+  <div class="prc-section prc-section-alt">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center prc-reveal">
+        <div class="prc-sec-eyebrow">Volume Pricing</div>
+        <h2 class="prc-sec-title">Volume Discounts</h2>
+        <p class="prc-sec-sub">The more you order, the more you save — on top of already being 60% cheaper than new hardware.</p>
+      </div>
+      <div class="prc-vol-grid">
+        <div class="prc-vol-card prc-reveal">
+          <div class="prc-vc-range">10 – 49 units</div>
+          <div class="prc-vc-pct">5%</div>
+          <div class="prc-vc-label">off list price</div>
+        </div>
+        <div class="prc-vol-card prc-reveal">
+          <div class="prc-vc-range">50 – 99 units</div>
+          <div class="prc-vc-pct">8%</div>
+          <div class="prc-vc-label">off list price</div>
+        </div>
+        <div class="prc-vol-card prc-featured prc-reveal">
+          <div class="prc-vc-range">100 – 499 units</div>
+          <div class="prc-vc-pct">12%</div>
+          <div class="prc-vc-label">off list price</div>
+          <div class="prc-vc-tag">Most Popular</div>
+        </div>
+        <div class="prc-vol-card prc-reveal">
+          <div class="prc-vc-range">500 – 999 units</div>
+          <div class="prc-vc-pct">15%</div>
+          <div class="prc-vc-label">off list price</div>
+        </div>
+        <div class="prc-vol-card prc-dark prc-reveal">
+          <div class="prc-vc-range">1,000+ units</div>
+          <div class="prc-vc-pct">Custom</div>
+          <div class="prc-vc-label">negotiated price</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> {% endcomment %}
+
+{%- comment -%} ── TAB: OPEX LEASING ──────────────────────────── {%- endcomment -%}
+<div class="prc-tab-panel" id="prc-tab-leasing" role="tabpanel">
+  <div class="prc-section">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center prc-reveal">
+        <div class="prc-lease-badge">India First · Powered by Siemens Financial Services</div>
+        <h2 class="prc-sec-title">OpEx Leasing Plans</h2>
+        <p class="prc-sec-sub">Convert hardware CapEx to predictable monthly OpEx. Zero upfront payment. Upgrade or trade in at end of term.</p>
+      </div>
+      <div class="prc-lease-grid">
+        <div class="prc-lease-card prc-reveal">
+          <div class="prc-lc-head">
+            <div class="prc-lc-term">12 Months</div>
+            <div class="prc-lc-sub">Short-term · High flexibility</div>
+          </div>
+          <div class="prc-lc-body">
+            <div class="prc-lc-example">Example: 100 × i5 Desktop</div>
+            <div class="prc-lc-price">₹1.76L/mo</div>
+            <div class="prc-lc-per">≈ ₹1,760 / seat / month</div>
+            <ul class="prc-lc-features">
+              <li><span class="prc-chk">✔</span> Zero upfront CapEx</li>
+              <li><span class="prc-chk">✔</span> 1-year warranty included</li>
+              <li><span class="prc-chk">✔</span> Upgrade at term end</li>
+              <li><span class="prc-chk">✔</span> Tax-deductible OpEx</li>
+            </ul>
+          </div>
+          <a href="#prc-quote" class="prc-lc-cta">Get 12-Month Quote →</a>
+        </div>
+        <div class="prc-lease-card prc-featured prc-reveal">
+          <div class="prc-lc-head">
+            <div class="prc-lc-term">24 Months ⭐</div>
+            <div class="prc-lc-sub">Most popular · Best balance</div>
+          </div>
+          <div class="prc-lc-body">
+            <div class="prc-lc-example">Example: 100 × i5 Desktop</div>
+            <div class="prc-lc-price">₹96K/mo</div>
+            <div class="prc-lc-per">≈ ₹960 / seat / month</div>
+            <ul class="prc-lc-features">
+              <li><span class="prc-chk">✔</span> Zero upfront CapEx</li>
+              <li><span class="prc-chk">✔</span> 2-year warranty included</li>
+              <li><span class="prc-chk">✔</span> Mid-term swap option</li>
+              <li><span class="prc-chk">✔</span> Siemens-backed SLA</li>
+            </ul>
+          </div>
+          <a href="#prc-quote" class="prc-lc-cta">Get 24-Month Quote →</a>
+        </div>
+        <div class="prc-lease-card prc-reveal">
+          <div class="prc-lc-head">
+            <div class="prc-lc-term">36 Months</div>
+            <div class="prc-lc-sub">Lowest monthly cost</div>
+          </div>
+          <div class="prc-lc-body">
+            <div class="prc-lc-example">Example: 100 × i5 Desktop</div>
+            <div class="prc-lc-price">₹70K/mo</div>
+            <div class="prc-lc-per">≈ ₹700 / seat / month</div>
+            <ul class="prc-lc-features">
+              <li><span class="prc-chk">✔</span> Zero upfront CapEx</li>
+              <li><span class="prc-chk">✔</span> 3-year warranty included</li>
+              <li><span class="prc-chk">✔</span> Best for stable fleets</li>
+              <li><span class="prc-chk">✔</span> Lowest cost/seat/month</li>
+            </ul>
+          </div>
+          <a href="#prc-quote" class="prc-lc-cta">Get 36-Month Quote →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- comment -%} ── TAB: WHAT'S INCLUDED ───────────────────────── {%- endcomment -%}
+<div class="prc-tab-panel" id="prc-tab-included" role="tabpanel">
+  <div class="prc-section prc-section-alt">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center prc-reveal">
+        <div class="prc-sec-eyebrow">Every Order Includes</div>
+        <h2 class="prc-sec-title">What's Included in Every Price</h2>
+        <p class="prc-sec-sub">No hidden fees. Everything below is bundled into your per-unit price — no extras to negotiate.</p>
+      </div>
+      <div class="prc-included-grid">
+        <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">🔬</div>
+          <div class="prc-inc-title">72+ Quality Check</div>
+          <div class="prc-inc-desc">Display, battery, keyboard, ports, thermals, and performance benchmark — every device, every time, no exceptions.</div>
+          <span class="prc-inc-tag prc-tag-cyan">Standard</span>
+        </div>
+        {% comment %} <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">🔒</div>
+          <div class="prc-inc-desc">Military-grade data destruction with a per-device certificate issued on every unit. ISO & R2 certified facility.</div>
+          <span class="prc-inc-tag prc-tag-cyan">Standard</span>
+        </div> {% endcomment %}
+        <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">🛡️</div>
+          <div class="prc-inc-title">1-Year Pan-India Warranty</div>
+          <div class="prc-inc-desc">Comprehensive warranty with advance replacement within 48 hours for critical seats. Extendable to 3 years on request.</div>
+          <span class="prc-inc-tag prc-tag-green">Included</span>
+        </div>
+        <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">📦</div>
+          <div class="prc-inc-title">Asset Tagging</div>
+          <div class="prc-inc-desc">Every device is tagged with your company asset codes. Fleet inventory report delivered with your order.</div>
+          <span class="prc-inc-tag prc-tag-cyan">Standard</span>
+        </div>
+        <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">🚚</div>
+          <div class="prc-inc-title">Free Pan-India Delivery</div>
+          <div class="prc-inc-desc">Delivered to your office, warehouse, or directly to employee home addresses across 20,000+ pincodes.</div>
+          <span class="prc-inc-tag prc-tag-green">Free</span>
+        </div>
+        <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">⚙️</div>
+          <div class="prc-inc-title">Pre-Configuration</div>
+          <div class="prc-inc-desc">OS setup, software loading, and network profiles applied to your spec before dispatch. Plug-and-work on delivery.</div>
+          <span class="prc-inc-tag prc-tag-cyan">On Request</span>
+        </div>
+        <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">🔄</div>
+          <div class="prc-inc-title">Lifetime Buyback Guarantee</div>
+          <div class="prc-inc-desc">We buy any NewJaisa device back at any time. No other refurb company in India offers this — it's our quality statement.</div>
+          <span class="prc-inc-tag prc-tag-green">Included</span>
+        </div>
+        <div class="prc-inc-card prc-reveal">
+          <div class="prc-inc-icon">📋</div>
+          <div class="prc-inc-title">Compliance Documentation</div>
+          <div class="prc-inc-desc">Full ESG, ISO & R2 compliance docs and e-waste records available for BFSI and regulated clients.</div>
+          <span class="prc-inc-tag prc-tag-cyan">On Request</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!----------------Policies Dropdown 1st April------------>
+<div class="prc-tab-panel" id="prc-tab-warranty" role="tabpanel">
+  <div class="prc-section prc-section-alt">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center prc-reveal">
+        <div class="prc-sec-eyebrow">Policy</div>
+        <h2 class="prc-sec-title">Warranty Policy</h2>
+        <p class="prc-sec-sub">Simple, transparent and enterprise-ready warranty coverage.</p>
+      </div>
+
+      <div class="prc-included-grid">
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">🛡️</div>
+          <div class="prc-inc-title">Standard Warranty</div>
+          <div class="prc-inc-desc">1-year warranty on most devices (6 months for Apple products).</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">⚙️</div>
+          <div class="prc-inc-title">Coverage</div>
+          <div class="prc-inc-desc">Covers hardware components like screen, motherboard, RAM, and keyboard.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">🚫</div>
+          <div class="prc-inc-title">Not Covered</div>
+          <div class="prc-inc-desc">Physical damage, misuse, third-party parts, and software issues.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">🔄</div>
+          <div class="prc-inc-title">Service Process</div>
+          <div class="prc-inc-desc">Remote support → engineer visit → repair/replacement if needed.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-------Shipping Panel------->
+<div class="prc-tab-panel" id="prc-tab-shipping" role="tabpanel">
+  <div class="prc-section prc-section-alt">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center">
+        <div class="prc-sec-eyebrow">Policy</div>
+        <h2 class="prc-sec-title">Shipping Policy</h2>
+        <p class="prc-sec-sub">Fast, reliable delivery across India.</p>
+      </div>
+
+      <div class="prc-included-grid">
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">⏱️</div>
+          <div class="prc-inc-title">Processing Time</div>
+          <div class="prc-inc-desc">Orders processed within 2–4 business days.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">🚚</div>
+          <div class="prc-inc-title">Delivery</div>
+          <div class="prc-inc-desc">Pan-India shipping with tracking confirmation.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">📦</div>
+          <div class="prc-inc-title">Shipping Charges</div>
+          <div class="prc-inc-desc">Calculated at checkout based on location.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">📩</div>
+          <div class="prc-inc-title">Support</div>
+          <div class="prc-inc-desc">Contact support if order not delivered within 15 days.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-------Privacy Panel-------->
+<div class="prc-tab-panel" id="prc-tab-privacy" role="tabpanel">
+  <div class="prc-section prc-section-alt">
+    <div class="prc-wrap">
+      <div class="prc-sec-head prc-center">
+        <div class="prc-sec-eyebrow">Policy</div>
+        <h2 class="prc-sec-title">Privacy Policy</h2>
+        <p class="prc-sec-sub">Your data is secure and handled responsibly.</p>
+      </div>
+
+      <div class="prc-included-grid">
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">🔐</div>
+          <div class="prc-inc-title">Data Protection</div>
+          <div class="prc-inc-desc">We securely store and protect your personal information.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">📊</div>
+          <div class="prc-inc-title">Usage Data</div>
+          <div class="prc-inc-desc">Collected to improve services and user experience.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">🤝</div>
+          <div class="prc-inc-title">Sharing</div>
+          <div class="prc-inc-desc">Data shared only with trusted partners when necessary.</div>
+        </div>
+
+        <div class="prc-inc-card">
+          <div class="prc-inc-icon">⚖️</div>
+          <div class="prc-inc-title">Compliance</div>
+          <div class="prc-inc-desc">Follows legal and regulatory data protection standards.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

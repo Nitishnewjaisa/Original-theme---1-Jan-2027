@@ -1,0 +1,106 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale Desk Setup Builder (23 Nov 2026). Pick a device, then optional monitor, keyboard and mouse from the
+  collections chosen in the editor. A live summary shows the total and the store's usual "EMI from" estimate; one
+  button adds the whole setup (base configuration of each product) to the cart via /cart/add.js, then opens /cart.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+<section class="bf-builder" id="bf-builder" data-bf-builder>
+  <div class="bf-wrap">
+    <div class="bf-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="bf-head__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="bf-head__title">{{ section.settings.heading_1 | escape }} <em>{{ section.settings.heading_2 | escape }}</em></h2>
+        {%- if section.settings.subheading != blank -%}<p class="bf-head__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+    <div class="bf-builder__grid">
+      <div class="bf-builder__steps">
+        {%- liquid
+          assign steps = 'device,monitor,keyboard,mouse' | split: ','
+        -%}
+        {%- for step in steps -%}
+          {%- liquid
+            case step
+              when 'device'
+                assign col = section.settings.device_collection
+                assign label = section.settings.device_label
+                assign lim = section.settings.device_count
+              when 'monitor'
+                assign col = section.settings.monitor_collection
+                assign label = section.settings.monitor_label
+                assign lim = 8
+              when 'keyboard'
+                assign col = section.settings.keyboard_collection
+                assign label = section.settings.keyboard_label
+                assign lim = 8
+              when 'mouse'
+                assign col = section.settings.mouse_collection
+                assign label = section.settings.mouse_label
+                assign lim = 8
+            endcase
+          -%}
+          {%- assign avail = 0 -%}
+          {%- if col != blank -%}{%- for p in col.products limit: 40 -%}{%- if p.available -%}{%- assign avail = avail | plus: 1 -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          {%- if avail > 0 -%}
+            <fieldset class="bf-bstep" data-bf-step="{{ step }}">
+              <legend class="bf-step__q"><span>{{ forloop.index }}</span> {{ label | escape }}{% unless step == 'device' %} <small>(optional)</small>{% endunless %}</legend>
+              <div class="bf-rail bf-pick-rail">
+                {%- unless step == 'device' -%}
+                  <label class="bf-pick bf-pick--skip"><input type="radio" name="bf-{{ step }}" value="" data-price="0" checked><span class="bf-pick__card"><span class="bf-pick__t">Skip</span><span class="bf-pick__s">I already have one</span></span></label>
+                {%- endunless -%}
+                {%- assign shown = 0 -%}
+                {%- for p in col.products limit: 40 -%}
+                  {%- if shown >= lim -%}{%- break -%}{%- endif -%}
+                  {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+                  {%- include 'nj-bf-product-bits' -%}{%- include 'nj-bf-kind' -%}
+                  {%- if step == 'device' and bf_kind == 'other' -%}{%- continue -%}{%- endif -%}
+                  {%- assign shown = shown | plus: 1 -%}
+                  {%- assign is_checked = false -%}
+                  {%- if step == 'device' and shown == 1 -%}{%- assign is_checked = true -%}{%- endif -%}
+                  {%- assign group = 'bf-' | append: step -%}
+                  {%- render 'nj-bf-pick-card', p: p, group: group, checked: is_checked, bf_variant: bf_variant, bf_title: bf_title, bf_spec: bf_spec, bf_kind: bf_kind, bf_apple: bf_apple -%}
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <aside class="bf-builder__sum" aria-live="polite">
+        <p class="bf-builder__sum-h">Your setup</p>
+        <ul class="bf-builder__lines" data-bf-b-lines></ul>
+        <p class="bf-builder__gifts" data-bf-b-gifts hidden></p>
+        <div class="bf-builder__total"><span>Total</span><b data-bf-b-total>₹0</b></div>
+        <p class="bf-builder__emi">EMI from <b data-bf-b-emi>₹0</b>/mo</p>
+        <button type="button" class="bf-pill-btn bf-pill-btn--dark bf-builder__add" data-bf-b-add>{{ section.settings.button_label | escape }} {% render 'nj-bf-icon', name: 'arrow' %}</button>
+        <p class="bf-builder__note">{{ section.settings.note | escape }}{% if settings.nj_bf_code != blank %} Use code <b>{{ settings.nj_bf_code | escape }}</b> at checkout.{% endif %}</p>
+        <p class="bf-builder__err" data-bf-b-err hidden></p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NJ BF Desk Setup Builder",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Build it in 4 steps" },
+    { "type": "text", "id": "heading_1", "label": "Heading", "default": "Build your" },
+    { "type": "text", "id": "heading_2", "label": "Heading (accent)", "default": "New Year Dhamaka Sale desk" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Pick a device, add a screen, keyboard and mouse, and see your total as you go." },
+    { "type": "collection", "id": "device_collection", "label": "Devices collection" },
+    { "type": "text", "id": "device_label", "label": "Step 1 label", "default": "Choose your laptop or desktop" },
+    { "type": "range", "id": "device_count", "label": "Devices to show", "min": 4, "max": 16, "step": 1, "default": 12 },
+    { "type": "collection", "id": "monitor_collection", "label": "Monitors collection" },
+    { "type": "text", "id": "monitor_label", "label": "Step 2 label", "default": "Add a monitor" },
+    { "type": "collection", "id": "keyboard_collection", "label": "Keyboards collection" },
+    { "type": "text", "id": "keyboard_label", "label": "Step 3 label", "default": "Add a keyboard" },
+    { "type": "collection", "id": "mouse_collection", "label": "Mouse collection" },
+    { "type": "text", "id": "mouse_label", "label": "Step 4 label", "default": "Add a mouse" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Add setup to cart" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Each item is added in the configuration shown. To change RAM or storage, open the product page." }
+  ],
+  "presets": [ { "name": "NJ BF Desk Setup Builder" } ]
+}
+{% endschema %}

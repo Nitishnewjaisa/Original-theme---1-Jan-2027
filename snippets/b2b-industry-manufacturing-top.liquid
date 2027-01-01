@@ -1,0 +1,328 @@
+{% comment %}
+  snippets/manufacturing-top.liquid
+  hero · stats · durability banner · solutions · products · full case study + mini cases · trust strip
+  ❌ No topbar  ❌ No breadcrumb (global)  ❌ No footer  ❌ No FAQ  ❌ No Final CTA
+{% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+<section class="mfg-hero" aria-labelledby="mfg-h1">
+  <div class="mfg-wrap">
+    <div class="mfg-hero-layout">
+
+      <div class="mfg-hero-copy">
+        <div class="mfg-hero-pill">🏭 Industrial &amp; Manufacturing · IT Solutions</div>
+        <h1 id="mfg-h1" class="mfg-h1">
+          {{ section.settings.hero_title_line1 | default: 'Ruggedised, Reliable IT for' }}<br>
+          <span>{{ section.settings.hero_title_line2 | default: 'Industrial & Manufacturing Operations' }}</span>
+        </h1>
+        <p class="mfg-hero-desc">{{ section.settings.hero_desc | default: 'Factory floors, WMS terminals, ERP workstations, field engineer laptops, and CAD workstations — NewJaisa delivers certified commercial-grade hardware built for continuous production-environment use at 70% below new hardware cost.' }}</p>
+        <div class="mfg-bullets">
+          <span><b class="mfg-chk">✔</b> Built for 3-shift continuous operation</span>
+          <span><b class="mfg-chk">✔</b> Stress-tested under sustained load</span>
+          <span><b class="mfg-chk">✔</b> Compact SFF &amp; Tiny PC for space-constrained floors</span>
+          <span><b class="mfg-chk">✔</b> Advance replacement for production-critical terminals</span>
+        </div>
+        <div class="mfg-btn-row">
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-btn-primary">Get Industrial IT Quote →</a>
+          <button class="mfg-btn-ghost" id="mfg-dl-guide">Download Industrial Guide</button>
+        </div>
+      </div>
+
+      <div class="mfg-uptime-card mfg-reveal">
+        <div class="mfg-uc-title">Fleet CapEx Estimator</div>
+        <div class="mfg-uc-sub">See what you save on factory floor hardware vs buying new.</div>
+
+        <div class="mfg-uc-row">
+          <label for="mfg-uc-seats">Number of Workstations</label>
+          <input class="mfg-uc-input" id="mfg-uc-seats" type="number" min="1" value="100">
+        </div>
+
+        <div class="mfg-uc-row">
+          <label for="mfg-uc-type">Workstation Type</label>
+          <select class="mfg-uc-input" id="mfg-uc-type">
+            <option value="18500,44000">Factory Floor SFF (i5/8GB)</option>
+            <option value="20000,48000" selected>WMS Terminal SFF (i5/8GB)</option>
+            <option value="26000,62000">Field Engineer Laptop (i5/8GB)</option>
+            <option value="42000,105000">CAD / ERP Workstation (Xeon/32GB)</option>
+          </select>
+        </div>
+
+        <div class="mfg-uc-result" aria-live="polite">
+          <div class="mfg-ucr-item">
+            <span class="mfg-ucr-lbl">NewJaisa Total</span>
+            <span class="mfg-ucr-val" id="mfg-ucr-nj">—</span>
+          </div>
+          <div class="mfg-ucr-item">
+            <span class="mfg-ucr-lbl">Buying New</span>
+            <span class="mfg-ucr-val mfg-ucr-new" id="mfg-ucr-new">—</span>
+          </div>
+          <div class="mfg-ucr-item mfg-ucr-bottom">
+            <span class="mfg-ucr-lbl">You Save</span>
+            <span class="mfg-ucr-val mfg-orange" id="mfg-ucr-save">—</span>
+          </div>
+        </div>
+
+        <div id="mfg-ucr-disc" class="mfg-ucr-disc" style="display:none;"></div>
+
+        <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-uc-cta">Get Detailed Plant Quote →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="mfg-stats-bar" role="region" aria-label="Key numbers">
+  <div class="mfg-stats-inner mfg-wrap">
+    <div class="mfg-stat-item"><span class="mfg-stat-num">300/day</span><span class="mfg-stat-lbl">Production Capacity</span></div>
+    <div class="mfg-stat-item"><span class="mfg-stat-num">70%</span><span class="mfg-stat-lbl">Savings vs New</span></div>
+    <div class="mfg-stat-item"><span class="mfg-stat-num">1–3 yr</span><span class="mfg-stat-lbl">Warranty Standard</span></div>
+    <div class="mfg-stat-item"><span class="mfg-stat-num">Pan-India</span><span class="mfg-stat-lbl">Delivery Coverage</span></div>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="mfg-section" aria-labelledby="mfg-sol-h">
+  <div class="mfg-wrap">
+
+    <div class="mfg-durability-banner mfg-reveal">
+      <div class="mfg-db-icon">⚙️</div>
+      <div>
+        <span class="mfg-db-title">Every NewJaisa device for industrial use passes an enhanced durability protocol before dispatch</span>
+        <span class="mfg-db-desc">Commercial-grade Dell OptiPlex, HP ProDesk and Lenovo ThinkCentre hardware is designed for continuous operation — not consumer-grade. Our refurbishment process adds an extra layer of testing specifically for high-utilisation production environments.</span>
+        <div class="mfg-db-checks">
+          <div class="mfg-db-check"><span class="mfg-dbc-label">Sustained Load Test</span><span class="mfg-dbc-val">100% CPU for 4 hours — thermal &amp; stability</span></div>
+          <div class="mfg-db-check"><span class="mfg-dbc-label">Stress-Test Benchmarks</span><span class="mfg-dbc-val">PCMark, MemTest86, CrystalDisk</span></div>
+          <div class="mfg-db-check"><span class="mfg-dbc-label">Fan &amp; Thermal Check</span><span class="mfg-dbc-val">Dust-cleaned, thermal paste refreshed</span></div>
+          <div class="mfg-db-check"><span class="mfg-dbc-label">Port &amp; Drive Integrity</span><span class="mfg-dbc-val">All USB, HDMI, Ethernet ports tested</span></div>
+          <div class="mfg-db-check"><span class="mfg-dbc-label">Commercial-Grade Only</span><span class="mfg-dbc-val">Dell / HP / Lenovo business class</span></div>
+          {% comment %} <div class="mfg-db-check"><span class="mfg-dbc-label"></span><span class="mfg-dbc-val">Per-device certificate included</span></div> {% endcomment %}
+        </div>
+      </div>
+    </div>
+
+    <div class="mfg-sec-head mfg-center mfg-reveal">
+      <span class="mfg-eyebrow">What We Deliver</span>
+      <h2 class="mfg-sec-h2" id="mfg-sol-h">End-to-End IT Solutions for<br><span>Industrial Operations</span></h2>
+      <p class="mfg-sec-sub">Purpose-built for the reliability, durability and uptime requirements of manufacturing plants, logistics hubs, supply chain operations and field service teams.</p>
+    </div>
+
+    <div class="mfg-sol-grid">
+      <div class="mfg-sol-card mfg-reveal">
+        <span class="mfg-sc-icon">🏭</span>
+        <span class="mfg-sc-title">Factory Floor Workstations</span>
+        <span class="mfg-sc-desc">Commercial-grade SFF desktops for MES terminals, production planning, quality control and factory admin. Tested for continuous 3-shift use. Compact form factor fits in tight workstation cabinets.</span>
+        <span class="mfg-sc-tag mfg-tag-orange">3-Shift Rated</span>
+      </div>
+      <div class="mfg-sol-card mfg-reveal">
+        <span class="mfg-sc-icon">📦</span>
+        <span class="mfg-sc-title">Warehouse Management Systems</span>
+        <span class="mfg-sc-desc">WMS-compatible workstation setups for barcode scanning, inventory ops, and logistics tracking. Compact SFF and AiO form factors. Pre-configured to your WMS software before dispatch.</span>
+        <span class="mfg-sc-tag mfg-tag-cyan">WMS Ready</span>
+      </div>
+      <div class="mfg-sol-card mfg-reveal">
+        <span class="mfg-sc-icon">🔧</span>
+        <span class="mfg-sc-title">Field Engineer Laptops</span>
+        <span class="mfg-sc-desc">Durable ThinkPads for field service and maintenance engineers. Tested for drop resilience. Pre-loaded with your maintenance and asset management software. 3yr warranty with advance replacement SLA.</span>
+        <span class="mfg-sc-tag mfg-tag-orange">Field Ready</span>
+      </div>
+      <div class="mfg-sol-card mfg-reveal">
+        <span class="mfg-sc-icon">🖥️</span>
+        <span class="mfg-sc-title">CAD &amp; ERP Workstations</span>
+        <span class="mfg-sc-desc">High-memory Xeon and i7 workstations for CAD design, ERP operations, and production planning software. HP Z-series and Dell Precision certified — at a fraction of new prices.</span>
+        <span class="mfg-sc-tag mfg-tag-cyan">CAD / ERP</span>
+      </div>
+      <div class="mfg-sol-card mfg-reveal">
+        <span class="mfg-sc-icon">🔄</span>
+        <span class="mfg-sc-title">Production-Cycle Refresh</span>
+        <span class="mfg-sc-desc">Planned fleet refresh aligned to your annual maintenance shutdowns — zero production disruption during transitions. Trade-in of old assets with certified and EPR disposal documentation.</span>
+        <span class="mfg-sc-tag mfg-tag-green">Zero Downtime</span>
+      </div>
+      <div class="mfg-sol-card mfg-reveal">
+        <span class="mfg-sc-icon">💰</span>
+        <span class="mfg-sc-title">CapEx Budget Optimisation</span>
+        <span class="mfg-sc-desc">Stretch your annual IT CapEx 3× further. ₹50L buys 3× more certified refurb workstations vs new. Reallocate the savings directly to production line investments and machinery upgrades.</span>
+        <span class="mfg-sc-tag mfg-tag-cyan">3× CapEx Stretch</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── PRODUCTS ────────────────────────────────{%- endcomment -%}
+{% comment %} <section class="mfg-section mfg-alt" aria-labelledby="mfg-prod-h">
+  <div class="mfg-wrap">
+    <div class="mfg-sec-head mfg-reveal">
+      <span class="mfg-eyebrow">Recommended Devices</span>
+      <h2 class="mfg-sec-h2" id="mfg-prod-h">Industrial-Grade Hardware — <span>Stress-Tested &amp; Certified</span></h2>
+      <p class="mfg-sec-sub">Commercial-grade only. Stress-tested under sustained load. 1-year warranty included on every unit.</p>
+    </div>
+    <div class="mfg-prod-grid">
+      <div class="mfg-prod-card mfg-reveal">
+        <div class="mfg-pc-img"><span class="mfg-badge mfg-badge-cyan">Floor Standard</span>🖥️</div>
+        <div class="mfg-pc-body">
+          <span class="mfg-pc-name">Dell OptiPlex 7010 SFF</span>
+          <span class="mfg-pc-spec">Intel i5 · 8GB · 256GB SSD · SFF</span>
+          <div class="mfg-pc-tags"><span>3-Shift Rated</span><span class="mfg-tag-g"></span></div>
+          <span class="mfg-pc-price"><span class="mfg-from">from</span> ₹18,500 <span class="mfg-newp">₹44,000 new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="mfg-prod-card mfg-reveal">
+        <div class="mfg-pc-img" style="background:linear-gradient(135deg,#fff7ed,#fed7aa)"><span class="mfg-badge mfg-badge-blue">Power Station</span>🖥️</div>
+        <div class="mfg-pc-body">
+          <span class="mfg-pc-name">HP Z240 Workstation</span>
+          <span class="mfg-pc-spec">Xeon E3 · 32GB · 512GB SSD · Tower</span>
+          <div class="mfg-pc-tags"><span>CAD / ERP</span><span class="mfg-tag-g">32GB RAM</span></div>
+          <span class="mfg-pc-price"><span class="mfg-from">from</span> ₹42,000 <span class="mfg-newp">₹1.05L new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="mfg-prod-card mfg-reveal">
+        <div class="mfg-pc-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)"><span class="mfg-badge mfg-badge-orange">Field Engineer</span>💻</div>
+        <div class="mfg-pc-body">
+          <span class="mfg-pc-name">Lenovo ThinkPad T580</span>
+          <span class="mfg-pc-spec">Intel i5 · 8GB · 512GB SSD · 15"</span>
+          <div class="mfg-pc-tags"><span class="mfg-tag-o">Field Ready</span><span class="mfg-tag-g"></span></div>
+          <span class="mfg-pc-price"><span class="mfg-from">from</span> ₹26,000 <span class="mfg-newp">₹62,000 new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="mfg-prod-card mfg-reveal">
+        <div class="mfg-pc-img" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe)"><span class="mfg-badge mfg-badge-navy">Compact WS</span>🖥️</div>
+        <div class="mfg-pc-body">
+          <span class="mfg-pc-name">Lenovo ThinkCentre M720q</span>
+          <span class="mfg-pc-spec">Intel i5 · 8GB · 256GB SSD · Tiny</span>
+          <div class="mfg-pc-tags"><span>Ultra-Compact</span><span class="mfg-tag-g">WMS Ready</span></div>
+          <span class="mfg-pc-price"><span class="mfg-from">from</span> ₹20,000 <span class="mfg-newp">₹48,000 new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-btn-add">Add to Quote</a>
+        </div>
+      </div>
+    </div>
+    <div class="mfg-prod-more">
+      <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-btn-primary">Request Industrial Product Catalogue →</a>
+    </div>
+  </div>
+</section> {% endcomment %}
+
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+{%- comment -%}── CASE STUDY ──────────────────────────────{%- endcomment -%}
+<section class="mfg-section" aria-labelledby="mfg-cs-h">
+  <div class="mfg-wrap">
+
+    {% comment %} <div class="mfg-sec-head mfg-reveal">
+      <span class="mfg-eyebrow mfg-eyebrow-orange">Featured Case Study</span>
+      <h2 class="mfg-sec-h2" id="mfg-cs-h">How Sona BLW Precision Forgings <span>Saved ₹96L Across 3 Plants</span></h2>
+      <p class="mfg-sec-sub">A mid-size auto-ancillary manufacturer needed 300 workstations across 3 production facilities in 10 days without disrupting a single shift. Here's exactly how it happened.</p>
+    </div>
+
+    <div class="mfg-cs-full mfg-reveal">
+      <div class="mfg-cs-header">
+        <div>
+          <span class="mfg-cs-eyebrow">Auto-Ancillary Manufacturing · Case Study</span>
+          <span class="mfg-cs-company">Sona BLW Precision Forgings Ltd</span>
+          <span class="mfg-cs-subtitle">3 plants · Haryana &amp; Pune · 300 workstations · 10-day deployment window</span>
+        </div>
+        <div class="mfg-cs-header-stats">
+          <div class="mfg-csh-stat"><span class="mfg-csh-num mfg-green">₹96L</span><span class="mfg-csh-lbl">Total saved</span></div>
+          <div class="mfg-csh-stat"><span class="mfg-csh-num">10</span><span class="mfg-csh-lbl">Days to deploy</span></div>
+          <div class="mfg-csh-stat"><span class="mfg-csh-num mfg-orange">Zero</span><span class="mfg-csh-lbl">Production loss</span></div>
+        </div>
+      </div>
+
+      <div class="mfg-cs-body">
+        <div>
+          <span class="mfg-cs-col-label">Context &amp; Challenge</span>
+          <div class="mfg-cs-context">
+            <p>Sona BLW's IT director faced a board-approved mandate to refresh 300 ageing desktop workstations across their Manesar, Bawal and Pune plants during the Diwali maintenance window — a fixed 12-day shutdown. Any hardware that didn't arrive and get installed in that window would delay the ERP upgrade by a full quarter.</p>
+            <p>The new-hardware route would have cost ₹1.5 Cr and taken 6–8 weeks for procurement. Both were out of the question.</p>
+          </div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-red">✗</div><div class="mfg-cs-point-text">₹1.5 Cr budget allocation for new hardware — <strong>board-rejected as excessive</strong></div></div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-red">✗</div><div class="mfg-cs-point-text">New hardware lead time of 6–8 weeks — <strong>missed the maintenance window entirely</strong></div></div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-red">✗</div><div class="mfg-cs-point-text">3 plants across 2 states — <strong>no single vendor could confirm simultaneous delivery</strong></div></div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-red">✗</div><div class="mfg-cs-point-text">ERP migration software required <strong>minimum i5/8GB — all existing machines were i3/4GB</strong></div></div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-red">✗</div><div class="mfg-cs-point-text">ISO 9001 audit in March required <strong>full asset register and data destruction certs</strong> for decommissioned hardware</div></div>
+        </div>
+        <div>
+          <span class="mfg-cs-col-label mfg-col-orange">Solution &amp; Outcome</span>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-green">✓</div><div class="mfg-cs-point-text"><strong>300 Dell OptiPlex 7010 SFF units</strong> (i5/8GB/256GB) confirmed in stock within 24 hours of enquiry</div></div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-green">✓</div><div class="mfg-cs-point-text"><strong>Pre-configured</strong> to Sona BLW's ERP image and network profiles before dispatch — plug-and-play on arrival</div></div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-green">✓</div><div class="mfg-cs-point-text"><strong>Simultaneous delivery</strong> to Manesar (140 units), Bawal (90 units) and Pune (70 units) — all within Days 3–5</div></div>
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-green">✓</div><div class="mfg-cs-point-text"><strong>On-site installation team</strong> deployed at each plant — asset tagging, network configuration and department-wise handover</div></div>
+          {% comment %} <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-green">✓</div><div class="mfg-cs-point-text"><strong> certificates + full asset register</strong> for all 300 decommissioned units — ISO 9001 audit pack delivered digitally</div></div> {% endcomment %}
+          <div class="mfg-cs-point"><div class="mfg-cs-point-icon mfg-icon-green">✓</div><div class="mfg-cs-point-text"><strong>ERP go-live on Day 1 of production restart</strong> — first time in 5 years the IT migration hit the target date</div></div>
+        </div>
+      </div>
+
+      <div class="mfg-cs-metrics">
+        <div class="mfg-csm-item"><span class="mfg-csm-num mfg-cyan">300</span><span class="mfg-csm-lbl">Workstations deployed</span></div>
+        <div class="mfg-csm-item"><span class="mfg-csm-num mfg-green">₹96L</span><span class="mfg-csm-lbl">Saved vs new hardware</span></div>
+        <div class="mfg-csm-item"><span class="mfg-csm-num">10</span><span class="mfg-csm-lbl">Days start to finish</span></div>
+        <div class="mfg-csm-item"><span class="mfg-csm-num mfg-orange">0</span><span class="mfg-csm-lbl">Shifts lost to IT delays</span></div>
+      </div>
+
+      <div class="mfg-cs-quote-strip">
+        <blockquote class="mfg-csq-quote">"We'd been told 6 weeks was the minimum. NewJaisa delivered 300 configured workstations across three plants in 10 days. The ERP went live on the restart date for the first time ever. The ₹96L we saved went straight into a new press line."</blockquote>
+        <div class="mfg-csq-person">
+          <span class="mfg-csq-name">Rajan Mehta</span>
+          <span class="mfg-csq-role">Head of IT Infrastructure</span>
+          <span class="mfg-csq-role">Sona BLW Precision Forgings Ltd</span>
+        </div>
+      </div>
+
+      <div class="mfg-cs-cta-row">
+        <span class="mfg-cs-cta-text">Similar deployment window? We can confirm stock and plant-wise delivery schedules within 24 hours.</span>
+        <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="mfg-cs-cta-btn">Get a Plant Quote →</a>
+      </div>
+    </div> {% endcomment %}
+
+    {% comment %} <div class="mfg-mini-case-grid">
+      <div class="mfg-mini-case mfg-reveal">
+        <div class="mfg-mc-head">
+          <span class="mfg-mc-co">Logistics Company · 12 Warehouses · Pan-India</span>
+          <div class="mfg-mc-tags"><span class="mfg-mc-tag">WMS Terminals</span><span class="mfg-mc-tag">Standardised Specs</span></div>
+        </div>
+        <div class="mfg-mc-body">
+          <span class="mfg-mc-stat">60%</span>
+          <div>
+            <span class="mfg-mc-title">CapEx savings on WMS terminal refresh across 12 warehouse locations</span>
+            <span class="mfg-mc-outcome">✅ All 12 warehouses refreshed in 3 weeks. Identical specs across every location. Zero WMS downtime.</span>
+            <span class="mfg-mc-quote">"Standardised specs meant our IT team had zero configuration work at any warehouse. They just unboxed and connected."</span>
+            <a href="#" class="mfg-mc-link">Read Case Study →</a>
+          </div>
+        </div>
+      </div>
+      <div class="mfg-mini-case mfg-reveal">
+        <div class="mfg-mc-head">
+          <span class="mfg-mc-co">Supply Chain Firm · Pan-India Ops Centres</span>
+          <div class="mfg-mc-tags"><span class="mfg-mc-tag">Ops Workstations</span><span class="mfg-mc-tag">Multi-City</span></div>
+        </div>
+        <div class="mfg-mc-body">
+          <span class="mfg-mc-stat">₹35L</span>
+          <div>
+            <span class="mfg-mc-title">Saved on 150-workstation rollout across ops and distribution centres</span>
+            <span class="mfg-mc-outcome">✅ 150 units across 8 cities in 12 days. Pre-configured. Asset-tagged. ISO 9001 docs delivered.</span>
+            <span class="mfg-mc-quote">"NewJaisa's pan-India delivery network and consistent quality was exactly what we needed for a distributed rollout."</span>
+            <a href="#" class="mfg-mc-link">Read Case Study →</a>
+          </div>
+        </div>
+      </div>
+    </div> {% endcomment %}
+
+  </div>
+</section>
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="mfg-trust-strip">
+  <div class="mfg-trust-inner mfg-wrap">
+    <div class="mfg-ti"><span class="mfg-ti-icon">⚙️</span><div><span class="mfg-ti-title">Sustained Load Tested</span><span class="mfg-ti-sub">4-hr stress test before dispatch</span></div></div>
+    <div class="mfg-ti-sep"></div>
+    <div class="mfg-ti"><span class="mfg-ti-icon">📋</span><div><span class="mfg-ti-title">ISO 9001 Audit Docs</span><span class="mfg-ti-sub">Asset register + certs included</span></div></div>
+    <div class="mfg-ti-sep"></div>
+    <div class="mfg-ti"><span class="mfg-ti-icon">🔄</span><div><span class="mfg-ti-title">Advance Replacement SLA</span><span class="mfg-ti-sub">For production-critical terminals</span></div></div>
+    <div class="mfg-ti-sep"></div>
+    <div class="mfg-ti"><span class="mfg-ti-icon">📈</span><div><span class="mfg-ti-title">NSE Listed · NEWJAISA</span><span class="mfg-ti-sub">ISO & R2 certified</span></div></div>
+  </div>
+</div>

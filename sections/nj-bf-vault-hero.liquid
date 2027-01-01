@@ -1,0 +1,104 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale "Vault" hero (23 Nov 2026). Big italic/outline headline, a dial that shows the real share of the
+  sale time still left (theme settings: New Year Dhamaka Sale start and end), the coupon and perk chips.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+{%- liquid
+  assign bf_end = settings.nj_bf_end | default: '2026-12-05T23:59:59+05:30'
+  assign bf_start = settings.nj_bf_start | default: '2026-11-23T00:00:00+05:30'
+  assign bf_code = settings.nj_bf_code
+-%}
+<section class="bf-vault" id="bf-vault-{{ section.id }}">
+  <svg class="bf-vault__mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 10h150v150l-30 30H10V40z" fill="none" stroke="#fff" stroke-width="10"/><path d="M118 10h38L82 190H44z" fill="#fff"/></svg>
+  <div class="bf-wrap bf-vault__grid">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="bf-vault__eyebrow"><span class="bf-live-dot" aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="bf-vault__title">
+        <span>{{ section.settings.line_1 | escape }}</span>
+        <span class="bf-outline">{{ section.settings.line_2 | escape }}</span>
+      </h1>
+      {%- if section.settings.offer != blank -%}
+        <p class="bf-vault__offer">
+          {%- if section.settings.offer_prefix != blank -%}<small>{{ section.settings.offer_prefix | escape }}</small>{%- endif -%}
+          <strong>{{ section.settings.offer | escape }}</strong>
+        </p>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="bf-vault__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      <div class="bf-vault__ctas">
+        {%- if section.settings.button_label != blank -%}
+          <a class="bf-pill-btn bf-pill-btn--light" href="{{ section.settings.button_link | default: '#bf-drops' }}">{{ section.settings.button_label | escape }} {% render 'nj-bf-icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- if section.settings.show_code and bf_code != blank -%}
+          <button type="button" class="bf-pill-btn bf-pill-btn--ghost" data-bf-copy="{{ bf_code | escape }}" aria-label="Copy coupon code {{ bf_code | escape }}">
+            {% render 'nj-bf-icon', name: 'copy' %}<span data-bf-copy-label>Code <b>{{ bf_code | escape }}</b></span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="bf-dial" data-bf-ring data-start="{{ bf_start | escape }}" data-end="{{ bf_end | escape }}">
+      <span class="bf-dial__ticks" aria-hidden="true"></span>
+      <span class="bf-dial__progress" aria-hidden="true"></span>
+      <span class="bf-dial__glass" aria-hidden="true"></span>
+      <div class="bf-dial__core" data-bf-countdown="{{ bf_end | escape }}" role="timer" aria-live="off">
+        <p class="bf-dial__label">{{ section.settings.dial_label | escape }}</p>
+        <div class="bf-dial__time">
+          <span><b data-bf-unit="d">00</b><small>Days</small></span><i aria-hidden="true">:</i>
+          <span><b data-bf-unit="h">00</b><small>Hrs</small></span><i aria-hidden="true">:</i>
+          <span><b data-bf-unit="m">00</b><small>Min</small></span><i aria-hidden="true">:</i>
+          <span><b data-bf-unit="s">00</b><small>Sec</small></span>
+        </div>
+        <p class="bf-dial__left"><b data-bf-left-pct>&nbsp;</b> of the sale time left</p>
+      </div>
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="bf-wrap bf-vault__perks">
+      {%- for block in section.blocks -%}
+        <div class="bf-perk" {{ block.shopify_attributes }}>
+          <span class="bf-perk__icon">{% render 'nj-bf-icon', name: block.settings.icon %}</span>
+          <span><strong>{{ block.settings.title | escape }}</strong>{%- if block.settings.text != blank -%}<small>{{ block.settings.text | escape }}</small>{%- endif -%}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "NJ BF Vault hero",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Countdown, sale-time dial and coupon come from Theme settings > NJ New Year Dhamaka Sale." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "NewJaisa New Year Dhamaka Sale · Live now" },
+    { "type": "text", "id": "line_1", "label": "Headline line 1", "default": "Black" },
+    { "type": "text", "id": "line_2", "label": "Headline line 2 (outline)", "default": "Friday" },
+    { "type": "text", "id": "offer_prefix", "label": "Offer prefix", "default": "Up to" },
+    { "type": "text", "id": "offer", "label": "Offer", "default": "70% OFF" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Certified refurbished laptops and desktops, quality checked and backed by warranty. New deals unlock every day." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Open the Vault" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Empty = jumps to the Vault Drops on this page." },
+    { "type": "checkbox", "id": "show_code", "label": "Show copy-code button", "default": true },
+    { "type": "text", "id": "dial_label", "label": "Dial label", "default": "Vault closes in" }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Perk",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
+          { "value": "shield", "label": "Shield" }, { "value": "bag", "label": "Bag" }, { "value": "lock", "label": "Lock" },
+          { "value": "return", "label": "Return" }, { "value": "truck", "label": "Truck" }, { "value": "emi", "label": "Card / EMI" }, { "value": "gift", "label": "Gift" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free laptop bag" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "NJ BF Vault hero" } ]
+}
+{% endschema %}
+{%- comment -%}bf-v2{%- endcomment -%}

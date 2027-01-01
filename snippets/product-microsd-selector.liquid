@@ -1,0 +1,29 @@
+{%- comment -%}
+  NewJaisa microSD Storage Add-On (Chromebook pages)
+  - Storage variant values of the form "<base> + <microSD>" are hidden from the variant
+    picker and offered here as add-on buttons. Choosing one selects that existing variant,
+    so price and stock still come from the product's own variants (ERP-synced).
+{%- endcomment -%}
+<section class="nj-addon-card nj-rec nj-rec--sd" aria-labelledby="nj-sd-heading-{{ section.id }}" data-nj-sd-section hidden>
+  <details class="nj-acc" open data-nj-sd-details>
+    <summary class="nj-acc__sum">
+      <span class="nj-acc__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 2h8l4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+          <path d="M9 6v3M12 6v3M15 6v3"/>
+        </svg>
+      </span>
+      <span class="nj-acc__head">
+        <span class="nj-acc__title" id="nj-sd-heading-{{ section.id }}">Expand Storage &mdash; microSD Card</span>
+        <span class="nj-acc__sub" data-nj-sd-sub>Add extra storage to your Chromebook</span>
+      </span>
+      <span class="nj-acc__badge" data-nj-sd-badge hidden></span>
+      <svg class="nj-acc__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </summary>
+    <div class="nj-acc__body">
+      <div class="nj-sd__list" role="radiogroup" aria-labelledby="nj-sd-heading-{{ section.id }}" data-nj-sd-list></div>
+    </div>
+  </details>
+</section>

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Exposes each variant's custom.estimated_time_of_dispatch and
+  custom.pre_order_status for assets/nj-breeze-cart-attributes.js.
+  Data only: renders no visible markup. Removing this render leaves the theme unchanged.
+{%- endcomment -%}
+<script type="application/json" data-nj-breeze-variant-attributes>
+  {
+    {%- for variant in product.variants -%}
+      {%- assign nj_etd = variant.metafields.custom.estimated_time_of_dispatch.value | append: '' | strip -%}
+      {%- assign nj_pos = variant.metafields.custom.pre_order_status.value | append: '' | strip -%}
+      "{{ variant.id }}": {
+        "estimatedTimeOfDispatch": {{ nj_etd | json }},
+        "preOrderStatus": {{ nj_pos | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  }
+</script>
+<script src="{{ 'nj-breeze-cart-attributes.js' | asset_url }}" defer></script>

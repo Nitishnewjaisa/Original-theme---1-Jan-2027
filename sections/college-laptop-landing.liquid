@@ -1,0 +1,421 @@
+{% comment %}
+  ================================================================
+  Section : college-laptop-landing
+  File    : sections/college-laptop-landing.liquid
+  Purpose : ONE reusable, parameterized section that powers
+            6 individual college pages (SSIPMT, BIT Raipur,
+            SSTC Bhilai, BIT Bhilai, Sapthagiri, RIT Raipur).
+            Each college gets its own real URL via its own
+            template JSON — only the settings below change.
+  Scope   : All CSS/JS isolated under .njc-page — no theme conflicts
+  Assets  : college-landing.css / college-landing.js
+  Header/Footer: global theme sections — NOT touched here
+  ================================================================
+{% endcomment %}
+{% comment %}
+  ================================================================
+  Snippet : college-usp-card
+  File    : snippets/college-usp-card.liquid
+  Usage   : {% render 'college-usp-card', icon: '🏆', title: '...', body: '...' %}
+  ================================================================
+{% endcomment %}
+
+<div class="njc-usp-card">
+  <div class="njc-usp-card__icon">{{ icon }}</div>
+  <div class="njc-usp-card__title">{{ title }}</div>
+  <div class="njc-usp-card__body">{{ body }}</div>
+</div>
+
+{{ 'college-landing.css' | asset_url | stylesheet_tag }}
+
+{%- assign college       = section.settings.college_name -%}
+{%- assign college_short = section.settings.college_short_name -%}
+{%- assign city          = section.settings.city -%}
+{%- assign state         = section.settings.state -%}
+{%- assign affiliation   = section.settings.affiliation -%}
+
+<div
+  class="njc-page"
+  data-college="{{ section.settings.college_code }}"
+>
+
+  {%- comment -%}── Accent bar ──{%- endcomment -%}
+  <div class="njc-accent-bar"></div>
+
+  {%- comment -%}══ HERO ══{%- endcomment -%}
+  <section class="njc-hero">
+    <div class="njc-wrap">
+      <div class="njc-hero__grid">
+
+        <div class="njc-hero__copy">
+          <div class="njc-badge">
+            <span class="njc-badge__dot"></span>
+            Trusted by Students Across India
+          </div>
+
+          <h1 class="njc-hero__h1">
+            Refurbished Laptops for
+            <span class="njc-grad">{{ college_short }} Students</span>
+          </h1>
+
+          <p class="njc-hero__sub">
+            {{ section.settings.hero_subtitle }}
+          </p>
+
+          <div class="njc-hero__cta">
+            <a href="{{ section.settings.shop_now_url | default: '/collections/buy-refurbished-laptops-online-in-india' }}" class="njc-btn-primary">
+              Shop Laptops Now →
+            </a>
+            <a href="https://wa.me/{{ section.settings.whatsapp_number }}" class="njc-btn-ghost" target="_blank" rel="noopener">
+              💬 WhatsApp Us
+            </a>
+          </div>
+
+          <div class="njc-hero__trust">
+            <div class="njc-trust-item">
+              <span class="njc-trust-item__val">70%</span>
+              <span class="njc-trust-item__lbl">Savings vs New</span>
+            </div>
+            <div class="njc-trust-item">
+              <span class="njc-trust-item__val">3 Yrs</span>
+              <span class="njc-trust-item__lbl">Warranty</span>
+            </div>
+            <div class="njc-trust-item">
+              <span class="njc-trust-item__val">72+</span>
+              <span class="njc-trust-item__lbl">Quality Checks</span>
+            </div>
+            <div class="njc-trust-item">
+              <span class="njc-trust-item__val">NSE</span>
+              <span class="njc-trust-item__lbl">Listed Company</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="njc-hero__card">
+          <div class="njc-hero__card-label">Delivering to</div>
+          <div class="njc-hero__card-college">{{ college }}</div>
+          <div class="njc-hero__card-meta">
+            📍 {{ city }}, {{ state }}<br>
+            🎓 {{ affiliation }}
+          </div>
+          <div class="njc-hero__card-divider"></div>
+          <div class="njc-hero__card-row">
+            <span>🚚</span> Doorstep delivery to campus &amp; hostel
+          </div>
+          <div class="njc-hero__card-row">
+            <span>💳</span> EMI &amp; student-friendly payment options
+          </div>
+          <div class="njc-hero__card-row">
+            <span>♻️</span> R2v3 + CPCB certified refurbishment
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}══ USP GRID ══{%- endcomment -%}
+  <section class="njc-section">
+    <div class="njc-wrap">
+      <div class="njc-sec-head">
+        <span class="njc-sec-tag">Why NewJaisa</span>
+        <h2 class="njc-sec-title">Built for Students. Backed by India's #1 Refurbished IT Brand.</h2>
+      </div>
+
+      <div class="njc-usp-grid">
+        {% render 'college-usp-card', icon: '🏆', title: 'NSE-Listed & Trusted', body: 'India\' %}
+        {% render 'college-usp-card', icon: '♻️', title: 'R2v3 + CPCB Certified', body: 'Full e-waste audit trail with globally recognised refurbishment certifications.' %}
+        {% render 'college-usp-card', icon: '💰', title: '70% Savings vs New', body: 'Get the same performance as new laptops at a fraction of the price — perfect for student budgets.' %}
+        {% render 'college-usp-card', icon: '🔍', title: '72+ Quality Checks', body: 'Every device passes a rigorous multi-point diagnostics matrix before it reaches you.' %}
+        {% render 'college-usp-card', icon: '🛡️', title: 'Up to 3 Years Warranty', body: 'Longer coverage than most new-device warranties — genuine peace of mind.' %}
+        {% render 'college-usp-card', icon: '💳', title: 'Buy, Rent or Lease', body: 'The only refurbished IT vendor in India offering all three commercial models.' %}
+        {% render 'college-usp-card', icon: '🚚', title: '350+ Service Locations', body: 'Pan-India delivery and support network — including your campus city.' %}
+        {% render 'college-usp-card', icon: '♻️', title: 'We Buy Your Old Laptop', body: 'Trade in your existing device for fair value toward your next upgrade.' %}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}══ WHY [COLLEGE] STUDENTS CHOOSE US ══{%- endcomment -%}
+  <section class="njc-section njc-section--alt">
+    <div class="njc-wrap">
+      <div class="njc-sec-head">
+        <span class="njc-sec-tag">Made For Your Campus</span>
+        <h2 class="njc-sec-title">Why {{ college_short }} Students Choose NewJaisa</h2>
+      </div>
+
+      <div class="njc-reasons-grid">
+        <div class="njc-reason">
+          <div class="njc-reason__num">01</div>
+          <div class="njc-reason__title">Engineering-Ready Configurations</div>
+          <div class="njc-reason__body">Laptops pre-matched to coding, CAD, data analysis, and project workloads — no guesswork on specs.</div>
+        </div>
+        <div class="njc-reason">
+          <div class="njc-reason__num">02</div>
+          <div class="njc-reason__title">Fast Delivery to {{ city }}</div>
+          <div class="njc-reason__body">Local stocking and pan-India logistics mean your laptop reaches your hostel or campus quickly.</div>
+        </div>
+        <div class="njc-reason">
+          <div class="njc-reason__num">03</div>
+          <div class="njc-reason__title">Student-Friendly EMI</div>
+          <div class="njc-reason__body">Flexible payment plans designed around a student budget — no heavy upfront cost.</div>
+        </div>
+        <div class="njc-reason">
+          <div class="njc-reason__num">04</div>
+          <div class="njc-reason__title">Real Warranty, Real Support</div>
+          <div class="njc-reason__body">Up to 3 years warranty backed by an in-house support team — not a reseller's empty promise.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}══ SHOP BY USAGE ══{%- endcomment -%}
+  <section class="njc-section">
+    <div class="njc-wrap">
+      <div class="njc-sec-head">
+        <span class="njc-sec-tag">Shop by Usage</span>
+        <h2 class="njc-sec-title">Find the Right Laptop for Your Branch</h2>
+      </div>
+
+      <div class="njc-usage-grid">
+        <a href="/collections/developer-data-science-picks" class="njc-usage-card">
+          <div class="njc-usage-card__icon">💻</div>
+          <div class="njc-usage-card__title">Coding &amp; Data Science</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+        <a href="/collections/best-gaming-laptops" class="njc-usage-card">
+          <div class="njc-usage-card__icon">🎮</div>
+          <div class="njc-usage-card__title">Gaming &amp; Graphics</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+        <a href="/collections/finance-accounting-ready" class="njc-usage-card">
+          <div class="njc-usage-card__icon">📊</div>
+          <div class="njc-usage-card__title">MBA &amp; Accounting</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+        <a href="/collections/creative-design-workstations" class="njc-usage-card">
+          <div class="njc-usage-card__icon">🎨</div>
+          <div class="njc-usage-card__title">Design Workstations</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+        <a href="/collections/lenovo-laptops" class="njc-usage-card">
+          <div class="njc-usage-card__icon">🅻</div>
+          <div class="njc-usage-card__title">Lenovo Laptops</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+        <a href="/collections/dell-laptops" class="njc-usage-card">
+          <div class="njc-usage-card__icon">🅳</div>
+          <div class="njc-usage-card__title">Dell Laptops</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+        <a href="/collections/hp-laptop" class="njc-usage-card">
+          <div class="njc-usage-card__icon">🅷</div>
+          <div class="njc-usage-card__title">HP Laptops</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+        <a href="/collections/top-selling-products" class="njc-usage-card">
+          <div class="njc-usage-card__icon">🔥</div>
+          <div class="njc-usage-card__title">Top Selling Picks</div>
+          <div class="njc-usage-card__cta">Shop Now →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}══ CAMPUS AMBASSADOR STRIP ══{%- endcomment -%}
+  <section class="njc-ambassador">
+    <div class="njc-wrap">
+      <div class="njc-ambassador__inner">
+        <div class="njc-ambassador__copy">
+          <div class="njc-sec-tag njc-sec-tag--light">For {{ college_short }} Students</div>
+          <h2 class="njc-ambassador__title">Earn While You Study — Become a Campus Ambassador</h2>
+          <p class="njc-ambassador__body">Represent NewJaisa on your campus, help fellow students save on quality laptops, and earn for every referral.</p>
+        </div>
+        <a href="/pages/campus-ambassador-program" class="njc-btn-primary njc-btn-primary--light">
+          Join the Program →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}══ FAQ ══{%- endcomment -%}
+  <section class="njc-section">
+    <div class="njc-wrap njc-wrap--narrow">
+      <div class="njc-sec-head njc-sec-head--center">
+        <span class="njc-sec-tag">Frequently Asked</span>
+        <h2 class="njc-sec-title">Questions from {{ college_short }} Students</h2>
+      </div>
+
+      <div class="njc-faq" id="njc-faq">
+
+        <div class="njc-faq-item">
+          <button class="njc-faq-q" aria-expanded="false">
+            <span>Do you deliver to {{ college }} in {{ city }}?</span>
+            <span class="njc-faq-icon">+</span>
+          </button>
+          <div class="njc-faq-a">
+            <p>{{ section.settings.faq_delivery_answer }}</p>
+          </div>
+        </div>
+
+        <div class="njc-faq-item">
+          <button class="njc-faq-q" aria-expanded="false">
+            <span>What warranty do refurbished laptops come with?</span>
+            <span class="njc-faq-icon">+</span>
+          </button>
+          <div class="njc-faq-a">
+            <p>Every laptop comes with up to 3 years of warranty depending on the model, backed by NewJaisa's in-house support team — not a third-party reseller.</p>
+          </div>
+        </div>
+
+        <div class="njc-faq-item">
+          <button class="njc-faq-q" aria-expanded="false">
+            <span>Can I pay in EMI as a student?</span>
+            <span class="njc-faq-icon">+</span>
+          </button>
+          <div class="njc-faq-a">
+            <p>Yes — we offer student-friendly EMI and financing options so you don't need to pay the full amount upfront. Contact our sales team for current plans.</p>
+          </div>
+        </div>
+
+        <div class="njc-faq-item">
+          <button class="njc-faq-q" aria-expanded="false">
+            <span>Are these laptops good enough for engineering coursework?</span>
+            <span class="njc-faq-icon">+</span>
+          </button>
+          <div class="njc-faq-a">
+            <p>Yes. Our laptops are configured for coding, CAD, data analysis, and other engineering workloads, with i5/i7 processors and dedicated graphics options available.</p>
+          </div>
+        </div>
+
+        <div class="njc-faq-item">
+          <button class="njc-faq-q" aria-expanded="false">
+            <span>Can I sell my old laptop back to NewJaisa?</span>
+            <span class="njc-faq-icon">+</span>
+          </button>
+          <div class="njc-faq-a">
+            <p>Yes — we buy back end-of-life IT assets at fair market valuations, with EPR-compliant disposal for anything we can't refurbish.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}══ FINAL CTA ══{%- endcomment -%}
+  <section class="njc-final-cta">
+    <div class="njc-wrap">
+      <div class="njc-final-cta__inner">
+        <h2 class="njc-final-cta__title">Ready to Upgrade for {{ college_short }}?</h2>
+        <p class="njc-final-cta__sub">Talk to our team for personalised recommendations, bulk batch pricing, or EMI options.</p>
+        <div class="njc-final-cta__actions">
+          <a href="tel:+919535698866" class="njc-btn-primary">📞 Call +91-9535698866</a>
+          <a href="https://wa.me/{{ section.settings.whatsapp_number }}" class="njc-btn-ghost" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="{{ 'college-landing.js' | asset_url }}" defer></script>
+<script src="{{ 'student-cookie.js' | asset_url }}" defer></script>
+<script src="{{ 'student-landing.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "College Laptop Landing",
+  "tag": "section",
+  "class": "college-laptop-landing-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "College Details"
+    },
+    {
+      "type": "text",
+      "id": "college_name",
+      "label": "Full College Name",
+      "default": "College Name"
+    },
+    {
+      "type": "text",
+      "id": "college_short_name",
+      "label": "Short College Name (used in headings)",
+      "default": "College"
+    },
+    {
+      "type": "text",
+      "id": "city",
+      "label": "City",
+      "default": "City"
+    },
+    {
+      "type": "text",
+      "id": "state",
+      "label": "State",
+      "default": "State"
+    },
+    {
+      "type": "text",
+      "id": "affiliation",
+      "label": "University Affiliation",
+      "default": "Affiliated University"
+    },
+    {
+      "type": "header",
+      "content": "Hero Content"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero subtitle",
+      "default": "Genuine, quality-checked refurbished laptops delivered straight to your campus — with warranty, EMI options, and India's most trusted refurbishment brand."
+    },
+    {
+      "type": "url",
+      "id": "shop_now_url",
+      "label": "Shop Now button link"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number (with country code, no + or spaces)",
+      "default": "919535698866"
+    },
+    {
+      "type": "header",
+      "content": "FAQ"
+    },
+    {
+      "type": "textarea",
+      "id": "faq_delivery_answer",
+      "label": "Delivery FAQ answer",
+      "default": "Yes, we deliver directly to your campus or hostel address with tracked, insured shipping."
+    },
+    {
+  "type": "text",
+  "id": "college_code",
+  "label": "College Code",
+  "default": "ssipmt"
+}
+  ],
+  "presets": [
+    {
+      "name": "College Laptop Landing"
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'college-usp-card', icon: '\U0001F3C6', title: 'NSE-Listed & Trusted',
+    body: 'India\\'s first NSE-listed certified refurbished IT hardware company — fully auditable
+    and credible.' %}"
+  to: "{% render 'college-usp-card', icon: '\U0001F3C6', title: 'NSE-Listed & Trusted',
+    body: 'India\\' %}"
+  position: 4748..4837
+{% endcomment %}

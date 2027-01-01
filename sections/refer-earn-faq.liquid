@@ -1,0 +1,51 @@
+{%- comment -%} Refer & Earn — 6. FAQ (hairline accordion rows) {%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+{%- assign s = section.settings -%}
+
+<section class="re re-faq" data-single="{{ s.single_open }}" aria-labelledby="re-faq-title-{{ section.id }}">
+  <div class="re-w">
+    <div class="re-faq__head">
+      <span class="re-eye" data-re-rv>{{ s.eyebrow }}</span>
+      <h2 class="re-h2" id="re-faq-title-{{ section.id }}" data-re-rv data-re-d="80">{{ s.heading }}</h2>
+    </div>
+    <div class="re-faq__list" data-re-rv data-re-d="140">
+      {%- for block in section.blocks -%}
+        {%- assign qid = 're-faq-' | append: section.id | append: '-' | append: forloop.index -%}
+        <div class="re-faq__item" {{ block.shopify_attributes }}>
+          <h3 style="margin:0;font-size:inherit">
+            <button type="button" class="re-faq__q" aria-expanded="false" aria-controls="{{ qid }}">
+              <span>{{ block.settings.question }}</span><span class="re-faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="re-faq__a" id="{{ qid }}" role="region">
+            <div class="re-faq__a-in">{{ block.settings.answer }}</div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: FAQ",
+  "tag": "div",
+  "class": "re-section re-section--faq",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FAQs" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" },
+    { "type": "checkbox", "id": "single_open", "label": "Keep one answer open at a time", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Refer & Earn: FAQ" }]
+}
+{% endschema %}

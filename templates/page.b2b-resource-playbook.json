@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "b2b-resource-playbook",
+      "settings": {
+        "hero_eyebrow": "Playbooks & Resources",
+        "hero_heading": "Industry Playbooks",
+        "hero_heading_grad": "Built for Scale",
+        "hero_sub": "Download enterprise-grade strategy decks tailored to your industry — real frameworks used by 1,000+ companies across India.",
+        "sec_tag": "Downloadable Decks",
+        "sec_title": "Pick Your Industry Playbook",
+        "sec_sub": "Click any deck to request access. We'll send the full PDF to your inbox within 4 hours — free of charge."
+      }
+    }
+  },
+  "order": ["main"]
+}

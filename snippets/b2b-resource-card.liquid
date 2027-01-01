@@ -1,0 +1,45 @@
+{% comment %}
+  ================================================================
+  Snippet : b2b-resource-card
+  File    : snippets/b2b-resource-card.liquid
+  Usage   : {% render 'b2b-resource-card', deck: deck_object %}
+
+  Variables expected:
+    deck.id     {Number}  — matches DECKS[] id in JS
+    deck.emoji  {String}  — emoji icon
+    deck.ind    {String}  — industry key (bfsi, bpo, it …)
+    deck.label  {String}  — display label
+    deck.title  {String}  — full deck title
+    deck.desc   {String}  — short tagline
+    deck.pages  {String}  — e.g. "48 slides"
+
+  Note: The JS-driven deck grid (screen-1) and explore grid
+        (screen-2) inject identical markup via JavaScript.
+        This snippet is the Liquid-renderable equivalent for
+        any server-side use (e.g. metaobject-driven lists).
+  ================================================================
+{% endcomment %}
+
+<div
+  class="b2b-deck-card"
+  role="listitem"
+  tabindex="0"
+  onclick="b2bOpenPlaybook({{ deck.id }})"
+  onkeydown="if(event.key==='Enter'||event.key===' ')b2bOpenPlaybook({{ deck.id }})"
+  aria-label="Open {{ deck.title }}"
+>
+  <div class="b2b-deck-card__thumb b2b-thumb--{{ deck.ind }}" aria-hidden="true">
+    {{ deck.emoji }}
+  </div>
+
+  <div class="b2b-deck-card__body">
+    <div class="b2b-deck-card__ind">{{ deck.label }}</div>
+    <div class="b2b-deck-card__title">{{ deck.title }}</div>
+    <div class="b2b-deck-card__desc">{{ deck.desc }}</div>
+  </div>
+
+  <div class="b2b-deck-card__foot">
+    <span class="b2b-deck-card__pages">📄 {{ deck.pages }}</span>
+    <span class="b2b-dl-btn" aria-hidden="true">⬇ Download Deck</span>
+  </div>
+</div>

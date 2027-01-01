@@ -1,0 +1,144 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale "Deal of the Day" (23 Nov 2026; first built as Vault Drops). Each block is one scheduled deal: a product, an unlock time and an
+  end time (ISO, e.g. 2026-11-24T12:00:00+05:30). Before unlock the card stays locked (blurred, teaser only),
+  between the two times it is LIVE with an "ends in" timer, after the end it is stamped "Missed it".
+  States change in the browser at the exact times set here; nothing is invented.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+{%- assign bf_now = 'now' | date: '%s' | plus: 0 -%}
+<section class="bf-drops" id="bf-drops" data-bf-drops data-section-id="{{ section.id }}">
+  {%- if section.settings.ticker != blank -%}
+    {%- assign bf_tick = section.settings.ticker | split: "|" -%}
+    <div class="bf-ticker bf-ticker--dark" style="--bf-speed: 35s; margin: -64px 0 34px">
+      <div class="bf-ticker__band">
+        {%- for i in (1..2) -%}<div class="bf-ticker__track"{% if i == 2 %} aria-hidden="true"{% endif %}>{%- for k in (1..2) -%}{%- for t in bf_tick -%}<span class="bf-ticker__item">{{ t | strip | escape }}</span>{%- endfor -%}{%- endfor -%}</div>{%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+  <div class="bf-wrap" data-bf-rail-wrap>
+    <div class="bf-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="bf-head__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="bf-head__title">{{ section.settings.heading_1 | escape }} <em>{{ section.settings.heading_2 | escape }}</em></h2>
+        {%- if section.settings.subheading != blank -%}<p class="bf-head__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <p class="bf-next" data-bf-next hidden>{{ section.settings.next_label | escape }} <b data-bf-next-time>--:--:--</b></p>
+        <div class="bf-rail-nav">
+          <button type="button" data-bf-rail-dir="prev" aria-label="Previous drops">{% render 'nj-bf-icon', name: 'prev' %}</button>
+          <button type="button" data-bf-rail-dir="next" aria-label="Next drops">{% render 'nj-bf-icon', name: 'next' %}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bf-rail" data-bf-rail>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign open_s = block.settings.open_at | date: '%s' | plus: 0
+          assign close_s = block.settings.close_at | date: '%s' | plus: 0
+          assign state = 'live'
+          if bf_now < open_s
+            assign state = 'locked'
+          elsif close_s > 0 and bf_now >= close_s
+            assign state = 'ended'
+          endif
+          assign when = block.settings.open_at | date: '%a %-d %b, %-l:%M %p'
+        -%}
+        <article class="bf-drop is-{{ state }}{% if state == 'locked' and request.design_mode == false %} bf-drop--hidden{% endif %}" data-bf-drop data-state="{{ state }}"{% if state == 'locked' and request.design_mode == false %} data-hidden{% endif %} data-open="{{ block.settings.open_at | escape }}" data-close="{{ block.settings.close_at | escape }}" {{ block.shopify_attributes }}>
+          <div class="bf-drop__top">
+            <span>{{ block.settings.label | escape }}</span>
+            <span class="bf-drop__state">
+              <span data-show="locked">Coming soon</span><span data-show="live">Live now</span><span data-show="ended">Ended</span>
+            </span>
+          </div>
+          {%- comment -%} Upcoming picks stay secret: no product data is sent to the browser until the pick opens (the theme editor still shows it). When the timer reaches zero the script reloads this section to reveal it. {%- endcomment -%}
+          {%- if state == 'locked' and request.design_mode == false -%}
+            <div class="bf-drop__mystery" aria-hidden="true"><span>?</span></div>
+            <div class="bf-drop__body">
+              <p class="bf-drop__teaser bf-drop__teaser--show">A new New Year Dhamaka Sale pick</p>
+              <p class="bf-drop__spec">Revealed on {{ block.settings.open_at | date: '%a %-d %b' }} at {{ block.settings.open_at | date: '%-l:%M %p' }}</p>
+              <p class="bf-drop__status"><span>Revealed in</span> <b data-bf-drop-timer></b></p>
+              <span class="bf-drop__cta bf-drop__cta--ghost">Opens {{ when }}</span>
+            </div>
+          {%- elsif p != blank -%}
+            {%- include 'nj-bf-product-bits' -%}
+            <a class="bf-drop__media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+              {%- if p.featured_image != blank -%}
+                {{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 749px) 80vw, 300px' }}
+              {%- endif -%}
+              
+              <span class="bf-drop__stamp"><span>Deal ended</span></span>
+            </a>
+            <div class="bf-drop__body">
+              <p class="bf-drop__teaser" data-show="never">{{ block.settings.teaser | default: 'A mystery deal' | escape }}</p>
+              <h3 class="bf-drop__title"><a href="{{ p.url }}">{{ bf_title | escape }}</a></h3>
+              {%- if bf_spec != blank -%}<p class="bf-drop__spec">{{ bf_spec | escape }}</p>{%- endif -%}
+              <div class="bf-drop__price" data-show="live">
+                {%- if p.price_varies -%}<small>From</small>{%- endif -%}
+                {{- bf_variant.price | money | replace: '.00', '' | replace: 'Rs.', '₹' -}}
+              </div>
+              {%- include 'nj-bf-kind' -%}
+              <p class="bf-drop__emi" data-show="live">EMI from <b>₹{{ bf_variant.price | divided_by: 100.0 | times: 1.05 | divided_by: 12 | round | times: 100 | money_without_currency | replace: '.00', '' }}</b>/mo</p>
+              {%- liquid
+                assign bf_drop_gift = ''
+                if bf_apple
+                  assign bf_drop_gift = settings.nj_bf_card_apple_line
+                elsif bf_kind == 'laptop'
+                  assign bf_drop_gift = 'Free QuickHeal + 1.5Y extra warranty with code ' | append: settings.nj_bf_code
+                elsif bf_kind == 'desktop'
+                  assign bf_drop_gift = 'Free extra 1.5-year warranty with code ' | append: settings.nj_bf_code
+                endif
+              -%}
+              {%- if bf_drop_gift != blank -%}
+                <p class="bf-drop__gifts" data-show="live">{% if bf_apple %}{% render 'nj-bf-icon', name: 'shield' %}{% else %}{% render 'nj-bf-icon', name: 'gift' %}{% endif %}<span>{{ bf_drop_gift | escape }}</span></p>
+              {%- endif -%}
+              {%- if section.settings.show_stock -%}<div data-show="live">{%- render 'nj-bf-stock', variant: bf_variant -%}</div>{%- endif -%}
+              <p class="bf-drop__status">
+                <span data-show="locked">Starts in</span><span data-show="live">Ends in</span><span data-show="ended">This deal has ended.</span>
+                <b data-bf-drop-timer></b>
+              </p>
+              <a class="bf-drop__cta" data-show="live" href="{{ p.url }}">{{ section.settings.cta_label | escape }} {% render 'nj-bf-icon', name: 'arrow' %}</a>
+              <span class="bf-drop__cta bf-drop__cta--ghost" data-show="locked">Opens {{ when }}</span>
+            </div>
+          {%- else -%}
+            <div class="bf-drop__body"><p class="bf-drop__teaser">Choose a product for this drop in the theme editor.</p></div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NJ BF Deal of the Day",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Times use ISO format with the India offset, e.g. 2026-11-24T12:00:00+05:30. Tip: change the product's price in Admin for its drop window if the drop should carry a special price." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New Year · handpicked deals" },
+    { "type": "text", "id": "heading_1", "label": "Heading", "default": "Deal of the" },
+    { "type": "text", "id": "heading_2", "label": "Heading (accent)", "default": "Day" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "One handpicked deal each day from 23 to 30 Nov. Each deal is on for 24 hours." },
+    { "type": "text", "id": "next_label", "label": "Next-drop label", "default": "Next deal in" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Grab this deal" },
+    { "type": "checkbox", "id": "show_stock", "label": "Show low-stock meter", "default": true },
+    { "type": "text", "id": "ticker", "label": "Ticker band above (optional)", "info": "Separate items with |, e.g. New Year Dhamaka Sale | Up to 70% off" }
+  ],
+  "blocks": [
+    {
+      "type": "drop",
+      "name": "Drop",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Noon Drop" },
+        { "type": "text", "id": "teaser", "label": "Internal note (not shown on the site)" },
+        { "type": "text", "id": "open_at", "label": "Unlocks at", "default": "2026-11-24T12:00:00+05:30" },
+        { "type": "text", "id": "close_at", "label": "Ends at", "default": "2026-11-25T11:59:59+05:30" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "NJ BF Deal of the Day" } ]
+}
+{% endschema %}

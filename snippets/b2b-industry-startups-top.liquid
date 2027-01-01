@@ -1,0 +1,400 @@
+{% comment %}
+  snippets/startups-top.liquid
+  hero (runway calc) · stats · stage journey · solutions · starter packs · products · case studies · ESG · trust strip
+  ❌ No topbar  ❌ No breadcrumb (global)  ❌ No footer  ❌ No Final CTA
+{% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+<section class="ent-hero" aria-labelledby="ent-h1">
+  <div class="ent-wrap">
+    <div class="ent-hero-layout">
+
+      <div class="ent-hero-copy">
+        <div class="ent-hero-pill">🚀 Private Enterprise &amp; Startups · IT Solutions</div>
+        <h1 id="ent-h1" class="ent-h1">
+          Enterprise-Grade IT Without<br>
+          <span>the Enterprise Hardware Budget</span>
+        </h1>
+        <p class="ent-hero-desc">Startups, SMBs and growing private companies need the same quality hardware as large enterprises — just smarter procurement. NewJaisa delivers certified refurbished ThinkPads, EliteBooks and OptiPlex workstations at 70% less than new, with leasing options designed around your funding stage and growth plan.</p>
+        <div class="ent-bullets">
+          <span><b class="ent-chk">✔</b> Protect your runway — 70% savings vs new</span>
+          <span><b class="ent-chk">✔</b> Siemens-backed leasing from ₹700/seat/month</span>
+          <span><b class="ent-chk">✔</b> Ship to any home address — 20,000+ pincodes</span>
+          <span><b class="ent-chk">✔</b> Scale up or down flexibly — no long-term lock-in</span>
+        </div>
+        <div class="ent-btn-row">
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-btn-primary">Get a Quote →</a>
+          <button class="ent-btn-ghost" id="ent-dl-guide">Download Startup Guide</button>
+        </div>
+      </div>
+
+      <div class="ent-runway-card ent-reveal">
+        <div class="ent-rc-title">Runway Protector Calculator</div>
+        <div class="ent-rc-sub">How much runway do you preserve at your funding stage?</div>
+
+        <div class="ent-stage-wrap">
+          <div class="ent-stage-lbl">Your Stage</div>
+          <div class="ent-stage-grid">
+            <button class="ent-stage-btn" data-stage="bootstrap">🌱 Bootstrap</button>
+            <button class="ent-stage-btn" data-stage="seed">🌿 Seed</button>
+            <button class="ent-stage-btn ent-on" data-stage="seriesa">🚀 Series A</button>
+            <button class="ent-stage-btn" data-stage="seriesb">📈 Series B+</button>
+            <button class="ent-stage-btn ent-stage-full" data-stage="smb">🏢 SMB / MSME</button>
+          </div>
+        </div>
+
+        <div class="ent-rc-row">
+          <label for="ent-rc-seats">Number of Devices</label>
+          <input class="ent-rc-input" id="ent-rc-seats" type="number" min="1" value="50">
+        </div>
+        <div class="ent-rc-row">
+          <label for="ent-rc-device">Device Type</label>
+          <select class="ent-rc-input" id="ent-rc-device">
+            <option value="18500,44000">Desktop i5/8GB (Office / Ops)</option>
+            <option value="22000,55000" selected>Laptop i5/8GB (Team Standard)</option>
+            <option value="28000,70000">Laptop i5/16GB (Dev / PM)</option>
+            <option value="36000,88000">Laptop i7/16GB (Senior / Founder)</option>
+          </select>
+        </div>
+
+        <div class="ent-rc-result" aria-live="polite">
+          <div class="ent-rcr-item">
+            <span class="ent-rcr-lbl">NewJaisa Total</span>
+            <span class="ent-rcr-val" id="ent-rcr-nj">—</span>
+          </div>
+          <div class="ent-rcr-item">
+            <span class="ent-rcr-lbl">Buying New</span>
+            <span class="ent-rcr-val ent-rcr-new" id="ent-rcr-new">—</span>
+          </div>
+          <div class="ent-rcr-item">
+            <span class="ent-rcr-lbl">Monthly Lease</span>
+            <span class="ent-rcr-val ent-purple" id="ent-rcr-lease">—</span>
+          </div>
+          <div class="ent-rcr-item ent-rcr-bottom">
+            <span class="ent-rcr-lbl">Runway Preserved</span>
+            <span class="ent-rcr-val ent-green" id="ent-rcr-save">—</span>
+          </div>
+        </div>
+
+        <div id="ent-rcr-disc" class="ent-rcr-disc" style="display:none;"></div>
+        <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-rc-cta">Get Full Proposal →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="ent-stats-bar" role="region" aria-label="Key numbers">
+  <div class="ent-stats-inner ent-wrap">
+    <div class="ent-stat-item"><span class="ent-stat-num">70%</span><span class="ent-stat-lbl">Savings vs New</span></div>
+    <div class="ent-stat-item"><span class="ent-stat-num">₹14,999</span><span class="ent-stat-lbl">Starting Price</span></div>
+    <div class="ent-stat-item"><span class="ent-stat-num">20k+</span><span class="ent-stat-lbl">Pincodes — Remote Teams</span></div>
+    <div class="ent-stat-item"><span class="ent-stat-num">Siemens</span><span class="ent-stat-lbl">Leasing Partner</span></div>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="ent-section" aria-labelledby="ent-sol-h">
+  <div class="ent-wrap">
+
+    <div class="ent-stage-journey ent-reveal">
+      <span class="ent-sj-title">NewJaisa works with every stage of your company journey</span>
+      <span class="ent-sj-desc">From your first 5 hires to a 500-seat scale-up — we have a procurement model that protects your capital and keeps your team equipped.</span>
+      <div class="ent-sj-stages">
+        <div class="ent-sj-stage">
+          <span class="ent-sj-icon">🌱</span>
+          <span class="ent-sj-name">Bootstrap</span>
+          <span class="ent-sj-what">5–20 seats · Buy outright · Starter packs from ₹14,999</span>
+        </div>
+        <div class="ent-sj-stage ent-highlight">
+          <span class="ent-sj-icon">🌿</span>
+          <span class="ent-sj-name">Seed Stage</span>
+          <span class="ent-sj-what">20–100 seats · Remote home delivery</span>
+        </div>
+        <div class="ent-sj-stage ent-highlight">
+          <span class="ent-sj-icon">🚀</span>
+          <span class="ent-sj-name">Series A</span>
+          <span class="ent-sj-what">50–300 seats · OpEx leasing · Pre-configured builds</span>
+        </div>
+        <div class="ent-sj-stage ent-highlight">
+          <span class="ent-sj-icon">📈</span>
+          <span class="ent-sj-name">Series B+</span>
+          <span class="ent-sj-what">300–2,000 seats · Fleet lifecycle mgmt</span>
+        </div>
+        {% comment %} <div class="ent-sj-stage">
+          <span class="ent-sj-icon">🏢</span>
+          <span class="ent-sj-name">SMB / MSME</span>
+          <span class="ent-sj-what">Any size · Budget-aligned · ISO 9001 docs included</span>
+        </div> {% endcomment %}
+      </div>
+    </div>
+
+    <div class="ent-sec-head ent-center ent-reveal">
+      <span class="ent-eyebrow ent-eyebrow-purple">What We Deliver</span>
+      <h2 class="ent-sec-h2" id="ent-sol-h">Every Solution Your Growing<br><span class="ent-purple">Company Actually Needs</span></h2>
+      <p class="ent-sec-sub">Purpose-built for the capital efficiency, flexibility and speed of private companies at every stage of growth.</p>
+    </div>
+
+    <div class="ent-sol-grid">
+      <div class="ent-sol-card ent-reveal">
+        <span class="ent-sc-icon">💸</span>
+        <span class="ent-sc-title">Runway-Preserving Procurement</span>
+        <span class="ent-sc-desc">The same ₹40L that buys 100 new laptops buys 300+ certified refurbished ones. Those extra units — or that saved capital — fund another quarter of runway, an extra hire, or your next sprint.</span>
+        <span class="ent-sc-tag ent-tag-purple">Every Stage</span>
+      </div>
+      <div class="ent-sol-card ent-reveal">
+        <span class="ent-sc-icon">🏠</span>
+        <span class="ent-sc-title">Remote Team Home Delivery</span>
+        <span class="ent-sc-desc">Ship certified devices directly to employee home addresses across 20,000+ pincodes. Pre-configured, asset-tagged, plug-and-work on arrival. Onboard remote hires without any IT team involvement.</span>
+        <span class="ent-sc-tag ent-tag-cyan">Remote-First</span>
+      </div>
+      <div class="ent-sol-card ent-reveal">
+        <span class="ent-sc-icon">💰</span>
+        <span class="ent-sc-title">Siemens-Backed OpEx Leasing</span>
+        <span class="ent-sc-desc">India's only refurb IT lease backed by Siemens Financial Services. Convert hardware CapEx to a fixed monthly OpEx — fully tax-deductible. Keeps hardware off your balance sheet. From ₹700/seat/month.</span>
+        <span class="ent-sc-tag ent-tag-purple">Series A+</span>
+      </div>
+      <div class="ent-sol-card ent-reveal">
+        <span class="ent-sc-icon">📦</span>
+        <span class="ent-sc-title">Starter Team Packs</span>
+        <span class="ent-sc-desc">Laptop + keyboard + mouse + 24" monitor bundles. Standardised specs for your whole team from day one. Single invoice, asset register included. Works from just 5 units — no minimum pressure.</span>
+        <span class="ent-sc-tag ent-tag-cyan">From 5 Units</span>
+      </div>
+      <div class="ent-sol-card ent-reveal">
+        <span class="ent-sc-icon">🔄</span>
+        <span class="ent-sc-title">Flexible Scale Up / Down</span>
+        <span class="ent-sc-desc">Add seats as you hire, trade in as you restructure. No long-term minimum commitment. We've helped companies pivot their hardware fleet mid-growth without taking a capital hit. Lifetime buyback guaranteed.</span>
+        <span class="ent-sc-tag ent-tag-green">No Lock-In</span>
+      </div>
+      <div class="ent-sol-card ent-reveal">
+        <span class="ent-sc-icon">🌍</span>
+        <span class="ent-sc-title">ESG &amp; Investor Reporting</span>
+        <span class="ent-sc-desc">Certified e-waste disposal documentation. Carbon footprint data for your ESG investor deck — refurb IT is 70% lower carbon vs new. Increasingly required by Series B+ investors and impact funds.</span>
+        <span class="ent-sc-tag ent-tag-green">ESG Ready</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── STARTER PACKS ───────────────────────────{%- endcomment -%}
+<section class="ent-section ent-alt" aria-labelledby="ent-pack-h">
+  <div class="ent-wrap">
+    <div class="ent-sec-head ent-center ent-reveal">
+      <span class="ent-eyebrow">Ready-to-Deploy Kits</span>
+      <h2 class="ent-sec-h2" id="ent-pack-h">Starter Team Packs — <span>Everything in One Box</span></h2>
+      <p class="ent-sec-sub">Pre-configured, asset-tagged and bundled. One invoice, one delivery. Your team opens the box and starts work.</p>
+    </div>
+    <div class="ent-pack-grid">
+
+      <div class="ent-pack-card ent-reveal">
+        <div class="ent-pack-head">
+          <span class="ent-pack-name">Bootstrap Pack</span>
+          <span class="ent-pack-sub">For early teams · 5–25 people</span>
+        </div>
+        <div class="ent-pack-body">
+          <span class="ent-pack-what">Best for: seed-stage ops &amp; support</span>
+          <ul class="ent-pack-items">
+            <li><span class="ent-pk-chk">✔</span>Dell Latitude / ThinkPad E-series i5/8GB</li>
+            <li><span class="ent-pk-chk">✔</span>Wireless keyboard &amp; mouse</li>
+            <li><span class="ent-pk-chk">✔</span>21.5" FHD business monitor</li>
+            <li><span class="ent-pk-chk">✔</span>Asset tag + 1-yr warranty</li>
+            <li><span class="ent-pk-chk">✔</span>Pre-configured to your OS image</li>
+          </ul>
+          <span class="ent-pack-price">From <span class="ent-pk-bold">₹26,500</span> / seat</span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-pack-cta">Get Bootstrap Pack →</a>
+        </div>
+      </div>
+
+      <div class="ent-pack-card ent-pack-featured ent-reveal">
+        <div class="ent-pack-head">
+          <span class="ent-pack-name">Growth Pack ⭐</span>
+          <span class="ent-pack-sub">Most popular · Series A teams</span>
+        </div>
+        <div class="ent-pack-body">
+          <span class="ent-pack-what">Best for: dev, PM, sales teams</span>
+          <ul class="ent-pack-items">
+            <li><span class="ent-pk-chk">✔</span>ThinkPad T-series / EliteBook i5/16GB/512GB</li>
+            <li><span class="ent-pk-chk">✔</span>Wireless keyboard &amp; mouse</li>
+            <li><span class="ent-pk-chk">✔</span>24" FHD business monitor</li>
+            <li><span class="ent-pk-chk">✔</span>Asset tag + 1-yr warranty</li>
+            <li><span class="ent-pk-chk">✔</span>Pre-configured</li>
+          </ul>
+          <span class="ent-pack-price">From <span class="ent-pk-bold">₹38,000</span> / seat</span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-pack-cta">Get Growth Pack →</a>
+        </div>
+      </div>
+
+      <div class="ent-pack-card ent-reveal">
+        <div class="ent-pack-head">
+          <span class="ent-pack-name">Scale-Up Pack</span>
+          <span class="ent-pack-sub">Series B+ · 100+ seats</span>
+        </div>
+        <div class="ent-pack-body">
+          <span class="ent-pack-what">Best for: engineering-heavy orgs</span>
+          <ul class="ent-pack-items">
+            <li><span class="ent-pk-chk">✔</span>ThinkPad T / EliteBook 800-series i7/16GB</li>
+            <li><span class="ent-pk-chk">✔</span>Wireless keyboard &amp; mouse</li>
+            <li><span class="ent-pk-chk">✔</span>27" QHD business monitor option</li>
+            <li><span class="ent-pk-chk">✔</span>Full fleet asset register + 1-yr warranty</li>
+            <li><span class="ent-pk-chk">✔</span>Siemens lease option</li>
+          </ul>
+          <span class="ent-pack-price">From <span class="ent-pk-bold">₹48,000</span> / seat</span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-pack-cta">Get Scale-Up Pack →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── PRODUCTS ────────────────────────────────{%- endcomment -%}
+{% comment %} <section class="ent-section" aria-labelledby="ent-prod-h">
+  <div class="ent-wrap">
+    <div class="ent-sec-head ent-reveal">
+      <span class="ent-eyebrow">Recommended Devices</span>
+      <h2 class="ent-sec-h2" id="ent-prod-h">Top Startup &amp; SMB Devices — <span>Pre-Configured &amp; Certified</span></h2>
+      <p class="ent-sec-sub"> 1-year warranty, delivery to any home address. The most popular devices across 1,000+ Indian startups and SMBs.</p>
+    </div>
+    <div class="ent-prod-grid">
+      <div class="ent-prod-card ent-reveal">
+        <div class="ent-pc-img"><span class="ent-badge ent-badge-cyan">Startup Hit</span>💻</div>
+        <div class="ent-pc-body">
+          <span class="ent-pc-name">Dell Latitude 5490</span>
+          <span class="ent-pc-spec">Intel i5 · 8GB · 256GB SSD · 14"</span>
+          <div class="ent-pc-tags"><span></span><span class="ent-tag-g">1-yr Warranty</span></div>
+          <span class="ent-pc-price"><span class="ent-from">from</span> ₹20,000 <span class="ent-newp">₹50,000 new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="ent-prod-card ent-reveal">
+        <div class="ent-pc-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)"><span class="ent-badge ent-badge-purple">Growth Tier</span>💻</div>
+        <div class="ent-pc-body">
+          <span class="ent-pc-name">Lenovo ThinkPad T470</span>
+          <span class="ent-pc-spec">Intel i5 · 16GB · 512GB SSD · 14"</span>
+          <div class="ent-pc-tags"><span></span><span class="ent-tag-g">16GB RAM</span></div>
+          <span class="ent-pc-price"><span class="ent-from">from</span> ₹28,000 <span class="ent-newp">₹70,000 new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="ent-prod-card ent-reveal">
+        <div class="ent-pc-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)"><span class="ent-badge ent-badge-blue">Founder Spec</span>💻</div>
+        <div class="ent-pc-body">
+          <span class="ent-pc-name">HP EliteBook 840 G5</span>
+          <span class="ent-pc-spec">Intel i7 · 16GB · 512GB SSD · 14"</span>
+          <div class="ent-pc-tags"><span></span><span class="ent-tag-g">i7 Power</span></div>
+          <span class="ent-pc-price"><span class="ent-from">from</span> ₹34,000 <span class="ent-newp">₹85,000 new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="ent-prod-card ent-reveal">
+        <div class="ent-pc-img" style="background:linear-gradient(135deg,#fff7ed,#ffedd5)"><span class="ent-badge ent-badge-navy">Team Desktop</span>🖥️</div>
+        <div class="ent-pc-body">
+          <span class="ent-pc-name">Dell OptiPlex 5060 SFF</span>
+          <span class="ent-pc-spec">Intel i5 · 8GB · 256GB SSD · SFF</span>
+          <div class="ent-pc-tags"><span class="ent-tag-c">Office Ready</span><span class="ent-tag-g"></span></div>
+          <span class="ent-pc-price"><span class="ent-from">from</span> ₹18,500 <span class="ent-newp">₹44,000 new</span></span>
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-btn-add">Add to Quote</a>
+        </div>
+      </div>
+    </div>
+    <div class="ent-prod-more">
+      <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="ent-btn-primary">View Full Product Catalogue →</a>
+    </div>
+  </div>
+</section> {% endcomment %}
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+
+{%- comment -%}── CASE STUDIES ────────────────────────────{%- endcomment -%}
+<section class="ent-section ent-alt" aria-labelledby="ent-cs-h">
+  <div class="ent-wrap">
+    <div class="ent-sec-head ent-reveal">
+      <span class="ent-eyebrow ent-eyebrow-purple">Case Studies</span>
+      <h2 class="ent-sec-h2" id="ent-cs-h">How Private Companies <span>Protect Runway &amp; Scale Smart</span></h2>
+      <p class="ent-sec-sub">Real results from startups, SMBs and scale-ups across India who chose certified refurb over new hardware.</p>
+    </div>
+    <div class="ent-case-grid">
+
+    <div class="ent-case-card ent-reveal">
+        <div class="ent-cc-head">
+          <span class="ent-cc-co">Noise · Consumer Electronics · Warehouse Operations</span>
+          <div class="ent-cc-tags"><span class="ent-cc-tag">1 Yr Warranty</span><span class="ent-cc-tag">Trusted Vendor</span></div>
+          <span class="ent-cc-stat">50</span>
+          <span class="ent-cc-stat-lbl">Laptops deployed for production team</span>
+        </div>
+        <div class="ent-cc-body">
+          <span class="ent-cc-title">50 uniform laptops deployed for Noise’s warehouse production team — fully tested, standardised, and delivered ready for immediate operations.</span>
+          <span class="ent-cc-outcome">✅ 100% reliable deployment. 1-year warranty. Dedicated account manager ensured zero operational risk.</span>
+          <span class="ent-cc-quote">"NewJaisa delivered exactly what we needed — reliable, consistent hardware with real accountability. A partner we can trust as we scale."</span>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies#noise" class="ent-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+
+      {% comment %} <div class="ent-case-card ent-reveal">
+        <div class="ent-cc-head">
+          <span class="ent-cc-co">Series B SaaS Co · Remote-First · 400 Staff</span>
+          <div class="ent-cc-tags"><span class="ent-cc-tag">Remote Delivery</span><span class="ent-cc-tag">CapEx Saved</span></div>
+          <span class="ent-cc-stat">₹52L</span>
+          <span class="ent-cc-stat-lbl">Saved vs buying new for 400-person team</span>
+        </div>
+        <div class="ent-cc-body">
+          <span class="ent-cc-title">400 remote employees across 12 cities. Pre-configured laptops delivered to home addresses before each hire's day one.</span>
+          <span class="ent-cc-outcome">✅ ₹52L saved. Zero IT overhead. Onboarding across 12 cities completed in 7 days for each batch.</span>
+          <span class="ent-cc-quote">"Shipped to 12 cities, all pre-configured. Our team didn't touch a single device. Employees just opened the box."</span>
+          <a href="#" class="ent-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+
+      <div class="ent-case-card ent-reveal">
+        <div class="ent-cc-head">
+          <span class="ent-cc-co">EdTech Startup · BYJU's Partner · 50 Seats</span>
+          <div class="ent-cc-tags"><span class="ent-cc-tag">Starter Pack</span><span class="ent-cc-tag">Bootstrap Stage</span></div>
+          <span class="ent-cc-stat">60%</span>
+          <span class="ent-cc-stat-lbl">CapEx savings on first team hardware kit</span>
+        </div>
+        <div class="ent-cc-body">
+          <span class="ent-cc-title">First hardware procurement for a lean early-stage team. 50 starter packs — laptop + monitor + peripherals — delivered in 5 days.</span>
+          <span class="ent-cc-outcome">✅ 60% savings vs new. Team ready on day one. Single invoice simplified month-end accounting.</span>
+          <span class="ent-cc-quote">"The starter packs were exactly what we needed as a lean early-stage team. Fast, affordable and everything in one box."</span>
+          <a href="#" class="ent-cc-link">Read Case Study →</a>
+        </div>
+      </div> {% endcomment %}
+
+    </div>
+
+   <div class="ent-esg-block ent-reveal">
+      <div class="ent-esg-text">
+        <span class="ent-eb-eyebrow">ESG &amp; Sustainability</span>
+        <span class="ent-eb-title">Refurb IT = a real ESG story for your investors</span>
+        <span class="ent-eb-desc">More investors — especially impact funds and Series B+ institutional VCs — now require ESG documentation. Choosing certified refurbished IT gives you a credible, quantifiable sustainability metric backed by our ISO & R2 certification and CPCB-registered e-waste disposal.</span>
+      </div>
+      <div class="ent-esg-stat">
+        <span class="ent-es-num">70%</span>
+        <span class="ent-es-lbl">Lower carbon footprint vs buying new hardware</span>
+      </div>
+      <div class="ent-esg-stat">
+        <span class="ent-es-num">EPR</span>
+        <span class="ent-es-lbl">CPCB-certified e-waste disposal documentation included</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="ent-trust-strip">
+  <div class="ent-trust-inner ent-wrap">
+    <div class="ent-ti"><span class="ent-ti-icon">💸</span><div><span class="ent-ti-title">70% Savings vs New</span><span class="ent-ti-sub">From ₹14,999 per unit</span></div></div>
+    <div class="ent-ti-sep"></div>
+    <div class="ent-ti"><span class="ent-ti-icon">🤝</span><div><span class="ent-ti-title">Siemens Lease Partner</span><span class="ent-ti-sub">India's only refurb IT lease</span></div></div>
+    <div class="ent-ti-sep"></div>
+    <div class="ent-ti"><span class="ent-ti-icon">🔒</span><div><span class="ent-ti-title">1-Year Free Warranty</span><span class="ent-ti-sub">Hassle-free support on every device</span></div></div>
+    <div class="ent-ti-sep"></div>
+    <div class="ent-ti"><span class="ent-ti-icon">🌍</span><div><span class="ent-ti-title">20,000+ Pincodes</span><span class="ent-ti-sub">Remote home delivery</span></div></div>
+    <div class="ent-ti-sep"></div>
+    <div class="ent-ti"><span class="ent-ti-icon">♾️</span><div><span class="ent-ti-title">Lifetime Buyback</span><span class="ent-ti-sub">Every device, guaranteed</span></div></div>
+  </div>
+</div>

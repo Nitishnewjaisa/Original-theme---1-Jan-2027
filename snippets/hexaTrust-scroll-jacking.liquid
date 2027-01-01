@@ -1,0 +1,832 @@
+{% assign image_urls = "https://cdn.shopify.com/s/files/1/0571/1996/5366/files/HexaTrust_Image1.webp?v=1778927592,
+  https://cdn.shopify.com/s/files/1/0571/1996/5366/files/HexaTrust_Image2.webp?v=1796014291,
+  https://cdn.shopify.com/s/files/1/0571/1996/5366/files/HexaTrust_Image3.webp?v=1778927592,
+  https://cdn.shopify.com/s/files/1/0571/1996/5366/files/HexaTrust_Image4.webp?v=1778927592,
+  https://cdn.shopify.com/s/files/1/0571/1996/5366/files/HexaTrust_Image5.webp?v=1778927592,
+  https://cdn.shopify.com/s/files/1/0571/1996/5366/files/HexaTrust_Image6.webp?v=1778927592" | split: ',' %}
+
+<!-- =============================================
+     CODE 1: DESKTOP ONLY (≥769px) — Thumbnail Grid Slider
+     ============================================= -->
+<div class="tsw-wrapper">
+
+  <h2 class="tsw-heading">HexaTrust By NewJaisa</h2>
+
+  <div class="tsw-nav-row">
+    <button class="tsw-nav-btn" id="tswPrevBtn" onclick="tswSlide('prev')">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+    </button>
+    <p class="tsw-subtitle">Because Your peace of mind should be the standard.</p>
+    <button class="tsw-nav-btn" id="tswNextBtn" onclick="tswSlide('next')">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+    </button>
+  </div>
+
+  <div class="tsw-divider"></div>
+
+  <div class="tsw-grid-wrap">
+    <div class="tsw-grid-row" id="tswTrack">
+      <div class="tsw-item tsw-item-selected" data-item="item1">
+        <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/image1.jpg?v=1770273358" alt="Image 1" loading="lazy" decoding="async">
+      </div>
+      <div class="tsw-item" data-item="item2">
+        <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/2nd_hexaTrust.webp?v=1796014279" alt="Image 2" loading="lazy" decoding="async">
+      </div>
+      <div class="tsw-item" data-item="item3">
+        <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/image3.jpg?v=1770273358" alt="Image 3" loading="lazy" decoding="async">
+      </div>
+      <div class="tsw-item" data-item="item4">
+        <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/image4.jpg?v=1770273358" alt="Image 4" loading="lazy" decoding="async">
+      </div>
+      <div class="tsw-item" data-item="item5">
+        <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/image5.jpg?v=1770273358" alt="Image 5" loading="lazy" decoding="async">
+      </div>
+      <div class="tsw-item" data-item="item6">
+        <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/image6.jpg?v=1770273403" alt="Image 6" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CODE 1 STYLES -->
+<style>
+    .review-card{
+        padding:0px 0px 0px 0px !important;
+    }
+  .tsw-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-top: 16px;
+  }
+  .tsw-heading {
+    font-size: 22px;
+    font-weight: 600;
+    color: #222;
+    margin: 0 0 8px 0;
+    padding: 9px 9px 0 46px;
+  }
+  .tsw-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0px 0 14px 0;
+  }
+  .tsw-subtitle {
+    font-size: 19px;
+    color: #555;
+    margin: 0;
+    flex: 1;
+    text-align: left;
+    padding: 0 12px;
+  }
+  .tsw-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f97316;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, opacity 0.2s;
+    flex-shrink: 0;
+  }
+  .tsw-nav-btn:hover { background: #ea6c0a; }
+  .tsw-nav-btn.tsw-invisible { opacity: 0; pointer-events: none; }
+  .tsw-divider {
+    height: 1px;
+    background: #e5e5e5;
+    margin-bottom: 18px;
+  }
+
+  /* Viewport: clips to show only 3 cards */
+  .tsw-grid-wrap {
+    width: 100%;
+    padding: 0 9px 9px 9px;
+    overflow: hidden;
+  }
+
+  /* Track: all 6 cards side by side, slides with transform */
+  .tsw-grid-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  /* Each card: fixed width = (viewport - 2 gaps) / 3
+     JS sets this dynamically via --tsw-card-w CSS variable */
+  .tsw-item {
+    flex: 0 0 var(--tsw-card-w, 32%);
+    width: var(--tsw-card-w, 32%);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    outline: 2.5px solid transparent;
+    outline-offset: 0px;
+    transition: outline 0.2s;
+    min-height: 420px;
+  }
+  .tsw-item:hover { outline: 2.5px solid #f97316; }
+  .tsw-item.tsw-item-selected { outline: 2.5px solid #f97316; }
+  .tsw-item img {
+    width: 100%;
+    height: 420px;
+    display: block;
+    object-fit: fill;
+  }
+
+  /* DESKTOP ONLY — hide on mobile */
+  @media (max-width: 768px) {
+    .tsw-wrapper { display: none; }
+  }
+</style>
+
+<!-- CODE 1 JS — track-based one-card-at-a-time slide + auto-slide -->
+<script>
+(function() {
+  var tswAllItems = ['item1','item2','item3','item4','item5','item6'];
+  var tswVisible  = 3;
+  var tswGap      = 10; // px, must match CSS gap
+  var tswStart    = 0;
+  var tswActive   = 'item1';
+  var tswAutoInterval = null;
+  var TSW_AUTO_DELAY  = 2000;
+  var tswIsAnimating  = false;
+
+  var track = document.getElementById('tswTrack');
+  var wrap  = document.querySelector('.tsw-grid-wrap');
+
+  // ===== COMPUTE & SET CARD WIDTH =====
+  function tswSetCardWidth() {
+    if (!wrap) return;
+    var wrapW   = wrap.clientWidth;
+    var cardW   = (wrapW - (tswGap * (tswVisible - 1))) / tswVisible;
+    // Apply to all cards via inline style
+    document.querySelectorAll('.tsw-item').forEach(function(el) {
+      el.style.width    = cardW + 'px';
+      el.style.flexBasis = cardW + 'px';
+      el.style.flexGrow  = '0';
+      el.style.flexShrink = '0';
+    });
+    return cardW;
+  }
+
+  // ===== COMPUTE TRANSLATE X FOR CURRENT tswStart =====
+  function tswGetTranslate() {
+    if (!wrap) return 0;
+    var wrapW  = wrap.clientWidth;
+    var cardW  = (wrapW - (tswGap * (tswVisible - 1))) / tswVisible;
+    // Each step = one card width + one gap
+    return -(tswStart * (cardW + tswGap));
+  }
+
+  // ===== APPLY TRANSFORM (animated) =====
+  function tswApplyTransform(animate) {
+    if (!track) return;
+    // Vryse (13 Nov 2026): measure before changing styles, so the browser doesn't lay out twice.
+    var tswX = tswGetTranslate();
+    track.style.transition = animate
+      ? 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1)'
+      : 'none';
+    track.style.transform = 'translateX(' + tswX + 'px)';
+  }
+
+  // ===== UPDATE ACTIVE & BUTTONS =====
+  function tswUpdateUI() {
+    tswAllItems.forEach(function(name, i) {
+      var el = document.querySelector('.tsw-item[data-item="' + name + '"]');
+      if (!el) return;
+      el.classList.toggle('tsw-item-selected', name === tswActive);
+    });
+    document.getElementById('tswPrevBtn').classList.toggle('tsw-invisible', tswStart === 0);
+    document.getElementById('tswNextBtn').classList.toggle('tsw-invisible', tswStart + tswVisible >= tswAllItems.length);
+  }
+
+  // ===== SLIDE TO A POSITION =====
+  function tswGoTo(newStart, newActive) {
+    if (tswIsAnimating) return;
+    tswIsAnimating = true;
+    tswStart  = newStart;
+    tswActive = newActive;
+    tswApplyTransform(true);
+    tswUpdateUI();
+    setTimeout(function() { tswIsAnimating = false; }, 600);
+  }
+
+  // ===== AUTO-SLIDE: one card forward, loop at end =====
+  function tswAutoNext() {
+    var nextStart;
+    var nextActive;
+    if (tswStart + tswVisible < tswAllItems.length) {
+      nextStart  = tswStart + 1;
+      nextActive = tswAllItems[nextStart + tswVisible - 1];
+    } else {
+      // Loop: jump back to 0 without animation, then animate
+      tswIsAnimating = false;
+      tswStart  = 0;
+      tswActive = tswAllItems[0];
+      tswApplyTransform(false); // instant reset
+      tswUpdateUI();
+      return;
+    }
+    tswGoTo(nextStart, nextActive);
+  }
+
+  function tswStartAuto() {
+    tswStopAuto();
+    if (!tswOnScreen) return;
+    tswAutoInterval = setInterval(tswAutoNext, TSW_AUTO_DELAY);
+  }
+  function tswStopAuto() {
+    if (tswAutoInterval) { clearInterval(tswAutoInterval); tswAutoInterval = null; }
+  }
+
+  // ===== MANUAL PREV/NEXT =====
+  window.tswSlide = function(dir) {
+    tswStopAuto();
+    if (tswIsAnimating) return;
+    var nextStart = tswStart;
+    var nextActive = tswActive;
+    if (dir === 'next' && tswStart + tswVisible < tswAllItems.length) {
+      nextStart  = tswStart + 1;
+      nextActive = tswAllItems[nextStart + tswVisible - 1];
+    } else if (dir === 'prev' && tswStart > 0) {
+      nextStart  = tswStart - 1;
+      nextActive = tswAllItems[nextStart];
+    }
+    tswGoTo(nextStart, nextActive);
+    setTimeout(tswStartAuto, 4000);
+  };
+
+  // ===== CLICK ON CARD =====
+  document.querySelectorAll('.tsw-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      tswStopAuto();
+      var name = el.getAttribute('data-item');
+      var idx  = tswAllItems.indexOf(name);
+      var newStart = tswStart;
+      // Bring clicked card into view
+      if (idx < tswStart) {
+        newStart = idx;
+      } else if (idx >= tswStart + tswVisible) {
+        newStart = idx - tswVisible + 1;
+      }
+      tswGoTo(newStart, name);
+      setTimeout(tswStartAuto, 4000);
+    });
+  });
+
+  // ===== PAUSE ON HOVER =====
+  var tswWrapper = document.querySelector('.tsw-wrapper');
+  if (tswWrapper) {
+    tswWrapper.addEventListener('mouseenter', tswStopAuto);
+    tswWrapper.addEventListener('mouseleave', tswStartAuto);
+  }
+
+  // ===== RESIZE: recalculate card widths & transform =====
+  window.addEventListener('resize', function() {
+    tswSetCardWidth();
+    tswApplyTransform(false);
+  });
+
+  // ===== INIT =====
+  tswSetCardWidth();
+  tswApplyTransform(false);
+  tswUpdateUI();
+  // Vryse (13 Nov 2026): auto-slide only while the cards are on screen. They are hidden on
+  // mobile, and before this the slider ran every 2 seconds from page load either way.
+  var tswOnScreen = !wrap || !('IntersectionObserver' in window);
+  if (tswOnScreen) {
+    tswStartAuto();
+  } else {
+    new IntersectionObserver(function(entries) {
+      tswOnScreen = entries[entries.length - 1].isIntersecting;
+      if (tswOnScreen) tswStartAuto(); else tswStopAuto();
+    }).observe(wrap);
+  }
+})();
+</script>
+
+
+
+<!-- =============================================
+     CODE 2: MOBILE ONLY (≤768px) — Scroll-jack Carousel
+     ============================================= -->
+<div class="product-tabs-scrolling">
+  <div class="tabs-scrolling">
+    {% if image_urls != blank %}
+      <!-- Scroll-jacking container with calculated height -->
+      <div class="scrolljack-container" data-scroll-jack data-slides-count="{{ image_urls.size }}">
+        <!-- Sticky inner wrapper -->
+        <div class="scrolljack-sticky" data-sticky-wrapper>
+          <!-- Header Text Section -->
+          <div class="carousel-header">
+            <h2 class="carousel-title">HexaTrust By NewJaisa</h2>
+            <p class="carousel-subtitle">Because Your peace of mind should be the standard.</p>
+          </div>
+          
+          <!-- Progress Bar -->
+          <div class="scroll-progress-container">
+            <div class="scroll-progress-bar" data-progress-bar></div>
+          </div>
+          <!-- Scroll Hint -->
+          <div class="scroll-hint" data-scroll-hint>
+            <span class="scroll-hint-text">Scroll to explore</span>
+            <svg class="scroll-hint-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </div>
+          <!-- Slides Horizontal Track -->
+          <div class="slides-track" data-slides-track>
+            {% for image_url in image_urls %}
+              <div class="slide-panel" data-slide data-index="{{ forloop.index0 }}">
+                <div class="slide-content">
+                  <img
+                    src="{{ image_url }}"
+                    alt="Product image {{ forloop.index }}"
+                    loading="lazy">
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <!-- Dot Navigation -->
+          <div class="scroll-dots" data-dots>
+            {% for image_url in image_urls %}
+              <button 
+                class="scroll-dot {% if forloop.first %}active{% endif %}" 
+                data-dot="{{ forloop.index0 }}"
+                aria-label="Go to slide {{ forloop.index }}">
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    {% comment %} <div 
+  class="custom-bb-container" id="mobile-bb-container"
+  style="display: flex; flex-wrap: wrap; gap: 15px; width: 50%; margin: 25px 0; align-items: stretch; position: relative; z-index: 5; margin-left:105px;"
+>
+
+  <div
+    class="custom-bb-child"
+    onclick="openModalBB()"
+    style="cursor:pointer; flex: 1 1 300px; display:flex; justify-content:space-between; align-items:center; padding:10px 15px; background-color:white; box-shadow: 1px 1px 2px #2428351a; border-radius: 10px; min-width: 280px;"
+  >
+    <div style="width:95%; display:flex; justify-content:flex-start; align-items:center; gap:15px">
+      <img
+        style="width:35px; height: auto;"
+        src="{{ 'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/rupee_f6d96583-8f97-4c9b-ae6d-255411a8c7d6.png?v=1730199443' }}/"
+      >
+      <div style="display:flex; flex-direction:column; justify-content:flex-start;">
+        <span style="font-size:12px; color:#0D77B6; font-weight:bold;">Lifetime Buyback Guarantee</span>
+        <span style="font-size:12px; color:#353332;">We will buy it at
+          <span style="font-size:14px; font-weight:600; color:#0fb978; background-color:#defff2; border-radius:10px; padding:0px 2px;">
+            ₹&nbsp;<span class="buy-b-price">15999</span>
+          </span>
+        </span>
+      </div>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6" style="width:12px;">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+    </svg>
+  </div> {% endcomment %}
+
+  {% comment %} <div
+    class="custom-bb-child"
+    onclick="window.location.href='https://newjaisa.com/pages/store-newjaisa'"
+    style="cursor:pointer; flex: 1 1 300px; display:flex; justify-content:space-between; align-items:center; padding:10px 15px; background-color:white; box-shadow: 1px 1px 2px #2428351a; border-radius: 10px; min-width: 280px;"
+  >
+    <div style="width:95%; display:flex; justify-content:flex-start; align-items:center; gap:15px">
+      <img
+        style="width:35px; height: auto;"
+        src="{{ 'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/location_1.png?v=1738573467' }}/"
+      >
+      <div style="display:flex; flex-direction:column; justify-content:flex-start;">
+        <span style="font-size:12px; color:#0D77B6; font-weight:bold;">Visit Us for Best Store Experience</span>
+        <span style="font-size:12px; color:#353332;">Know the Location & Drop by Today📍</span>
+      </div>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6" style="width:12px;">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+    </svg>
+  </div> {% endcomment %}
+
+{% comment %} </div> 
+  </div>
+</div> {% endcomment %}
+
+<!-- CODE 2 JS - mobile auto-scroll, desktop untouched -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.querySelector('[data-scroll-jack]');
+  if (!container) return;
+
+  const stickyWrapper = container.querySelector('[data-sticky-wrapper]');
+  const slidesTrack = container.querySelector('[data-slides-track]');
+  const dots = container.querySelectorAll('[data-dot]');
+  const progressBar = container.querySelector('[data-progress-bar]');
+  const scrollHint = container.querySelector('[data-scroll-hint]');
+  const totalSlides = container.querySelectorAll('[data-slide]').length;
+
+  let currentIndex = 0;
+  let autoScrollInterval = null;
+  let autoScrollResumeTimeout = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  const AUTO_SCROLL_DELAY = 2500;
+
+  function isMobile() {
+    return window.innerWidth <= 768;
+  }
+
+  function isElementVisible(element) {
+    const rect = element.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight;
+  }
+
+  function updateUI() {
+    slidesTrack.style.transform = `translateX(${currentIndex * -100}%)`;
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+
+    if (progressBar) {
+      const progress = totalSlides > 1 ? currentIndex / (totalSlides - 1) : 1;
+      progressBar.style.width = `${progress * 100}%`;
+    }
+  }
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    currentIndex = index;
+    updateUI();
+  }
+
+  function goToNextSlide() {
+    goToSlide(currentIndex + 1 >= totalSlides ? 0 : currentIndex + 1);
+  }
+
+  function stopAutoScroll() {
+    if (autoScrollInterval) {
+      clearInterval(autoScrollInterval);
+      autoScrollInterval = null;
+    }
+    if (autoScrollResumeTimeout) {
+      clearTimeout(autoScrollResumeTimeout);
+      autoScrollResumeTimeout = null;
+    }
+  }
+
+  function startAutoScroll() {
+    stopAutoScroll();
+    if (!isMobile() || totalSlides <= 1) return;
+
+    autoScrollInterval = setInterval(() => {
+      if (!isElementVisible(container)) return;
+      goToNextSlide();
+    }, AUTO_SCROLL_DELAY);
+  }
+
+  function pauseAutoScrollTemporarily() {
+    stopAutoScroll();
+    autoScrollResumeTimeout = setTimeout(startAutoScroll, 4000);
+  }
+
+  function setupDesktopMode() {
+    stopAutoScroll();
+    container.style.height = '70vh';
+    stickyWrapper.style.position = 'relative';
+    slidesTrack.style.transform = 'translateX(0)';
+    if (progressBar) progressBar.parentElement.style.display = 'none';
+    if (scrollHint) scrollHint.style.display = 'none';
+  }
+
+  function setupMobileMode() {
+    container.style.height = 'auto';
+    stickyWrapper.style.position = 'relative';
+    if (progressBar) progressBar.parentElement.style.display = '';
+    if (scrollHint) scrollHint.style.display = 'none';
+    goToSlide(0);
+    startAutoScroll();
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      if (!isMobile() || i === currentIndex) return;
+      goToSlide(i);
+      pauseAutoScrollTemporarily();
+    });
+  });
+
+  stickyWrapper.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  stickyWrapper.addEventListener('touchend', (e) => {
+    if (!isMobile()) return;
+
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+      const nextIndex = currentIndex + (deltaX < 0 ? 1 : -1);
+      if (nextIndex >= 0 && nextIndex < totalSlides) {
+        goToSlide(nextIndex);
+        pauseAutoScrollTemporarily();
+      }
+    }
+  }, { passive: true });
+
+  let wasMobile = isMobile();
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobile();
+
+    if (wasMobile !== nowMobile) {
+      wasMobile = nowMobile;
+      if (nowMobile) {
+        setupMobileMode();
+      } else {
+        setupDesktopMode();
+      }
+      return;
+    }
+
+    if (nowMobile) {
+      updateUI();
+    }
+  });
+
+  if (isMobile()) {
+    setupMobileMode();
+  } else {
+    setupDesktopMode();
+  }
+});
+</script>
+
+<!-- CODE 2 STYLES — all original, untouched -->
+<style>
+.product-tabs-scrolling {
+  margin-top:20px;
+  width: 100%;
+  border-radius:10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.tabs-scrolling {
+  width: 100%;
+}
+/* Main scroll-jack container */
+.scrolljack-container {
+  position: relative;
+  height: calc(var(--slides-count, 3) * 70vh);
+}
+/* Set slides count via data attribute */
+[data-slides-count="1"] { --slides-count: 1; }
+[data-slides-count="2"] { --slides-count: 2; }
+[data-slides-count="3"] { --slides-count: 3; }
+[data-slides-count="4"] { --slides-count: 4; }
+[data-slides-count="5"] { --slides-count: 5; }
+[data-slides-count="6"] { --slides-count: 6; }
+[data-slides-count="7"] { --slides-count: 7; }
+[data-slides-count="8"] { --slides-count: 8; }
+[data-slides-count="9"] { --slides-count: 9; }
+[data-slides-count="10"] { --slides-count: 10; }
+/* Sticky wrapper */
+.scrolljack-sticky {
+  position: sticky;
+  top: 0;
+  height: 95vh;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  border-radius:10px;
+}
+.technical-heading{
+  margin:10px 0px 3px 12px;
+  font-size:22px !important;
+}
+/* Header Section Styling - EXACTLY like reference image */
+.carousel-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 18px 20px 16px;
+  text-align: center;
+  z-index: 25;
+}
+
+.carousel-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 2px 0;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.carousel-subtitle {
+  font-size: 13px !important;
+  font-weight: 400;
+  color: #666;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Progress Bar */
+.scroll-progress-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.08);
+  z-index: 20;
+  overflow: hidden;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #f47920, #ff9a44);
+  transition: width 0.3s ease-out; /* Smoother transition for snapping */
+}
+/* Scroll Hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 15;
+  opacity: 1;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  animation: hintBounce 2s infinite;
+}
+.scroll-hint.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  pointer-events: none;
+}
+.scroll-hint-icon {
+  animation: scrollArrow 1.5s infinite;
+}
+@keyframes hintBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+@keyframes scrollArrow {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(4px); opacity: 0.6; }
+}
+/* Horizontal slides track - SMOOTH SNAP TRANSITIONS */
+.slides-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.3s ease-out; /* Smooth snap transition */
+  will-change: transform;
+  padding-top: 60px; /* Just enough for header */
+  padding-bottom: 60px; /* Just enough for dots */
+}
+/* Individual slide panel - NO GAPS */
+.slide-panel {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px; /* Side padding only */
+  box-sizing: border-box;
+}
+.slide-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent; /* No background */
+  border-radius: 0; /* No border radius */
+  overflow: visible;
+}
+.slide-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px; /* Image itself has rounded corners */
+}
+/* Dot Navigation */
+.scroll-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 15;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 25px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.scroll-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+.scroll-dot:hover {
+  background: #bbb;
+  transform: scale(1.15);
+}
+.scroll-dot.active {
+  background: #f47920;
+  transform: scale(1.25);
+  box-shadow: 0 0 8px rgba(244, 121, 32, 0.4);
+}
+
+/* MOBILE ONLY — hide on desktop */
+@media (min-width: 769px) {
+  .product-tabs-scrolling {
+    display: none !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .scrolljack-container {
+    height: auto;
+  }
+
+  .scrolljack-sticky {
+    position: relative;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-header {
+    padding: 15px 15px 13px;
+  }
+  
+  .carousel-title {
+    font-size: 20px;
+  }
+  
+  .carousel-subtitle {
+    font-size: 15px !important;
+  }
+  
+  .slides-track {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+  
+  .scroll-hint {
+    font-size: 12px;
+    padding: 10px 16px;
+    bottom: 47px;
+  }
+  .scroll-dots {
+    padding: 6px 12px;
+    gap: 6px;
+    bottom: 15px;
+  }
+  .scroll-dot {
+    width: 10px;
+    height: 10px;
+  }
+  .slide-panel {
+    padding: 0 0px;
+  }
+  .slide-content img {
+    border-radius: 6px;
+  }
+}
+</style>

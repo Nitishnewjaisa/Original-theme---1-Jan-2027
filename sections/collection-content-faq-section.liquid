@@ -1,0 +1,90 @@
+<div class="scheme-{{ section.settings.color_scheme }} section-padding {% if section.settings.enable_gradient %}gradient{% endif %}">
+  <div class="collection-content-faq-wrapper">
+    {% render 'collection-content-faq' %}
+  </div>
+</div>
+
+<style>
+  #shopify-section-{{ section.id }}{
+    --padding-top: {{ section.settings.top_space_desktop }}px;
+    --padding-bottom: {{ section.settings.bottom_space_desktop }}px;
+  }
+
+  @media only screen and (max-width: 767px){
+    #shopify-section-{{ section.id }}{
+      --padding-top: {{ section.settings.top_space_mobile }}px;
+      --padding-bottom: {{ section.settings.bottom_space_mobile }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Content FAQ",
+  "tag": "section",
+  "class": "collection-content-faq-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "Color scheme"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_gradient",
+      "label": "Enable gradient",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "top_space_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 70,
+      "label": "Top spacing (desktop)"
+    },
+    {
+      "type": "range",
+      "id": "bottom_space_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 70,
+      "label": "Bottom spacing (desktop)"
+    },
+    {
+      "type": "range",
+      "id": "top_space_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "label": "Top spacing (mobile)"
+    },
+    {
+      "type": "range",
+      "id": "bottom_space_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "label": "Bottom spacing (mobile)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Content FAQ"
+    }
+  ]
+}
+{% endschema %}

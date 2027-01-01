@@ -1,0 +1,509 @@
+{% comment %}
+================================================================
+Section : college-student-campaign
+File    : sections/college-student-campaign.liquid
+Purpose : Reusable, parameterized landing page for NewJaisa's
+          college campaign. Duplicate the SETTINGS + BLOCKS in the
+          theme editor per college (or create a new page + template
+          pointing at this section) to reuse across SSIPMT, RITEE,
+          BIT Raipur, SSTU, Sapthagiri, etc.
+Order   : Slideshow -> Banner Image -> Hero -> Featured Products
+          (6) -> Trust Badges Strip -> Why NewJaisa -> EMI Banner -> FAQ
+Assets  : college-campaign.css / college-campaign.js
+Scope   : All CSS/JS namespaced under .ncp-page — no theme conflicts
+================================================================
+{% endcomment %}
+
+{{ 'college-campaign.css' | asset_url | stylesheet_tag }}
+
+{%- assign college       = section.settings.college_name -%}
+{%- assign college_short = section.settings.college_short_name -%}
+
+<div
+  class="ncp-page{% if section.settings.page_bg_image != blank %} ncp-page--has-bg{% endif %}"
+  id="ncp-{{ section.id }}"
+  data-college="{{ section.settings.college_code | escape }}"
+  {%- if section.settings.page_bg_image != blank -%}
+    style="--ncp-page-bg-image: url('{{ section.settings.page_bg_image | image_url: width: 2400 }}');"
+  {%- endif -%}
+>
+
+  {%- comment -%} ================= 0. SLIDESHOW (top of page, full-bleed carousel) ================= {%- endcomment -%}
+  {%- assign slide_count = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'slide' and block.settings.image != blank -%}
+      {%- assign slide_count = slide_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if slide_count > 0 -%}
+    <section
+      class="ncp-slideshow"
+      data-ncp-slideshow
+      data-autoplay="{{ section.settings.slideshow_autoplay }}"
+      data-delay="{{ section.settings.slideshow_speed | times: 1000 }}"
+    >
+      <div class="ncp-slideshow__track" data-ncp-slideshow-track>
+        {%- assign slide_i = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'slide' and block.settings.image != blank -%}
+            {%- assign slide_i = slide_i | plus: 1 -%}
+            <div class="ncp-slideshow__slide" data-ncp-slide {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="ncp-slideshow__link" aria-label="{{ block.settings.heading | default: 'View offer' | escape }}">{%- endif -%}
+                <img
+                  class="ncp-slideshow__img"
+                  src="{{ block.settings.image | image_url: width: 2400 }}"
+                  alt="{{ block.settings.heading | default: 'NewJaisa offer slide' | escape }}"
+                  width="2400" height="900" loading="{% if slide_i == 1 %}eager{% else %}lazy{% endif %}">
+                {%- if block.settings.heading != blank or block.settings.subheading != blank -%}
+                  <div class="ncp-slideshow__overlay">
+                    {%- if block.settings.heading != blank -%}<span class="ncp-slideshow__heading">{{ block.settings.heading }}</span>{%- endif -%}
+                    {%- if block.settings.subheading != blank -%}<span class="ncp-slideshow__subheading">{{ block.settings.subheading }}</span>{%- endif -%}
+                    {%- if block.settings.cta_text != blank -%}<span class="ncp-btn ncp-btn--primary ncp-slideshow__cta">{{ block.settings.cta_text }}</span>{%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- if block.settings.link != blank -%}</a>{%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if slide_count > 1 -%}
+        <button type="button" class="ncp-slideshow__arrow ncp-slideshow__arrow--prev" data-ncp-slideshow-prev aria-label="Previous slide">‹</button>
+        <button type="button" class="ncp-slideshow__arrow ncp-slideshow__arrow--next" data-ncp-slideshow-next aria-label="Next slide">›</button>
+        <div class="ncp-slideshow__dots">
+          {%- for i in (1..slide_count) -%}
+            <button type="button" class="ncp-slideshow__dot{% if forloop.first %} is-active{% endif %}" data-ncp-slideshow-dot aria-label="Go to slide {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} ================= 1. BANNER IMAGE ================= {%- endcomment -%}
+  {%- if section.settings.banner_image != blank -%}
+    <section class="ncp-banner">
+      {%- if section.settings.banner_url != blank -%}<a href="{{ section.settings.banner_url }}">{%- endif -%}
+        <img
+          class="ncp-banner__img"
+          src="{{ section.settings.banner_image | image_url: width: 1600 }}"
+          alt="{{ college | escape }} campaign banner"
+          width="1600" height="500" loading="eager">
+      {%- if section.settings.banner_url != blank -%}</a>{%- endif -%}
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} ================= 2. HERO ================= {%- endcomment -%}
+  <section class="ncp-hero">
+    <div class="ncp-hero__blob ncp-hero__blob--1" aria-hidden="true"></div>
+    <div class="ncp-hero__blob ncp-hero__blob--2" aria-hidden="true"></div>
+
+    <div class="ncp-wrap ncp-hero__grid">
+      <div class="ncp-hero__copy" data-ncp-animate="up">
+
+        <div class="ncp-hero__badge-pill">
+          <span aria-hidden="true">⭐</span> {{ section.settings.badge_text }}
+        </div>
+
+        {%- assign line2_words = section.settings.headline_line2 | split: ' ' -%}
+        {%- assign line2_last = line2_words | last -%}
+        {%- assign line2_rest = section.settings.headline_line2 | remove: line2_last | strip -%}
+        <h1 class="ncp-hero__h1">
+          {{ section.settings.headline_line1 }}<br>
+          <span class="ncp-hero__h1-accent">{{ line2_rest }} <span class="ncp-hero__squiggle">{{ line2_last }}</span></span>
+        </h1>
+
+        <p class="ncp-hero__sub">{{ section.settings.hero_description }}</p>
+
+        <div class="ncp-hero__trust">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'hero_highlight' -%}
+              <div class="ncp-hero__trust-item" {{ block.shopify_attributes }}>
+                <span>{{ block.settings.icon }}</span> {{ block.settings.label }}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="ncp-hero__photo" data-ncp-animate="scale">
+        <div class="ncp-hero__delivery-card">
+          {%- if section.settings.college_logo != blank -%}
+            <img class="ncp-hero__delivery-logo" src="{{ section.settings.college_logo | image_url: width: 160 }}" alt="{{ college | escape }} logo" loading="lazy">
+          {%- endif -%}
+          <span class="ncp-hero__delivery-eyebrow">Delivering To</span>
+          <h3 class="ncp-hero__delivery-college">{{ section.settings.college_name }}</h3>
+          <div class="ncp-hero__delivery-meta">
+            {%- if section.settings.city != blank -%}
+              <span class="ncp-hero__delivery-meta-row">📍 {{ section.settings.city }}{%- if section.settings.state != blank -%}, {{ section.settings.state }}{%- endif -%}</span>
+            {%- endif -%}
+            {%- if section.settings.affiliation != blank -%}
+              <span class="ncp-hero__delivery-meta-row">🎓 {{ section.settings.affiliation }}</span>
+            {%- endif -%}
+          </div>
+          <div class="ncp-hero__delivery-divider"></div>
+          <div class="ncp-hero__delivery-list">
+            <div class="ncp-hero__delivery-item"><span>{{ section.settings.delivery_point_1_icon }}</span> {{ section.settings.delivery_point_1_label }}</div>
+            <div class="ncp-hero__delivery-item"><span>{{ section.settings.delivery_point_2_icon }}</span> {{ section.settings.delivery_point_2_label }}</div>
+            <div class="ncp-hero__delivery-item"><span>{{ section.settings.delivery_point_3_icon }}</span> {{ section.settings.delivery_point_3_label }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ncp-wrap">
+      <div class="ncp-hero__strip" data-ncp-animate="up">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'hero_strip_item' -%}
+            <div class="ncp-hero__strip-item" {{ block.shopify_attributes }}>
+              <span class="ncp-hero__strip-icon">{{ block.settings.icon }}</span>
+              <div>
+                <span class="ncp-hero__strip-title">{{ block.settings.title }}</span>
+                <span class="ncp-hero__strip-sub">{{ block.settings.subtitle }}</span>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ================= 4. FEATURED PRODUCTS (6, handpicked) ================= {%- endcomment -%}
+  <section class="ncp-section ncp-section--alt">
+    <div class="ncp-wrap">
+      <div class="ncp-sec-head ncp-sec-head--center" data-ncp-animate="up">
+        <span class="ncp-eyebrow">Exclusive College Collection</span>
+        <h2 class="ncp-sec-title">{{ section.settings.products_heading }}</h2>
+        <p class="ncp-sec-sub">{{ section.settings.products_subheading }}</p>
+      </div>
+
+      <div class="ncp-features-row" data-ncp-animate="up">
+        <span>{{ section.settings.feature_1_icon }} {{ section.settings.feature_1_label }}</span>
+        <span>{{ section.settings.feature_2_icon }} {{ section.settings.feature_2_label }}</span>
+        <span>{{ section.settings.feature_3_icon }} {{ section.settings.feature_3_label }}</span>
+        <span>{{ section.settings.feature_4_icon }} {{ section.settings.feature_4_label }}</span>
+        <span>{{ section.settings.feature_5_icon }} {{ section.settings.feature_5_label }}</span>
+      </div>
+
+      {%- assign has_products = false -%}
+      <div class="ncp-products">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product_card' and block.settings.product != blank -%}
+            {%- assign has_products = true -%}
+            {%- assign product = block.settings.product -%}
+            <a href="{{ product.url }}" class="ncp-product-card" data-ncp-animate="up" {{ block.shopify_attributes }}>
+              <div class="ncp-product-card__badge ncp-product-card__badge--{{ block.settings.ribbon_color }}">{{ block.settings.ribbon_label }}</div>
+              <div class="ncp-product-card__img-wrap">
+                {%- if product.featured_image != blank -%}
+                  <img
+                    class="ncp-product-card__img"
+                    src="{{ product.featured_image | image_url: width: 500 }}"
+                    alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                    width="260" height="260" loading="lazy">
+                {%- endif -%}
+              </div>
+              <div class="ncp-product-card__body">
+                <h3 class="ncp-product-card__title">{{ product.title }}</h3>
+                <div class="ncp-product-card__price-row">
+                  <span class="ncp-product-card__price">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="ncp-product-card__compare">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+                <span class="ncp-product-card__emi">EMI from {{ product.price | divided_by: 12 | money }}/mo*</span>
+                <span class="ncp-product-card__link">View Details →</span>
+              </div>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if has_products -%}
+        <p class="ncp-products__note">*Indicative EMI over 12 months. Final plan shown at checkout.</p>
+      {%- else -%}
+        <div class="ncp-products__empty" data-ncp-animate="up">
+          <p>Add up to 6 "Product Card" blocks in the section settings and pick {{ college_short }}'s handpicked laptops here.</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%} ================= 4.5 TRUST BADGES STRIP (image, full-bleed) ================= {%- endcomment -%}
+  {%- if section.settings.trust_strip_image != blank -%}
+    <section class="ncp-trust-strip-section">
+      {%- if section.settings.trust_strip_url != blank -%}<a href="{{ section.settings.trust_strip_url }}">{%- endif -%}
+        <img
+          class="ncp-trust-strip__img"
+          src="{{ section.settings.trust_strip_image | image_url: width: 2400 }}"
+          alt="{{ section.settings.trust_strip_alt | default: 'NewJaisa customer benefits' | escape }}"
+          width="2400" height="112" loading="lazy">
+      {%- if section.settings.trust_strip_url != blank -%}</a>{%- endif -%}
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} ================= 5. WHY NEWJAISA (combined trust + campus points) ================= {%- endcomment -%}
+  <section class="ncp-section">
+    <div class="ncp-wrap">
+      <div class="ncp-sec-head ncp-sec-head--center" data-ncp-animate="up">
+        <span class="ncp-eyebrow">{{ section.settings.why_eyebrow }}</span>
+        <h2 class="ncp-sec-title">{{ section.settings.why_heading }}</h2>
+      </div>
+
+      <div class="ncp-why-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'why_point' -%}
+            <div class="ncp-why-card" data-ncp-animate="up" {{ block.shopify_attributes }}>
+              <span class="ncp-why-card__icon">{{ block.settings.icon }}</span>
+              <h3 class="ncp-why-card__title">{{ block.settings.title }}</h3>
+              <p class="ncp-why-card__body">{{ block.settings.body }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ================= 6. EMI BANNER (image) ================= {%- endcomment -%}
+  {%- if section.settings.emi_banner_image != blank -%}
+    <section class="ncp-section">
+      <div class="ncp-wrap">
+        <div class="ncp-emi-banner" data-ncp-animate="up">
+          {%- if section.settings.emi_banner_url != blank -%}<a href="{{ section.settings.emi_banner_url }}" class="ncp-emi-banner__link">{%- endif -%}
+            <img
+              class="ncp-emi-banner__img"
+              src="{{ section.settings.emi_banner_image | image_url: width: 1400 }}"
+              alt="{{ section.settings.emi_banner_heading | escape }}"
+              width="1400" height="350" loading="lazy">
+            <div class="ncp-emi-banner__overlay">
+              <span class="ncp-emi-banner__title">{{ section.settings.emi_banner_heading }}</span>
+              {%- if section.settings.emi_banner_subheading != blank -%}
+                <span class="ncp-emi-banner__sub">{{ section.settings.emi_banner_subheading }}</span>
+              {%- endif -%}
+            </div>
+          {%- if section.settings.emi_banner_url != blank -%}</a>{%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} ================= 7. FAQ ================= {%- endcomment -%}
+  {%- assign has_faqs = false -%}
+  <section class="ncp-section ncp-section--alt">
+    <div class="ncp-wrap ncp-wrap--narrow">
+      <div class="ncp-sec-head ncp-sec-head--center" data-ncp-animate="up">
+        <span class="ncp-eyebrow">{{ section.settings.faq_eyebrow }}</span>
+        <h2 class="ncp-sec-title">Questions from {{ college_short }} Students</h2>
+      </div>
+
+      <div class="ncp-faq-list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq_item' and block.settings.question != blank -%}
+            {%- assign has_faqs = true -%}
+            <details class="ncp-faq-item" data-ncp-animate="up" {{ block.shopify_attributes }}>
+              <summary class="ncp-faq-item__q">
+                <span>{{ block.settings.question }}</span>
+                <span class="ncp-faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="ncp-faq-item__a">{{ block.settings.answer }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- unless has_faqs -%}
+        <div class="ncp-products__empty" data-ncp-animate="up">
+          <p>Add "FAQ Item" blocks in the section settings to list common questions from {{ college_short }} students here.</p>
+        </div>
+      {%- endunless -%}
+    </div>
+  </section>
+
+</div>
+
+<script src="{{ 'college-campaign.js' | asset_url }}" defer></script>
+<script src="{{ 'student-cookie.js' | asset_url }}" defer></script>
+<script src="{{ 'student-landing.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "College Student Campaign",
+  "tag": "section",
+  "class": "college-student-campaign-section",
+  "settings": [
+    { "type": "header", "content": "Slideshow (top of page, add \"Slide\" blocks below)" },
+    { "type": "checkbox", "id": "slideshow_autoplay", "label": "Autoplay slides", "default": true },
+    { "type": "range", "id": "slideshow_speed", "label": "Autoplay speed (seconds)", "min": 3, "max": 10, "step": 1, "default": 5 },
+
+    { "type": "header", "content": "Page Background (optional, full page)" },
+    { "type": "image_picker", "id": "page_bg_image", "label": "Page background image (fixed, behind all sections)" },
+
+    { "type": "header", "content": "Banner Image" },
+    { "type": "image_picker", "id": "banner_image", "label": "Top banner image (full width)" },
+    { "type": "url", "id": "banner_url", "label": "Banner link (optional)" },
+
+    { "type": "header", "content": "College Details" },
+    { "type": "text", "id": "college_code", "label": "College code", "default": "ssipmt", "info": "Must match a key in student-config.js, for example ssipmt or bit_raipur." },
+    { "type": "text", "id": "college_name", "label": "Full college name", "default": "Shri Shankaracharya Institute of Professional Management & Technology" },
+    { "type": "text", "id": "college_short_name", "label": "Short college name (used in headings)", "default": "SSIPMT" },
+    { "type": "image_picker", "id": "college_logo", "label": "College logo (used in badge and delivery card)" },
+    { "type": "text", "id": "city", "label": "City", "default": "Raipur" },
+    { "type": "text", "id": "state", "label": "State", "default": "Chhattisgarh" },
+    { "type": "text", "id": "affiliation", "label": "University affiliation", "default": "Affiliated to Chhattisgarh Swami Vivekanand Technical University (CSVTU)" },
+
+    { "type": "header", "content": "Hero Section" },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Limited Period Offer" },
+    { "type": "text", "id": "headline_line1", "label": "Headline — line 1", "default": "Better Laptops." },
+    { "type": "text", "id": "headline_line2", "label": "Headline — line 2 (accent color, last word underlined)", "default": "Built For Your Journey." },
+    { "type": "textarea", "id": "hero_description", "label": "Hero description", "default": "NewJaisa brings you powerful, reliable laptops ready for coding, AI/ML projects and CAD — with benefits worth ₹27,000+, only for SSIPMT students." },
+    { "type": "image_picker", "id": "hero_photo", "label": "Hero photo (students/campus image)" },
+    { "type": "text", "id": "benefits_ribbon_value", "label": "Floating ribbon — value", "default": "₹27,000+" },
+    { "type": "text", "id": "benefits_ribbon_label", "label": "Floating ribbon — label", "default": "Free With Every Laptop" },
+    { "type": "url", "id": "primary_cta_url", "label": "Primary link (used by coupon & product sections)" },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number (country code, no + or spaces)", "default": "919535698866" },
+    { "type": "text", "id": "delivery_point_1_icon", "label": "Delivery card — point 1 icon", "default": "🚚" },
+    { "type": "text", "id": "delivery_point_1_label", "label": "Delivery card — point 1 text", "default": "Doorstep delivery to campus & hostel" },
+    { "type": "text", "id": "delivery_point_2_icon", "label": "Delivery card — point 2 icon", "default": "💳" },
+    { "type": "text", "id": "delivery_point_2_label", "label": "Delivery card — point 2 text", "default": "EMI & student-friendly payment options" },
+    { "type": "text", "id": "delivery_point_3_icon", "label": "Delivery card — point 3 icon", "default": "♻️" },
+    { "type": "text", "id": "delivery_point_3_label", "label": "Delivery card — point 3 text", "default": "R2v3 + CPCB certified refurbishment" },
+
+    { "type": "header", "content": "Featured Products" },
+    { "type": "text", "id": "products_heading", "label": "Products section heading", "default": "Handpicked Laptops for SSIPMT Students" },
+    { "type": "textarea", "id": "products_subheading", "label": "Products section subheading", "default": "Only 6 laptops. Exclusive prices. Limited period offer." },
+    { "type": "text", "id": "feature_1_icon", "label": "Feature 1 icon", "default": "⚡" },
+    { "type": "text", "id": "feature_1_label", "label": "Feature 1 label", "default": "Best Performance" },
+    { "type": "text", "id": "feature_2_icon", "label": "Feature 2 icon", "default": "🔋" },
+    { "type": "text", "id": "feature_2_label", "label": "Feature 2 label", "default": "Great Battery" },
+    { "type": "text", "id": "feature_3_icon", "label": "Feature 3 icon", "default": "🧠" },
+    { "type": "text", "id": "feature_3_label", "label": "Feature 3 label", "default": "Latest Processors" },
+    { "type": "text", "id": "feature_4_icon", "label": "Feature 4 icon", "default": "🪶" },
+    { "type": "text", "id": "feature_4_label", "label": "Feature 4 label", "default": "Lightweight" },
+    { "type": "text", "id": "feature_5_icon", "label": "Feature 5 icon", "default": "💎" },
+    { "type": "text", "id": "feature_5_label", "label": "Feature 5 label", "default": "Value for Money" },
+
+    { "type": "header", "content": "Trust Badges Strip (after products)" },
+    { "type": "image_picker", "id": "trust_strip_image", "label": "Trust badges strip image (full width banner)" },
+    { "type": "url", "id": "trust_strip_url", "label": "Strip link (optional)" },
+    { "type": "text", "id": "trust_strip_alt", "label": "Image alt text (accessibility)", "default": "COD Available, No Cost EMI, Snapmint, Bajaj Finserv, 6+6 Month Warranty, Lifetime Buyback, Like New" },
+
+    { "type": "header", "content": "EMI Banner" },
+    { "type": "image_picker", "id": "emi_banner_image", "label": "EMI banner image (full width)" },
+    { "type": "url", "id": "emi_banner_url", "label": "Banner link (optional)" },
+    { "type": "text", "id": "emi_banner_heading", "label": "Overlay heading", "default": "EMI Starting from ₹1,999/month" },
+    { "type": "text", "id": "emi_banner_subheading", "label": "Overlay subheading", "default": "Flexible, student-friendly EMI options" },
+
+    { "type": "header", "content": "Why NewJaisa" },
+    { "type": "text", "id": "why_eyebrow", "label": "Eyebrow", "default": "Why NewJaisa" },
+    { "type": "text", "id": "why_heading", "label": "Section heading", "default": "Built for SSIPMT Students. Backed by India's #1 Refurbished IT Brand." },
+
+    { "type": "header", "content": "FAQ (end of page)" },
+    { "type": "text", "id": "faq_eyebrow", "label": "Eyebrow", "default": "Frequently Asked" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Slide image (full width banner)" },
+        { "type": "url", "id": "link", "label": "Link (optional)" },
+        { "type": "text", "id": "heading", "label": "Overlay heading (optional)" },
+        { "type": "text", "id": "subheading", "label": "Overlay subheading (optional)" },
+        { "type": "text", "id": "cta_text", "label": "Overlay button text (optional)" }
+      ]
+    },
+    {
+      "type": "hero_highlight",
+      "name": "Hero Trust Badge",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🛡️" },
+        { "type": "text", "id": "label", "label": "Label", "default": "100% Quality Tested" }
+      ]
+    },
+    {
+      "type": "hero_strip_item",
+      "name": "Hero Bottom Strip Item",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "✅" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Special Offers" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Only for SSIPMT Students" }
+      ]
+    },
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "ribbon_label", "label": "Ribbon label", "default": "BEST SELLER" },
+        {
+          "type": "select",
+          "id": "ribbon_color",
+          "label": "Ribbon color",
+          "options": [
+            { "value": "denim", "label": "Denim Blue" },
+            { "value": "cyan", "label": "Cyan" },
+            { "value": "green", "label": "Green" },
+            { "value": "gold", "label": "Gold" },
+            { "value": "coral", "label": "Coral" },
+            { "value": "navy", "label": "Navy" }
+          ],
+          "default": "denim"
+        }
+      ]
+    },
+    {
+      "type": "why_point",
+      "name": "Why NewJaisa Point",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🏆" },
+        { "type": "text", "id": "title", "label": "Title", "default": "NSE-Listed & Trusted" },
+        { "type": "textarea", "id": "body", "label": "Description", "default": "India's most trusted, publicly listed refurbished laptop brand." }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Do you deliver to campus?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Yes, we deliver directly to your campus or hostel address with tracked, insured shipping." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "College Student Campaign",
+      "blocks": [
+        { "type": "hero_highlight", "settings": { "icon": "🛡️", "label": "100% Quality Tested" } },
+        { "type": "hero_highlight", "settings": { "icon": "🛡️", "label": "Upto 4 Years Warranty" } },
+        { "type": "hero_highlight", "settings": { "icon": "♻️", "label": "Lifetime Buyback" } },
+        { "type": "hero_highlight", "settings": { "icon": "🪟", "label": "Original Windows" } },
+
+        { "type": "hero_strip_item", "settings": { "icon": "✅", "title": "Special Offers", "subtitle": "Only for SSIPMT Students" } },
+        { "type": "hero_strip_item", "settings": { "icon": "🏷️", "title": "Extra Discounts", "subtitle": "With Student Coupon" } },
+        { "type": "hero_strip_item", "settings": { "icon": "📅", "title": "Limited Time", "subtitle": "Grab Before It's Gone" } },
+        { "type": "hero_strip_item", "settings": { "icon": "🚚", "title": "Doorstep Delivery", "subtitle": "To Campus & Hostel" } },
+
+        { "type": "product_card", "settings": { "ribbon_label": "BEST SELLER", "ribbon_color": "denim" } },
+        { "type": "product_card", "settings": { "ribbon_label": "PERFORMANCE", "ribbon_color": "cyan" } },
+        { "type": "product_card", "settings": { "ribbon_label": "VALUE PICK", "ribbon_color": "green" } },
+        { "type": "product_card", "settings": { "ribbon_label": "HIGH PERFORMANCE", "ribbon_color": "gold" } },
+        { "type": "product_card", "settings": { "ribbon_label": "DURABLE & RELIABLE", "ribbon_color": "coral" } },
+        { "type": "product_card", "settings": { "ribbon_label": "BUDGET FRIENDLY", "ribbon_color": "navy" } },
+
+        { "type": "why_point", "settings": { "icon": "🏆", "title": "NSE-Listed & Trusted", "body": "India's most trusted, publicly listed refurbished laptop brand — founded by IIT & IIM alumni." } },
+        { "type": "why_point", "settings": { "icon": "♻️", "title": "R2v3 + CPCB Certified", "body": "Every laptop is refurbished under globally recognised, audited e-waste and quality standards." } },
+        { "type": "why_point", "settings": { "icon": "💸", "title": "Up to 50% Savings", "body": "Get powerful performance for AI/ML, CAD and coding at a fraction of the price of a new laptop." } },
+        { "type": "why_point", "settings": { "icon": "🔍", "title": "Rigorous Quality Checks", "body": "Every unit passes a multi-point diagnostics and scratchless-body check before it reaches you." } },
+        { "type": "why_point", "settings": { "icon": "🛡️", "title": "Extendable Warranty", "body": "6 months free warranty plus 6 extra months for verified students, extendable by up to 2 years at purchase." } },
+        { "type": "why_point", "settings": { "icon": "💳", "title": "Student-Friendly EMI", "body": "Flexible payment plans designed around a student budget — no heavy upfront cost." } },
+        { "type": "why_point", "settings": { "icon": "🚚", "title": "Fast Delivery to Campus", "body": "Local stocking and pan-India logistics mean your laptop reaches your hostel or campus quickly." } },
+        { "type": "why_point", "settings": { "icon": "🔁", "title": "Lifetime Buyback Guarantee", "body": "Upgrade anytime — we buy back your old NewJaisa laptop at a fair value." } },
+
+        { "type": "faq_item", "settings": { "question": "Do you deliver to SSIPMT in Raipur?", "answer": "Yes, we deliver directly to SSIPMT's campus on Old Dhamtari Road, Sejbahar, or your hostel address with tracked, insured shipping." } },
+        { "type": "faq_item", "settings": { "question": "What warranty do refurbished laptops come with?", "answer": "Up to 4 years of warranty coverage depending on the model — longer than most new laptops offer." } },
+        { "type": "faq_item", "settings": { "question": "Can I pay in EMI as a student?", "answer": "Yes, flexible no-cost EMI options are available via Snapmint and Bajaj Finserv — no credit card required." } },
+        { "type": "faq_item", "settings": { "question": "Are these laptops good enough for engineering coursework?", "answer": "Yes, every laptop is quality-checked and suited for coding, CAD, and AI/ML coursework, not just browsing and office work." } },
+        { "type": "faq_item", "settings": { "question": "Can I sell my old laptop back to NewJaisa?", "answer": "Yes, NewJaisa offers a lifetime buyback guarantee — upgrade anytime and we'll buy back your old laptop at a fair value." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

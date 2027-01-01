@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-collection-parts",
+      "blocks": {
+        "filter_1": {
+          "type": "filter",
+          "settings": {
+            "name": "Part Type",
+            "values": "Keyboard, Battery, Display, Motherboard, Touchpad, Fan, Heatsink, Hinges, Speaker, WiFi Card"
+          }
+        },
+        "filter_2": {
+          "type": "filter",
+          "settings": {
+            "name": "Brand",
+            "values": "Lenovo, Dell, HP, Acer, Asus"
+          }
+        },
+        "filter_3": {
+          "type": "filter",
+          "settings": {
+            "name": "Compatible Model",
+            "values": "L490, T460, E495, E7450, E7440, 5400, Inspiron 3583, 240 G7"
+          }
+        },
+        "filter_4": {
+          "type": "filter",
+          "settings": {
+            "name": "Grade",
+            "values": "Grade A, Grade B, Grade C, Grade D"
+          }
+        },
+        "filter_5": {
+          "type": "filter",
+          "settings": {
+            "name": "FRU Number",
+            "values": "01YP275, 01YP480, 5N21H76850"
+          }
+        },
+        "filter_6": {
+          "type": "filter",
+          "settings": {
+            "name": "Colour",
+            "values": "Black, Silver, Grey, White"
+          }
+        },
+        "filter_7": {
+          "type": "filter",
+          "settings": {
+            "name": "Display Size",
+            "values": "13.3 inch, 14 inch, 15.6 inch"
+          }
+        },
+        "filter_8": {
+          "type": "filter",
+          "settings": {
+            "name": "Resolution",
+            "values": "HD, FHD"
+          }
+        },
+        "filter_9": {
+          "type": "filter",
+          "settings": {
+            "name": "Display Pin Type",
+            "values": "30 Pin, 40 Pin"
+          }
+        },
+        "filter_10": {
+          "type": "filter",
+          "settings": {
+            "name": "Battery Capacity",
+            "values": "Sample 1, Sample 2, Sample 3"
+          }
+        },
+        "filter_11": {
+          "type": "filter",
+          "settings": {
+            "name": "RAM Type",
+            "values": "DDR3, DDR4, DDR5"
+          }
+        },
+        "filter_12": {
+          "type": "filter",
+          "settings": {
+            "name": "Storage Capacity",
+            "values": "256 GB, 512 GB, 1 TB"
+          }
+        },
+        "step_13": {
+          "type": "step",
+          "settings": {
+            "title": "Check your laptop model",
+            "text": "Look at the label under the laptop or on the screen frame, for example Lenovo ThinkPad L490."
+          }
+        },
+        "step_14": {
+          "type": "step",
+          "settings": {
+            "title": "Find the FRU / part number",
+            "text": "It is printed on the part you are replacing, for example 01YP275. This is the most reliable way to match a part."
+          }
+        },
+        "step_15": {
+          "type": "step",
+          "settings": {
+            "title": "Compare it with the listing",
+            "text": "Check the compatible models, FRU number and grade on the product page before you order."
+          }
+        },
+        "fact_16": {
+          "type": "fact",
+          "settings": {
+            "label": "What we list",
+            "text": "Laptop spare parts such as keyboards, listed by brand, laptop model and FRU / part number."
+          }
+        },
+        "fact_17": {
+          "type": "fact",
+          "settings": {
+            "label": "Testing",
+            "text": "Quality checked before dispatch."
+          }
+        },
+        "fact_18": {
+          "type": "fact",
+          "settings": {
+            "label": "Condition",
+            "text": "Shown as a grade on each part. Grade A means fully working with minimal signs of use."
+          }
+        },
+        "fact_19": {
+          "type": "fact",
+          "settings": {
+            "label": "Cover",
+            "text": "The warranty or replacement terms are shown on each product page."
+          }
+        },
+        "fact_20": {
+          "type": "fact",
+          "settings": {
+            "label": "Delivery",
+            "text": "Across India. Shipping is charged extra on spare parts."
+          }
+        }
+      },
+      "block_order": [
+        "filter_1",
+        "filter_2",
+        "filter_3",
+        "filter_4",
+        "filter_5",
+        "filter_6",
+        "filter_7",
+        "filter_8",
+        "filter_9",
+        "filter_10",
+        "filter_11",
+        "filter_12",
+        "step_13",
+        "step_14",
+        "step_15",
+        "fact_16",
+        "fact_17",
+        "fact_18",
+        "fact_19",
+        "fact_20"
+      ],
+      "settings": {
+        "heading": "Laptop Spare Parts Online in India",
+        "per_page": 24,
+        "show_samples": true
+      }
+    },
+    "content_faq": {
+      "type": "collection-content-faq-section",
+      "settings": {
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 10,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 10,
+        "bottom_space_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "content_faq"
+  ]
+}

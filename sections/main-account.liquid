@@ -1,0 +1,811 @@
+{{ 'account.css' | asset_url | stylesheet_tag }}
+{{ 'breadcrumb.css' | asset_url | stylesheet_tag }}
+
+{% # Kwikpass added the hidden logout element %}
+<a style="display: none">logout</a>
+
+{%- assign latest_order = customer.orders | first -%}
+
+<div class="scheme-{{ section.settings.color_scheme }}{% if section.settings.enable_gradient %} gradiant{% endif %} section-padding nj-account-page">
+  <div class="nj-container">
+    <header class="nj-account-head">
+      <nav class="nj-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}" title="{{ shop.name }}" class="unstyled-link breadcrumb-link">
+          {{- 'general.home' | t -}}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="breadcrumb-link breadcrumb-text">Account</span>
+      </nav>
+      <h1 class="h2 nj-account-title">My Account</h1>
+    </header>
+
+    <div class="nj-account-shell">
+      <aside class="nj-account-aside">
+        {% render 'account-sidebar' %}
+      </aside>
+
+      <main class="nj-account-main">
+        {% # ============ Dashboard panel ============ %}
+        <section id="nj-panel-dashboard" class="nj-panel" aria-label="Dashboard">
+          <h2 class="nj-welcome-title">
+            Welcome back{% if customer.first_name != blank %}, {{ customer.first_name | capitalize }}{% endif %}
+          </h2>
+          <p class="nj-welcome-sub">Manage your orders, track deliveries, and update your details here.</p>
+
+          <div class="nj-quick-grid">
+            <a href="{{ routes.account_url }}#orders" class="nj-quick-card">
+              <span class="nj-quick-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              </span>
+              <span class="nj-quick-body">
+                <h3>Order History</h3>
+                <p>View all your past orders</p>
+              </span>
+              <span class="nj-quick-arrow" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 7 11" fill="none"><path d="M1.5 1.5L5.5 5.5L1.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <a href="{{ routes.account_url }}#tracking" class="nj-quick-card">
+              <span class="nj-quick-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h12v9H2z"/><path d="M14 10h4.2L21 13v3h-7v-6z"/><circle cx="6.5" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/></svg>
+              </span>
+              <span class="nj-quick-body">
+                <h3>Track Your Order</h3>
+                <p>
+                  {%- if latest_order -%}
+                    See status for {{ latest_order.name }}
+                  {%- else -%}
+                    Check your delivery status
+                  {%- endif -%}
+                </p>
+              </span>
+              <span class="nj-quick-arrow" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 7 11" fill="none"><path d="M1.5 1.5L5.5 5.5L1.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <a href="{{ routes.account_addresses_url }}" class="nj-quick-card">
+              <span class="nj-quick-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <span class="nj-quick-body">
+                <h3>Manage Addresses</h3>
+                <p>Add or edit delivery addresses</p>
+              </span>
+              <span class="nj-quick-arrow" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 7 11" fill="none"><path d="M1.5 1.5L5.5 5.5L1.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+          </div>
+
+          {% if latest_order %}
+            <div class="nj-card nj-card--tint nj-latest-order">
+              <p class="nj-eyebrow">Latest Order</p>
+              <div class="nj-order-top">
+                <p class="nj-order-number">
+                  <a href="{{ latest_order.customer_url }}">{{ latest_order.name }}</a>
+                </p>
+                {% render 'account-status-badge', order: latest_order, kind: 'fulfillment' %}
+              </div>
+              <div class="nj-order-meta">
+                <div class="nj-meta-row">
+                  <span>Placed</span>
+                  <strong>{{ latest_order.created_at | date: '%B %-d, %Y' }}</strong>
+                </div>
+                <div class="nj-meta-row">
+                  <span>Total</span>
+                  <strong>{{ latest_order.total_price | money_with_currency }}</strong>
+                </div>
+                <div class="nj-meta-row">
+                  <span>Payment</span>
+                  {% render 'account-status-badge', order: latest_order, kind: 'payment' %}
+                </div>
+              </div>
+              <div class="nj-order-actions">
+                <a class="nj-btn nj-btn--primary" href="{{ latest_order.customer_url }}">View Order</a>
+                <a class="nj-btn nj-btn--outline" href="{{ routes.account_url }}#tracking-{{ latest_order.order_number }}">Track Order</a>
+              </div>
+            </div>
+          {% else %}
+            <div class="nj-empty">
+              <h3>No orders yet</h3>
+              <p>When you place your first order it will show up here.</p>
+              <a href="{{ routes.all_products_collection_url }}" class="nj-btn nj-btn--primary">Start Shopping</a>
+            </div>
+          {% endif %}
+
+          <div class="nj-details">
+            <h2 class="nj-panel-title">Account Details</h2>
+            <dl class="nj-details-list">
+              {% if customer.first_name != blank or customer.last_name != blank %}
+                <div class="nj-details-row">
+                  <dt>Name</dt>
+                  <dd>{{ customer.first_name | capitalize }} {{ customer.last_name | capitalize }}</dd>
+                </div>
+              {% endif %}
+              {% if customer.email != blank %}
+                <div class="nj-details-row">
+                  <dt>Email</dt>
+                  <dd>{{ customer.email }}</dd>
+                </div>
+              {% endif %}
+              {% if customer.phone != blank %}
+                <div class="nj-details-row">
+                  <dt>Phone</dt>
+                  <dd>{{ customer.phone }}</dd>
+                </div>
+              {% endif %}
+              {% if customer.default_address %}
+                <div class="nj-details-row">
+                  <dt>Default Address</dt>
+                  <dd>{{ customer.default_address | format_address }}</dd>
+                </div>
+              {% endif %}
+            </dl>
+          </div>
+        </section>
+
+        {% # ============ Order history panel ============ %}
+        <section id="nj-panel-orders" class="nj-panel" aria-label="Order history" hidden>
+          <h2 class="nj-panel-title">{{ 'customer.orders.title' | t }}</h2>
+          {% paginate customer.orders by 10 %}
+            {%- if customer.orders.size > 0 -%}
+              <div class="nj-order-grid">
+                {%- for order in customer.orders -%}
+                  {%- liquid
+                    assign order_fulfillment = nil
+                    assign tracking_count = 0
+                    assign seen_tracking = ''
+                    for line in order.line_items
+                      if line.fulfillment
+                        if order_fulfillment == nil
+                          assign order_fulfillment = line.fulfillment
+                        endif
+                        if line.fulfillment.tracking_number
+                          assign tn_key = line.fulfillment.tracking_number | append: ''
+                          unless seen_tracking contains tn_key
+                            assign seen_tracking = seen_tracking | append: '|' | append: tn_key
+                            assign tracking_count = tracking_count | plus: 1
+                          endunless
+                        endif
+                      endif
+                    endfor
+                  -%}
+                  <article class="nj-order-card">
+                    <div class="nj-order-top">
+                      <p class="nj-order-number">
+                        <a href="{{ order.customer_url }}">{{ order.name }}</a>
+                      </p>
+                      <span class="nj-order-price">{{ order.total_price | money_with_currency }}</span>
+                    </div>
+                    <div class="nj-order-meta">
+                      <div class="nj-meta-row">
+                        <span>Placed</span>
+                        <strong>{{ order.created_at | date: '%B %-d, %Y' }}</strong>
+                      </div>
+                      <div class="nj-meta-row">
+                        <span>Payment</span>
+                        {% render 'account-status-badge', order: order, kind: 'payment' %}
+                      </div>
+                      <div class="nj-meta-row">
+                        <span>Fulfillment</span>
+                        {% render 'account-status-badge', order: order, kind: 'fulfillment' %}
+                      </div>
+                      {% if tracking_count == 1 %}
+                        <div class="nj-meta-row">
+                          <span>Tracking</span>
+                          <strong>
+                            {%- if order_fulfillment.tracking_company -%}
+                              {{ order_fulfillment.tracking_company }} &middot;
+                            {% endif -%}
+                            {{ order_fulfillment.tracking_number }}
+                          </strong>
+                        </div>
+                      {% elsif tracking_count > 1 %}
+                        <div class="nj-meta-row">
+                          <span>Tracking</span>
+                          <strong>{{ tracking_count }} shipments</strong>
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="nj-order-actions">
+                      <a class="nj-btn nj-btn--primary" href="{{ order.customer_url }}">View Order</a>
+                      {% if paginate.current_page == 1 and forloop.index <= 5 %}
+                        <a class="nj-btn nj-btn--outline" href="{{ routes.account_url }}#tracking-{{ order.order_number }}">Track Order</a>
+                      {% endif %}
+                    </div>
+                  </article>
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              <div class="nj-empty">
+                <h3>{{ 'customer.orders.title' | t }}</h3>
+                <p>You haven't placed any orders yet.</p>
+                <a href="{{ routes.all_products_collection_url }}" class="nj-btn nj-btn--primary" aria-label="Continue shopping">Make Your First Order</a>
+              </div>
+            {%- endif -%}
+            {% liquid
+              if paginate.pages > 1
+                render 'pagination', paginate: paginate
+              endif
+            %}
+          {% endpaginate %}
+        </section>
+
+        {% # ============ Order tracking panel ============ %}
+        <section id="nj-panel-tracking" class="nj-panel" aria-label="Order tracking" hidden>
+          <h2 class="nj-panel-title">Order Tracking</h2>
+          {%- if customer.orders.size > 0 -%}
+            <p class="nj-eyebrow">Your Orders</p>
+            <div class="nj-chips" role="tablist" aria-label="Select an order to track">
+              {%- for order in customer.orders limit: 5 -%}
+                <button
+                  type="button"
+                  id="nj-chip-{{ order.order_number }}"
+                  class="nj-chip{% if forloop.first %} is-active{% endif %}"
+                  role="tab"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  aria-controls="nj-track-{{ order.order_number }}"
+                  data-order="{{ order.order_number }}"
+                  data-order-target="nj-track-{{ order.order_number }}"
+                >
+                  <span class="nj-chip-row">
+                    <span class="nj-chip-name">{{ order.name }}</span>
+                    <span class="nj-chip-price">{{ order.total_price | money_with_currency }}</span>
+                  </span>
+                  <span class="nj-chip-row">
+                    <span class="nj-chip-date">{{ order.created_at | date: '%b %-d, %Y' }}</span>
+                    {% render 'account-status-badge', order: order, kind: 'fulfillment' %}
+                  </span>
+                </button>
+              {%- endfor -%}
+            </div>
+
+            {%- for order in customer.orders limit: 5 -%}
+              {%- liquid
+                assign order_fulfillment = nil
+                assign fulfillment_count = 0
+                assign seen_fulfillments = ''
+                for line in order.line_items
+                  if line.fulfillment
+                    assign f_key = line.fulfillment.created_at | date: '%s'
+                    assign f_key = f_key | append: '-' | append: line.fulfillment.tracking_number
+                    unless seen_fulfillments contains f_key
+                      assign seen_fulfillments = seen_fulfillments | append: '|' | append: f_key
+                      assign fulfillment_count = fulfillment_count | plus: 1
+                      if order_fulfillment == nil
+                        assign order_fulfillment = line.fulfillment
+                      endif
+                    endunless
+                  endif
+                endfor
+
+                assign stage = 1
+                assign status_title = 'Processing'
+                assign status_desc = 'Your order has been placed and has not been shipped yet.'
+                if order.fulfillment_status == 'partial'
+                  assign stage = 2
+                  assign status_title = 'Partially Shipped'
+                  assign status_desc = 'Part of your order has been shipped. The remaining items are being prepared.'
+                elsif order.fulfillment_status == 'fulfilled'
+                  assign stage = 2
+                  assign status_title = 'Shipped'
+                  assign status_desc = 'Your order has been shipped and handed over to our delivery partner.'
+                endif
+
+                # Courier status. ClickPost writes fulfillment events (IN_TRANSIT,
+                # OUT_FOR_DELIVERY, DELIVERED, ...) to Shopify, but Liquid can't read
+                # fulfillment events, so a Shopify Flow copies the latest event status
+                # into order.metafields.custom.shipment_status and its time into
+                # custom.shipment_status_at. Blank means no courier scan yet.
+                assign courier_live = false
+                assign courier_tone = 'info'
+                assign ship_status = order.metafields.custom.shipment_status.value | append: '' | strip | upcase | replace: ' ', '_'
+                assign ship_status_at = order.metafields.custom.shipment_status_at.value
+                if order_fulfillment and ship_status != blank
+                  case ship_status
+                    when 'IN_TRANSIT', 'CARRIER_PICKED_UP'
+                      assign stage = 3
+                      assign status_title = 'In Transit'
+                      assign status_desc = 'Your order is on its way with our delivery partner.'
+                    when 'DELAYED'
+                      assign stage = 3
+                      assign status_title = 'Delayed'
+                      assign status_desc = 'Your shipment is in transit but running later than expected.'
+                      assign courier_tone = 'warn'
+                    when 'OUT_FOR_DELIVERY'
+                      assign stage = 4
+                      assign status_title = 'Out for Delivery'
+                      assign status_desc = 'Your order is out for delivery and should reach you today.'
+                    when 'ATTEMPTED_DELIVERY'
+                      assign stage = 4
+                      assign status_title = 'Delivery Attempted'
+                      assign status_desc = 'Our delivery partner tried to deliver your order but could not. They will try again soon.'
+                      assign courier_tone = 'warn'
+                    when 'DELIVERED', 'PICKED_UP'
+                      assign stage = 6
+                      assign status_title = 'Delivered'
+                      assign status_desc = 'Your order has been delivered.'
+                      assign courier_tone = 'success'
+                    when 'FAILURE'
+                      assign stage = 3
+                      assign status_title = 'Delivery Issue'
+                      assign status_desc = 'There was a problem delivering your order. Please contact support and we will help you.'
+                      assign courier_tone = 'danger'
+                  endcase
+                  if stage > 2
+                    assign courier_live = true
+                    if order.fulfillment_status == 'partial'
+                      assign status_desc = status_desc | append: ' The remaining items are still being prepared.'
+                    endif
+                  endif
+                endif
+
+                if order.cancelled
+                  assign stage = -1
+                  assign status_title = 'Cancelled'
+                  assign courier_live = false
+                endif
+              -%}
+              <div
+                class="nj-track"
+                id="nj-track-{{ order.order_number }}"
+                role="tabpanel"
+                aria-labelledby="nj-chip-{{ order.order_number }}"
+                {% unless forloop.first %}hidden{% endunless %}
+              >
+                <div class="nj-track-head">
+                  <div>
+                    <p class="nj-eyebrow" style="margin-bottom: 0;">Tracking</p>
+                    <h3 class="nj-track-order-no">{{ order.name }}</h3>
+                  </div>
+                  {% if courier_live %}
+                    <span class="nj-badge nj-badge--{{ courier_tone }}">{{ status_title }}</span>
+                  {% else %}
+                    {% render 'account-status-badge', order: order, kind: 'fulfillment' %}
+                  {% endif %}
+                </div>
+                <div class="nj-track-grid">
+                  <div class="nj-track-main">
+                    <div class="nj-track-card">
+                      <h4 class="nj-status-title">{{ status_title }}</h4>
+                      {% if order.cancelled %}
+                        <p class="nj-status-desc">
+                          This order was cancelled
+                          {%- if order.cancelled_at %} on {{ order.cancelled_at | date: '%B %-d, %Y' }}{% endif -%}
+                          {%- if order.cancel_reason_label != blank %} ({{ order.cancel_reason_label }}){% endif %}.
+                        </p>
+                      {% else %}
+                        <p class="nj-status-desc">{{ status_desc }}</p>
+                        {% if courier_live %}
+                          {% if ship_status_at %}
+                            <p class="nj-status-note">Last courier update: {{ ship_status_at | date: '%B %-d, %Y at %l:%M %P' }}</p>
+                          {% endif %}
+                        {% elsif order_fulfillment %}
+                          <p class="nj-status-note">Courier updates will appear here once your delivery partner scans the shipment.</p>
+                        {% endif %}
+                      {% endif %}
+                    </div>
+
+                    {% unless order.cancelled %}
+                      <div class="nj-track-card">
+                        <h4 class="nj-track-card-title">Delivery Progress</h4>
+                        {%- assign stage_labels = 'Order Confirmed,Processing,Shipped,In Transit,Out for Delivery,Delivered' | split: ',' -%}
+                        <ol class="nj-timeline">
+                          {%- for label in stage_labels -%}
+                            {%- assign step_index = forloop.index0 -%}
+                            <li
+                              class="nj-timeline-step{% if step_index < stage %} is-done{% elsif step_index == stage %} is-current{% endif %}"
+                              {% if step_index == stage %}aria-current="step"{% endif %}
+                            >
+                              <span class="nj-timeline-dot" aria-hidden="true"></span>
+                              <span class="nj-timeline-label">{{ label }}</span>
+                            </li>
+                          {%- endfor -%}
+                        </ol>
+                        {% unless courier_live %}
+                          <p class="nj-status-note">Stages beyond &ldquo;Shipped&rdquo; update automatically as your delivery partner scans the shipment.</p>
+                        {% endunless %}
+                      </div>
+                    {% endunless %}
+
+                    <div class="nj-track-card">
+                      <h4 class="nj-track-card-title">Tracking History</h4>
+                      <ul class="nj-history-list">
+                        {% if courier_live %}
+                          <li class="nj-history-item">
+                            <span class="nj-history-tag">Latest</span>
+                            {% if ship_status_at %}
+                              <time class="nj-history-date" datetime="{{ ship_status_at | date: '%Y-%m-%d' }}">
+                                {{- ship_status_at | date: '%B %-d, %Y at %l:%M %P' -}}
+                              </time>
+                            {% endif %}
+                            <p class="nj-history-text">
+                              {{ status_title }}{% if order_fulfillment.tracking_company %} &middot; {{ order_fulfillment.tracking_company }}{% endif %}.
+                            </p>
+                          </li>
+                        {% endif %}
+                        {% if fulfillment_count > 0 %}
+                          {%- assign history_keys = '' -%}
+                          {%- for line in order.line_items -%}
+                            {%- liquid
+                              unless line.fulfillment
+                                continue
+                              endunless
+                              assign h_key = line.fulfillment.created_at | date: '%s'
+                              assign h_key = h_key | append: '-' | append: line.fulfillment.tracking_number
+                              if history_keys contains h_key
+                                continue
+                              endif
+                              assign history_keys = history_keys | append: '|' | append: h_key
+                            -%}
+                            <li class="nj-history-item">
+                              {% if fulfillment_count == 1 and courier_live == false %}<span class="nj-history-tag">Latest</span>{% endif %}
+                              <time class="nj-history-date" datetime="{{ line.fulfillment.created_at | date: '%Y-%m-%d' }}">
+                                {{- line.fulfillment.created_at | date: '%B %-d, %Y at %l:%M %P' -}}
+                              </time>
+                              <p class="nj-history-text">
+                                Shipment created{% if line.fulfillment.tracking_company %} with {{ line.fulfillment.tracking_company }}{% endif %}.
+                              </p>
+                            </li>
+                          {%- endfor -%}
+                        {% endif %}
+                        <li class="nj-history-item">
+                          {% if fulfillment_count == 0 %}<span class="nj-history-tag">Latest</span>{% endif %}
+                          <time class="nj-history-date" datetime="{{ order.created_at | date: '%Y-%m-%d' }}">
+                            {{- order.created_at | date: '%B %-d, %Y at %l:%M %P' -}}
+                          </time>
+                          <p class="nj-history-text">Order placed.</p>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <aside class="nj-track-side">
+                    <div class="nj-track-card">
+                      <h4 class="nj-track-card-title">Order Summary</h4>
+                      <div class="nj-summary-rows">
+                        <div class="nj-meta-row">
+                          <span>Order Number</span>
+                          <strong>{{ order.name }}</strong>
+                        </div>
+                        <div class="nj-meta-row">
+                          <span>Order Date</span>
+                          <strong>{{ order.created_at | date: '%B %-d, %Y' }}</strong>
+                        </div>
+                        <div class="nj-meta-row">
+                          <span>Total</span>
+                          <strong>{{ order.total_price | money_with_currency }}</strong>
+                        </div>
+                        <div class="nj-meta-row">
+                          <span>Payment</span>
+                          {% render 'account-status-badge', order: order, kind: 'payment' %}
+                        </div>
+                        <div class="nj-meta-row">
+                          <span>Fulfillment</span>
+                          {% render 'account-status-badge', order: order, kind: 'fulfillment' %}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="nj-track-card">
+                      <h4 class="nj-track-card-title">Delivery Details</h4>
+                      {% if fulfillment_count > 0 %}
+                        {%- assign detail_keys = '' -%}
+                        {%- assign shipment_index = 0 -%}
+                        {%- for line in order.line_items -%}
+                          {%- liquid
+                            unless line.fulfillment
+                              continue
+                            endunless
+                            assign d_key = line.fulfillment.created_at | date: '%s'
+                            assign d_key = d_key | append: '-' | append: line.fulfillment.tracking_number
+                            if detail_keys contains d_key
+                              continue
+                            endif
+                            assign detail_keys = detail_keys | append: '|' | append: d_key
+                            assign shipment_index = shipment_index | plus: 1
+                          -%}
+                          <div class="nj-shipment">
+                            {% if fulfillment_count > 1 %}
+                              <p class="nj-shipment-label">Shipment {{ shipment_index }}</p>
+                            {% endif %}
+                            <div class="nj-summary-rows">
+                              {% if line.fulfillment.tracking_company %}
+                                <div class="nj-meta-row">
+                                  <span>Delivery Partner</span>
+                                  <strong>{{ line.fulfillment.tracking_company }}</strong>
+                                </div>
+                              {% endif %}
+                              {% if line.fulfillment.tracking_number %}
+                                <div class="nj-meta-row">
+                                  <span>Tracking Number</span>
+                                  <strong>
+                                    {{ line.fulfillment.tracking_number }}
+                                    <button type="button" class="nj-copy-btn" data-copy="{{ line.fulfillment.tracking_number }}" aria-label="Copy tracking number {{ line.fulfillment.tracking_number }}">
+                                      <span>Copy</span>
+                                    </button>
+                                  </strong>
+                                </div>
+                              {% endif %}
+                              <div class="nj-meta-row">
+                                <span>Shipped On</span>
+                                <strong>{{ line.fulfillment.created_at | date: '%B %-d, %Y' }}</strong>
+                              </div>
+                            </div>
+                            {% comment %}
+                              Courier-agnostic by design: the link is whatever
+                              tracking_url Shopify stored on this fulfillment
+                              (DTDC, Shiprocket, Criticalog, Delhivery, ...) —
+                              no courier names or homepage URLs are hardcoded.
+                              Rendered only when Shopify actually provides a
+                              tracking_url for this shipment.
+                            {% endcomment %}
+                            {% if line.fulfillment.tracking_url %}
+                              <a class="nj-btn nj-btn--primary nj-btn--block" href="{{ line.fulfillment.tracking_url }}" target="_blank" rel="noopener noreferrer">Track Shipment</a>
+                            {% endif %}
+                          </div>
+                        {%- endfor -%}
+                      {% else %}
+                        <p class="nj-muted-note">Tracking details will appear here once your shipment is assigned to a courier.</p>
+                      {% endif %}
+                    </div>
+
+                    <div class="nj-track-card">
+                      <h4 class="nj-track-card-title">Products</h4>
+                      {%- for line_item in order.line_items -%}
+                        <div class="nj-product-row">
+                          {% if line_item.image %}
+                            <img
+                              class="nj-product-img"
+                              src="{{ line_item.image | image_url: width: 120 }}"
+                              width="56"
+                              height="56"
+                              loading="lazy"
+                              alt="{{ line_item.title | strip_html | escape }}"
+                            >
+                          {% else %}
+                            <span class="nj-product-img" aria-hidden="true"></span>
+                          {% endif %}
+                          <div>
+                            {% if line_item.product.url != blank %}
+                              <a class="nj-product-title" href="{{ line_item.product.url }}">{{ line_item.title | strip_html }}</a>
+                            {% else %}
+                              <p class="nj-product-title">{{ line_item.title | strip_html }}</p>
+                            {% endif %}
+                            {% unless line_item.product.has_only_default_variant %}
+                              <p class="nj-product-variant">{{ line_item.variant.title }}</p>
+                            {% endunless %}
+                            <div class="nj-product-qty-price">
+                              <span>Qty: {{ line_item.quantity }}</span>
+                              <strong>{{ line_item.final_line_price | money_with_currency }}</strong>
+                            </div>
+                          </div>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+
+                    <div class="nj-track-card nj-track-card--tint nj-support">
+                      <h4 class="nj-track-card-title">Need Help?</h4>
+                      <p>Having an issue with this order?</p>
+                      <a class="nj-btn nj-btn--primary nj-btn--block" href="mailto:support@newjaisa.com?subject=Support%20request%20for%20order%20{{ order.name | url_encode }}">Contact Support</a>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="nj-empty">
+              <h3>Nothing to track yet</h3>
+              <p>Once you place an order, you can follow its delivery status here.</p>
+              <a href="{{ routes.all_products_collection_url }}" class="nj-btn nj-btn--primary">Start Shopping</a>
+            </div>
+          {%- endif -%}
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+
+<style>
+  #shopify-section-{{ section.id }}{
+       --padding-top: {{ section.settings.top_space_desktop }}px;
+       --padding-bottom: {{ section.settings.bottom_space_desktop }}px;
+     }
+     @media only screen and (max-width:767px) {
+       #shopify-section-{{ section.id }}{
+         --padding-top: {{ section.settings.top_space_mobile }}px !important;
+         --padding-bottom: {{ section.settings.bottom_space_mobile }}px !important;
+       }
+     }
+</style>
+
+<script>
+  (function () {
+    var panels = {
+      dashboard: document.getElementById('nj-panel-dashboard'),
+      orders: document.getElementById('nj-panel-orders'),
+      tracking: document.getElementById('nj-panel-tracking')
+    };
+    if (!panels.dashboard) return;
+
+    var navLinks = document.querySelectorAll('[data-panel-link]');
+
+    function scrollNavIntoView(link) {
+      var nav = link.closest ? link.closest('.nj-account-nav') : null;
+      if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+      try {
+        link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      } catch (e) {
+        nav.scrollLeft = link.offsetLeft - 16;
+      }
+    }
+
+    function showPanel(name) {
+      if (!panels[name]) name = 'dashboard';
+      for (var key in panels) {
+        if (panels[key]) panels[key].hidden = key !== name;
+      }
+      navLinks.forEach(function (link) {
+        var active = link.getAttribute('data-panel-link') === name;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'page');
+          scrollNavIntoView(link);
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function showOrder(orderNumber) {
+      var tracks = document.querySelectorAll('.nj-track');
+      var chips = document.querySelectorAll('.nj-chip');
+      if (!tracks.length) return;
+      var target = orderNumber ? document.getElementById('nj-track-' + orderNumber) : null;
+      if (!target) target = tracks[0];
+      tracks.forEach(function (el) {
+        el.hidden = el !== target;
+      });
+      chips.forEach(function (chip) {
+        var active = chip.getAttribute('data-order-target') === target.id;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function applyHash() {
+      var hash = window.location.hash.replace('#', '');
+      if (hash.indexOf('tracking') === 0) {
+        showPanel('tracking');
+        var match = hash.match(/^tracking-(\d+)$/);
+        showOrder(match ? match[1] : '');
+      } else if (hash === 'orders') {
+        showPanel('orders');
+      } else {
+        showPanel('dashboard');
+      }
+    }
+
+    function legacyCopy(text, done) {
+      try {
+        var helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+        done();
+      } catch (e) {
+        /* copying is a convenience - fail silently */
+      }
+    }
+
+    function copyText(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          legacyCopy(text, done);
+        });
+      } else {
+        legacyCopy(text, done);
+      }
+    }
+
+    document.querySelectorAll('.nj-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        showOrder(chip.getAttribute('data-order'));
+      });
+    });
+
+    document.querySelectorAll('.nj-copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (!text) return;
+        copyText(text, function () {
+          var label = btn.querySelector('span');
+          if (label) {
+            label.textContent = 'Copied!';
+            setTimeout(function () {
+              label.textContent = 'Copy';
+            }, 1500);
+          }
+        });
+      });
+    });
+
+    window.addEventListener('hashchange', applyHash);
+    applyHash();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.account.name",
+  "class": "main-account-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:global.general_labels.colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "primary",
+      "label": "t:global.color_scheme.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_gradient",
+      "label": "t:global.general_labels.gradient",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:global.general_labels.general"
+    },
+    {
+      "type": "header",
+      "content": "t:global.section_padding.label"
+    },
+    {
+      "type": "range",
+      "id": "top_space_desktop",
+      "label": "t:global.section_padding.options.top_space_desktop.label",
+      "default": 70,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "bottom_space_desktop",
+      "label": "t:global.section_padding.options.bottom_space_desktop.label",
+      "default": 70,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "top_space_mobile",
+      "label": "t:global.section_padding.options.top_space_mobile.label",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "bottom_space_mobile",
+      "label": "t:global.section_padding.options.bottom_space_mobile.label",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}
+{% endschema %}

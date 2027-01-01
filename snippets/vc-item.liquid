@@ -1,0 +1,126 @@
+{% comment %} <div
+  class="uk-margin-left uk-button uk-text-center uk-position-absolute live"
+  style="display:flex;width:80%;gap:10px;align-items:center;position:absolute;background: transparent !important; z-index: 99; font-size: 14px; line-height: 38px; text-transform: capitalize !important; top: 5%;padding:0px;left:5%;"
+>
+  <!--
+    <a href="#quickHeal" class="quick-heal-link">
+      <img class="quick-logo-2 " src="{{ 'qh-logo.png' | asset_url }}">
+    </a>
+  -->
+  <button
+    class=" uk-button"
+    style="background: transparent !important;padding-left:0px;display:flex;align-items:center;width:50%;margin-bottom:5%;"
+    data-et-click-type="start-call"
+    data-et-agent-id="645bd0a9c02659078fc6dc09"
+    onclick="Popin('open')"
+  >
+    <img
+      width="32px"
+      height="32px"
+      src="{{ 'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/video-camera_1.png?v=1735367695'}}"
+      class="circle pulse-vc"
+    >
+    <span style="font-size:14px;color:#E50047">Live Store</span>
+  </button>
+</div> {% endcomment %}
+
+{% comment %} For Sale Live Video Call {% endcomment %}
+ <div 
+  class="live-store-tag" 
+  onclick="Popin('open')"
+>
+  <img
+    width="28"
+    height="28"
+    src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/video-camera_1.png?v=1735367695"
+    class="circle pulse-vc"
+    alt="Start a live video call with our store"
+  >
+  <span>Live Store</span>
+</div>
+
+<style>
+/* ---------------------------------------------
+   LIVE STORE BUTTON — CONFINED TO CAROUSEL
+   (2026-08-04) Persona/condition badge (e.g. "OFFICE USE") moved
+   to the LEFT side of the main image, so Live Store now takes
+   over its old top-right spot at top:12px instead of stacking
+   below it. Added a small pulsing dot for a clearer "live"
+   signal and refined the shadow/spacing for a more polished pill.
+---------------------------------------------- */
+.live-store-tag {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  right: 15px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 50px;
+  padding: 7px 14px 7px 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #E50047;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.live-store-tag:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+
+.live-store-tag::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E50047;
+  flex-shrink: 0;
+  animation: live-dot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.75); }
+}
+
+.live-store-tag span {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------
+   MOBILE RESPONSIVE FIXES
+---------------------------------------------- */
+@media (max-width: 768px) {
+  .live-store-tag {
+    top: 8px;
+    right: 10px;
+    padding: 6px 12px 6px 7px;
+    font-size: 12px;
+    transform: scale(0.95);
+  }
+}
+
+/* Ensure the image doesn't distort */
+.live-store-tag img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+</style>
+  <!--
+    <a href="#quickHeal" class="quick-heal-link">
+      <img class="quick-logo-2 " src="{{ 'qh-logo.png' | asset_url }}">
+    </a>
+  -->

@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "manufacturing_page": {
+      "type": "b2b-industry-manufacturing",
+      "settings": {
+        "hero_title_line1": "Ruggedised, Reliable IT for",
+        "hero_title_line2": "Industrial & Manufacturing Operations",
+        "hero_desc": "Factory floors, WMS terminals, ERP workstations, field engineer laptops, and CAD workstations — NewJaisa delivers certified commercial-grade hardware built for continuous production-environment use at 70% below new hardware cost.",
+        "quote_url": "/pages/about-newjaisa?view=b2b-enterprise-quote",
+        "pricing_url": "/pages/about-newjaisa?view=b2b-pricing"
+      }
+    }
+  },
+  "order": ["manufacturing_page"]
+}

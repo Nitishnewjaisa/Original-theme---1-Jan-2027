@@ -1,0 +1,74 @@
+<!---------------------Collection Page Content 9th March 2026------------------->
+<div class="container-sm" style="margin-top:30px;margin-bottom:30px;">
+
+  {% assign contentData = collection.metafields.global.content.value %}
+
+  {% if contentData.sections %}
+  
+    {% for section in contentData.sections %}
+    
+      <div class="container-sm" style="margin-bottom:25px;">
+        
+        {% if section.heading %}
+          <h2 style="margin-bottom:15px;">{{ section.heading }}</h2>
+        {% endif %}
+
+        {% if section.content %}
+          {% for paragraph in section.content %}
+            <p class="heading-font" style="font-weight:normal;line-height:1.5;">
+              {{ paragraph }}
+            </p>
+          {% endfor %}
+        {% endif %}
+
+        {% if section.reasons %}
+          <ul style="margin-top:10px;">
+            {% for item in section.reasons %}
+              <li style="margin-bottom:10px;">
+                <strong>{{ item.title }}:</strong> {{ item.description }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+      </div>
+
+    {% endfor %}
+
+  {% endif %}
+
+</div>
+
+<!---------------------Collection Page Content 9th March 2026------------------->
+
+
+{% comment %} FAQ Section {% endcomment %}
+{%- assign faq_metafield = collection.metafields["custom.faqs"]["collections_faqs"] -%}
+{%- if faq_metafield != blank -%}
+  {% assign faqs = faq_metafield.value | parse_json %}
+  <div class="container-sm" >
+     <h2 style="text-align:center; padding:20px;">Frequently Asked Questions</h2>
+    <div  class="accordion-blocks container-sm container-md" data-open-style data-open="{{ section.settings.default_open }}">
+         {%- for item in faqs -%}
+      {%- if item.question != blank and item.answer != blank -%}
+          <details
+            class="accordion-block"
+            
+            data-accordion-open
+          >
+            <summary class="accordion-heading">
+              <h3 class="h2 accordion-button">
+               {{ item.question }}
+              </h3>
+              <span class="accordion-icon"></span>
+            </summary>
+            {% assign pageContent = pages[block.settings.page_content] %}
+            <div class="detail-expand accordion-body rte">
+              {{ item.answer }}
+            </div>
+          </details>
+           {%- endif -%}
+    {%- endfor -%}
+      </div>
+  </div>
+{%- endif -%}

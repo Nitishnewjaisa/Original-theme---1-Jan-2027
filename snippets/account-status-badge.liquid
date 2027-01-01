@@ -1,0 +1,60 @@
+{%- comment -%}
+  Renders a payment or fulfillment status badge for an order.
+  Usage: {% render 'account-status-badge', order: order, kind: 'payment' %}
+         {% render 'account-status-badge', order: order, kind: 'fulfillment' %}
+  Uses only Shopify order data - no invented statuses. Falls back to the raw
+  Shopify status (humanized) if the label is blank, so the badge is never empty.
+{%- endcomment -%}
+{%- liquid
+  assign badge_label = ''
+  assign badge_tone = 'muted'
+
+  if kind == 'payment'
+    assign badge_label = order.financial_status_label
+    case order.financial_status
+      when 'paid'
+        assign badge_tone = 'success'
+      when 'pending'
+        assign badge_tone = 'warn'
+      when 'partially_paid'
+        assign badge_tone = 'warn'
+      when 'authorized'
+        assign badge_tone = 'info'
+      when 'refunded'
+        assign badge_label = 'Fully Refunded'
+        assign badge_tone = 'muted'
+      when 'partially_refunded'
+        assign badge_label = 'Partially Refunded'
+        assign badge_tone = 'muted'
+      when 'voided'
+        assign badge_tone = 'danger'
+    endcase
+    if badge_label == blank
+      assign badge_label = order.financial_status | replace: '_', ' ' | capitalize
+    endif
+    if badge_label == blank
+      assign badge_label = 'Not available'
+    endif
+  else
+    assign badge_label = order.fulfillment_status_label
+    case order.fulfillment_status
+      when 'fulfilled'
+        assign badge_tone = 'success'
+      when 'partial'
+        assign badge_tone = 'info'
+      else
+        assign badge_tone = 'pending'
+    endcase
+    if badge_label == blank
+      assign badge_label = order.fulfillment_status | replace: '_', ' ' | capitalize
+    endif
+    if badge_label == blank
+      assign badge_label = 'Unfulfilled'
+    endif
+    if order.cancelled
+      assign badge_label = 'Cancelled'
+      assign badge_tone = 'danger'
+    endif
+  endif
+-%}
+<span class="nj-badge nj-badge--{{ badge_tone }}">{{ badge_label }}</span>

@@ -1,0 +1,165 @@
+/* Parts & Accessories PDP. Loaded only by sections/main-product-parts.liquid. */
+.nj-parts { --njp-blue: #0d77b6; --njp-ink: #1f2933; --njp-muted: #5b6773; --njp-line: #e3e8ed; --njp-tint: #f1f8fc; background: #f8f9fd; color: var(--njp-ink); padding: 8px 0 48px; }
+.nj-parts__wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+.nj-parts__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.nj-parts__media { position: sticky; top: calc(var(--dynamicheaderHeight, 0px) + 12px); min-width: 0; }
+.nj-parts__info { min-width: 0; }
+
+/* The collection breadcrumb prints a laptop EMI banner; keep it off parts pages. */
+.breadcrumb-section img[alt^="Snapmint"] { display: none; }
+
+/* Gallery: same carousel as the default PDP, thumbnails underneath on every screen */
+.nj-parts .nj-parts-gallery.product-media-container .product-carousel-wrapper { display: flex; flex-direction: column; gap: 12px; aspect-ratio: auto; overflow: visible; border: 0; border-radius: 0; }
+.nj-parts .nj-parts-gallery.product-media-container .product-carousel { flex: none; width: 100%; height: auto; aspect-ratio: 1 / 1; border: 1px solid var(--njp-line); border-radius: 12px; overflow: hidden; background: #fff; }
+.nj-parts .carousel-image { object-fit: contain; padding: 16px; cursor: zoom-in; }
+.nj-parts .product-media-container[data-has-thumb-rail] .carousel-dots { display: flex !important; flex-direction: row; flex: none; gap: 10px; width: 100%; height: auto; overflow-x: auto; overflow-y: hidden; padding: 2px; }
+.nj-parts .product-media-container[data-has-thumb-rail] .carousel-dot { flex: 0 0 76px; width: 76px; height: 76px; padding: 4px; border: 1px solid var(--njp-line); border-radius: 8px; background: #fff; cursor: pointer; }
+.nj-parts .product-media-container[data-has-thumb-rail] .carousel-dot.active { border-color: var(--njp-blue); box-shadow: 0 0 0 1px var(--njp-blue); }
+.nj-parts .carousel-dot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.nj-parts .carousel-nav { top: calc((100% - 92px) / 2); width: 40px; height: 40px; opacity: 1; }
+.nj-parts .product-media-container[data-has-thumb-rail] .carousel-nav-prev { left: 12px; }
+.nj-parts .carousel-nav-next { right: 12px; }
+
+/* Product information */
+.nj-parts .nj-parts__title { display: block; margin: 0 0 12px; font-size: 28px; line-height: 1.25; font-weight: 700; color: var(--njp-ink); text-wrap: balance; }
+.nj-parts__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.nj-parts__price-now { font-size: 30px; line-height: 1.2; font-weight: 700; }
+.nj-parts__price-was { font-size: 20px; color: #7a828b; }
+.nj-parts__price-off { font-size: 20px; font-weight: 700; color: #cf2850; text-transform: lowercase; }
+.nj-parts__soldout { padding: 4px 10px; border-radius: 6px; background: #fdecec; color: #b42318; font-size: 13px; font-weight: 600; }
+.nj-parts__soldout[hidden] { display: none; }
+.nj-parts .nj-parts__tax { margin: 2px 0 14px; font-size: 13px; color: var(--njp-muted); }
+.nj-parts .nj-parts__grade { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; background: #e8f6ee; color: #137a4b; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.nj-parts__facts { margin: 0 0 20px; border-top: 1px solid var(--njp-line); }
+.nj-parts__facts > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--njp-line); font-size: 15px; }
+.nj-parts__facts dt { color: var(--njp-muted); }
+.nj-parts__facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Offers */
+.nj-parts-offers { margin: 0 0 20px; }
+.nj-parts .nj-parts-offers__heading { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.nj-parts-offers__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nj-parts-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 14px; border: 1px dashed var(--njp-blue); border-radius: 10px; background: var(--njp-tint); }
+.nj-parts-offer--discount { border-style: solid; }
+.nj-parts-offer--message { border: 1px solid var(--njp-line); background: #fff; }
+.nj-parts-offer__image { flex: 1 0 100%; width: 100%; height: auto; border-radius: 6px; }
+.nj-parts-offer__body { flex: 1 1 200px; min-width: 0; font-size: 14px; line-height: 1.45; }
+.nj-parts-offer__badge { display: block; color: var(--njp-blue); font-size: 12px; font-weight: 700; }
+.nj-parts-offer__title { display: block; font-size: 15px; }
+.nj-parts-offer__text p { margin: 0; color: var(--njp-muted); }
+.nj-parts-offer__timer { display: block; font-size: 13px; }
+.nj-parts-offer__timer b { font-variant-numeric: tabular-nums; }
+.nj-parts-offer__link { color: var(--njp-blue); font-weight: 600; text-decoration: underline; }
+.nj-parts-offer__code { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border: 1px solid var(--njp-blue); border-radius: 8px; background: #fff; color: var(--njp-ink); font-weight: 700; cursor: pointer; }
+.nj-parts-offer__code em { color: var(--njp-blue); font-size: 13px; font-style: normal; }
+
+/* Purchase area */
+.nj-parts__buy { display: grid; gap: 16px; }
+.nj-parts__buy > * { min-width: 0; margin: 0; }
+.nj-parts .product-quantity-wrapper { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0; }
+.nj-parts .product-quantity-wrapper .variant-title { margin: 0; font-size: 15px; font-weight: 600; }
+.nj-parts .product-quantity-inner { gap: 0; border: 1px solid var(--njp-line); border-radius: 10px; overflow: hidden; }
+.nj-parts .quantity-button { width: 44px; flex: 0 0 44px; height: 44px; border: 0; border-radius: 0; background: #fff; box-shadow: none; cursor: pointer; }
+.nj-parts .quantity-button:hover { background: var(--njp-tint); }
+.nj-parts .quantity-input { width: 52px; min-width: 52px; height: 44px; min-height: 44px; border: 0; border-inline: 1px solid var(--njp-line); border-radius: 0; font-weight: 600; }
+.nj-parts .product-quantity-wrapper .nj-qty-limit-msg { flex: 1 0 100%; margin: 0; }
+.nj-parts a:focus-visible, .nj-parts button:focus-visible, .nj-parts input:focus-visible { outline: 2px solid var(--njp-blue); outline-offset: 2px; }
+
+/* Add to cart and Buy it now share the same shape as the default PDP */
+.nj-parts .pdp-action-wrapper .ATC-desktop { border-radius: 10px !important; }
+.nj-parts .pdp-action-wrapper .ATC-desktop::before, .nj-parts .pdp-action-wrapper .ATC-desktop::after { border-radius: 10px !important; }
+
+/* Quality cards */
+.nj-parts__cards { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.nj-parts__cards:empty { display: none; }
+.nj-parts-card { display: flex; gap: 12px; padding: 16px; border: 1px solid var(--njp-line); border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(16, 42, 67, .05); }
+.nj-parts-card__icon { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: var(--njp-tint); color: var(--njp-blue); }
+.nj-parts-card h2 { margin: 0 0 4px; font-size: 15px; line-height: 1.3; font-weight: 700; }
+.nj-parts-card p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--njp-muted); overflow-wrap: anywhere; }
+
+/* Specifications, compatibility, warranty */
+.nj-parts__details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; align-items: start; }
+.nj-parts-panel { padding: 24px; border: 1px solid var(--njp-line); border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(16, 42, 67, .05); }
+.nj-parts-panel--wide, .nj-parts-panel:only-child { grid-column: 1 / -1; }
+.nj-parts .nj-parts-panel__title { margin: 0 0 16px; font-size: 20px; line-height: 1.3; font-weight: 700; }
+.nj-parts-panel h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 700; }
+.nj-parts-specs { width: 100%; border-collapse: collapse; border: 0; font-size: 15px; }
+.nj-parts-specs th, .nj-parts-specs td { white-space: normal; padding: 11px 12px; border: 0; border-bottom: 1px solid var(--njp-line); text-align: left; vertical-align: top; }
+.nj-parts-specs thead th { background: var(--njp-tint); font-size: 14px; font-weight: 700; }
+.nj-parts-specs tbody th { width: 42%; font-weight: 500; color: var(--njp-muted); }
+/* style.css has a global td rule (white, centred, 20% wide, all !important), so these need !important too. */
+.nj-parts-specs tbody td { width: auto !important; color: #1a1a1a !important; text-align: left !important; background: transparent; font-weight: 600; overflow-wrap: anywhere; }
+.nj-parts-specs tbody tr:last-child > * { border-bottom: 0; }
+.nj-parts-models { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nj-parts-models li { padding: 5px 12px; border: 1px solid var(--njp-line); border-radius: 999px; font-size: 14px; font-weight: 600; }
+.nj-parts-rte { font-size: 15px; line-height: 1.6; color: var(--njp-muted); }
+.nj-parts-rte p { margin: 0 0 8px; }
+.nj-parts-rte > :last-child { margin-bottom: 0; }
+.nj-parts-rte ul, .nj-parts-rte ol { margin: 0 0 8px; padding-left: 20px; }
+.nj-parts-note { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: var(--njp-tint); }
+.nj-parts-note h3 { margin-top: 0; }
+.nj-parts-policy { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.nj-parts-policy h3 { margin-top: 0; }
+
+@media (max-width: 1024px) {
+  .nj-parts__top { gap: 28px; }
+  .nj-parts .nj-parts__title { font-size: 24px; }
+}
+.nj-parts-bar { display: none; }
+@media (max-width: 768px) {
+  .nj-parts { padding-bottom: 32px; }
+  .nj-parts__wrap { padding: 0 16px; }
+  .nj-parts__top, .nj-parts__details { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .nj-parts__media { position: static; }
+  .nj-parts .nj-parts__title { font-size: 21px; }
+  .nj-parts__price-now { font-size: 26px; }
+  .nj-parts__facts > div { grid-template-columns: 132px minmax(0, 1fr); font-size: 14px; }
+  .nj-parts__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+  .nj-parts-card { flex-direction: column; gap: 10px; padding: 14px; }
+  .nj-parts-panel { padding: 18px 16px; }
+  .nj-parts .product-media-container[data-has-thumb-rail] .carousel-dot { flex-basis: 64px; width: 64px; height: 64px; }
+  .nj-parts .carousel-nav { top: calc((100% - 80px) / 2); }
+
+  /* Fixed bottom bar, styled like the default PDP's .nj-mbar: price + count, Add to Cart, Buy Now.
+     nj-pdp-a.css hides .pdp-action-wrapper on phones because the default PDP builds its own bar; the parts PDP uses this one. */
+  .nj-parts .pdp-action-wrapper { display: flex !important; justify-content: flex-start !important; gap: 10px !important; opacity: 1; background: #fff !important; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important; border-top: 1px solid #e2eaf0; box-shadow: 0 -6px 18px rgba(32, 43, 53, .08) !important; }
+  body:has(.nj-parts) { padding-bottom: 72px; }
+  body:has(.nj-parts) .popin-floating-container { bottom: 84px !important; }
+  .nj-parts-bar { display: block; flex: 0 0 auto; min-width: 74px; line-height: 1.15; order: 0; }
+  .nj-parts-bar b { display: block; font-size: 18px; font-weight: 800; color: #202b35; }
+  .nj-parts-bar span { display: block; font-size: 11.5px; font-weight: 600; color: var(--njp-blue); white-space: nowrap; }
+  .nj-parts .pdp-action-wrapper .ATC-mobile { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: 48px !important; padding: 0 6px !important; border-radius: 10px !important; }
+  .nj-parts .pdp-action-wrapper .ATC-mobile:not([disabled]) { background: var(--njp-blue) !important; border: 1px solid var(--njp-blue) !important; }
+  .nj-parts .pdp-action-wrapper .ATC-mobile:not([disabled])::after { content: "Add to Cart" !important; color: #fff !important; font-size: 14px !important; font-weight: 700 !important; white-space: nowrap; }
+  .nj-parts .pdp-action-wrapper .ATC-mobile[data-nj-preorder]:not([disabled])::after { content: "Pre-order" !important; }
+  .nj-parts .pdp-action-wrapper .breeze_button_mobile { flex: 1 1 0 !important; min-width: 0; max-width: none !important; }
+  .nj-parts .pdp-action-wrapper .Share-mobile, .nj-parts .pdp-action-wrapper .popin-floating-button-mobile, .nj-parts .pdp-action-wrapper .nm-portal { display: none !important; }
+
+  /* Options and quantity directly under the price, before the part details */
+  .nj-parts__info { display: flex; flex-direction: column; }
+  .nj-parts__info > * { order: -2; }
+  .nj-parts .nj-parts__grade { align-self: flex-start; }
+  .nj-parts__buy { display: contents; }
+  .nj-parts__buy > * { margin: 0 0 16px; }
+  .nj-parts__buy > .product_variant_options, .nj-parts__buy > .product-quantity-wrapper { order: -1; }
+  .nj-parts__info > .nj-parts__facts, .nj-parts__info > .nj-parts-offers { order: 0; }
+  .nj-parts .quantity-button { width: 48px; flex-basis: 48px; }
+  .nj-parts .product-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .nj-parts .product-title-row .nm-portal { flex: 0 0 auto; }
+}
+
+/* nj-pdp-a.css keeps variant options hidden until the laptop "Customise" panel opens; parts show them directly. */
+.nj-parts .product_variant_options.nj-vp.nj-bb-bottom.nj-bb-bottom { display: flex !important; }
+/* The shared picker adds a fixed laptop "Condition: Superb" row to every product with options; a real Condition option has no such id. */
+.nj-parts #no-select { display: none !important; }
+.nj-parts-faq { margin-top: 40px; }
+.nj-parts .nj-parts-faq > h2 { margin: 0; padding: 20px; text-align: center; }
+.nj-parts-faq .accordion-block { background: #fff; }
+.nj-parts__policy { margin: 14px 0 0; }
+.nj-parts__policy a { color: var(--njp-blue); text-decoration: underline; }
+.nj-parts__price-note { flex-basis: 100%; font-size: 13px; line-height: 1.4; font-weight: 400; color: #5b6773; }
+/* Phones: the breadcrumb repeats the product name above the photo. The parts page already shows it as the H1, so show it once. */
+@media (max-width: 768px) {
+  body:has(.nj-parts) li.breadcrumb-item.breadcrumb-mobile { display: none !important; }
+  .nj-parts__top { padding-top: 14px; }
+}

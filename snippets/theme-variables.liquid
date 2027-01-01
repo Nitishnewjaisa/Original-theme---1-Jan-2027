@@ -1,0 +1,496 @@
+{% comment %} <link rel="preload" as="style" href="{{ 'flickity.css' | asset_url }}">
+<link rel="preload" as="style" href="{{ 'header.css' | asset_url }}">
+<link rel="preload" as="style" href="{{ 'base.css' | asset_url }}">
+<link rel="preload" as="style" href="{{ 'style.css' | asset_url }}">
+<link rel="preload" as="style" href="{{ 'aos.css' | asset_url }}"> {% endcomment %}
+{{ 'header.css' | asset_url | preload_tag: as: 'style' }}
+{{ 'base.css' | asset_url | preload_tag: as: 'style' }}
+{{ 'style.css' | asset_url | preload_tag: as: 'style' }}
+
+{% render 'nj-flickity-css' %}
+{{ 'header.css' | asset_url | stylesheet_tag }}
+{{ 'base.css' | asset_url | stylesheet_tag }}
+{{ 'style.css' | asset_url | stylesheet_tag }}
+
+{% comment %} {{ 'aos.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+{% if settings.enable_animation %}
+  {{ 'aos.css' | asset_url | preload_tag: as: 'style' }}
+  {{ 'aos.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
+
+
+<script>
+  const bdageAnimationSeconds= {{settings.animation_range }};
+  const aosAnimation = {{ settings.enable_animation }};
+  const carType = '{{ settings.Cart_type }}';
+  const googleMapApiKey = '{{ settings.googlemapapi }}';
+  const googleMapId = '{{ settings.googlemapid }}';
+  
+  /* Preorder UI is always on: the store sells preorder variants through
+     the Hengam Pre-order app while settings.enable_preorder is off in
+     Theme Settings. Keeping this true makes assets/theme.js
+     ProductButtonText() handle preorder correctly on variant changes,
+     matching the server-rendered initial state in
+     snippets/product-form-buttons.liquid (no wrong-state flash). */
+  const preorderStatus = true;
+  const moneyFormat = "{{ shop.money_format | replace:'"',"" }}";
+  const moneyFormatWithoutCurrency = "{{ shop.money_format | replace:'"',""| remove: cart.currency.symbol | replace: 'amount_with_comma_separator', 'amount' }}";
+  const cartUrl = '{{ routes.cart_url }}.js';
+  const mainSearchUrl = '{{ routes.search_url }}';
+  const mainCartUrl = '{{ routes.cart_url }}';
+  const cartAdd = '{{ routes.cart_add_url }}';
+  const cartAddUrl = '{{ routes.cart_add_url }}.js';
+  const cartUpdateUrl = '{{ routes.cart_update_url }}.js';
+  const cartChangeUrl = '{{ routes.cart_change_url }}.js';
+  const availableATCText = '{{ 'products.product.add_to_cart' | t }}';  
+  const unavailableATCText = '{{ 'products.product.unavailable' | t }}'; 
+  const soldoutATCText = '{{ 'products.product.sold_out' | t }}'; 
+  /* Must match both the server-rendered preorder button text and the
+     text the Hengam Pre-order app applies, so no visible swap occurs. */
+  const preorderATCText = 'Pre-order Now'; 
+  const hapticFeedbackStatus = {{ settings.haptic_feedback }};
+  const shakeEffect = {{ settings.shake_effect }};
+  {% liquid
+    assign searchType = 'product'
+    if settings.show_article or settings.show_pages
+      if settings.show_article
+        assign searchType = searchType | append: ',article'
+      endif
+      if settings.show_pages
+        assign searchType = searchType | append: ',page'
+      endif
+     if settings.show_collection
+        assign searchType = searchType | append: ',collection'
+      endif
+    endif 
+  %}
+  const predictiveSearchTypes = '{{ searchType }}';
+  const preLoadLoadGif = `<div class="loader text-center">
+    <svg width="50px" height="50px" viewBox="0 0 100 100" >
+      <circle cx="50" cy="50" fill="none" stroke="currentColor" stroke-width="6" r="35" stroke-dasharray="164.93361431346415 56.97787143782138">
+        <animateTransform attributeName="transform" type="rotate" repeatCount="indefinite" dur="1s" values="0 50 50;360 50 50" keyTimes="0;1"/>
+      </circle>
+    </svg>
+  </div>`;
+
+
+  //Tab attention
+{% if settings.show_attention_message and settings.message_1 != blank or settings.message_2 != blank %}
+      document.addEventListener('DOMContentLoaded', function () {
+      var message1 = "{{- settings.message_1 -}}";
+      var message2 = "{{- settings.message_2 -}}";
+      var messageDelay = {{- settings.message_delay -}} * 1000;
+      var original = document.title;
+      var tabMessage = '';
+      var tabMessageSeq = 1;
+      window.onblur = function () {
+        setTimeout(function(){
+          tabMessage = setInterval(function(){
+            if(tabMessageSeq == 1){
+              document.title = message1;
+              if(message2 != ''){
+                tabMessageSeq = 2;
+              }
+            }
+            else{
+              document.title = message2;
+              tabMessageSeq = 1;
+            }
+          },messageDelay);
+        },messageDelay);
+      };
+      window.onfocus = function () {
+        clearInterval(tabMessage);
+        document.title = original;
+      };
+    });
+{% endif %}
+var Shopify = Shopify || {};
+// ---------------------------------------------------------------------------
+// Money format handler
+// ---------------------------------------------------------------------------
+Shopify.money_format = "${{amount}}";
+Shopify.formatMoney = function (cents, format) {
+  if (typeof cents == "string") {
+    cents = cents.replace(".", "");
+  }
+  var value = "";
+  var placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+  var formatString = format || this.money_format;
+
+  function defaultOption(opt, def) {
+    return typeof opt == "undefined" ? def : opt;
+  }
+
+  function formatWithDelimiters(number, precision, thousands, decimal) {
+    precision = defaultOption(precision, 2);
+    thousands = defaultOption(thousands, ",");
+    decimal = defaultOption(decimal, ".");
+
+    if (isNaN(number) || number == null) {
+      return 0;
+    }
+
+    number = (number / 100.0).toFixed(precision);
+
+    var parts = number.split("."),
+      dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1" + thousands),
+      cents = parts[1] ? decimal + parts[1] : "";
+
+    return dollars + cents;
+  }
+
+  switch (formatString.match(placeholderRegex)[1]) {
+    case "amount":
+      value = formatWithDelimiters(cents, 2);
+      break;
+    case "amount_no_decimals":
+      value = formatWithDelimiters(cents, 0);
+      break;
+    case "amount_with_comma_separator":
+      value = formatWithDelimiters(cents, 2, ".", ",");
+      break;
+    case "amount_no_decimals_with_comma_separator":
+      value = formatWithDelimiters(cents, 0, ".", ",");
+      break;
+  }
+
+  return formatString.replace(placeholderRegex, value);
+};
+</script>
+<style id="nj-breeze-zoom-fix">breeze-login-module { position: fixed !important; top: 0 !important; left: 0 !important; z-index: 2147483647 !important; }</style>
+<script>
+  (function () {
+    'use strict';
+    /* ZoomFix v2.4.
+       TWO defects found in v2.3 explain "still not working":
+       1) base.css sets `scroll-behavior: smooth` on body (style.css
+          also on .body-wrapper). Chromium propagates body's
+          scroll-behavior to the viewport, so EVERY corrective
+          window.scrollTo() was SMOOTH-ANIMATED — the user literally
+          watched the page glide from the clamped position back to the
+          anchor. v2.4 forces every correction to be INSTANT by
+          setting inline scroll-behavior:auto on html+body around the
+          write and restoring it after (the site's smooth anchor-link
+          scrolling stays untouched).
+       2) v2.3 queued corrections on requestAnimationFrame — at least
+          one frame always painted at the clamped position, plus
+          scheduling jitter. v2.4 corrects SYNCHRONOUSLY inside the
+          resize/scroll handlers: layout is already up to date there
+          (getBoundingClientRect forces it), and the write lands in
+          the same rendering step, BEFORE paint — the clamped position
+          is normally never painted at all.
+       Background (unchanged analysis): zoom OUT widens the CSS
+       viewport, the layout reflows shorter, maxScroll drops below
+       scrollY and the browser force-clamps toward the bottom; zoom
+       IN grows the document and never clamps. Anchor model, 180ms
+       settle, single 800ms verification, ?zoomdebug and ?zoomfix=off
+       switches all unchanged. Loop-safe: 4px tolerance (a scrollTo
+       to the same position fires no scroll event), re-entrancy flag,
+       hard cap per zoom session. */
+    var DEBUG = false;
+    var OBSERVE_ONLY = false;
+    try {
+      var q = String(window.location.search || '') + String(window.location.hash || '');
+      if (q.indexOf('zoomdebug') !== -1 || localStorage.getItem('njZoomDebug') === '1') DEBUG = true;
+      if (q.indexOf('zoomfix=off') !== -1 || localStorage.getItem('njZoomFixOff') === '1') {
+        OBSERVE_ONLY = true;
+        DEBUG = true;
+      }
+    } catch (e) {}
+
+    var anchor = null;
+    var zoomActive = false;
+    var settleTimer = null;
+    var captureTimer = null;
+    var verifyPending = false;
+    var correcting = false;
+    var clampCorrections = 0;
+    var MAX_CLAMP_CORRECTIONS = 24;
+    var lastDpr = window.devicePixelRatio || 1;
+    var dprQuery = null;
+
+    function snap(label) {
+      /* TEMPORARY diagnostic snapshot — only runs when DEBUG is on */
+      if (!DEBUG || !window.console) return;
+      console.log(
+        '[ZoomFix]',
+        Math.round(performance.now()) + 'ms',
+        label,
+        'scrollY=' + Math.round(window.scrollY || 0),
+        'vw=' + window.innerWidth,
+        'vh=' + window.innerHeight,
+        'dpr=' + (window.devicePixelRatio || 1),
+        'docH=' + (document.documentElement.scrollHeight || 0)
+      );
+    }
+
+    function log() {
+      if (DEBUG && window.console) {
+        console.log.apply(console, ['[ZoomFix]'].concat([].slice.call(arguments)));
+      }
+    }
+
+    function maxScroll() {
+      return Math.max(0, (document.documentElement.scrollHeight || 0) - window.innerHeight);
+    }
+
+    /* base.css puts scroll-behavior:smooth on body and Chromium
+       propagates it to the viewport, which animated every corrective
+       scroll. Force this ONE write to be instant, then restore the
+       inline values so anchor-link smoothness is untouched. */
+    function instantScrollTo(y) {
+      var de = document.documentElement;
+      var b = document.body;
+      var prevDe = de.style.scrollBehavior;
+      var prevB = b ? b.style.scrollBehavior : '';
+      try {
+        de.style.scrollBehavior = 'auto';
+        if (b) b.style.scrollBehavior = 'auto';
+        window.scrollTo(0, y);
+      } finally {
+        de.style.scrollBehavior = prevDe;
+        if (b) b.style.scrollBehavior = prevB;
+      }
+    }
+
+    function isUnanchorable(el) {
+      try {
+        var node = el;
+        for (var i = 0; node && node !== document.body && i < 6; i++) {
+          var pos = window.getComputedStyle(node).position;
+          if (pos === 'fixed' || pos === 'sticky') return true;
+          node = node.parentElement;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function rectUsable(el) {
+      try {
+        if (!el || !el.isConnected) return false;
+        var r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function captureAnchor() {
+      if (zoomActive) return; /* never capture from a mid-zoom (possibly clamped) state */
+      try {
+        if (!document.body) return;
+        var vh = window.innerHeight;
+        var x = Math.max(1, Math.floor(window.innerWidth / 2));
+        var y = Math.max(1, Math.floor(vh * 0.35)); /* below fixed headers */
+        var el = document.elementFromPoint(x, y);
+        while (el && el !== document.body && el !== document.documentElement) {
+          var r = el.getBoundingClientRect();
+          if (r.height >= 30 && !isUnanchorable(el)) break;
+          el = el.parentElement;
+        }
+        if (!el || el === document.documentElement || el === document.body || isUnanchorable(el)) {
+          el = null;
+        }
+        var section = el && el.closest ? el.closest('.shopify-section') : null;
+        var ms = maxScroll();
+        anchor = {
+          el: el,
+          section: section,
+          frac: el ? el.getBoundingClientRect().top / vh : 0,
+          ratio: ms > 0 ? (window.scrollY || 0) / ms : 0
+        };
+        log('anchor captured', anchor.el, 'frac', anchor.frac, 'ratio', anchor.ratio);
+      } catch (e) {
+        anchor = null;
+      }
+    }
+
+    function targetFor(el, frac) {
+      return el.getBoundingClientRect().top + (window.scrollY || 0) - frac * window.innerHeight;
+    }
+
+    function applyAnchor(label) {
+      if (!anchor) return;
+      try {
+        var target;
+        var used;
+        if (rectUsable(anchor.el)) {
+          target = targetFor(anchor.el, anchor.frac);
+          used = 'element';
+        } else if (rectUsable(anchor.section)) {
+          target = targetFor(anchor.section, Math.max(0, anchor.frac));
+          used = 'section';
+        } else {
+          target = anchor.ratio * maxScroll();
+          used = 'ratio';
+        }
+        target = Math.max(0, Math.min(target, maxScroll()));
+        /* within 4px: leave it — this also means the browser's own
+           anchoring is never fought when it already did the right
+           thing, and our own scrollTo cannot re-trigger corrections
+           (a scroll to the current position fires no event) */
+        if (Math.abs((window.scrollY || 0) - target) < 4) {
+          log(label, 'via', used, 'already at target', Math.round(target));
+          return;
+        }
+        log(label, 'via', used, '->', Math.round(target), OBSERVE_ONLY ? '(observe-only: not scrolling)' : '');
+        if (!OBSERVE_ONLY) {
+          instantScrollTo(target);
+        }
+        snap(label + ' done');
+      } catch (e) {}
+    }
+
+    /* v2.4: SYNCHRONOUS correction, called directly from the
+       resize/scroll handlers. Layout is already current there and the
+       write happens in the same rendering step, before paint — so the
+       clamped position is normally never painted. Re-entrancy flag +
+       4px tolerance + hard cap keep it loop-proof. */
+    function correctNow(label) {
+      if (!zoomActive || correcting) return;
+      if (clampCorrections >= MAX_CLAMP_CORRECTIONS) return;
+      correcting = true;
+      clampCorrections++;
+      try {
+        applyAnchor(label);
+      } finally {
+        correcting = false;
+      }
+    }
+
+    function release() {
+      zoomActive = false;
+      verifyPending = false;
+      clampCorrections = 0;
+
+      window.setTimeout(captureAnchor, 50);
+      snap('release');
+    }
+
+    function settleRestore() {
+      if (!anchor) {
+        zoomActive = false;
+        return;
+      }
+      applyAnchor('settle restore');
+      if (!verifyPending) {
+        verifyPending = true;
+
+        window.setTimeout(function () {
+          try {
+            if (anchor && rectUsable(anchor.el)) {
+              var drift = anchor.el.getBoundingClientRect().top - anchor.frac * window.innerHeight;
+              if (Math.abs(drift) > window.innerHeight * 0.25) {
+                log('correcting late drift', Math.round(drift));
+                applyAnchor('verification');
+              }
+            }
+          } catch (e) {}
+          release();
+        }, 800);
+      }
+    }
+
+    function onZoomDetected() {
+      if (!zoomActive) {
+        zoomActive = true; /* freeze the pre-zoom anchor */
+        snap('zoom detected (anchor frozen)');
+      }
+      /* immediate synchronous correction on EVERY zoom step */
+      correctNow('provisional restore');
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(function () {
+        /* two frames so the reflow is fully committed before measuring */
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(settleRestore);
+        });
+      }, 180);
+    }
+
+    function checkDpr(source) {
+      var dpr = window.devicePixelRatio || 1;
+      if (dpr !== lastDpr) {
+        log('dpr', lastDpr, '->', dpr, 'via', source);
+        lastDpr = dpr;
+        onZoomDetected();
+        watchDpr(); /* re-arm the listener for the new dpr value */
+        return true;
+      }
+      return false;
+    }
+
+    function onDprChange() {
+      checkDpr('matchMedia');
+    }
+    function watchDpr() {
+      try {
+        if (dprQuery && dprQuery.removeEventListener) {
+          dprQuery.removeEventListener('change', onDprChange);
+        }
+        dprQuery = window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+        if (dprQuery.addEventListener) {
+          dprQuery.addEventListener('change', onDprChange);
+        } else if (dprQuery.addListener) {
+          dprQuery.addListener(onDprChange);
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('resize', function () {
+      if (DEBUG && zoomActive) snap('resize (during zoom)');
+      if (!checkDpr('resize') && zoomActive) {
+        /* zoom in progress: follow-up reflow resizes extend the wait
+           and re-correct immediately */
+        onZoomDetected();
+      }
+    }, { passive: true });
+
+
+    window.addEventListener('scroll', function () {
+      if (zoomActive) {
+        /* this scroll IS the browser's clamp (zoom-out shrank
+           maxScroll below scrollY) — correct it synchronously,
+           before this frame paints */
+        if (DEBUG) snap('scroll (during zoom - browser clamp)');
+        correctNow('clamp correction');
+        return;
+      }
+      window.clearTimeout(captureTimer);
+      captureTimer = window.setTimeout(captureAnchor, 200);
+    }, { passive: true });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', captureAnchor);
+    } else {
+      captureAnchor();
+    }
+    watchDpr();
+    if (DEBUG) snap('init' + (OBSERVE_ONLY ? ' (OBSERVE-ONLY MODE)' : ''));
+  })();
+</script>
+
+{% if template contains 'product' %}
+  <link rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css">
+{% endif %}
+<script type="text/javascript" src="{{ 'jquery.min.js' | asset_url }}" defer="defer"></script>
+<script type="text/javascript" src="{{ 'lazysizes.min.js' | asset_url }}" defer></script>
+{% if settings.enable_animation %}
+<script type="text/javascript" src="{{ 'aos.js' | asset_url }}" defer></script>
+{% endif %}
+<script type="text/javascript" src="{{ 'flickity.js' | asset_url }}" defer="defer"></script>
+<script type="text/javascript" src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+{% if request.design_mode %}
+<script type="text/javascript" src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+{% comment %} <script type="text/javascript" src="{{ 'player.js' | asset_url }}" defer></script> {% endcomment %}
+{%- comment -%} parallax.js now loads from sections/parallax.liquid (Reduce Unused JS, 14 Dec 2026) {%- endcomment -%}
+{%- if request.design_mode -%}<script src="{{ 'parallax.js' | asset_url }}" defer></script>{%- endif -%}
+<!-- JS -->
+{% if template contains 'product' or template contains 'collection' %}
+  <script type="text/javascript" src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+<script type="text/javascript" src="{{ 'nj-qty-limit.js' | asset_url }}" defer="defer"></script>
+<script type="text/javascript" src="{{ 'cart.js' | asset_url }}" defer="defer"></script>

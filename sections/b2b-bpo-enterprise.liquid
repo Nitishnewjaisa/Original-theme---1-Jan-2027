@@ -1,0 +1,49 @@
+ {{ 'b2b-bpo-enterprise.css' | asset_url | stylesheet_tag }}
+
+{% render 'b2b-bpo-top' %}
+{% render 'b2b-bpo-bottom' %}
+
+<script src="{{ 'b2b-bpo-enterprise.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "BPO Industry Page",
+  "tag": "section",
+  "class": "bpo-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "Scale Your BPO Operation"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted in cyan)",
+      "default": "Without the IT Headache"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "From 50-seat startups to 5,000-seat operations — NewJaisa equips BPO & call centres across India with reliable certified refurbished workstations, deployed fast, within budget, with zero downtime on go-live."
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Page URL"
+    },
+    {
+      "type": "url",
+      "id": "pricing_url",
+      "label": "Pricing Page URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BPO Industry Page"
+    }
+  ]
+}
+{% endschema %}

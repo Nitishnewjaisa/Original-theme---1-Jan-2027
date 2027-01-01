@@ -1,0 +1,109 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale product page pieces (23 Nov 2026). Accepts: part = 'timer' | 'bill' | 'bar'.
+  - timer: "New Year Dhamaka Sale · Sale ends in" chip under the title (+ the script adds the gallery ribbon).
+  - bill:  mini New Year Dhamaka Sale bill for the selected configuration (price, free gifts per the sale T&C, EMI).
+  - bar:   sticky buy bar shown once the Add to cart button scrolls out of view; its button presses the real one.
+  All driven by Theme settings > NJ New Year Dhamaka Sale. Real prices only; gifts never shown for Apple or accessories.
+{%- endcomment -%}
+{%- liquid
+  assign bf_end = settings.nj_bf_end | default: '2026-12-05T23:59:59+05:30'
+  assign bf_now = 'now' | date: '%s' | plus: 0
+  assign bf_end_s = bf_end | date: '%s' | plus: 0
+  assign bf_on = false
+  if settings.nj_bf_enable and bf_now < bf_end_s
+    assign bf_on = true
+  endif
+  assign p = product
+  assign bf_ptype = p.type | downcase
+  assign bf_kind = 'other'
+  if bf_ptype contains 'laptop' or bf_ptype contains 'chromebook' or bf_ptype contains 'macbook'
+    assign bf_kind = 'laptop'
+  elsif bf_ptype contains 'desktop' or bf_ptype contains 'mini pc' or bf_ptype == 'aio'
+    assign bf_kind = 'desktop'
+  endif
+  assign bf_vendor = p.vendor | downcase
+  assign bf_apple = false
+  if bf_vendor contains 'apple' or bf_ptype contains 'mac'
+    assign bf_apple = true
+  endif
+  assign bf_cur = p.selected_or_first_available_variant
+-%}
+{%- if bf_on and p != blank -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+{%- case part -%}
+  {%- when 'timer' -%}
+    {%- if settings.nj_bf_pdp_ribbon -%}
+      <div class="nj-bf-pdp nj-bf-pdp-timer" data-bf-pdp-ribbon data-bf-countdown="{{ bf_end | escape }}" role="timer" aria-live="off">
+        <span class="nj-bf-pdp-timer__tag">New Year Dhamaka Sale</span>
+        <span>Sale ends in <b data-bf-text>--:--:--</b></span>
+      </div>
+    {%- endif -%}
+
+  {%- when 'bill' -%}
+    {%- if settings.nj_bf_pdp_bill and bf_kind != 'other' -%}
+      {%- liquid
+        assign v_bag = settings.nj_bf_bag_value | default: 999
+        assign v_qh = settings.nj_bf_qh_value | default: 1900
+        assign v_wty = settings.nj_bf_wty_value | default: 1500
+        assign extra = 0
+        unless bf_apple
+          assign extra = v_wty
+          if bf_kind == 'laptop'
+            assign extra = extra | plus: v_bag | plus: v_qh
+          endif
+        endunless
+      -%}
+      <div class="nj-bf-pdp nj-bf-minibill" data-bf-minibill>
+        <p class="nj-bf-minibill__head"><span>Your New Year Dhamaka Sale bill</span><span class="nj-bf-minibill__cfg" data-bf-mb-cfg>{% unless p.has_only_default_variant %}{{ bf_cur.title | escape }}{% endunless %}</span></p>
+        <ul class="nj-bf-minibill__lines">
+          <li><span>This {% if bf_kind == 'laptop' %}laptop{% else %}desktop{% endif %}</span><b data-bf-mb-price>{{ bf_cur.price | money | replace: '.00', '' | replace: 'Rs.', '₹' }}</b></li>
+          {%- unless bf_apple -%}
+            {%- if bf_kind == 'laptop' -%}
+            {%- if v_bag > 0 -%}
+              <li><span>Laptop bag</span><b><s>₹{{ v_bag | times: 100 | money_without_currency | replace: '.00', '' }}</s> FREE</b></li>
+            {%- endif -%}
+              <li><span>QuickHeal Total Security</span><b><s>₹{{ v_qh | times: 100 | money_without_currency | replace: '.00', '' }}</s> FREE</b></li>
+            {%- endif -%}
+            <li><span>Extra 1.5-year warranty</span><b><s>₹{{ v_wty | times: 100 | money_without_currency | replace: '.00', '' }}</s> FREE</b></li>
+          {%- else -%}
+            <li class="nj-bf-minibill__none"><span>Free gifts don't apply to Apple products.</span></li>
+          {%- endunless -%}
+        </ul>
+        {%- if extra > 0 -%}
+          <p class="nj-bf-minibill__sum"><span>Extra value with code {{ settings.nj_bf_code | escape }}</span><b>₹{{ extra | times: 100 | money_without_currency | replace: '.00', '' }}</b></p>
+        {%- endif -%}
+        <p class="nj-bf-minibill__emi">EMI from <b data-bf-mb-emi>₹{{ bf_cur.price | divided_by: 100.0 | times: 1.05 | divided_by: 12 | round }}</b>/mo</p>
+        <script type="application/json" data-bf-mb-map>{
+          {%- for v in p.variants -%}"{{ v.id }}":{"p":{{ v.price }},"t":{{ v.title | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+        }</script>
+      </div>
+    {%- endif -%}
+
+  {%- when 'bar' -%}
+    {%- if settings.nj_bf_pdp_bar -%}
+      {%- liquid
+        assign bf_parts = p.title | split: '|'
+        assign bf_short = bf_parts[0] | strip
+        if bf_parts.size > 1
+          assign bf_p1 = bf_parts[1] | strip
+          assign bf_short = bf_short | append: ' ' | append: bf_p1
+        endif
+      -%}
+      <div class="nj-bf-pdp nj-bf-buybar" data-bf-buybar aria-hidden="true">
+        <div class="nj-bf-buybar__in">
+          <span class="nj-bf-buybar__img">{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+          <span class="nj-bf-buybar__info">
+            <span class="nj-bf-buybar__t">{{ bf_short | escape }}</span>
+            <span class="nj-bf-buybar__cfg" data-bf-mb-cfg>{% unless p.has_only_default_variant %}{{ bf_cur.title | escape }}{% endunless %}</span>
+          </span>
+          <span class="nj-bf-buybar__price"><b data-bf-mb-price>{{ bf_cur.price | money | replace: '.00', '' | replace: 'Rs.', '₹' }}</b><small data-bf-countdown="{{ bf_end | escape }}">Sale ends in <span data-bf-text>--:--:--</span></small></span>
+          <button type="button" class="nj-bf-buybar__btn" data-bf-buybar-add tabindex="-1">Add to cart</button>
+        </div>
+      </div>
+      <script type="application/json" data-bf-mb-map>{
+        {%- for v in p.variants -%}"{{ v.id }}":{"p":{{ v.price }},"t":{{ v.title | json }},"a":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+      }</script>
+    {%- endif -%}
+{%- endcase -%}
+{%- endif -%}

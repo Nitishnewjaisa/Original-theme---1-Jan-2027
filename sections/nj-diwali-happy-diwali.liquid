@@ -1,0 +1,135 @@
+{%- comment -%}
+  NJ Diwali — Phase 3.1 Happy Diwali from NewJaisa (page.diwali). Closing festive section.
+  Motion: diya glow, floating lights and canvas crackers (never over the text), paused off screen by nj-diwali-page.js and
+  switched off for prefers-reduced-motion.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="nj-diwali-section nj-diwali-happy nj-diwali-tone--{{ section.settings.tone }}{% unless section.settings.animate %} nj-diwali-happy--still{% endunless %}"
+  id="NjDiwaliHappy-{{ section.id }}"
+  data-nj-diwali-motion
+>
+  <div class="nj-diwali-container">
+    <div class="nj-diwali-happy__panel{% if section.settings.animate %} nj-diwali-happy__panel--crackers{% endif %}" data-nj-reveal>
+      {%- if section.settings.animate -%}
+        <canvas class="nj-diwali-crackers" aria-hidden="true" data-nj-crackers data-rate="1.2" data-anar="true"></canvas>
+      {%- endif -%}
+      <span class="nj-diwali-happy__rangoli" aria-hidden="true"></span>
+      <span class="nj-diwali-happy__lights" aria-hidden="true">
+        {%- for i in (1..8) -%}<i></i>{%- endfor -%}
+      </span>
+
+      <div class="nj-diwali-happy__lamp" aria-hidden="true">
+        <span class="nj-diwali-happy__halo"></span>
+        <span class="nj-diwali-diya nj-diwali-happy__diya">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+      </div>
+
+      <div class="nj-diwali-happy__content" data-nj-crackers-avoid>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="nj-diwali-happy__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="nj-diwali-happy__title">
+          {%- if section.settings.heading_highlight != blank -%}<span class="nj-diwali-happy__highlight">{{ section.settings.heading_highlight | escape }}</span>{%- endif -%}
+          {%- if section.settings.heading_rest != blank -%}{{ ' ' }}<span class="nj-diwali-happy__rest">{{ section.settings.heading_rest | escape }}</span>{%- endif -%}
+        </h2>
+        <span class="nj-diwali-heading__ornament nj-diwali-happy__ornament" aria-hidden="true"><i></i><b></b><i></i></span>
+        {%- if section.settings.text != blank -%}
+          <p class="nj-diwali-happy__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a class="nj-diwali-btn nj-diwali-btn--gold nj-diwali-happy__cta" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            <span>{{ section.settings.button_label | escape }}</span>
+            {% render 'nj-diwali-icon', name: 'arrow' %}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="nj-diwali-happy__row" aria-hidden="true">
+        {%- for i in (1..7) -%}
+          <span class="nj-diwali-diya nj-diwali-happy__row-diya">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali Happy Diwali",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Wishing you light, joy and prosperity"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading (gold part)",
+      "default": "Happy Diwali"
+    },
+    {
+      "type": "text",
+      "id": "heading_rest",
+      "label": "Heading (white part)",
+      "default": "from NewJaisa"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting message",
+      "default": "May this festival of lights bring you brighter days, smarter tech and happy moments with your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "info": "Leave empty to hide the button.",
+      "default": "Shop All Deals"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to all products when empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Animate diya glow, floating lights and crackers",
+      "info": "Automatically off for visitors who prefer reduced motion.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Section background",
+      "options": [
+        { "value": "white", "label": "Clean white" },
+        { "value": "ivory", "label": "Festive ivory" }
+      ],
+      "default": "white"
+    },
+    {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":56},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":60},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":40},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali Happy Diwali"
+    }
+  ]
+}
+{% endschema %}

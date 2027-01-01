@@ -1,0 +1,244 @@
+ {%- comment -%}── FAQ (DYNAMIC) ─────────────────────────────────────{%- endcomment -%}
+{% unless template.suffix == 'b2b-enterprise-quote' %}
+{%- assign faq_data = nil -%}
+{%- assign faq_title = "B2B Enterprise" -%}
+
+{%- comment -%} Get FAQ from dynamic B2B page using template suffix {%- endcomment -%}
+{%- if template.suffix contains 'b2b' -%}
+  {%- assign dynamic_page = pages[template.suffix] -%}
+
+  {%- if dynamic_page and dynamic_page.metafields.custom.collections_faqs != blank -%}
+    {%- assign faq_data = dynamic_page.metafields.custom.collections_faqs.value -%}
+    {%- assign faq_title = dynamic_page.title -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} Global fallback (only if no B2B FAQ found) {%- endcomment -%}
+{%- if faq_data == blank -%}
+  {%- assign faq_data = shop.metafields.custom.global_faqs.value -%}
+{%- endif -%}
+
+{%- if faq_data != blank -%}
+<section class="hc-section hc-alt" aria-labelledby="hc-faq-h">
+  <div class="hc-wrap">
+    <div class="hc-faq-wrap">
+
+      <div class="hc-sec-head hc-center hc-reveal">
+        <span class="hc-eyebrow">FAQ</span>
+        <h2 class="hc-sec-h2" id="hc-faq-h">
+          {{ faq_title }} — <span>Common Questions</span>
+        </h2>
+      </div>
+
+      <div class="hc-faq-list">
+        {%- for item in faq_data -%}
+          <div class="hc-faq-item hc-reveal">
+
+            <button class="hc-faq-q" aria-expanded="false">
+              <span>{{ item.question }}</span>
+              <span class="hc-faq-arr">+</span>
+            </button>
+
+            <div class="hc-faq-a">
+              <div class="hc-faq-inner">
+                {{ item.answer }}
+              </div>
+            </div>
+
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% endunless %}
+
+ <!------------End of FAQs----------->
+ 
+ {%- comment -%}── FINAL CTA ───────────────────────────────{%- endcomment -%}
+  {% unless template.suffix == 'b2b-enterprise-quote' %}
+<div class="final-cta">
+    <h2>Ready to Transform Your IT Procurement?</h2>
+    <p>Join 100+ enterprises saving 70% on IT costs. Get your custom quote in 24 hours.</p>
+    <div class="final-cta-buttons">
+      {% comment %} <button class="cta-white">Request Custom Quote</button> {% endcomment %}
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote"><button class="nav-cta cta-white">Request Custom Quote →</button></a>
+      <a href="https://wa.me/919535698866" target="_blank"><button class="cta-outline-white">💬 WhatsApp Us</button></a>
+     <a href="tel:9535698866"><button class="cta-outline-white">📞 Call: 9535698866</button></a>
+    </div>
+    <div style="margin-top:20px;font-size:12px;color:rgba(255,255,255,.6);font-family:var(--font);">No obligation · 24-hour response · Custom solutions for every scale</div>
+  </div>
+
+{% comment %} 7th April for Widgets in B2B Enterprise {% endcomment %}
+ {% if template.suffix contains 'b2b' %}
+  <!-- ✅ B2B Call Widget -->
+<div class="call-widget">
+  <input type="checkbox" id="toggle-call" />
+
+  <div class="call-info">
+    <a href="tel:9535698866">
+      <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/call.png?v=1750386216" alt="Call us">
+      9535698866
+    </a>
+
+    <a href="mailto:business@newjaisa.com">
+      <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/gmail.png?v=1750067153" alt="Email us">
+      business@newjaisa.com
+    </a>
+
+    <a href="https://wa.me/919535698866" target="_blank">
+      <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/social_51baa62f-a985-48d0-91ac-0532b461225b.png?v=1750067154" alt="WhatsApp chat">
+      WhatsApp Chat
+    </a>
+  </div>
+
+  <label class="call-btn" for="toggle-call">
+    <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/customer-service_1.png?v=1750670202" alt="Contact customer service">
+  </label>
+</div>
+{% endif %}
+{% endunless %}
+ {% comment %} 7th April for Widget in B2B Enterprise {% endcomment %}
+
+ {% comment %} Footer {% endcomment %}
+ <div class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        {% comment %} New<span>Jaisa</span> {% endcomment %}
+<div class="logo footer-logo">
+  <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/logo_white_530222c4-f905-44fc-8dfc-64a729b4e989.png?v=1738391131" alt="NewJaisa Logo">
+  <span class="logo-business">Business</span>
+</div>        <p>India's largest enterprise refurbished electronics company. NSE-listed, IIT/IIM alumni-founded.</p>
+       <div class="social-container">
+  <a href="https://x.com/nwjaisa?s=21" class="social-icon">
+    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </a>
+
+  <a href="https://www.linkedin.com/company/newjaisa/posts/?feedView=all" class="social-icon">
+    <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+  </a>
+
+  <a href="https://www.youtube.com/@NewJaisaTechnologies" class="social-icon">
+    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col"><h4>Products</h4><a href="{% render 'locale-prefix' %}/collections/b2b-enterprise-laptops">Enterprise Laptops</a><a href="{% render 'locale-prefix' %}/collections/b2b-workstation-laptops">Desktop Workstations</a><a href="{% render 'locale-prefix' %}/collections/b2b-enterprise-all-in-one">All-in-One PCs</a></div>
+      <div class="footer-col"><h4>Solutions</h4><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-sell">Refurbished Device Supply</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-buy">Buyback of Old Assets</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-raas">Refurbish &amp; Redeploy</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-amc">AMC &amp; Uptime Management</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-csr">CSR Redeployment</a></div>
+      <div class="footer-col"><h4>Industries</h4><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-bfsi">BFSI</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-edtech">EdTech</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-fintech">Fintech</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-bpo">BPO &amp; Call Centers</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-healthcare">Healthcare</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-startup">Startups</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-it">IT & Tech</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-company">About NewJaisa</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies">Case Studies</a><a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote">Contact Us</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NewJaisa Enterprise. All rights reserved. NSE: NEWJAISA</span>
+      <div class="footer-badges">
+        <span class="footer-badge">ISO 9001</span>
+        <span class="footer-badge">NSE Listed</span>
+        <span class="footer-badge">4.4★ Google</span>
+        <span class="footer-badge">Privacy Policy</span>
+        <span class="footer-badge">Terms of Use</span>
+      </div>
+    </div>
+  </div>
+
+  {% comment %} CSS for Widgets Floating for B2B {% endcomment %}
+
+  <style>
+ /* ===== CALL WIDGET ===== */
+.call-widget {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9999;
+}
+
+/* Hide checkbox */
+#toggle-call {
+  display: none;
+}
+
+/* ===== BUTTON (SMALL & CLEAN) ===== */
+.call-btn {
+  background-color: #0DD688;
+  width: 60px;   /* reduced */
+  height: 60px;  /* reduced */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.call-btn img {
+  width: 50px;
+  height: 50px;
+}
+
+/* ===== INFO BOX ===== */
+.call-info {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  background: white;
+  color: #03B4D7;
+  font-weight: 500;
+  padding: 10px 7px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+}
+
+/* Show on toggle */
+#toggle-call:checked + .call-info {
+  display: flex;
+}
+
+/* ===== LINKS ===== */
+.call-info a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #03B4D7;
+  font-size: 13px;
+}
+
+/* ICON SIZE */
+.call-info img {
+  width: 40px;
+  height: 40px;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .call-widget {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .call-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .call-btn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .call-info {
+    bottom: 55px;
+    min-width: 180px;
+    padding: 8px 10px;
+  }
+
+  .call-info a {
+    font-size: 12px;
+  }
+}
+</style>

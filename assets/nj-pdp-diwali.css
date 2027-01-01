@@ -1,0 +1,254 @@
+/* ==========================================================================
+   NewJaisa product page — Diwali look (27 Oct 2026 experiment)
+   Loaded only by the "NJ PDP Diwali" Custom Liquid section on templates/product.json, so nothing here
+   reaches other pages. To undo: switch that section off in the theme editor.
+   No typeface is declared; the theme's Urbanist is inherited.
+   ========================================================================== */
+
+/* One ivory page background, the same as the Diwali page */
+body main#MainContent {
+  background: #fff8ec;
+}
+
+body [id^="shopify-section-template--"] [class*="scheme-scheme-"] {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255, 214, 140, 0.32), transparent 70%),
+    linear-gradient(180deg, #fffcf6 0%, #fff8ec 100%);
+}
+
+body [id^="shopify-section-template--"] .section-heading,
+body [id^="shopify-section-template--"] .rich-text-heading,
+body [id^="shopify-section-template--"] .main-service-heading,
+html body main#MainContent [id^="shopify-section-template--"] h2.h2.section-heading {
+  color: #0f4c9c;
+}
+
+/* The NJ PDP Diwali loader section renders nothing visible */
+body [id$="__nj_pdp_diwali"] [class*="scheme-scheme-"] {
+  padding: 0;
+  min-height: 0;
+}
+
+/* ---------- Festive frame on the product gallery (images and videos only) ---------- */
+.product-media-container .product-carousel {
+  position: relative;
+}
+
+.nj-pdp-deco {
+  --nj-pdp-deco-lift: 0px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nj-pdp-deco__garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='34' viewBox='0 0 96 34'%3E%3Cpath d='M0 3Q48 25 96 3' fill='none' stroke='%23b9832a' stroke-width='1.2'/%3E%3Cpath d='M12 7.8c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M12 8.8v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M36 13.3c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M36 14.3v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M60 13.3c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M60 14.3v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M84 7.8c-3.6 3-3.6 8.5 0 11.5 3.6-3 3.6-8.5 0-11.5z' fill='%233f8f3a'/%3E%3Cpath d='M84 8.8v9.5' stroke='%232d6b2a' stroke-width='.6'/%3E%3Cpath d='M48 19v8' stroke='%23b9832a' stroke-width='1'/%3E%3Ccircle cx='48' cy='29.5' r='2.4' fill='%23e9b44c'/%3E%3Ccircle cx='0' cy='3' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='0' cy='3' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='0' cy='3' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='0' cy='3' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='24' cy='11.25' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='24' cy='11.25' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='24' cy='11.25' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='24' cy='11.25' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='48' cy='14' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='48' cy='14' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='48' cy='14' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='48' cy='14' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='72' cy='11.25' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='72' cy='11.25' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='72' cy='11.25' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='72' cy='11.25' r='1.2' fill='%23c2410c'/%3E%3Ccircle cx='96' cy='3' r='6.2' fill='%23f59e0b'/%3E%3Ccircle cx='96' cy='3' r='5.4' fill='none' stroke='%23ea580c' stroke-width='1.8' stroke-dasharray='1.6 1.4'/%3E%3Ccircle cx='96' cy='3' r='3.2' fill='%23fcd34d'/%3E%3Ccircle cx='96' cy='3' r='1.2' fill='%23c2410c'/%3E%3C/svg%3E") repeat-x center top / 62px 22px;
+  filter: drop-shadow(0 2px 2px rgba(11, 42, 69, 0.12));
+}
+
+.nj-pdp-deco__diya {
+  position: absolute;
+  bottom: calc(var(--nj-pdp-deco-lift) + 8px);
+  width: 40px;
+  filter: drop-shadow(0 0 10px rgba(255, 170, 50, 0.55));
+}
+
+.nj-pdp-deco__diya svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nj-pdp-deco__diya--l { left: 10px; }
+.nj-pdp-deco__diya--r { right: 10px; }
+
+.nj-pdp-deco__flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: nj-pdp-flicker 1.8s ease-in-out infinite;
+}
+
+.nj-pdp-deco__diya--r .nj-pdp-deco__flame {
+  animation-delay: -0.8s;
+}
+
+@keyframes nj-pdp-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: 1; }
+  30% { transform: scale(0.94, 1.08) skewX(-3deg); opacity: 0.9; }
+  60% { transform: scale(1.04, 0.95) skewX(2deg); opacity: 1; }
+}
+
+.nj-pdp-deco__spark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #f6a531;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px rgba(255, 190, 80, 0.9));
+  animation: nj-pdp-spark 2.4s ease-in-out infinite;
+}
+
+.nj-pdp-deco__spark--1 { top: 34px; left: 18px; }
+.nj-pdp-deco__spark--2 { top: 46px; right: 22px; width: 9px; height: 9px; animation-delay: -0.8s; }
+.nj-pdp-deco__spark--3 { bottom: calc(var(--nj-pdp-deco-lift) + 58px); right: 30px; width: 8px; height: 8px; animation-delay: -1.6s; }
+
+@keyframes nj-pdp-spark {
+  0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.5; }
+  50% { transform: scale(1.1) rotate(45deg); opacity: 1; }
+}
+
+.nj-pdp-deco--still .nj-pdp-deco__flame,
+.nj-pdp-deco--still .nj-pdp-deco__spark {
+  animation: none;
+}
+
+@media (max-width: 749px) {
+  .nj-pdp-deco__garland {
+    height: 18px;
+    background-size: 50px 18px;
+  }
+
+  .nj-pdp-deco__diya {
+    width: 30px;
+  }
+}
+
+/* ---------- Gold frame round the product gallery (28 Oct) ----------
+   A slim gold-foil border OUTSIDE the photo (the gallery's own border, so images and videos keep their whole area):
+   rich gold, champagne and bronze, with one soft highlight that keeps travelling round the frame, a fine gold
+   hairline inside it, a warm glow, and a small gold diamond on each corner.
+   nj-pdp-diwali.js lines a corner layer up with the gallery: its four spans (--t / --r / --b / --l) are the four
+   corner diamonds (top-left, top-right, bottom-right, bottom-left). */
+@property --nj-gold-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html body .product-media-container .product-carousel.nj-pdp-framed {
+  border: var(--nj-frame, 7px) solid transparent;
+  border-radius: 12px;
+  /* Two bright highlights opposite each other travel round a gold, champagne and bronze band */
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--nj-gold-angle),
+      #9c6a18 0deg, #d9a441 30deg, #f6dc8f 52deg, #fffbe9 64deg, #f6dc8f 76deg, #c9932e 105deg, #8c5a14 150deg,
+      #b07a1f 180deg, #d9a441 210deg, #f6dc8f 232deg, #fffbe9 244deg, #f6dc8f 256deg, #c9932e 285deg,
+      #8c5a14 330deg, #9c6a18 360deg) border-box;
+  outline: 1px solid rgba(255, 246, 213, 0.95);
+  outline-offset: calc(var(--nj-frame, 7px) * -1 - 1px);
+  box-shadow:
+    0 0 0 1px rgba(120, 76, 16, 0.45),
+    0 0 16px rgba(233, 180, 76, 0.3),
+    0 14px 32px rgba(120, 72, 14, 0.16);
+  animation: nj-pdp-gold-travel 7s linear infinite, nj-pdp-gold-glow 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes nj-pdp-gold-travel {
+  to { --nj-gold-angle: 360deg; }
+}
+
+/* A warm golden glow that gently breathes round the gallery */
+@keyframes nj-pdp-gold-glow {
+  from { box-shadow: 0 0 0 1px rgba(120, 76, 16, 0.45), 0 0 10px rgba(233, 180, 76, 0.2), 0 14px 32px rgba(120, 72, 14, 0.16); }
+  to { box-shadow: 0 0 0 1px rgba(120, 76, 16, 0.45), 0 0 26px rgba(246, 196, 90, 0.5), 0 14px 32px rgba(120, 72, 14, 0.16); }
+}
+
+/* The gold frame replaces the small marigold garland that hung along the top of the photo */
+.nj-pdp-deco__garland {
+  display: none;
+}
+
+.product-media-container {
+  --nj-frame: 7px;
+  --nj-frame-pos: var(--nj-frame);
+}
+
+/* Corner diamonds */
+.nj-pdp-frame {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.nj-pdp-frame__side {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  translate: -50% -50%; /* centred on the corner (the theme resets margins inside the gallery) */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1l9 9-9 9-9-9z' fill='%23c9932e' stroke='%238c5a14' stroke-width='.8'/%3E%3Cpath d='M10 1l9 9H1z' fill='%23f3d58a'/%3E%3Cpath d='M10 5l5 5-5 5-5-5z' fill='%23fff6d5' opacity='.55'/%3E%3Ccircle cx='10' cy='10' r='1.6' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(120, 72, 14, 0.45));
+  animation: nj-pdp-gold-twinkle 3s ease-in-out infinite;
+}
+
+.nj-pdp-frame__side--t { top: calc(var(--nj-frame) / 2); left: calc(var(--nj-frame) / 2); }
+.nj-pdp-frame__side--r { top: calc(var(--nj-frame) / 2); left: calc(100% - var(--nj-frame) / 2); animation-delay: -0.75s; }
+.nj-pdp-frame__side--b { top: calc(100% - var(--nj-frame) / 2); left: calc(100% - var(--nj-frame) / 2); animation-delay: -1.5s; }
+.nj-pdp-frame__side--l { top: calc(100% - var(--nj-frame) / 2); left: calc(var(--nj-frame) / 2); animation-delay: -2.25s; }
+
+@keyframes nj-pdp-gold-twinkle {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 1px 2px rgba(120, 72, 14, 0.45)); }
+  50% { transform: scale(1.12); filter: drop-shadow(0 0 5px rgba(255, 214, 120, 0.95)); }
+}
+
+/* The badge and the Live Store tag sit just inside the frame */
+.product-media-container:has(.nj-pdp-framed) .persona-btn {
+  translate: var(--nj-frame-pos) var(--nj-frame-pos);
+}
+
+.product-media-container:has(.nj-pdp-framed) .live-store-tag {
+  translate: calc(var(--nj-frame-pos) * -1) var(--nj-frame-pos);
+}
+
+@media (max-width: 749px) {
+  .product-media-container {
+    --nj-frame: 5px;
+  }
+
+  .nj-pdp-frame__side {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .product-media-container .product-carousel.nj-pdp-framed,
+  .nj-pdp-frame__side {
+    animation: none;
+  }
+}
+
+.nj-pdp-frame--still .nj-pdp-frame__side {
+  animation: none;
+}
+
+/* Use-case badges (e.g. OFFICE USE) stay above the garland */
+.product-media-container .persona-badge,
+.product-media-container .product-badge {
+  position: relative;
+  z-index: 4;
+}
+
+/* Active thumbnail gets a gold ring */
+.product-media-container [class*="thumbnail"].active img,
+.product-media-container [class*="thumbnail"] .active img {
+  box-shadow: 0 0 0 2px #e9b44c;
+}
+
+/* The Diwali offer widget colours and the Apply celebration moved to assets/nj-offer-diwali.css (3 Nov), loaded by
+   the widget itself so they also reach the quick-view drawer. */
+
+@media (prefers-reduced-motion: reduce) {
+  .nj-pdp-deco__flame,
+  .nj-pdp-deco__spark {
+    animation: none !important;
+  }
+}

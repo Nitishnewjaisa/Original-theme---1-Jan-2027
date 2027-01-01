@@ -1,0 +1,271 @@
+/* ==========================================================================
+   NewJaisa product cards — Diwali look (27 Oct 2026 experiment)
+   Styles the shared main collection card (snippets/collection-card-grid.liquid) wherever it appears: collection,
+   search, home, product and Diwali pages. Loaded by snippets/nj-card-assets.liquid and the collection/search
+   loader sections. Decoration elements are added by assets/nj-diwali-cards.js. No typeface is declared.
+   ========================================================================== */
+
+/* ---------- Product cards ---------- */
+/* Gold gradient border (two background layers: card fill inside, gold gradient on the border) */
+body [id^="shopify-section-template--"] .nj-card {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#fffdf8, #fffdf8) padding-box,
+    linear-gradient(135deg, #f6c56a 0%, #e9781a 25%, #f8d48a 50%, #e9781a 75%, #f6c56a 100%) 0 0 / 200% 200% border-box;
+  box-shadow: 0 4px 14px rgba(154, 90, 18, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-position 0.9s ease;
+}
+
+@media (hover: hover) {
+  body [id^="shopify-section-template--"] .nj-card:hover {
+    transform: translateY(-3px);
+    background-position: 0 0, 100% 100%;
+    box-shadow: 0 14px 30px rgba(154, 90, 18, 0.16), 0 0 0 3px rgba(246, 165, 49, 0.18);
+  }
+}
+
+body [id^="shopify-section-template--"] .nj-card__discount {
+  color: #9a4208;
+  background: #fff1dc;
+  border: 1px solid rgba(233, 160, 58, 0.45);
+}
+
+body [id^="shopify-section-template--"] .nj-card__pill {
+  color: #5a3a1a;
+  background: #fff6e6;
+}
+
+body [id^="shopify-section-template--"] .nj-card__config {
+  border-color: #f3c98e;
+}
+
+/* Corner diya and gold shine, added to each card's photo area by nj-col-diwali.js */
+body [id^="shopify-section-template--"] .nj-card__media {
+  position: relative;
+}
+
+.nj-col-diya {
+  position: absolute;
+  top: 8px;
+  z-index: 3;
+  width: 28px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(255, 170, 50, 0.55));
+}
+
+.nj-col-diya--l { left: 20px; }
+.nj-col-diya--r { right: 20px; }
+
+.nj-col-diya--r .nj-col-diya__flame {
+  animation-delay: -0.8s;
+}
+
+/* Gold brackets on the top corners of each card */
+.nj-col-corner {
+  position: absolute;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  border: 0 solid #d9962c;
+  pointer-events: none;
+}
+
+.nj-col-corner::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e9781a;
+}
+
+.nj-col-corner--tl { top: 4px; left: 4px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 6px; }
+.nj-col-corner--tr { top: 4px; right: 4px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 6px; }
+.nj-col-corner--tl::after { top: 3px; left: 3px; }
+.nj-col-corner--tr::after { top: 3px; right: 3px; }
+
+.nj-col-diya svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nj-col-diya__flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: nj-col-flicker 1.8s ease-in-out infinite;
+}
+
+@keyframes nj-col-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: 1; }
+  30% { transform: scale(0.94, 1.08) skewX(-3deg); opacity: 0.9; }
+  60% { transform: scale(1.04, 0.95) skewX(2deg); opacity: 1; }
+}
+
+.nj-col-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 214, 130, 0.3) 46%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 214, 130, 0.3) 54%, transparent 68%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  body [id^="shopify-section-template--"] .nj-card:hover .nj-col-shine {
+    transform: translateX(130%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (max-width: 749px) {
+  .nj-col-diya {
+    top: 6px;
+    width: 20px;
+  }
+
+  .nj-col-diya--l { left: 15px; }
+  .nj-col-diya--r { right: 15px; }
+
+  .nj-col-corner {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* ---------- Equal cards ---------- */
+/* Keep the review row's space when a product has no reviews, so every card in a row lines up */
+body [id^="shopify-section-template--"] .nj-card .nj-card__rating:empty {
+  display: flex;
+}
+
+/* Cards that sit side by side share one height and one row height per part (set by nj-diwali-cards.js),
+   so prices, pills and Add to cart line up across the row */
+body [id^="shopify-section-template--"] .nj-card-item {
+  height: 100%;
+}
+
+.nj-eq-ph {
+  display: block;
+  pointer-events: none;
+}
+
+/* A row made taller to match its neighbours keeps its pills at their own size, at the top of the row */
+body [id^="shopify-section-template--"] .nj-card__specs,
+body [id^="shopify-section-template--"] .nj-card__meta-row {
+  align-content: flex-start;
+  align-items: flex-start;
+}
+
+body [id^="shopify-section-template--"] .nj-card__configs {
+  justify-content: flex-start;
+}
+
+/* ---------- Diwali page and product page ---------- */
+/* nj-diwali-page.css resets every button inside .nj-diwali-section (all: unset), which also wiped the card's
+   Add to cart / Pre-order / Sold out buttons and image dots. Put back the main collection card's button look. */
+.nj-diwali-section .nj-card .nj-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  margin: 0;
+  border: 1px solid #0d77b6;
+  border-radius: 8px;
+  background: #0d77b6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.nj-diwali-section .nj-card .nj-card__btn:hover,
+.nj-diwali-section .nj-card .nj-card__btn:focus-visible {
+  background: #0a5f92;
+  border-color: #0a5f92;
+  color: #fff;
+}
+
+.nj-diwali-section .nj-card .nj-card__btn--preorder {
+  background: #eb7555;
+  border-color: #eb7555;
+}
+
+.nj-diwali-section .nj-card .nj-card__btn--preorder:hover,
+.nj-diwali-section .nj-card .nj-card__btn--preorder:focus-visible {
+  background: #c2003c;
+  border-color: #c2003c;
+}
+
+.nj-diwali-section .nj-card .nj-card__btn[disabled],
+.nj-diwali-section .nj-card .nj-card__btn--soldout,
+.nj-diwali-section .nj-card .nj-card__btn--soldout:hover {
+  background: #eef1f4;
+  border-color: #eef1f4;
+  color: #8a94a1;
+  cursor: not-allowed;
+}
+
+.nj-diwali-section .nj-card .nj-card__dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c9d0d9;
+  cursor: pointer;
+}
+
+.nj-diwali-section .nj-card .nj-card__dot.is-active {
+  background: #0d77b6;
+  transform: scale(1.25);
+}
+
+@media (max-width: 749px) {
+  .nj-diwali-section .nj-card .nj-card__btn {
+    height: 36px;
+    min-height: 36px;
+    font-size: 12px;
+  }
+}
+
+/* ---------- Deals of the Day (sections/hot-deals.liquid) ---------- */
+.nj-hot-deals-section .nj-products-column {
+  align-items: stretch;
+}
+
+.nj-hd-card {
+  display: flex;
+  min-width: 0;
+}
+
+.nj-hd-card > .nj-card-item {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .nj-hot-deals-section .nj-products-column {
+    max-width: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nj-col-diya__flame {
+    animation: none;
+  }
+
+  body [id^="shopify-section-template--"] .nj-card,
+  .nj-col-shine {
+    transition: none;
+  }
+}

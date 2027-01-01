@@ -1,0 +1,47 @@
+{%- comment -%} Spare parts policy. Used by templates/page.spare-parts-policy.json. All text is edited in the theme editor. {%- endcomment -%}
+{{ 'nj-parts-policy.css' | asset_url | stylesheet_tag }}
+{%- assign points = section.blocks | where: 'type', 'point' -%}
+{%- assign topics = section.blocks | where: 'type', 'topic' -%}
+<div class="njpp">
+  <div class="njpp__wrap">
+    <h1>{{ section.settings.heading | default: page.title | escape }}</h1>
+    {%- if section.settings.intro != blank -%}<div class="njpp__intro">{{ section.settings.intro }}</div>{%- endif -%}
+    {%- if points.size > 0 -%}
+      <dl class="njpp__points">
+        {%- for block in points -%}
+          <div {{ block.shopify_attributes }}><dt>{{ block.settings.label | escape }}</dt><dd>{{ block.settings.text | escape }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+    {%- for block in topics -%}
+      <section class="njpp__topic" {{ block.shopify_attributes }}>
+        <h2>{{ block.settings.heading | escape }}</h2>
+        <div class="njpp__text">{{ block.settings.text }}</div>
+      </section>
+    {%- endfor -%}
+    {%- if section.settings.updated != blank -%}<p class="njpp__updated">Last updated: {{ section.settings.updated | escape }}</p>{%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Spare parts policy",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Empty = page title." },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "updated", "label": "Last updated" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Key point", "settings": [
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] },
+    { "type": "topic", "name": "Policy topic", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "richtext", "id": "text", "label": "Text" }
+    ] }
+  ]
+}
+{% endschema %}

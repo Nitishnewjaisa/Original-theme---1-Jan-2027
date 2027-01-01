@@ -1,0 +1,118 @@
+{{ 'sticky-add-to-cart-bar.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign sticky_trust_items = '72+ Quality Checks|Free 6-Month Warranty|Lifetime Buyback' | split: '|'
+  assign sticky_promo_fallback = 'Up to 70% OFF'
+
+  assign compare_at_price = current_variant.compare_at_price
+  assign price = current_variant.price
+  assign money_price = price | money | replace: '.00', '' | replace: 'Rs.', '₹' | replace: '₹ ', '₹'
+  assign money_compare = compare_at_price | money | replace: '.00', '' | replace: 'Rs.', '₹' | replace: '₹ ', '₹'
+  assign featured_media = current_variant.featured_media | default: product.featured_media
+
+  assign has_discount = false
+  if compare_at_price > price
+    assign has_discount = true
+    assign percent_off = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price
+  endif
+-%}
+
+<div class="sticky-atc-bar" data-sticky-atc-bar data-formid="{{ formid }}">
+  <div class="sticky-atc-bar__inner">
+    <div class="sticky-atc-bar__product">
+      <div class="sticky-atc-bar__image">
+        {% if featured_media != blank %}
+          <img
+            src="{{ featured_media | image_url: width: 120 }}"
+            alt="{{ featured_media.alt | escape }}"
+            width="56"
+            height="56"
+            loading="lazy"
+            data-sticky-atc-image
+          >
+        {% else %}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+      </div>
+
+      <div class="sticky-atc-bar__details">
+        {% if product.vendor != blank %}
+          <span class="sticky-atc-bar__brand">{{ product.vendor }}</span>
+        {% endif %}
+
+        <p class="sticky-atc-bar__title">{{ product.title | escape }}</p>
+
+        {% unless product.has_only_default_variant %}
+          <p class="sticky-atc-bar__variant" data-sticky-atc-variant>
+            {{- current_variant.title | replace: ' / ', ' · ' -}}
+          </p>
+        {% endunless %}
+      </div>
+    </div>
+
+    <div class="sticky-atc-bar__price">
+      <span class="sticky-atc-bar__price-now" data-sticky-atc-price-current>{{ money_price }}</span>
+      <span
+        class="sticky-atc-bar__price-was{% unless has_discount %} is-hidden{% endunless %}"
+        data-sticky-atc-price-compare
+      >
+        {{- money_compare -}}
+      </span>
+      <span
+        class="sticky-atc-bar__price-off{% unless has_discount %} is-hidden{% endunless %}"
+        data-sticky-atc-price-off
+      >
+        {%- if has_discount -%}{{ percent_off }}% OFF{%- endif -%}
+      </span>
+      {%- if sticky_promo_fallback != blank -%}
+        <span
+          class="sticky-atc-bar__price-promo{% if has_discount %} is-hidden{% endif %}"
+          data-sticky-atc-promo
+        >
+          {{- sticky_promo_fallback -}}
+        </span>
+      {%- endif -%}
+    </div>
+
+    <div class="sticky-atc-bar__actions">
+      <button
+        type="button"
+        class="sticky-atc-bar__btn sticky-atc-bar__btn--add"
+        data-sticky-atc-add-to-cart
+        {% unless current_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        {%- if current_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </button>
+
+      <button
+        type="button"
+        class="sticky-atc-bar__btn sticky-atc-bar__btn--buy{% unless current_variant.available %} is-hidden{% endunless %}"
+        data-sticky-atc-buy-now
+      >
+        Buy it now
+      </button>
+    </div>
+  </div>
+
+  <p class="sticky-atc-bar__trust">
+    {%- for item in sticky_trust_items -%}
+      <span class="sticky-atc-bar__trust-item">
+        <svg class="sticky-atc-bar__trust-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path
+            d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm3.16 5.03-3.6 3.6a.75.75 0 0 1-1.06 0L4.84 8.47a.75.75 0 1 1 1.06-1.06l1.13 1.13 3.07-3.07a.75.75 0 1 1 1.06 1.06Z"
+            fill="currentColor"
+          />
+        </svg>
+        {{ item }}
+      </span>
+    {%- endfor -%}
+  </p>
+</div>
+
+{{ 'sticky-add-to-cart-bar.js' | asset_url | script_tag }}

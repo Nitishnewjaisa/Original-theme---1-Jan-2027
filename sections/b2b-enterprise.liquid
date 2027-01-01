@@ -1,0 +1,89 @@
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+
+<div class="app-shell">
+
+  <!-- ── META BAR ── -->
+  {% comment %} <div class="meta-bar">
+    <span>
+      <span class="badge">WIREFRAME</span>
+      NewJaisa B2B — Interactive Page Wireframes
+    </span>
+    <span>
+      newjaisa.com/enterprise &nbsp;|&nbsp; 7 Core Pages &nbsp;|&nbsp; Ref: Salesforce · Apple · Samsung
+    </span>
+  </div> {% endcomment %}
+
+  <!-- ── PAGE NAV ── -->
+  {% comment %} <div class="page-nav">
+    <button class="page-nav-btn" onclick="showPage('entry')">🌐 Entry Point</button>
+    <button class="page-nav-btn" onclick="showPage('home')" style="color:var(--primary);border-bottom-color:var(--primary);">🏠 B2B Homepage</button>
+    <button class="page-nav-btn" onclick="showPage('mega')">📂 Mega Menus</button>
+    <button class="page-nav-btn" onclick="showPage('products')">💻 Products: Laptops</button>
+    <button class="page-nav-btn" onclick="showPage('products-desktop')">🖥️ Products: Desktops</button>
+    <button class="page-nav-btn" onclick="showPage('products-accessories')">🖱️ Products: Accessories</button>
+    <button class="page-nav-btn" onclick="showPage('solution')">⚡ Solution Page</button>
+    <button class="page-nav-btn" onclick="showPage('industry-bpo')">📞 Industry: BPO</button>
+    <button class="page-nav-btn" onclick="showPage('industry-bfsi')">🏦 Industry: BFSI</button>
+    <button class="page-nav-btn" onclick="showPage('industry-edtech')">🎓 Industry: EdTech</button>
+    <button class="page-nav-btn" onclick="showPage('company')">🏢 Company</button>
+    <button class="page-nav-btn" onclick="showPage('resources')">📚 Resources Hub</button>
+    <button class="page-nav-btn" onclick="showPage('pricing')">💰 Pricing</button>
+    <button class="page-nav-btn" onclick="showPage('industry-fintech')">💳 Fintech</button>
+    <button class="page-nav-btn" onclick="showPage('industry-healthcare')">🏥 Healthcare</button>
+    <button class="page-nav-btn" onclick="showPage('industry-it-tech')">💻 IT &amp; Tech</button>
+    <button class="page-nav-btn" onclick="showPage('industry-govt')">🏛️ Govt &amp; PSU</button>
+    <button class="page-nav-btn" onclick="showPage('industry-startups')">🚀 Startups</button>
+    <button class="page-nav-btn" onclick="showPage('industry-industrial')">🏭 Industrial</button>
+    <button class="page-nav-btn" onclick="showPage('roi')">🧮 ROI Calc</button>
+    <button class="page-nav-btn" onclick="showPage('solution-lease')">📊 Leasing</button>
+    <button class="page-nav-btn" onclick="showPage('case-resultscx')">📋 Case: ResultsCX</button>
+    <button class="page-nav-btn" onclick="showPage('case-fives')">📋 Case: FiveS Digital</button>
+    <button class="page-nav-btn" onclick="showPage('case-cgs')">📋 Case: CGS Inc</button>
+  </div> {% endcomment %}
+
+  <!-- ── CANVAS ── -->
+  <div class="canvas-area">
+
+    {% comment %} {% render 'b2b-page-entry' %} {% endcomment %}
+    {% render 'b2b-page-home' %}
+    {% comment %} {% render 'b2b-page-mega' %}
+    {% render 'b2b-page-products' %}
+    {% render 'b2b-page-products-desktop' %}
+    {% render 'b2b-page-products-accessories' %}
+    {% render 'b2b-page-solution' %}
+    {% render 'b2b-page-solution-lease' %}
+    {% render 'b2b-page-industry-bpo' %}
+    {% render 'b2b-page-industry-bfsi' %}
+    {% render 'b2b-page-industry-edtech' %}
+    {% render 'b2b-page-industry-fintech' %}
+    {% render 'b2b-page-industry-healthcare' %}
+    {% render 'b2b-page-industry-it-tech' %}
+    {% render 'b2b-page-industry-govt' %}
+    {% render 'b2b-page-industry-startups' %}
+    {% render 'b2b-page-industry-industrial' %}
+    {% render 'b2b-page-company' %}
+    {% render 'b2b-page-resources' %}
+    {% render 'b2b-page-roi' %}
+    {% render 'b2b-page-pricing' %}
+    {% render 'b2b-page-case-cgs' %}
+    {% render 'b2b-page-case-fives' %}
+    {% render 'b2b-page-case-resultscx' %} {% endcomment %}
+
+  </div><!-- /canvas-area -->
+</div><!-- /app-shell -->
+
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "B2B Enterprise Wireframe",
+  "tag": "section",
+  "class": "b2b-enterprise-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "B2B Enterprise Wireframe"
+    }
+  ]
+}
+{% endschema %}

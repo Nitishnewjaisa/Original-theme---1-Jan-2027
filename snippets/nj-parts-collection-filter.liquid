@@ -1,0 +1,19 @@
+{%- comment -%} One real Shopify storefront filter. Accepts: filter. {%- endcomment -%}
+{%- if filter.type == 'price_range' -%}
+  <details class="njpc-filter"{% if filter.min_value.value != null or filter.max_value.value != null %} open{% endif %}>
+    <summary>{{ filter.label | escape }}</summary>
+    <div class="njpc-filter__price">
+      <label>From (₹)<input type="number" inputmode="numeric" min="0" name="{{ filter.min_value.param_name }}" placeholder="0" {% if filter.min_value.value != null %}value="{{ filter.min_value.value | divided_by: 100 }}"{% endif %} data-njpc-auto></label>
+      <label>To (₹)<input type="number" inputmode="numeric" min="0" name="{{ filter.max_value.param_name }}" placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}" {% if filter.max_value.value != null %}value="{{ filter.max_value.value | divided_by: 100 }}"{% endif %} data-njpc-auto></label>
+    </div>
+  </details>
+{%- elsif filter.values.size > 0 -%}
+  <details class="njpc-filter"{% if filter.active_values.size > 0 %} open{% endif %}>
+    <summary>{{ filter.label | escape }}</summary>
+    <ul>
+      {%- for value in filter.values -%}
+        <li><label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %} data-njpc-auto><span>{{ value.label | escape }}</span><small>{{ value.count }}</small></label></li>
+      {%- endfor -%}
+    </ul>
+  </details>
+{%- endif -%}

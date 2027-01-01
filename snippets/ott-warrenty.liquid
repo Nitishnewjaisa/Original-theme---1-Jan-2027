@@ -1,0 +1,243 @@
+{% comment %}
+  ott-warrenty.liquid - NewJaisa PDP Offer Widget v8.5
+  Markup only. Styling in assets/ott-warranty.css,
+  behaviour in assets/ott-warranty.js.
+
+  v8.6 (27 Oct 2026): Diwali Sale copy. Free laptop stickers replaced by the
+  free laptop bag (laptop_bag.webp), timer to Diwali, Diwali T&C link.
+  Diwali colours come from assets/nj-offer-diwali.css (3 Nov: loaded below, so the
+  quick-view drawer gets them too; it also ticks the timer and runs the Apply
+  celebration). Same coupon code,
+  same JS hooks, same structure.
+  v8.7 (19 Nov 2026): Post-Diwali Sale copy; blue look from assets/nj-sale-refresh.css.
+  v8.8 (23 Nov 2026): New Year Dhamaka Sale copy, timer to 30 Nov; look from assets/nj-black-friday.css.
+  Structure/hooks preserved exactly:
+    .njcp-wrap / data-pid
+    .njcp-pend / .njcp-done
+    .njcp-tile-btn[data-njcp-target]
+    .njcp-img-panel / .njcp-img-inner[data-njcp-type]
+    img[data-src]
+    .njcp-apply-btn / .njcp-remove-btn
+
+  COUNTDOWN: driven by the global countdown script already in
+  theme.liquid, which binds .countdown-timer-2 + data-launch-date
+  and writes .days / .hours / .minutes / .seconds. That script only starts the
+  first timer at page load, so assets/nj-offer-diwali.js also ticks every
+  .njcp-timer, including cards added later by quick view.
+{% endcomment %}
+
+{% assign card_uid = 'pc-' | append: product.id %}
+{%- comment -%} 21 Dec 2026: special-offer (flat coupon) products show one combined offer card from snippets/nj-product-coupon.liquid, so this New Year card is hidden on them while they are in stock. {%- endcomment -%}
+{%- capture nj_pc_flag -%}{% render 'nj-product-coupon', part: 'flag', product: product %}{%- endcapture -%}
+{%- assign nj_pc_flag = nj_pc_flag | strip -%}
+{%- assign nj_hide_sale_card = false -%}
+{%- if nj_pc_flag != blank and current_variant.available -%}{%- assign nj_hide_sale_card = true -%}{%- endif -%}
+
+{{ 'ott-warranty.css' | asset_url | stylesheet_tag }}
+{{ 'nj-offer-diwali.css' | asset_url | stylesheet_tag }}
+{{ 'nj-sale-refresh.css' | asset_url | stylesheet_tag }}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+
+{%- unless nj_hide_sale_card -%}
+<div class="card-container promo-card-root" id="{{ card_uid }}">
+  <div class="promo-card njcp-strip">
+    <div class="njcp-wrap" data-pid="{{ product.id }}">
+
+      {% comment %} PENDING STATE {% endcomment %}
+      <div class="njcp-pend">
+
+        {% comment %} HEADER RIBBON {% endcomment %}
+        <div class="njcp-sale-hd">
+          <div class="njcp-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+          <div class="njcp-hd-r1">
+            <span class="njcp-flash-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              New Year Deal
+            </span>
+            <span class="njcp-disc-lbl">Up to <strong>70%</strong> off</span>
+          </div>
+
+          <div class="njcp-hd-r2">
+            <span class="njcp-rakhi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5c1.9 2.6 2.8 4.3 2.8 5.6a2.8 2.8 0 0 1-5.6 0c0-1.3.9-3 2.8-5.6z"/>
+                <path d="M2.5 13.5h19c-.9 3.9-4.6 6.5-9.5 6.5s-8.6-2.6-9.5-6.5z"/>
+              </svg>
+            </span>
+            <span class="njcp-hd-title">New Year Dhamaka Sale</span>
+            <span class="njcp-hd-save">2 Free Benefits</span>
+          </div>
+        </div>
+
+        {% comment %} COUNTDOWN - global theme.liquid script drives this {% endcomment %}
+        <div class="njcp-timer countdown-timer-2" data-launch-date="{{ settings.nj_bf_end | default: '2026-12-31T23:59:59' | slice: 0, 19 }}">
+          <span class="njcp-timer-label">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            SALE ENDS IN
+          </span>
+          <div class="njcp-timer-cards">
+            <div class="njcp-tc"><span class="days">00</span><small>Days</small></div>
+            <div class="njcp-tc"><span class="hours">00</span><small>Hrs</small></div>
+            <div class="njcp-tc"><span class="minutes">00</span><small>Mins</small></div>
+            <div class="njcp-tc"><span class="seconds">00</span><small>Secs</small></div>
+          </div>
+        </div>
+
+        {%- comment -%} NJ New Year Dhamaka Sale (23 Nov 2026): real low-stock meter for the selected variant (tracked, not pre-order). {%- endcomment -%}
+        {%- if settings.nj_bf_enable -%}
+          {%- assign nj_bf_t = settings.nj_bf_low_stock | default: 5 -%}
+          <div class="nj-bf-stock nj-bf-stock--pdp" data-bf-pdp-stock data-threshold="{{ nj_bf_t }}" hidden>
+            <span class="nj-bf-stock__text"><b>Only <span data-bf-stock-n></span> left</b> in this configuration</span>
+            <span class="nj-bf-stock__bar" aria-hidden="true"><i data-bf-stock-fill></i></span>
+          </div>
+          <script type="application/json" data-bf-stock-map>{
+            {%- assign nj_bf_first = true -%}
+            {%- for v in product.variants -%}
+              {%- if v.available and v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= nj_bf_t -%}
+                {%- unless nj_bf_first -%},{%- endunless -%}"{{ v.id }}":{{ v.inventory_quantity }}
+                {%- assign nj_bf_first = false -%}
+              {%- endif -%}
+            {%- endfor -%}
+          }</script>
+          <script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+        {%- endif -%}
+
+        {% comment %} BENEFITS {% endcomment %}
+        <div class="njcp-body">
+          <div class="njcp-chips-col">
+
+            <button type="button" class="njcp-bchip njcp-tile-btn njcp-c-wty"
+                    data-njcp-target="warranty" aria-expanded="false"
+                    aria-label="View 2-year warranty details">
+              <span class="njcp-ic">
+                <svg class="njcp-bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg>
+              </span>
+              <span class="njcp-btxt">
+                <span class="njcp-b-title"><span class="njcp-lbl-full">Free Additional 1.5 Year Warranty</span><span class="njcp-lbl-short">2 Year Warranty</span></span>
+                <span class="njcp-b-sub">Worth &#8377;5,000</span>
+              </span>
+              <svg class="njcp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+
+            <button type="button" class="njcp-bchip njcp-tile-btn njcp-c-qh"
+                    data-njcp-target="quickheal" aria-expanded="false"
+                    aria-label="View QuickHeal details">
+              <span class="njcp-ic">
+                <svg class="njcp-bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </span>
+              <span class="njcp-btxt">
+                <span class="njcp-b-title"><span class="njcp-lbl-full">Free 1 Yr QuickHeal</span><span class="njcp-lbl-short">QuickHeal</span></span>
+                <span class="njcp-b-sub">Worth &#8377;1,999</span>
+              </span>
+              <svg class="njcp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+          </div>
+
+          {% comment %} Panel images stay on data-src until a tile is opened {% endcomment %}
+          <div class="njcp-img-panel">
+            <div class="njcp-img-inner" data-njcp-type="warranty" hidden>
+              <img data-src="{{ 'one_plus_one_warranty.webp' | file_url }}"
+                   alt="2-year warranty details"
+                   width="640" height="360"
+                   loading="lazy" decoding="async" fetchpriority="low">
+            </div>
+            {% comment %} Bag artwork is 4000x2000 (2:1), the same shape as the panel {% endcomment %}
+            <div class="njcp-img-inner" data-njcp-type="bag" hidden>
+              <img data-src="{{ 'laptop_bag.webp' | file_url }}"
+                   alt="Free NewJaisa laptop backpack worth Rs 1,999"
+                   width="640" height="320"
+                   loading="lazy" decoding="async" fetchpriority="low"
+                   style="aspect-ratio:2/1;object-fit:contain;background:#fff;">
+            </div>
+            <div class="njcp-img-inner" data-njcp-type="quickheal" hidden>
+              <img data-src="{{ 'quick_heal.webp' | file_url }}"
+                   alt="QuickHeal Total Security details"
+                   width="640" height="360"
+                   loading="lazy" decoding="async" fetchpriority="low">
+            </div>
+          </div>
+
+          <p class="njcp-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Not applicable for Apple / MacBook products
+          </p>
+        </div>
+
+        {% comment %} FOOTER - New Year Dhamaka Sale (3 Dec 2026): coupon NEWSAAL {% endcomment %}
+        <div class="njcp-coupon-row">
+          <div class="njcp-code-wrap">
+            <span class="njcp-clabel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4V7a2 2 0 0 0-2-2H5z"/></svg>
+              Use code
+            </span>
+            <span class="njcp-divider">|</span>
+            <span class="njcp-chip">NEWSAAL</span>
+          </div>
+
+          <button type="button" class="njcp-apply-btn" aria-label="Apply coupon NEWSAAL">
+            Apply Sale Benefits
+            <svg class="njcp-arrow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <a class="njcp-tnc" href="/pages/clearance-sale-policy">
+            T&amp;C apply
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+
+      </div>
+
+      {% comment %} APPLIED STATE {% endcomment %}
+      <div class="njcp-done" hidden aria-live="polite">
+        <div class="njcp-done-top">
+          <div class="njcp-done-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="njcp-done-text">
+            <div class="njcp-done-title">NEWSAAL applied!</div>
+            <div class="njcp-done-sub">2-year warranty &amp; QuickHeal (laptops) included</div>
+          </div>
+        </div>
+
+        <div class="njcp-done-boxes">
+          <div class="njcp-done-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg>
+            <span>2 Year Warranty</span>
+          </div>
+          <div class="njcp-done-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span>QuickHeal</span>
+          </div>
+        </div>
+
+        <button type="button" class="njcp-remove-btn" aria-label="Remove coupon">Remove coupon</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{%- endunless -%}
+{% comment %} POPIN LIVE STORE BUTTON - unchanged, brand blue is not
+  campaign-specific, it's used site-wide for Live Store {% endcomment %}
+<div class="live-pdp-btn" onclick="Popin('open')" role="button" tabindex="0">
+  <img class="live-zoom-ico"
+       src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/zoom.png?v=1747300866"
+       alt="" width="24" height="24" loading="lazy" decoding="async" fetchpriority="low">
+  <span class="live-sep">|</span>
+  <img class="live-icon"
+       src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/live_2.png?v=1747463063"
+       alt="" width="50" height="20" loading="lazy" decoding="async" fetchpriority="low">
+  <span class="live-label">Store</span>
+</div>
+
+{%- comment -%} 21 Dec 2026: the coupon is no longer auto-applied. Clear the "applied" flag the old auto-apply left in shoppers' browsers, unless they tapped Apply themselves (nj-auto-coupon.js sets nj_coupon_user_applied). Runs before ott-warranty.js reads the flag. {%- endcomment -%}
+{%- unless nj_skip_js -%}<script>(function(){try{var c={{ settings.nj_bf_code | default: 'NEWSAAL' | json }};if(localStorage.getItem('nj_coupon_user_applied')!==c){localStorage.removeItem('njv2_coupon_applied');}}catch(e){}})();</script>{%- endunless -%}
+{%- unless nj_skip_js -%}<script src="{{ 'ott-warranty.js' | asset_url }}" defer></script>
+<script src="{{ 'nj-offer-diwali.js' | asset_url }}" defer></script>{%- endunless -%}
+{%- comment -%} New Year sale: once the shopper taps Apply, keep the code for Add to cart and Buy it now (no auto-apply since 21 Dec 2026) {%- endcomment -%}
+{%- unless nj_skip_js -%}{%- if settings.nj_bf_enable and settings.nj_bf_code != blank -%}<script src="{{ 'nj-auto-coupon.js' | asset_url }}" data-code="{{ settings.nj_bf_code | escape }}" data-start="{{ settings.nj_bf_start | escape }}" data-end="{{ settings.nj_bf_end | escape }}" defer></script>{%- endif -%}{%- endunless -%}
+{%- comment -%}bf-v2{%- endcomment -%}

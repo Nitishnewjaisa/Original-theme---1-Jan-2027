@@ -1,0 +1,81 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale "Your New Year Dhamaka Sale Bill" (23 Nov 2026). Shopper taps a product; a receipt shows its real price,
+  the free gifts that come with the sale code (values editable below, per the sale T&C: bag + QuickHeal on laptops,
+  extra warranty on laptops and desktops, nothing on Apple) and the store's usual "EMI from" estimate.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+<section class="bf-bill" id="bf-bill" data-bf-bill data-bag="{{ section.settings.bag_value }}" data-qh="{{ section.settings.qh_value }}" data-wty="{{ section.settings.warranty_value }}">
+  <div class="bf-wrap bf-bill__grid">
+    <div class="bf-bill__pick">
+      {%- if section.settings.eyebrow != blank -%}<p class="bf-head__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="bf-head__title">{{ section.settings.heading_1 | escape }} <em>{{ section.settings.heading_2 | escape }}</em></h2>
+      {%- if section.settings.subheading != blank -%}<p class="bf-head__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      <div class="bf-bill__items" role="group" aria-label="Choose a product">
+        {%- assign shown = 0 -%}
+        {%- if section.settings.collection != blank -%}
+          {%- for p in section.settings.collection.products limit: 40 -%}
+            {%- if shown >= section.settings.count -%}{%- break -%}{%- endif -%}
+            {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+            {%- include 'nj-bf-product-bits' -%}{%- include 'nj-bf-kind' -%}
+            {%- if bf_kind == 'other' -%}{%- continue -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- comment -%} flat-coupon products: the bill shows the coupon line and the price after it, same as the card and product page {%- endcomment -%}
+            {%- capture bf_cut -%}{% render 'nj-product-coupon', part: 'off', product: p %}{%- endcapture -%}
+            {%- capture bf_cut_code -%}{% render 'nj-product-coupon', part: 'code', product: p %}{%- endcapture -%}
+            <button type="button" class="bf-bill__item" aria-pressed="{% if shown == 1 %}true{% else %}false{% endif %}"
+              data-bf-bill-item data-title="{{ bf_title | escape }}" data-price="{{ bf_variant.price }}" data-off="{{ bf_cut | strip | plus: 0 }}" data-code="{{ bf_cut_code | strip | escape }}" data-kind="{{ bf_kind }}" data-apple="{{ bf_apple }}" data-url="{{ p.url }}" data-from="{{ p.price_varies }}">
+              <span class="bf-bill__thumb">{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+              <span class="bf-bill__name">{{ bf_title | escape }}</span>
+            </button>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="bf-receipt" aria-live="polite">
+      <div class="bf-receipt__paper">
+        <p class="bf-receipt__head"><span>NewJaisa</span><span>New Year Dhamaka Sale Bill</span></p>
+        <p class="bf-receipt__meta">{{ 'now' | date: '%d %b %Y' }}{% if settings.nj_bf_code != blank %} · Code <span data-bf-r-code>{{ settings.nj_bf_code | escape }}</span>{% endif %}</p>
+        <ul class="bf-receipt__lines">
+          <li><span data-bf-r-title>—</span><b data-bf-r-price>—</b></li>
+          <li data-bf-r-off-row hidden><span>Coupon <span data-bf-r-off-code></span></span><b data-bf-r-off></b></li>
+          <li data-bf-r-line="bag"><span>{{ section.settings.bag_label | escape }}</span><b><s data-bf-r-v="bag"></s> FREE</b></li>
+          <li data-bf-r-line="qh"><span>{{ section.settings.qh_label | escape }}</span><b><s data-bf-r-v="qh"></s> FREE</b></li>
+          <li data-bf-r-line="wty"><span>{{ section.settings.warranty_label | escape }}</span><b><s data-bf-r-v="wty"></s> FREE</b></li>
+          <li class="bf-receipt__none" data-bf-r-none hidden><span>Free gifts don't apply to Apple products.</span></li>
+        </ul>
+        <div class="bf-receipt__sum">
+          <p><span>You pay</span><b data-bf-r-pay>—</b></p>
+          <p class="bf-receipt__extra" data-bf-r-extra-row><span>Extra value you get</span><b data-bf-r-extra>—</b></p>
+          <p class="bf-receipt__emi"><span>EMI from</span><b><span data-bf-r-emi>—</span>/mo</b></p>
+        </div>
+        <a class="bf-pill-btn bf-pill-btn--dark bf-receipt__cta" href="#" data-bf-r-url>{{ section.settings.button_label | escape }} {% render 'nj-bf-icon', name: 'arrow' %}</a>
+        <p class="bf-receipt__fine" data-default-code="{{ settings.nj_bf_code | escape }}"><span data-bf-r-fine>Gifts apply when code {{ settings.nj_bf_code | escape }} is used at checkout.</span>{% if section.settings.tnc_url != blank %} <a href="{{ section.settings.tnc_url }}">Sale T&amp;C</a>{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NJ BF New Year Bill",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "See what you really get" },
+    { "type": "text", "id": "heading_1", "label": "Heading", "default": "Your New Year" },
+    { "type": "text", "id": "heading_2", "label": "Heading (accent)", "default": "bill" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Tap a device to see the price and the free gifts that come with it this New Year Dhamaka Sale." },
+    { "type": "collection", "id": "collection", "label": "Products to choose from" },
+    { "type": "range", "id": "count", "label": "How many", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "bag_label", "label": "Bag line", "default": "Laptop bag" },
+    { "type": "number", "id": "bag_value", "label": "Bag value (₹)", "default": 999 },
+    { "type": "text", "id": "qh_label", "label": "QuickHeal line", "default": "QuickHeal Total Security, 1 yr" },
+    { "type": "number", "id": "qh_value", "label": "QuickHeal value (₹)", "default": 1900 },
+    { "type": "text", "id": "warranty_label", "label": "Warranty line", "default": "Extra 1.5-year warranty" },
+    { "type": "number", "id": "warranty_value", "label": "Warranty value (₹)", "default": 1500 },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "View this device" },
+    { "type": "url", "id": "tnc_url", "label": "T&C link" }
+  ],
+  "presets": [ { "name": "NJ BF New Year Bill" } ]
+}
+{% endschema %}

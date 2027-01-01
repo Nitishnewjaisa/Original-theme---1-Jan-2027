@@ -1,0 +1,972 @@
+/* ==========================================================================
+   NJ PDP "Price Tag" design (26 Nov 2026) - snippets/nj-pdp-a.liquid + new-product-options.liquid (nj-bb-bottom)
+   Parts: title + star rating | price card (crimson % tag, green savings bar) | stock + dispatch pills | EMI card | option chips
+   ========================================================================== */
+:root{--njb-ink:#1F2A3D;--njb-muted:#5A5856;--njb-line:#D5DCE2;--njb-blue:#0D77B6;--njb-red:#E50047;--njb-green:#0DD688;--njb-green-ink:#053B26}
+
+/* title + rating */
+.product-title-row h1.product-heading{font-size:22px !important;line-height:1.35 !important;font-weight:700 !important;color:var(--njb-ink)}
+.nj-pdp-a-rating{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0 14px;line-height:1.2}
+.nj-bb-stars{display:inline-flex;align-items:center;gap:6px;text-decoration:none !important;color:var(--njb-ink) !important}
+.nj-bb-stars__row{display:inline-flex;gap:2px}
+.nj-bb-star{width:17px;height:17px;display:block}
+.nj-bb-stars__avg{font-size:15px;font-weight:800}
+.nj-bb-stars__count{font-size:14px;font-weight:600;color:var(--njb-blue);text-decoration:underline;text-underline-offset:3px}
+.nj-bb-tag{display:none}
+
+/* price block wrapper is only a layout shell */
+.product-price.nj-bb-top{display:flex !important;flex-wrap:wrap;gap:12px;background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:4px 0 0 !important;overflow:visible !important;box-shadow:none !important;width:100%}
+.product-price.nj-bb-top > *{flex:0 0 100%;max-width:100%}
+.product-price.nj-bb-top > .hidden,.product-price.nj-bb-top .hidden{display:none !important}
+
+/* price card */
+.product-price .nj-bb-pricebox{position:relative;background:#FFFFFF;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px -14px rgba(46,66,112,.45);border:1px solid #E6ECF1}
+.product-price .nj-bb-pricebox__body{padding:16px 20px 14px;display:flex;flex-direction:column;gap:4px}
+.product-price .nj-bb-pricebox__label{font-size:12px !important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--njb-red)}
+.product-price .price-rating-row.nj-pdp-a-price{display:flex;align-items:center;margin:0;padding:0;border:0;width:auto}
+.product-price .nj-pdp-a-price .nj-pdp-a-price__now{font-size:40px !important;font-weight:900 !important;color:var(--njb-ink) !important;line-height:1.05;letter-spacing:-.01em;margin:0}
+.product-price .nj-pdp-a-price__note{display:block;margin:2px 0 0;color:#6B6B6B}
+.product-price .nj-pdp-a-price__note span,.product-price .nj-pdp-a-price__note s{font-size:14px !important;color:#6B6B6B !important}
+.product-price .nj-bb-offtag{position:absolute;top:0;right:0;background:var(--njb-red);color:#FFFFFF;font-size:20px !important;font-weight:900;line-height:1;padding:10px 16px 10px 18px;border-bottom-left-radius:16px}
+.product-price .nj-bb-offtag small{font-size:12px;font-weight:800;margin-left:4px}
+.product-price .nj-bb-savebar{display:flex;align-items:center;gap:8px;background:var(--njb-green);color:var(--njb-green-ink);padding:10px 20px;font-size:15px !important;font-weight:800}
+.product-price .nj-bb-savebar span{font-size:15px !important;color:var(--njb-green-ink) !important;font-weight:800}
+.product-price .nj-bb-savebar svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--njb-green-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* urgency pills */
+.product-price .nj-bb-urgency{display:flex;flex-wrap:wrap;gap:8px}
+.product-price .nj-bb-urgency:not(:has(.nj-bb-pill:not(.hidden))){display:none}
+.product-price .nj-bb-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:13px !important;font-weight:700;line-height:1.2}
+.product-price .nj-bb-pill span{font-size:13px !important}
+.product-price .nj-bb-pill--stock{background:#FFF0EB;color:#A3341A}
+.product-price .nj-bb-pill--stock span{color:#A3341A !important;font-weight:800}
+.product-price .nj-bb-pill__dot{width:8px;height:8px;border-radius:50%;background:var(--njb-red);box-shadow:0 0 0 4px rgba(229,0,71,.18);animation:njbPulse 1.6s ease-in-out infinite}
+@keyframes njbPulse{50%{box-shadow:0 0 0 7px rgba(229,0,71,.05)}}
+@media (prefers-reduced-motion:reduce){.product-price .nj-bb-pill__dot{animation:none}}
+.product-price .nj-bb-pill--ship{background:#FFFFFF;border:1px solid #DCE4EA;color:var(--njb-ink)}
+.product-price .nj-bb-pill--ship span{color:var(--njb-ink) !important}
+.product-price .nj-bb-pill--ship svg{width:16px;height:16px;fill:none;stroke:var(--njb-blue);stroke-width:2;stroke-linecap:round}
+/* the old orange dispatch badge is replaced by the pill above (it still drives the text) */
+/* theme dispatch badge stays (original mechanism) */
+
+/* EMI card */
+.product-price.nj-bb-top .emi-strip{position:relative;display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;gap:2px !important;min-height:60px;margin:0 !important;padding:10px 112px 10px 60px !important;background:#FFFFFF !important;border:1px solid #DCE4EA !important;border-radius:14px !important;box-shadow:none}
+.product-price.nj-bb-top .emi-strip::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;background:#EEF8FC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D77B6' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/18px no-repeat}
+.product-price.nj-bb-top .emi-strip::after{content:"See EMI plans";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--njb-blue);text-decoration:underline;text-underline-offset:3px}
+.product-price.nj-bb-top .emi-strip .emi-strip__logos{display:none !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__from{font-size:16px !important;font-weight:800;color:var(--njb-ink) !important;line-height:1.2}
+.product-price.nj-bb-top .emi-strip .emi-strip__foot{font-size:12px !important;color:var(--njb-muted)}
+
+/* ---- option chips (variant picker, main product only) ---- */
+.nj-vp-more:has(+ .nj-bb-bottom){display:none !important}
+.product_variant_options.nj-vp.nj-bb-bottom{display:flex;flex-direction:column;flex-wrap:nowrap;gap:14px;margin:18px 0 16px !important;padding:0 !important;background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;width:100%}
+.nj-bb-bottom .product-selector-option{flex:none !important;width:100% !important;position:static;display:flex !important;flex-direction:column}
+.product_variant_options.nj-bb-bottom .variant-title{display:block !important;font-size:11px !important;font-weight:800 !important;letter-spacing:.08em;text-transform:uppercase;color:var(--njb-ink) !important;margin:0 0 6px !important;overflow:visible !important}
+.product_variant_options.nj-vp.nj-bb-bottom .product-selector-option .selected-option{display:none !important}
+.product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px !important;position:static !important;width:auto !important;min-width:0 !important;max-width:100% !important;max-height:none !important;overflow:visible !important;margin:0 !important;padding:0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;z-index:auto}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option{display:flex !important;align-items:stretch !important;width:auto !important;min-width:0 !important;max-width:100% !important;height:auto !important;margin:0;position:relative;float:none !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option.hidden{display:none !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option input{position:absolute !important;opacity:0;width:1px;height:1px;margin:0;pointer-events:none;display:block !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{display:flex !important;flex-direction:column !important;align-items:center;justify-content:center !important;gap:2px !important;width:100% !important;min-height:44px !important;height:auto !important;padding:8px 10px !important;box-sizing:border-box;border:1px solid var(--njb-line) !important;border-radius:10px !important;background:#FFFFFF !important;color:var(--njb-ink) !important;font-size:13px !important;font-weight:600 !important;line-height:1.25;text-align:center;white-space:normal !important;overflow-wrap:anywhere;cursor:pointer;box-shadow:none;transition:border-color .15s ease,box-shadow .15s ease}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option::before,.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option::after{display:none !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option:hover{border-color:var(--njb-ink) !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option input:checked + label{background:var(--njb-ink) !important;border-color:var(--njb-ink) !important;color:#FFFFFF !important;font-weight:700 !important;box-shadow:0 6px 14px -8px rgba(31,42,61,.7) !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option input:focus-visible + label{outline:2px solid var(--njb-blue);outline-offset:2px}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .not-available + .option{color:#A3ACB6 !important;text-decoration:line-through;background:#EEF1F4 !important;border-color:#E9EDF1 !important}
+.nj-bb-delta{display:block;font-size:12px;font-weight:700;color:#06704A;line-height:1.2}
+.product_variant_options.nj-bb-bottom input:checked + label .nj-bb-delta{color:#9EF0CC !important}
+.nj-bb-bottom .nj-vp-addon{display:none !important}
+
+/* condition: Fair / Good crossed out, Superb selected + note */
+.nj-bb-cond-off,.nj-bb-cond-note{display:none !important}
+.product_variant_options.nj-bb-bottom .product-selector-option.select-condition{display:flex !important}
+.product_variant_options.nj-bb-bottom .nj-bb-cond-off{display:flex !important}
+.product_variant_options.nj-bb-bottom .nj-bb-cond-off .option,.product_variant_options.nj-bb-bottom .nj-bb-cond-off .option:hover{color:#A3ACB6 !important;text-decoration:line-through;background:#EEF1F4 !important;border-color:#E9EDF1 !important;cursor:not-allowed !important}
+.product_variant_options.nj-bb-bottom .nj-bb-cond-note{display:flex !important;align-items:center;gap:6px;margin:8px 0 0;font-size:12px;font-weight:600;color:#06704A}
+.product_variant_options.nj-bb-bottom .nj-bb-cond-note::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--njb-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.5 8.2 7 10.5l4.5-5' stroke='%23053B26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* ---- tablet / mobile ---- */
+@media (max-width:991px){
+  .product-price .nj-pdp-a-price .nj-pdp-a-price__now{font-size:36px !important}
+}
+@media (max-width:767px){
+  .product-title-row h1.product-heading{font-size:18px !important}
+  .product-price .nj-bb-pricebox__body{padding:14px 16px 12px}
+  .product-price .nj-pdp-a-price .nj-pdp-a-price__now{font-size:30px !important}
+  .product-price .nj-bb-offtag{font-size:17px !important;padding:8px 12px 8px 14px}
+  .product-price .nj-bb-savebar{padding:9px 16px;font-size:14px !important}
+  .product-price .nj-bb-savebar span{font-size:14px !important}
+  .product-price .nj-pdp-a-price__note span,.product-price .nj-pdp-a-price__note s{font-size:13px !important}
+  .product-price.nj-bb-top .emi-strip{padding:8px 96px 8px 56px !important}
+  .product-price.nj-bb-top .emi-strip .emi-strip__from{font-size:14px !important}
+  .product-price.nj-bb-top .emi-strip::after{font-size:12px}
+  .product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{font-size:12px !important}
+}
+.nj-pdp-a-rating:not(:has(*)){display:none}
+
+/* ==== 26 Nov rev 8: "Savings First" price card (split, green % block) + brand-blue selected chips ==== */
+.product-price .nj-bb-pricebox{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:#FFFFFF;border:1px solid #DCE8F0;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px -16px rgba(13,119,182,.55)}
+.product-price .nj-bb-pricebox__body{padding:18px 22px;gap:4px}
+.product-price .nj-bb-pricebox__label{color:var(--njb-blue) !important;letter-spacing:.1em}
+.product-price .nj-pdp-a-price .nj-pdp-a-price__now{color:var(--njb-blue) !important;font-size:42px !important;font-weight:900 !important}
+.product-price .nj-pdp-a-price__note{margin:4px 0 0}
+.product-price .nj-pdp-a-price__note span,.product-price .nj-pdp-a-price__note s{font-size:15px !important;color:#6B6B6B !important}
+.product-price .nj-bb-tax{margin:4px 0 0;font-size:14px !important;color:#6B6B6B}
+.product-price .nj-bb-offblock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:150px;padding:14px 18px;background:var(--njb-green);color:var(--njb-green-ink);text-align:center}
+.product-price .nj-bb-offblock.hidden{display:none !important}
+.product-price .nj-bb-offblock__pct{font-size:46px !important;font-weight:900;line-height:1;color:var(--njb-green-ink) !important;letter-spacing:-.01em}
+.product-price .nj-bb-offblock__off{font-size:15px !important;font-weight:900;letter-spacing:.12em;color:var(--njb-green-ink) !important}
+.product-price .nj-bb-offblock__save{margin-top:6px;font-size:13px !important;font-weight:800;color:var(--njb-green-ink) !important}
+.product-price .nj-bb-offtag,.product-price .nj-bb-savebar{display:none !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option input:checked + label{background:var(--njb-blue) !important;border-color:var(--njb-blue) !important;color:#FFFFFF !important;box-shadow:0 6px 14px -8px rgba(13,119,182,.7) !important}
+.product_variant_options.nj-bb-bottom input:checked + label .nj-bb-delta{color:#D6ECF8 !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option:hover{border-color:var(--njb-blue) !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{min-height:46px !important;border-radius:12px !important;font-size:14px !important}
+@media (max-width:767px){
+  .product-price .nj-bb-pricebox__body{padding:14px 16px}
+  .product-price .nj-pdp-a-price .nj-pdp-a-price__now{font-size:32px !important}
+  .product-price .nj-bb-offblock{min-width:104px;padding:12px 10px}
+  .product-price .nj-bb-offblock__pct{font-size:32px !important}
+  .product-price .nj-bb-offblock__off{font-size:12px !important}
+  .product-price .nj-bb-offblock__save{font-size:11px !important}
+  .product-price .nj-pdp-a-price__note span,.product-price .nj-pdp-a-price__note s{font-size:13px !important}
+  .product-price .nj-bb-tax{font-size:12px !important}
+  .product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{font-size:13px !important}
+}
+
+/* ==== 26 Nov rev 9: compact price card that hugs its content (no empty middle), sized to sit with the title ==== */
+.product-price.nj-bb-top > .nj-bb-pricebox{flex:0 1 auto !important;width:auto;max-width:100%;display:inline-grid;grid-template-columns:auto auto;border-radius:14px;box-shadow:0 8px 20px -14px rgba(13,119,182,.55)}
+.product-price .nj-bb-pricebox__body{padding:12px 20px 12px 18px;gap:2px}
+.product-price .nj-bb-pricebox__label{font-size:11px !important;letter-spacing:.08em}
+.product-price .nj-pdp-a-price .nj-pdp-a-price__now{font-size:30px !important;font-weight:800 !important;line-height:1.1}
+.product-price .nj-pdp-a-price__note{margin:2px 0 0}
+.product-price .nj-pdp-a-price__note span,.product-price .nj-pdp-a-price__note s{font-size:13px !important}
+.product-price .nj-bb-tax{margin:0;font-size:12px !important}
+.product-price .nj-bb-offblock{min-width:0;padding:10px 18px;gap:0}
+.product-price .nj-bb-offblock__pct{font-size:28px !important}
+.product-price .nj-bb-offblock__off{font-size:11px !important;letter-spacing:.1em}
+.product-price .nj-bb-offblock__save{margin-top:4px;font-size:12px !important}
+.product-price .nj-bb-pill{padding:6px 11px}
+.product-price.nj-bb-top .emi-strip{min-height:54px}
+@media (max-width:767px){
+  .product-price .nj-pdp-a-price .nj-pdp-a-price__now{font-size:26px !important}
+  .product-price .nj-bb-offblock{padding:10px 14px}
+  .product-price .nj-bb-offblock__pct{font-size:24px !important}
+}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option.nj-bb-cond-off .option,.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option.nj-bb-cond-off .option:hover{color:#A3ACB6 !important;text-decoration:line-through;background:#EEF1F4 !important;border-color:#E9EDF1 !important;cursor:not-allowed !important}
+
+/* ==== 26 Nov rev 10: Black Friday panel beside the price card (fills the white space; hides itself when the sale ends) ==== */
+.product-price.nj-bb-top > .nj-bb-pricerow{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px}
+.nj-bb-pricerow > .nj-bb-pricebox{flex:0 0 auto}
+.nj-bb-bf{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-radius:14px;background:#14161C;color:#FFFFFF;position:relative;overflow:hidden;box-shadow:0 10px 22px -14px rgba(20,22,28,.8)}
+.nj-bb-bf::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(3,180,215,.35),rgba(3,180,215,0) 70%);pointer-events:none}
+.nj-bb-bf__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nj-bb-bf__tag{background:#FFFFFF;color:#14161C;font-size:11px !important;font-weight:900;font-style:italic;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.nj-bb-bf__ends{font-size:12px !important;color:#C9CED8 !important}
+.nj-bb-bf__ends b{font-size:14px !important;color:#7FD8EC !important;font-weight:800;font-variant-numeric:tabular-nums;margin-left:2px}
+.nj-bb-bf__head{margin:0;font-size:13px !important;font-weight:800;color:#FFC72C !important}
+.nj-bb-bf__gifts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.nj-bb-bf__gifts li{display:flex;justify-content:space-between;gap:10px;font-size:12px !important;color:#FFFFFF}
+.nj-bb-bf__gifts li span{font-size:12px !important;color:#FFFFFF !important}
+.nj-bb-bf__gifts li span:last-child{font-weight:800;color:#0DD688 !important;white-space:nowrap}
+.nj-bb-bf__gifts s{color:#8D94A3 !important;font-weight:500;margin-right:4px}
+.nj-bb-bf__code{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;padding:6px 6px 6px 10px;border:1px dashed rgba(255,255,255,.35);border-radius:10px}
+.nj-bb-bf__code span{font-size:12px !important;color:#C9CED8 !important}
+.nj-bb-bf__code b{color:#FFFFFF;font-size:13px;letter-spacing:.06em}
+.nj-bb-bf__copy{font:inherit;font-size:12px;font-weight:800;color:#14161C;background:#7FD8EC;border:0;border-radius:7px;padding:6px 12px;min-height:32px;cursor:pointer}
+.nj-bb-bf__copy:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+@media (max-width:767px){
+  .nj-bb-pricerow > .nj-bb-pricebox{flex:1 1 100%}
+  .nj-bb-bf{flex-basis:100%}
+}
+.product-price .nj-bb-pricebox__body{justify-content:center}.nj-bb-bf{gap:6px;padding:10px 14px}.nj-bb-bf__gifts{gap:2px}
+
+/* ==== 26 Nov rev 11: one price card again; during Black Friday it gets a sale strip + free-gift column in the middle ==== */
+.product-price.nj-bb-top > .nj-bb-pricebox{display:flex !important;flex-direction:column;flex:0 1 auto !important;max-width:100%}
+.product-price.nj-bb-top > .nj-bb-pricebox--mid{flex:0 0 100% !important;width:100%}
+.product-price .nj-bb-pricebox__row{display:grid;grid-template-columns:auto auto;align-items:stretch;flex:1}
+.product-price .nj-bb-pricebox--mid .nj-bb-pricebox__row{grid-template-columns:auto minmax(0,1fr) auto}
+.product-price .nj-bb-pricebox__label--bf{color:#E50047 !important}
+/* sale strip across the top of the card */
+.product-price .nj-bb-bfstrip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 16px 7px 10px;background:#14161C;color:#FFFFFF}
+.product-price .nj-bb-bfstrip__tag{background:#FFFFFF;color:#14161C;font-size:11px !important;font-weight:900;font-style:italic;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.product-price .nj-bb-bfstrip__ends{font-size:12px !important;color:#C9CED8 !important}
+.product-price .nj-bb-bfstrip__ends b{font-size:13px !important;font-weight:800;color:#7FD8EC !important;font-variant-numeric:tabular-nums;margin-left:2px}
+/* middle column: free gifts + code */
+.product-price .nj-bb-bfmid{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 16px;border-left:1px dashed #DCE4EA;min-width:0}
+.product-price .nj-bb-bfmid__head{font-size:11px !important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#14161C !important}
+.product-price .nj-bb-bfmid__gifts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.product-price .nj-bb-bfmid__gifts li{display:flex;justify-content:space-between;gap:8px}
+.product-price .nj-bb-bfmid__gifts li span{font-size:12px !important;color:#353332 !important}
+.product-price .nj-bb-bfmid__gifts li span:last-child{font-weight:800;color:#06704A !important;white-space:nowrap}
+.product-price .nj-bb-bfmid__gifts s{color:#9AA1AC !important;font-weight:500;margin-right:3px}
+.product-price .nj-bb-bfmid__code{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding:4px 4px 4px 10px;border:1px dashed #9AA1AC;border-radius:8px}
+.product-price .nj-bb-bfmid__code span{font-size:12px !important;color:#5A5856 !important}
+.product-price .nj-bb-bfmid__code b{color:#14161C;letter-spacing:.06em}
+.product-price .nj-bb-bfmid__copy{font:inherit;font-size:12px;font-weight:800;color:#FFFFFF;background:#14161C;border:0;border-radius:6px;padding:5px 12px;min-height:30px;cursor:pointer}
+.product-price .nj-bb-bfmid__copy:focus-visible{outline:2px solid #0D77B6;outline-offset:2px}
+@media (max-width:767px){
+  .product-price .nj-bb-pricebox--mid .nj-bb-pricebox__row{grid-template-columns:minmax(0,1fr) auto}
+  .product-price .nj-bb-bfmid{grid-column:1 / -1;order:3;border-left:0;border-top:1px dashed #DCE4EA}
+}
+.product-price .nj-bb-pricebox--mid .nj-bb-offblock{min-width:130px}.product-price .nj-bb-pricebox--mid .nj-bb-pricebox__body{padding-right:22px}
+
+/* ==== 26 Nov rev 12: Black Friday look for the price card (site BF palette: charcoal + cyan + blue band), price as the hero ==== */
+/* old Black Friday promo card further down the PDP is replaced by this card (its Live Store button stays) */
+/* 27 Nov: old Black Friday promo card restored on the PDP (hide rule removed) */
+
+.product-price .nj-bb-pricebox--bf{background:linear-gradient(112deg,#14161C 0,#14161C 58%,#1C3554 58%,#1C3554 70%,#14161C 70%) !important;border:0 !important;box-shadow:0 16px 32px -18px rgba(20,22,28,.9) !important;color:#FFFFFF}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfstrip{background:transparent;border-bottom:1px solid rgba(255,255,255,.1);padding:10px 18px 9px 14px}
+.product-price .nj-bb-pricebox--bf .nj-bb-pricebox__body{padding:14px 24px 16px 18px}
+.product-price .nj-bb-pricebox--bf .nj-bb-pricebox__label--bf{color:#7FD8EC !important;font-size:12px !important}
+.product-price .nj-bb-pricebox--bf .nj-pdp-a-price .nj-pdp-a-price__now{color:#FFFFFF !important;font-size:46px !important;font-weight:900 !important;line-height:1.02;letter-spacing:-.015em;text-shadow:0 2px 18px rgba(3,180,215,.35)}
+.product-price .nj-bb-pricebox--bf .nj-pdp-a-price__note span,.product-price .nj-bb-pricebox--bf .nj-pdp-a-price__note s{color:#9AA1AC !important;font-size:14px !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-tax{color:#9AA1AC !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid{border-left:1px dashed rgba(255,255,255,.18);padding:12px 18px}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__head{color:#FFC72C !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__gifts li span{color:#E8EBF0 !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__gifts li span:last-child{color:#0DD688 !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__gifts s{color:#7D8492 !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__code{border-color:rgba(255,255,255,.3)}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__code span{color:#C9CED8 !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__code b{color:#FFFFFF}
+.product-price .nj-bb-bfmid__btns{display:inline-flex;gap:6px}
+.product-price .nj-bb-pricebox--bf .nj-bb-bfmid__copy{background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.4)}
+.product-price .nj-bb-bfmid__apply{display:inline-flex;align-items:center;font-size:12px !important;font-weight:800;color:#14161C !important;background:#7FD8EC;border-radius:6px;padding:5px 12px;min-height:30px;text-decoration:none !important}
+.product-price .nj-bb-bfmid__apply:hover{background:#A5E6F3}
+.product-price .nj-bb-pricebox--bf .nj-bb-offblock{min-width:140px}
+.product-price .nj-bb-pricebox--bf .nj-bb-offblock__pct{font-size:44px !important}
+.product-price .nj-bb-pricebox--bf .nj-bb-offblock__off{font-size:13px !important}
+
+/* EMI card: livelier, with a real button */
+.product-price.nj-bb-top .emi-strip{background:linear-gradient(90deg,#EEF8FC,#FFFFFF 60%) !important;border:1px solid #CFE3EF !important;padding:10px 150px 10px 62px !important;cursor:pointer}
+.product-price.nj-bb-top .emi-strip::before{background-color:#0D77B6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.product-price.nj-bb-top .emi-strip::after{content:"See EMI plans \2192";text-decoration:none;background:#0D77B6;color:#FFFFFF;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800}
+.product-price.nj-bb-top .emi-strip:hover::after{background:#0A5C8C}
+.product-price.nj-bb-top .emi-strip .emi-strip__from b{color:#0D77B6 !important}
+@media (max-width:767px){
+  .product-price .nj-bb-pricebox--bf{background:linear-gradient(160deg,#14161C 0,#14161C 55%,#1C3554 55%,#1C3554 66%,#14161C 66%) !important}
+  .product-price .nj-bb-pricebox--bf .nj-pdp-a-price .nj-pdp-a-price__now{font-size:36px !important}
+  .product-price .nj-bb-pricebox--bf .nj-bb-offblock{min-width:104px}
+  .product-price .nj-bb-pricebox--bf .nj-bb-offblock__pct{font-size:32px !important}
+  .product-price .nj-bb-pricebox--bf .nj-bb-bfmid{border-left:0;border-top:1px dashed rgba(255,255,255,.18)}
+  .product-price.nj-bb-top .emi-strip{padding:8px 124px 8px 56px !important}
+  .product-price.nj-bb-top .emi-strip::after{font-size:12px;padding:7px 11px}
+}
+
+/* ==== 27 Nov rev 13: price card = navy "Black Friday price" header + big price, % OFF chip, MRP / You save / taxes line ==== */
+.product-price.nj-bb-top > .nj-bb-pricebox.nj-bb-pc{display:block !important;flex:0 0 100% !important;width:100%;background:#FFFFFF !important;border:1px solid #CFE3EF !important;border-radius:16px;overflow:hidden;box-shadow:none !important;padding:0 !important}
+.product-price .nj-bb-pc__head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#2E4270;padding:11px 18px}
+.product-price .nj-bb-pc__head--plain{background:#F4F8FB;border-bottom:1px solid #E6EEF3;padding:8px 18px}
+.product-price .nj-bb-pc__title{font-size:14px !important;font-weight:800;font-style:italic;letter-spacing:.04em;text-transform:uppercase;color:#FFFFFF !important}
+.product-price .nj-bb-pc__head--plain .nj-bb-pc__title{font-style:normal;font-size:12px !important;color:#2E4270 !important;letter-spacing:.08em}
+.product-price .nj-bb-pc__ends{font-size:14px !important;color:#DCE3F2 !important}
+.product-price .nj-bb-pc__ends b{font-size:14px !important;color:#FFC72C !important;font-weight:800;font-variant-numeric:tabular-nums;margin-left:2px}
+.product-price .nj-bb-pc__body{padding:16px 18px 16px}
+.product-price .nj-bb-pc .price-rating-row.nj-pdp-a-price{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.product-price .nj-bb-pc .nj-pdp-a-price .nj-pdp-a-price__now{font-size:44px !important;font-weight:900 !important;color:#353332 !important;line-height:1.05;letter-spacing:-.01em;text-shadow:none}
+.product-price .nj-bb-pc__off{display:inline-flex;align-items:center;background:#FDE7EE;border-radius:8px;padding:7px 12px}
+.product-price .nj-bb-pc__off span{font-size:16px !important;font-weight:800;color:#B0003A !important;line-height:1}
+.product-price .nj-bb-pc .nj-pdp-a-price__note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:8px 0 0}
+.product-price .nj-bb-pc .nj-pdp-a-price__note span,.product-price .nj-bb-pc .nj-pdp-a-price__note s{font-size:16px !important;color:#6B6B6B !important}
+.product-price .nj-bb-pc .nj-bb-pc__save span{font-weight:800;color:#06704A !important}
+.product-price .nj-bb-pc .nj-bb-pc__tax{font-size:15px !important}
+.product-price .nj-bb-pc .hidden{display:none !important}
+@media (max-width:767px){
+  .product-price .nj-bb-pc__head{padding:9px 14px}
+  .product-price .nj-bb-pc__title,.product-price .nj-bb-pc__ends,.product-price .nj-bb-pc__ends b{font-size:12px !important}
+  .product-price .nj-bb-pc__body{padding:12px 14px}
+  .product-price .nj-bb-pc .nj-pdp-a-price .nj-pdp-a-price__now{font-size:34px !important}
+  .product-price .nj-bb-pc__off span{font-size:13px !important}
+  .product-price .nj-bb-pc .nj-pdp-a-price__note span,.product-price .nj-bb-pc .nj-pdp-a-price__note s{font-size:13px !important}
+}
+
+/* ==== 27 Nov rev 14: open price layout (no card) — price · struck MRP · red % off, save line, slim navy BF strip, EMI as a text line ==== */
+.product-title-row h1.product-heading{font-size:21px !important;line-height:1.35 !important}
+.product-price.nj-bb-top > .nj-pp{display:block !important;flex:0 0 100% !important;width:100%;margin:2px 0 0;padding:0;background:none;border:0}
+.product-price.nj-bb-top .nj-pp .nj-pp__row{display:flex !important;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0}
+.product-price.nj-bb-top .nj-pp .nj-pdp-a-price__now{font-size:32px !important;font-weight:800 !important;color:#1F2A3D !important;line-height:1.1 !important;letter-spacing:-.01em;text-shadow:none !important;background:none !important;padding:0 !important}
+.product-price.nj-bb-top .nj-pp .nj-pp__mrp,.product-price.nj-bb-top .nj-pp .nj-pp__mrp span{font-size:17px !important;color:#8A8A8A !important;font-weight:500;text-decoration:line-through}
+.product-price.nj-bb-top .nj-pp .nj-pp__off,.product-price.nj-bb-top .nj-pp .nj-pp__off span{font-size:19px !important;font-weight:800 !important;color:#E50047 !important;background:none !important;padding:0 !important}
+.product-price.nj-bb-top .nj-pp .nj-pp__note{display:block;margin:4px 0 0 !important;font-size:14px !important;color:#6B6B6B !important;line-height:1.4}
+.product-price.nj-bb-top .nj-pp .nj-pp__note span{font-size:14px !important;color:#6B6B6B !important}
+.product-price.nj-bb-top .nj-pp .nj-pp__note b{font-size:14px !important;font-weight:800;color:#06704A !important}
+.product-price.nj-bb-top .nj-pp .nj-pp__bf{display:inline-flex;align-items:center;gap:8px;margin:12px 0 2px;padding:7px 14px;background:#2E4270;border-radius:8px;font-size:14px;color:#DCE3F2;line-height:1.2}
+.product-price.nj-bb-top .nj-pp .nj-pp__bf i{font-style:italic;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#FFFFFF;font-size:13px}
+.product-price.nj-bb-top .nj-pp .nj-pp__bf b{color:#FFC72C;font-weight:800;font-variant-numeric:tabular-nums}
+.product-price.nj-bb-top .nj-pp .hidden{display:none !important}
+/* EMI: plain text line, no card */
+.product-price.nj-bb-top .emi-strip{display:block !important;min-height:0 !important;margin:6px 0 0 !important;padding:0 0 14px !important;background:none !important;border:0 !important;border-bottom:1px solid #E6EBEF !important;border-radius:0 !important;box-shadow:none !important;text-align:left;width:100%;cursor:pointer}
+.product-price.nj-bb-top .emi-strip::before,.product-price.nj-bb-top .emi-strip::after{content:none !important;display:none !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__text{display:flex;flex-direction:column;gap:2px}
+.product-price.nj-bb-top .emi-strip .emi-strip__from{font-size:17px !important;font-weight:500 !important;color:#1F2A3D !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__from b{font-weight:800;color:#1F2A3D !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__from::after{content:"See EMI plans";margin-left:10px;font-weight:700;color:#0D77B6}
+.product-price.nj-bb-top .emi-strip:hover .emi-strip__from::after{text-decoration:underline;text-underline-offset:3px}
+.product-price.nj-bb-top .emi-strip .emi-strip__foot{font-size:13px !important;color:#6B6B6B !important}
+@media (max-width:767px){
+  .product-title-row h1.product-heading{font-size:18px !important}
+  .product-price.nj-bb-top .nj-pp .nj-pdp-a-price__now{font-size:28px !important}
+  .product-price.nj-bb-top .nj-pp .nj-pp__mrp,.product-price.nj-bb-top .nj-pp .nj-pp__mrp span{font-size:15px !important}
+  .product-price.nj-bb-top .nj-pp .nj-pp__off,.product-price.nj-bb-top .nj-pp .nj-pp__off span{font-size:16px !important}
+  .product-price.nj-bb-top .nj-pp .nj-pp__note,.product-price.nj-bb-top .nj-pp .nj-pp__note span,.product-price.nj-bb-top .nj-pp .nj-pp__note b{font-size:13px !important}
+  .product-price.nj-bb-top .nj-pp .nj-pp__bf{font-size:12px;padding:6px 12px;gap:6px}
+  .product-price.nj-bb-top .nj-pp .nj-pp__bf i{font-size:11.5px}
+  .product-price.nj-bb-top .emi-strip .emi-strip__from{font-size:15px !important}
+  .product-price.nj-bb-top .emi-strip .emi-strip__foot{font-size:12px !important}
+}
+.product-price.nj-bb-top .nj-pp .nj-pp__row{justify-content:flex-start !important;width:auto !important}
+.product-price.nj-bb-top .nj-pp .nj-pp__row > *{flex:0 0 auto !important;margin:0 !important;width:auto !important}
+/* 27 Nov: slightly larger product title on desktop */
+@media (min-width:1024px){.product-title-row h1.product-heading{font-size:24px !important;line-height:1.3 !important}}
+/* 27 Nov: equal, stable chip sizes — every chip same height, text on one line, up to 3 per row on desktop */
+.product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{align-items:stretch !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{height:56px !important;min-height:56px !important;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal !important;padding:6px 10px !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option .nj-bb-delta{line-height:1.1}
+@media (min-width:768px){.product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (min-width:768px) and (max-width:1199px){.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{font-size:12.5px !important;padding:6px 6px !important}}
+/* 27 Nov: smaller option chips */
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{height:46px !important;min-height:46px !important;font-size:13.5px !important;border-radius:10px !important;gap:0 !important;padding:4px 8px !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option .nj-bb-delta{font-size:11.5px !important}
+@media (min-width:768px){.product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{grid-template-columns:repeat(3,minmax(0,190px)) !important}}
+@media (max-width:767px){.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{height:44px !important;min-height:44px !important;font-size:12.5px !important}}
+@media (min-width:768px) and (max-width:1199px){.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{font-size:11.5px !important;padding:3px 4px !important;letter-spacing:-.01em}}
+/* 27 Nov: pill-shaped option chips (same shape as Add to cart / Buy it now), sized to the screen */
+.product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{border-radius:999px !important;height:clamp(40px,3.1vw,46px) !important;min-height:0 !important;padding:2px 12px !important;font-size:clamp(12px,0.95vw,14px) !important;border:1px solid #CBD6E0 !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option:hover{border-color:#3F74AE !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option input:checked + label{background:#3F74AE !important;border-color:#3F74AE !important;color:#FFFFFF !important;box-shadow:none !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option .nj-bb-delta{font-size:clamp(10.5px,0.8vw,11.5px) !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option.nj-bb-cond-off .option{border-color:#E9EDF1 !important}
+@media (min-width:768px) and (max-width:1199px){.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{font-size:11.5px !important;padding:2px 6px !important;height:42px !important}}
+@media (max-width:767px){.product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{gap:8px !important}.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{height:42px !important;font-size:12px !important;padding:2px 8px !important}}
+/* 27 Nov: EMI line with divider above and icon tile */
+.product-price.nj-bb-top .emi-strip{position:relative !important;border-top:1px solid #E6EBEF !important;margin-top:14px !important;padding:14px 0 14px 50px !important}
+.product-price.nj-bb-top .emi-strip::before{content:"" !important;display:block !important;position:absolute;left:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;background:#EEF8FC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233F74AE' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/18px no-repeat}
+.product-price.nj-bb-top .emi-strip .emi-strip__from::after{content:"See EMI plans \2192" !important;color:#3F74AE !important}
+/* 27 Nov: chips use the Add to cart colour; pill-shaped Black Friday strip; show the title below 1025px too (theme hid it there) */
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option input:checked + label{background:#0D77B6 !important;border-color:#0D77B6 !important;color:#FFFFFF !important}
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option:hover{border-color:#0D77B6 !important}
+.product-price.nj-bb-top .nj-pp .nj-pp__bf{border-radius:999px !important;padding:8px 18px !important}
+@media only screen and (max-width:1024px){
+  .product-content-wrapper .product-title-row h1.product-heading{display:block !important;width:100%;margin:0 0 10px !important;text-align:left;line-height:1.3}
+}
+/* 27 Nov: EMI line — no icon, darker dividers, plain "See EMI plans" */
+.product-price.nj-bb-top .emi-strip{padding:14px 0 !important;border-top:1px solid #C9D3DC !important;border-bottom:1px solid #C9D3DC !important}
+.product-price.nj-bb-top .emi-strip::before{content:none !important;display:none !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__from b{font-weight:800 !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__from::after{content:"See EMI plans" !important;font-weight:800 !important}
+/* 27 Nov: mobile — title only once (theme shows it in the top bar), roomier 2-column option chips */
+@media only screen and (max-width:768px){
+  .product-content-wrapper .product-title-row h1.product-heading{display:none !important}
+}
+@media (max-width:767px){
+  .product_variant_options.nj-bb-bottom .product-selector-option .product-selector-option-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  .product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option{height:46px !important;font-size:13.5px !important;padding:2px 10px !important}
+  .product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option .nj-bb-delta{font-size:11.5px !important}
+}
+/* 27 Nov: buyback / store / return cards in 3 columns */
+#desktop-bb-container{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}
+#desktop-bb-container .custom-bb-child{min-width:0 !important;flex:none !important}
+@media (max-width:767px){#desktop-bb-container{grid-template-columns:1fr !important;gap:8px !important}}
+/* 27 Nov: trust cards — 3 columns on desktop/tablet only (theme keeps its own mobile cards), uniform content */
+@media (max-width:768px){#desktop-bb-container{display:none !important}}
+#desktop-bb-container .custom-bb-child{padding:12px 14px !important;align-items:center !important}
+#desktop-bb-container .custom-bb-child img,#desktop-bb-container .custom-bb-child > div > svg{width:28px !important;height:28px !important;flex:0 0 28px}
+#desktop-bb-container .custom-bb-child span{white-space:nowrap}
+/* 27 Nov: trust cards on tablet — one per row so text never clips */
+@media (min-width:769px) and (max-width:1199px){
+  #desktop-bb-container{grid-template-columns:1fr !important;gap:8px !important}
+  #desktop-bb-container .custom-bb-child span{white-space:normal}
+}
+/* 28 Nov: no divider above EMI, tighter gap */
+.product-price.nj-bb-top .emi-strip{border-top:0 !important;margin-top:4px !important;padding-top:6px !important}
+/* Configuration order: 1. Memory -> 2. Storage -> 3. Warranty -> 4. Condition */
+.product_variant_options.nj-bb-bottom > .product-selector-option{order:3}
+.product_variant_options.nj-bb-bottom > .product-selector-option[class*="select-ram"],
+.product_variant_options.nj-bb-bottom > .product-selector-option[class*="select-memory"]{order:1}
+.product_variant_options.nj-bb-bottom > .product-selector-option[class*="select-hard"],
+.product_variant_options.nj-bb-bottom > .product-selector-option[class*="select-ssd"],
+.product_variant_options.nj-bb-bottom > .product-selector-option[class*="select-hdd"],
+.product_variant_options.nj-bb-bottom > .product-selector-option[class*="select-storage"]{order:2}
+.product_variant_options.nj-bb-bottom > .nj-wty-slot,
+.product_variant_options.nj-bb-bottom > [data-nj-cfg-warranty-mount]{order:4}
+.product_variant_options.nj-bb-bottom > .select-condition{order:5}
+/* 28 Nov: one shape for every box on the description side - rounded rectangle (12px) */
+.product_variant_options.nj-bb-bottom .product-selector-option-list .variant-option .option,
+.product-content-wrapper .ATC,.product-content-wrapper .Share,.product-content-wrapper .large-btn,.product-content-wrapper .medium-btn,
+.product-content-wrapper .breeze_button,.product-content-wrapper .breeze_button button,.product-content-wrapper .product-form_breezeButton,
+.product-content-wrapper .shopify-payment-button__button,.product-content-wrapper .live-pdp-btn,
+.product-content-wrapper .quantity-inputs,.product-content-wrapper .product-quantity-inner,
+.product-price.nj-bb-top .nj-pp .nj-pp__bf,.product-price .nj-bb-pill,
+.live-store-tag{border-radius:12px !important}
+/* 28 Nov: trust cards - text stays inside the card */
+#desktop-bb-container .custom-bb-child{position:relative;overflow:hidden;padding-right:30px !important}
+#desktop-bb-container .custom-bb-child > div{min-width:0 !important}
+#desktop-bb-container .custom-bb-child span{white-space:normal !important;overflow-wrap:break-word}
+#desktop-bb-container .custom-bb-child span[style*="bold"]{font-size:15px !important;line-height:1.25}
+/* 28 Nov b: clearer option titles, normal case */
+.product_variant_options.nj-bb-bottom .variant-title{text-transform:none !important;font-size:16px !important;font-weight:700 !important;color:#1B2433 !important;letter-spacing:0 !important;opacity:1 !important}
+.product_variant_options.nj-bb-bottom .variant-title::first-letter{text-transform:uppercase}
+/* 28 Nov b: Buy it now - same 12px shape (Breeze renders its own button) */
+.product-content-wrapper .pdp-action-wrapper button,.product-content-wrapper .pdp-action-wrapper a,
+.product-content-wrapper [class*="breeze"] button,.product-content-wrapper [class*="breeze"] a,
+.product-content-wrapper [class*="breeze"] > div,.product-content-wrapper [class*="Breeze"],
+.product-content-wrapper .beginCheckoutBuyNow,.product-content-wrapper .beginCheckoutBuyNow *{border-radius:12px !important}
+/* 28 Nov b: tighter Black Friday to EMI gap, bolder EMI line */
+.product-price.nj-bb-top .nj-pp .nj-pp__bf{margin-bottom:0 !important}
+.product-price.nj-bb-top .emi-strip{margin-top:0 !important;padding-top:4px !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__from{font-size:18px !important;font-weight:600 !important;color:#1B2433 !important}
+.product-price.nj-bb-top .emi-strip .emi-strip__from b{font-size:21px !important;font-weight:900 !important;color:#0D77B6 !important}
+/* 28 Nov c: smaller trust cards */
+#desktop-bb-container .custom-bb-child{padding:8px 26px 8px 12px !important;min-height:0 !important;height:auto !important;gap:10px !important}
+#desktop-bb-container .custom-bb-child img,#desktop-bb-container .custom-bb-child > div > svg{width:24px !important;height:24px !important;flex:0 0 24px}
+#desktop-bb-container .custom-bb-child span{font-size:12.5px !important;line-height:1.35 !important}
+#desktop-bb-container .custom-bb-child span[style*="bold"]{font-size:14px !important;line-height:1.25 !important}
+#desktop-bb-container .custom-bb-child .buy-b-price{font-size:12.5px !important;padding:1px 6px !important}
+/* 28 Nov d: EMI amount - one even size for "₹1,209/month" */
+.product-price.nj-bb-top .emi-strip .emi-strip__from b,.product-price.nj-bb-top .emi-strip .emi-strip__from b *{font-size:21px !important;font-weight:900 !important;color:#0D77B6 !important;line-height:1.2 !important;letter-spacing:0 !important}
+@media (max-width:767px){
+  .product-price.nj-bb-top .emi-strip .emi-strip__from{font-size:15px !important}
+  .product-price.nj-bb-top .emi-strip .emi-strip__from b,.product-price.nj-bb-top .emi-strip .emi-strip__from b *{font-size:18px !important}
+  .product-price.nj-bb-top .emi-strip .emi-strip__from::after{font-size:15px !important}
+}
+/* ==== 30 Nov: options as summary + Change panel ==== */
+.nj-cfg-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #D5DCE2;border-radius:12px;padding:12px 14px;margin:14px 0 10px;background:#fff}
+.nj-cfg-sum__txt b{display:block;font-size:15px;font-weight:700;color:#1F2A3D;line-height:1.3}
+.nj-cfg-sum__txt span{display:block;font-size:13px;color:#6B6B6B;margin-top:2px}
+.nj-cfg-sum__btn{flex:0 0 auto;background:#0D77B6;color:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.product_variant_options.nj-bb-bottom.nj-cfg-closed{display:none !important}
+.nj-cfg-head,.nj-cfg-done{display:none}
+.product_variant_options.nj-bb-bottom.nj-cfg-open{display:block !important;position:fixed !important;z-index:2147483000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:#fff;border-radius:16px;padding:18px 20px 16px !important;box-shadow:0 20px 50px -10px rgba(0,0,0,.35)}
+.nj-cfg-open .nj-cfg-head{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:800;color:#1F2A3D;margin-bottom:6px}
+.nj-cfg-x{background:none;border:0;font-size:26px;line-height:1;color:#6B6B6B;cursor:pointer;padding:0 4px}
+.nj-cfg-open .nj-cfg-done{display:block;width:100%;margin-top:16px;background:#0D77B6;color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;position:sticky;bottom:0}
+.nj-cfg-back{display:none}
+.nj-cfg-back.is-on{display:block;position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:2147482999}
+html.nj-cfg-lock,html.nj-cfg-lock body{overflow:hidden !important}
+@media (max-width:767px){
+  .product_variant_options.nj-bb-bottom.nj-cfg-open{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:82vh;border-radius:18px 18px 0 0;padding:16px 16px 14px !important}
+  .nj-cfg-sum__txt b{font-size:14px}
+}
+/* ==== 30 Nov rev2: prominent "Build your laptop" card, solid panel ==== */
+.nj-vp-more{display:none !important}
+.nj-cfg-sum{display:block;border:1.5px solid #0D77B6;background:#F4FAFD;border-radius:12px;padding:14px 16px;margin:14px 0 12px;cursor:pointer;transition:box-shadow .15s}
+.nj-cfg-sum:hover{box-shadow:0 6px 16px -8px rgba(13,119,182,.6)}
+.nj-cfg-sum__top{display:flex;align-items:center;gap:12px}
+.nj-cfg-sum__top > div{flex:1;min-width:0}
+.nj-cfg-sum__top b{display:block;font-size:16px;font-weight:800;color:#1F2A3D}
+.nj-cfg-sum__top span[data-nj-cfg-hint]{display:block;font-size:13px;color:#0D77B6;font-weight:600;margin-top:1px}
+.nj-cfg-sum__ico{flex:0 0 36px;height:36px;border-radius:10px;background:#0D77B6;color:#fff;display:flex;align-items:center;justify-content:center}
+.nj-cfg-sum__btn{flex:0 0 auto;background:#0D77B6;color:#fff;border-radius:12px;padding:9px 16px;font-weight:800;font-size:14px}
+.nj-cfg-sum__pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nj-cfg-pill{background:#fff;border:1px solid #CFE3EF;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;color:#1F2A3D}
+.nj-cfg-pill em{font-style:normal;font-weight:500;color:#6B6B6B;margin-right:5px}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open{background:#FFFFFF !important;opacity:1 !important;filter:none !important;z-index:2147483001 !important}
+@media (max-width:767px){.nj-cfg-sum__btn{padding:8px 12px;font-size:13px}.nj-cfg-sum__top b{font-size:15px}}
+/* ==== 8 Dec: Customise opens INLINE below the card (no pop-up), options in label-left / choices-right layout ==== */
+.nj-cfg-back{display:none !important}
+html.nj-cfg-lock,html.nj-cfg-lock body{overflow:visible !important}
+.nj-cfg-sum.is-open{border-radius:12px 12px 0 0;margin-bottom:0;border-bottom-color:rgba(13,119,182,.18)}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open{position:static !important;transform:none !important;left:auto !important;top:auto !important;width:100% !important;max-height:none !important;overflow:visible !important;z-index:auto !important;box-shadow:none !important;margin:0 0 12px !important;padding:4px 16px 14px !important;border:1.5px solid rgb(13,119,182) !important;border-top:0 !important;border-radius:0 0 12px 12px !important;background:rgb(255,255,255) !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .nj-cfg-head{display:none !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option{display:grid !important;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0 !important;margin:0 !important;border-top:1px solid rgb(238,242,245)}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option:first-of-type{border-top:0}
+.nj-cfg-warranty-mount[hidden]{display:none !important}
+.nj-pp__wty-tag{color:#0D77B6;font-weight:700}
+.nj-pp__wty-tag[hidden]{display:none !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option .variant-title{font-size:14px !important;font-weight:700 !important;color:rgb(31,42,61) !important;padding-top:8px;margin:0 !important;text-transform:none !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option .product-selector-option-list{display:flex !important;flex-wrap:wrap !important;gap:8px !important;grid-template-columns:none !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option-list .variant-option{width:auto !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option-list .variant-option .option{height:auto !important;min-height:38px !important;flex-direction:row !important;gap:5px !important;padding:7px 13px !important;border-radius:10px !important;border:1px solid rgb(213,220,226) !important;background:rgb(255,255,255) !important;color:rgb(31,42,61) !important;font-size:13.5px !important;font-weight:600 !important;white-space:nowrap !important;box-shadow:none !important;width:auto !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option-list .variant-option .option .nj-bb-delta{font-size:12px !important;color:rgb(6,112,74) !important;font-weight:700 !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option-list .variant-option input:checked + label{background:rgb(255,255,255) !important;border:1.5px solid rgb(13,119,182) !important;color:rgb(13,119,182) !important;font-weight:800 !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option-list .variant-option.nj-bb-cond-off .option{background:rgb(255,255,255) !important;border:1px dashed rgb(213,220,226) !important;color:rgb(179,186,194) !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .nj-bb-cond-note{grid-column:2 !important;margin:2px 0 0 !important;font-size:12.5px !important;white-space:normal !important;width:auto !important}
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .nj-cfg-done{position:static !important;margin-top:10px;padding:10px !important;font-size:14px !important;border-radius:10px !important}
+@media (max-width:767px){
+  .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option{grid-template-columns:1fr;gap:6px}
+  .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .product-selector-option .variant-title{padding-top:0}
+  .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open .nj-bb-cond-note{grid-column:1 !important}
+}
+/* 8 Dec test: label-left options shown directly (no card) on one product only */
+.product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-cfg-inline{border:1px solid rgb(225,233,239) !important;border-radius:14px !important;padding:6px 18px 8px !important;margin:14px 0 12px !important}
+/* 8 Dec: tablet + mobile only — price, savings, BF strip and EMI sit in one soft box */
+@media only screen and (max-width:1024px){
+  .product-price.nj-bb-top{background:rgb(247,248,250) !important;border:1px solid rgb(221,226,231) !important;border-radius:14px !important;padding:14px 16px !important;margin:10px 0 14px !important}
+  .product-price.nj-bb-top .emi-strip{border-top:0 !important;border-bottom:0 !important;padding:10px 0 0 !important;margin-top:4px !important}
+}
+/* 8 Dec: mobile — hide the back arrow above the product title, keep the title */
+@media only screen and (max-width:768px){
+  .breadcrumb-item:has(> .breadcrumb-back){display:none !important}
+}
+/* 9 Dec: Expected Dispatch hidden on all views (pincode check shows the delivery date) */
+.product-dispatch-info{display:none !important}
+/* 9 Dec: MOBILE PDP v3 - scheme A (Denim + amber). Order: rating, price, hero slider, build card, delivery, sale */
+@media only screen and (max-width:767px){
+  .product-content-wrapper{display:flex !important;flex-direction:column !important}
+  .product-content-wrapper > *{order:20}
+  .product-content-wrapper > .product-title-row{order:0}
+  .product-content-wrapper > .nj-pdp-a-rating{order:1}
+  .product-content-wrapper > .product-price.nj-bb-top{order:2}
+  .product-content-wrapper > .nj-hero{order:3}
+  .product-content-wrapper > .nj-vp-more{display:none !important}
+  .product-content-wrapper > .nj-cfg-sum{order:4}
+  .product-content-wrapper > .product_variant_options{order:5}
+  .product-content-wrapper > .shopify-app-block{order:6}
+  .product-content-wrapper > .promo-card-root{order:7}
+  .product-price.nj-bb-top{background:linear-gradient(135deg,rgb(230,241,248),rgb(247,251,254)) !important;border:1.5px solid rgb(185,214,234) !important}
+  .product-price.nj-bb-top .nj-pp [data-nj-pdp-price],.product-price.nj-bb-top .price-item--sale,.product-price.nj-bb-top .nj-pp__now,.product-price.nj-bb-top .nj-pdp-a-price__now{color:rgb(13,119,182) !important;font-weight:900 !important}
+  .product-price.nj-bb-top .nj-pp__off{background:rgb(255,107,53) !important;color:rgb(255,255,255) !important;border-radius:6px !important;padding:2px 7px !important;font-weight:800 !important}
+  .product-price.nj-bb-top .nj-pp__off *{color:rgb(255,255,255) !important}
+  .product-price.nj-bb-top .emi-strip b{color:rgb(13,119,182) !important;font-size:17px !important;font-weight:900 !important}
+  .nj-hero-src{display:none !important}
+  .nj-hero{order:3;overflow:hidden;margin:0 0 14px;position:relative}
+  .nj-hero__track{display:flex;transition:transform .45s ease}
+  .nj-hero__slide{flex:0 0 100%;min-width:100%}
+  .nj-hero__slide > .custom-bb-child{width:100% !important;max-width:100% !important;margin:0 !important;background:linear-gradient(90deg,rgb(255,246,214),rgb(255,253,245)) !important;border:1px solid rgb(255,199,44) !important;border-radius:12px !important;box-shadow:none !important}
+  .nj-hero__dots{display:flex;justify-content:center;gap:4px;margin-top:6px}
+  .nj-hero__dots i{width:4px;height:4px;border-radius:4px;background:rgb(201,211,220);transition:width .3s}
+  .nj-hero__dots i.on{width:14px;background:rgb(13,119,182)}
+  .nj-cfg-sum{background:rgb(255,255,255) !important;border:1.5px solid rgb(13,119,182) !important;border-radius:14px !important}
+  .nj-cfg-sum .nj-cfg-sum__btn{background:rgb(13,119,182) !important;color:rgb(255,255,255) !important;border-color:rgb(13,119,182) !important}
+  .nj-cfg-sum__pills{display:grid !important;grid-template-columns:1fr 1fr !important;gap:7px !important}
+  .nj-cfg-sum__pills .nj-cfg-pill{display:block !important;background:rgb(230,241,248) !important;border:0 !important;border-radius:10px !important;padding:8px 10px !important;color:rgb(13,119,182) !important;font-weight:800 !important;font-size:13.5px !important;white-space:normal !important}
+  .nj-cfg-sum__pills .nj-cfg-pill em{display:block;font-style:normal;font-weight:500;font-size:12px;color:rgb(91,127,160)}
+  .product-media-container.nj-has-img-actions{position:relative}
+  .nj-img-actions{position:absolute;top:10px;right:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
+  .nj-img-actions > *{width:36px !important;height:36px !important;min-width:0 !important;padding:0 !important;margin:0 !important;border-radius:50% !important;background:rgb(255,255,255) !important;box-shadow:0 2px 8px rgba(46,66,112,.18) !important;display:flex !important;align-items:center !important;justify-content:center !important;border:0 !important}
+  .nj-img-actions .nm-wishlist-button span:not(:has(svg)){display:none !important}
+}
+@media only screen and (max-width:767px){
+  .nj-img-actions{top:58px !important}
+  .nj-img-actions .Share-mobile{flex:none !important;max-width:36px !important;overflow:visible !important;color:rgb(13,119,182) !important}
+  .nj-img-actions .share-icon-mobile,.nj-img-actions .share-icon-mobile svg{display:block !important;width:18px !important;height:18px !important;opacity:1 !important;visibility:visible !important}
+  .nj-img-actions .Share-mobile svg *{stroke:rgb(13,119,182) !important}
+}
+/* 9 Dec: mobile sticky bar - price + EMI + Add to cart + Buy now */
+@media only screen and (max-width:767px){
+  .nj-mbar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgb(255,255,255);border-top:1px solid rgb(221,226,231);box-shadow:0 -6px 16px rgba(46,66,112,.1);display:flex;gap:8px;align-items:center;padding:10px 12px}
+  .nj-mbar__p{line-height:1.1;min-width:76px}
+  .nj-mbar__p b{display:block;font-size:17px;font-weight:900;color:rgb(46,66,112)}
+  .nj-mbar__p span{display:block;font-size:11px;font-weight:800;color:rgb(13,119,182)}
+  .nj-mbar button{flex:1;border-radius:10px;padding:12px 6px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer}
+  .nj-mbar__atc{background:rgb(255,255,255);border:1.5px solid rgb(13,119,182);color:rgb(13,119,182)}
+  .nj-mbar__atc:disabled{opacity:.5}
+  .nj-mbar__buy{background:rgb(13,119,182);border:1.5px solid rgb(13,119,182);color:rgb(255,255,255)}
+  body.nj-has-mbar .pdp-action-wrapper,body .pdp-action-wrapper{display:none !important}
+  body.nj-has-mbar{padding-bottom:72px}
+}
+@media only screen and (max-width:767px){
+  body .product-content-wrapper .product-price.nj-bb-top .nj-pp .nj-pdp-a-price__now{color:rgb(13,119,182) !important;font-weight:900 !important}
+  body .product-content-wrapper .product-price.nj-bb-top .nj-pp .nj-pp__off{background:rgb(255,107,53) !important;color:rgb(255,255,255) !important;border-radius:6px !important;padding:3px 8px !important;font-weight:800 !important;font-size:14px !important;align-self:center}
+  body .product-content-wrapper .product-price.nj-bb-top .nj-pp .nj-pp__off *{color:rgb(255,255,255) !important}
+}
+/* 9 Dec v2: mobile - wishlist + share in the rating row, tighter spacing, bar above Shopify preview strip */
+@media only screen and (max-width:767px){
+  .product-content-wrapper > .nj-pdp-a-rating.nj-has-row-actions{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:8px;margin:10px 0 8px !important}
+  .nj-has-row-actions .nj-img-actions{position:static !important;top:auto !important;right:auto !important;flex-direction:row !important;gap:8px !important;margin-left:auto}
+  .nj-has-row-actions .nj-img-actions > *{width:34px !important;height:34px !important;box-shadow:0 1px 4px rgba(46,66,112,.16) !important;border:1px solid rgb(221,226,231) !important}
+  body .product-content-wrapper .product-price.nj-bb-top{padding:12px 14px !important;margin:0 0 10px !important}
+  body .product-content-wrapper .product-price.nj-bb-top .nj-pp__note{margin:2px 0 0 !important}
+  body .product-content-wrapper .product-price.nj-bb-top .nj-bb-urgency{margin:8px 0 0 !important;padding:0 !important;min-height:0 !important}
+  body .product-content-wrapper .product-price.nj-bb-top .nj-bb-urgency:not(:has(.nj-bb-pill:not(.hidden))){display:none !important}
+  body .product-content-wrapper .product-price.nj-bb-top .emi-strip{margin:8px 0 0 !important;padding:8px 0 0 !important;border-top:1px solid rgba(46,66,112,.12) !important}
+  .nj-hero{margin:0 0 12px !important}
+  .nj-hero__slide > .custom-bb-child{padding:10px 12px !important;min-height:0 !important}
+  .product-content-wrapper > .nj-cfg-sum{padding:12px !important;margin:0 0 14px !important}
+  .nj-cfg-sum [data-nj-cfg-hint]{display:none !important}
+  .nj-cfg-sum .nj-cfg-sum__top{align-items:center !important;gap:10px !important}
+  .nj-cfg-sum .nj-cfg-sum__top b{font-size:16px !important}
+  .nj-cfg-sum .nj-cfg-sum__ico{width:34px !important;height:34px !important;flex:none}
+  .nj-cfg-sum__pills{margin-top:10px !important}
+  .product-content-wrapper > .shopify-app-block{margin:0 0 14px !important;padding:0 !important}
+  .product-content-wrapper > .promo-card-root{margin:0 0 14px !important}
+  .product-content-wrapper > .product_variant_options{margin:0 0 14px !important}
+
+}
+/* 10 Dec v3: mobile - spacing, overlap fix, build card subtitle, delivery gap, sale card restyle (base design 1) */
+@media only screen and (max-width:767px){
+  .product-content-wrapper > .nj-pdp-a-rating.nj-has-row-actions{margin:8px 0 8px !important}
+  .nj-has-row-actions .nj-img-actions > *{width:34px !important;height:34px !important;max-height:34px !important}
+  .nj-has-row-actions .nj-img-actions .nm-wishlist-button svg{width:17px !important;height:17px !important}
+  body .product-content-wrapper .product-price.nj-bb-top{margin:0 !important;padding:12px 14px 10px !important}
+  body .product-content-wrapper .product-price.nj-bb-top .nj-bb-urgency{margin:6px 0 0 !important}
+  body .product-content-wrapper .product-price.nj-bb-top .nj-bb-pill{margin:0 !important;padding:4px 10px !important}
+  body .product-content-wrapper .product-price.nj-bb-top .emi-strip{margin:8px 0 0 !important;padding:8px 0 0 !important}
+  body .product-content-wrapper .product-price.nj-bb-top .emi-strip__foot{margin-top:2px !important}
+  .product-content-wrapper > .nj-hero{margin:12px 0 12px !important}
+  .nj-cfg-sum .nj-cfg-sum__top > div::after{content:"4 options \00B7  tap to change";display:block;font-size:12px;font-weight:500;color:rgb(107,120,145);margin-top:1px}
+  .nj-cfg-sum{background:linear-gradient(180deg,rgb(243,248,252),rgb(255,255,255)) !important}
+  .product-content-wrapper > .shopify-app-block{margin:0 0 12px !important}
+  .product-content-wrapper > .shopify-app-block .clickpost-edd__container{padding-bottom:0 !important}
+  .product-content-wrapper > .shopify-app-block .response:empty{display:none !important}
+  .product-content-wrapper > .promo-card-root{margin:0 0 14px !important}
+  html:root body .product-content-wrapper .promo-card-root .promo-card{margin:0 !important;border:1.5px solid rgb(13,119,182) !important;border-radius:16px !important;overflow:hidden !important;box-shadow:none !important;background:rgb(255,255,255) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-wrap,html:root body .product-content-wrapper .promo-card-root .njcp-pend{background:rgb(255,255,255) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-sale-hd{background:rgb(13,119,182) !important;background-image:none !important;padding:10px 12px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-sale-hd::before,html:root body .product-content-wrapper .promo-card-root .njcp-sale-hd::after{display:none !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-flash-badge{background:rgb(255,199,44) !important;color:rgb(46,66,112) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-hd-title{font-style:normal !important;font-size:16px !important;font-weight:800 !important;color:rgb(255,255,255) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-hd-save{background:rgb(255,255,255) !important;color:rgb(13,119,182) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-timer{padding:8px 12px !important;background:rgb(243,248,252) !important;border:0 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-tc{background:rgb(13,119,182) !important;border:0 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-tc span,html:root body .product-content-wrapper .promo-card-root .njcp-tc small{color:rgb(255,255,255) !important}
+  html:root body .product-content-wrapper .promo-card-root .nj-bf-stock{padding:8px 12px !important;margin:0 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-body{padding:10px 12px 6px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-bchip{background:rgb(243,248,252) !important;border:0 !important;border-radius:10px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-coupon-row{background:rgb(255,255,255) !important;background-image:none !important;padding:6px 12px 12px !important;display:grid !important;grid-template-columns:1fr auto !important;gap:8px !important;align-items:center !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-coupon-row::before,html:root body .product-content-wrapper .promo-card-root .njcp-coupon-row::after{display:none !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-code-wrap{justify-content:flex-start !important;margin:0 !important;border:1.5px dashed rgb(13,119,182) !important;border-radius:10px !important;padding:6px 10px !important;min-height:42px}
+  html:root body .product-content-wrapper .promo-card-root .njcp-clabel,html:root body .product-content-wrapper .promo-card-root .njcp-divider{color:rgb(107,120,145) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-chip{background:none !important;border:0 !important;color:rgb(13,119,182) !important;font-weight:900 !important;letter-spacing:1px}
+  html:root body .product-content-wrapper .promo-card-root .njcp-apply-btn{width:auto !important;margin:0 !important;min-height:42px !important;padding:0 14px !important;font-size:0 !important;border-radius:10px !important;background:rgb(13,119,182) !important;box-shadow:none !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-apply-btn::before{content:"Apply";font-size:14px;font-weight:800;color:rgb(255,255,255)}
+  html:root body .product-content-wrapper .promo-card-root .njcp-apply-btn svg{width:12px;height:12px;margin-left:4px}
+  html:root body .product-content-wrapper .promo-card-root .njcp-tnc{grid-column:1 / -1;justify-self:center;color:rgb(107,120,145) !important;margin:0 !important}
+}
+/* 10 Dec: mobile - remove white band between title and image */
+@media only screen and (max-width:767px){
+  .breadcrumb-section,.breadcrumb-section > *{padding-bottom:0 !important;margin-bottom:0 !important}
+  .product-section > .section-padding{padding-top:0 !important}
+}
+/* 10 Dec: hide "Only X left at this price" pill on all views */
+.product-price.nj-bb-top .nj-bb-urgency,.product-price .nj-bb-pill--stock{display:none !important}
+/* 10 Dec: mobile - share button matches wishlist (round, same border/shadow) */
+@media only screen and (max-width:767px){
+  html body .nj-has-row-actions .nj-img-actions > button{width:34px !important;height:34px !important;min-width:34px !important;max-width:34px !important;max-height:34px !important;flex:0 0 34px !important;border-radius:50% !important;border:1px solid rgb(221,226,231) !important;background:rgb(255,255,255) !important;box-shadow:0 1px 4px rgba(46,66,112,.16) !important;padding:0 !important}
+  html body .nj-has-row-actions .nj-img-actions .Share-mobile svg,html body .nj-has-row-actions .nj-img-actions .share-icon-mobile{width:16px !important;height:16px !important}
+  html body .nj-has-row-actions .nj-img-actions .Share-mobile svg *{stroke:rgb(46,66,112) !important}
+}
+/* 10 Dec: mobile sale card v2 - cleaner type scale and layout */
+@media only screen and (max-width:767px){
+  html:root body .product-content-wrapper .promo-card-root .njcp-sale-hd{padding:12px 14px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-hd-r1{gap:8px !important;margin:0 0 6px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-flash-badge{font-size:10px !important;padding:3px 8px !important;letter-spacing:.4px}
+  html:root body .product-content-wrapper .promo-card-root .njcp-disc-lbl{font-size:12px !important;color:rgb(255,255,255) !important;opacity:.95}
+  html:root body .product-content-wrapper .promo-card-root .njcp-hd-r2{align-items:center !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-hd-title{font-size:18px !important;font-weight:800 !important;letter-spacing:0 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-hd-save{font-size:11px !important;font-weight:800 !important;padding:4px 10px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-timer{display:flex !important;justify-content:space-between !important;align-items:center !important;padding:10px 14px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-timer-label{font-size:11px !important;font-weight:800 !important;letter-spacing:.4px;color:rgb(46,66,112) !important;margin:0 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-timer-cards{gap:5px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-tc{width:40px !important;min-width:40px !important;height:38px !important;padding:3px 0 !important;border-radius:8px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-tc span{font-size:15px !important;font-weight:900 !important;line-height:1.1 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-tc small{font-size:8px !important;opacity:.85;letter-spacing:.3px}
+  html:root body .product-content-wrapper .promo-card-root .nj-bf-stock{padding:8px 14px !important;font-size:12.5px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-body{padding:12px 14px 4px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-chips-col{gap:8px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-bchip{padding:10px 4px 8px !important;min-height:0 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-btxt{font-size:12px !important;line-height:1.3 !important;font-weight:700 !important;color:rgb(46,66,112) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-btxt *{font-size:inherit}
+  html:root body .product-content-wrapper .promo-card-root .njcp-b-sub{font-size:10.5px !important;font-weight:600 !important;color:rgb(6,112,74) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-disclaimer{font-size:10.5px !important;margin:8px 0 0 !important;color:rgb(107,120,145) !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-coupon-row{padding:10px 14px 12px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-code-wrap{min-height:44px !important;padding:4px 12px !important;gap:6px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-clabel{font-size:10.5px !important;font-weight:700 !important;letter-spacing:.3px}
+  html:root body .product-content-wrapper .promo-card-root .njcp-chip{font-size:16px !important;padding:0 !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-apply-btn{min-height:44px !important;padding:0 18px !important}
+  html:root body .product-content-wrapper .promo-card-root .njcp-apply-btn::before{font-size:15px}
+  html:root body .product-content-wrapper .promo-card-root .njcp-tnc{font-size:11px !important}
+}
+@media only screen and (max-width:767px){
+  html body .nj-mbar{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;margin:0 !important;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)) !important;z-index:2147483000 !important}
+}
+/* 10 Dec: mobile colour pass - black bold price, red % off, black EMI amount, white option tiles */
+@media only screen and (max-width:767px){
+  html body .product-content-wrapper .product-price.nj-bb-top .nj-pp .nj-pdp-a-price__now{color:rgb(17,17,17) !important;font-weight:900 !important}
+  html body .product-content-wrapper .product-price.nj-bb-top .nj-pp .nj-pp__off{background:rgb(229,0,71) !important}
+  html body .product-content-wrapper .product-price.nj-bb-top .emi-strip__from{color:rgb(122,132,148) !important;font-weight:500 !important}
+  html body .product-content-wrapper .product-price.nj-bb-top .emi-strip__from b,html body .product-content-wrapper .product-price.nj-bb-top .emi-strip b{color:rgb(17,17,17) !important;font-weight:900 !important}
+  html body .product-content-wrapper .product-price.nj-bb-top .emi-strip__from::after{color:rgb(13,119,182) !important;font-weight:700 !important}
+  html body .product-content-wrapper .product-price.nj-bb-top .emi-strip__foot{color:rgb(122,132,148) !important}
+  html body .nj-cfg-sum .nj-cfg-sum__top b{color:rgb(17,17,17) !important}
+  html body .nj-cfg-sum .nj-cfg-sum__top > div::after{content:"Choose your RAM & storage" !important;color:rgb(122,132,148) !important}
+  html body .nj-cfg-sum .nj-cfg-sum__pills{background:rgb(233,241,248) !important;padding:8px !important;border-radius:12px !important;gap:8px !important}
+  html body .nj-cfg-sum .nj-cfg-sum__pills .nj-cfg-pill{background:rgb(255,255,255) !important;color:rgb(17,17,17) !important;font-weight:800 !important;font-size:14.5px !important;padding:9px 12px !important}
+  html body .nj-cfg-sum .nj-cfg-sum__pills .nj-cfg-pill em{color:rgb(122,132,148) !important;font-size:12.5px !important;font-weight:500 !important}
+  html body .nj-mbar__p b{color:rgb(17,17,17) !important;font-weight:900 !important}
+  html body .nj-mbar__p span{color:rgb(17,17,17) !important;font-weight:900 !important;font-size:12px !important}
+}
+@media only screen and (max-width:767px){
+  html body .product-content-wrapper .product-price.nj-bb-top .emi-strip [data-emi-from],html body .product-content-wrapper .product-price.nj-bb-top .emi-strip b *{color:rgb(17,17,17) !important;font-weight:900 !important}
+}
+/* 10 Dec: Delivery (ClickPost) box restyle - all views */
+html body .clickpost-edd__container{background:rgb(233,241,250) !important;border-radius:14px !important;padding:16px 18px !important;border:0 !important}
+html body .clickpost-edd__container .clickpost-edd__heading{font-size:0 !important;display:block !important;margin:0 0 10px !important;line-height:1 !important}
+html body .clickpost-edd__container .clickpost-edd__heading::after{content:"Check Delivery";font-size:18px;font-weight:800;color:rgb(17,17,17);line-height:1.3}
+html body .clickpost-edd__container .clickpost-edd__form{display:flex !important;align-items:center !important;background:rgb(255,255,255) !important;border:1.5px solid rgb(214,219,225) !important;border-radius:12px !important;padding:0 6px 0 44px !important;height:52px !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='gray' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17h4V6H3v11h2'/%3E%3Cpath d='M14 9h4l3 4v4h-2'/%3E%3Ccircle cx='7.5' cy='17.5' r='1.8'/%3E%3Ccircle cx='16.5' cy='17.5' r='1.8'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:14px center !important;background-size:22px 22px !important}
+html body .clickpost-edd__container .clickpost-edd__drop_pincode-input{flex:1 !important;border:0 !important;outline:0 !important;box-shadow:none !important;background:transparent !important;height:48px !important;padding:0 6px !important;font-size:17px !important;font-weight:700 !important;color:rgb(17,17,17) !important;min-width:0 !important}
+html body .clickpost-edd__container .clickpost-edd__submit-button{background:transparent !important;border:0 !important;box-shadow:none !important;color:rgb(6,112,74) !important;font-size:16px !important;font-weight:800 !important;height:48px !important;padding:0 12px !important;min-width:0 !important;width:auto !important}
+html body .clickpost-edd__container .clickpost-edd__submit-button *{color:rgb(6,112,74) !important}
+html body .clickpost-edd__container .response{margin-top:8px !important;font-size:15px !important;font-weight:700 !important;color:rgb(6,112,74) !important}
+html body .clickpost-edd__container .response *{color:inherit}
+html body .clickpost-edd__container .response:empty{display:none !important}
+/* 10 Dec: mobile bottom sheet for Customise */
+.nj-sh-back,.nj-sh{display:none}
+@media only screen and (max-width:767px){
+  html.nj-sh-lock,html.nj-sh-lock body{overflow:hidden !important}
+  .nj-sh-back{display:block;position:fixed;inset:0;background:rgba(17,24,39,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:2147483100}
+  .nj-sh-back.on{opacity:1;pointer-events:auto}
+  .nj-sh{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;max-height:82vh;background:rgb(255,255,255);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(17,24,39,.2);transform:translateY(105%);transition:transform .28s ease;z-index:2147483200;font-family:inherit}
+  .nj-sh.on{transform:translateY(0)}
+  .nj-sh__grab{width:40px;height:4px;border-radius:4px;background:rgb(221,226,231);margin:10px auto 4px;flex:none}
+  .nj-sh__hd{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 10px;flex:none}
+  .nj-sh__hd b{font-size:18px;font-weight:800;color:rgb(17,17,17)}
+  .nj-sh__x{border:0;background:rgb(243,244,246);width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:rgb(91,107,133)}
+  .nj-sh__body{overflow-y:auto;padding:0 16px 8px;flex:1;-webkit-overflow-scrolling:touch}
+  .nj-sh__ft{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgb(233,236,240);flex:none}
+  .nj-sh__p b{display:block;font-size:19px;font-weight:900;color:rgb(17,17,17)}
+  .nj-sh__p span{display:block;font-size:12px;font-weight:900;color:rgb(17,17,17)}
+  .nj-sh__ok{position:relative;z-index:3;border:0;background:rgb(13,119,182);color:rgb(255,255,255);font-weight:800;font-size:15px;border-radius:12px;padding:13px 30px;font-family:inherit;cursor:pointer;touch-action:manipulation;pointer-events:auto}
+  .nj-sh__x{cursor:pointer;touch-action:manipulation;pointer-events:auto}
+  html body .nj-sh .product_variant_options.nj-in-sheet{display:block !important;position:static !important;margin:0 !important;padding:0 !important;border:0 !important;box-shadow:none !important;background:none !important;max-height:none !important;transform:none !important}
+  html body .nj-sh .nj-in-sheet .nj-cfg-head,html body .nj-sh .nj-in-sheet .nj-cfg-done{display:none !important}
+  html body .nj-sh .nj-in-sheet .nj-sh-hide{display:none !important}
+  html body .nj-sh .nj-in-sheet.nj-sh-single .variant-title{display:none !important}
+  html body .nj-sh .nj-in-sheet.nj-sh-single .product-selector-option-list{display:grid !important;grid-template-columns:1fr !important;gap:8px !important}
+  html body .nj-sh .nj-in-sheet.nj-sh-single .product-selector-option-list .variant-option .option{width:100% !important;justify-content:space-between !important;padding:14px 14px !important;font-size:15px !important;border-radius:12px !important;min-height:50px !important}
+  html body .nj-sh .nj-in-sheet .product-selector-option-list .variant-option input:checked + label{background:rgb(233,241,248) !important}
+}
+@media only screen and (max-width:767px){
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet{border:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;background:none !important}
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet .product-selector-option.nj-sh-hide{display:none !important}
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet .product-selector-option{border-top:0 !important;padding:6px 0 10px !important}
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet.nj-sh-single .product-selector-option .variant-title{display:none !important}
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet.nj-sh-single .product-selector-option-list{display:grid !important;grid-template-columns:1fr !important;gap:8px !important;width:100% !important}
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet.nj-sh-single .product-selector-option-list .variant-option{width:100% !important}
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet.nj-sh-single .product-selector-option-list .variant-option .option{width:100% !important;justify-content:space-between !important;padding:14px !important;font-size:15px !important;border-radius:12px !important;min-height:50px !important}
+  html body .nj-sh .product_variant_options.nj-vp.nj-bb-bottom.nj-cfg-open.nj-in-sheet .product-selector-option-list .variant-option input:checked + label{background:rgb(233,241,248) !important;border:1.5px solid rgb(13,119,182) !important;color:rgb(13,119,182) !important}
+
+}
+@media only screen and (max-width:767px){
+  .nj-sh__name{font-size:14px;font-weight:800;color:rgb(17,17,17);margin:10px 0 8px}
+  .nj-sh__list{display:flex;flex-wrap:wrap;gap:8px}
+  .nj-sh__list.is-single{display:grid;grid-template-columns:1fr}
+  .nj-sh__opt{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid rgb(221,226,231);background:rgb(255,255,255);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:14px;font-weight:700;color:rgb(17,17,17);text-align:left;min-height:44px}
+  .nj-sh__list.is-single .nj-sh__opt{padding:14px;font-size:15px;min-height:52px}
+  .nj-sh__opt i{font-style:normal;font-size:12.5px;font-weight:800;color:rgb(6,112,74)}
+  .nj-sh__opt.on{border-color:rgb(13,119,182);background:rgb(233,241,248);color:rgb(13,119,182)}
+  .nj-sh__opt.on i{color:rgb(13,119,182)}
+  .nj-sh__opt.off{color:rgb(176,184,194);text-decoration:line-through;background:rgb(248,249,250);border-style:dashed}
+  .nj-sh__opt.off i{color:rgb(176,184,194)}
+  .nj-sh__note{font-size:12.5px;color:rgb(6,112,74);font-weight:700;margin:10px 0 0}
+  .nj-sh__wty-list{gap:8px}
+  .nj-sh__wty-opt{padding:12px 14px;align-items:center}
+  .nj-sh__wty-opt.is-included:not(.on){border-color:rgba(15,138,95,.35);background:#F8FDFB}
+  .nj-sh__wty-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .nj-sh__wty-copy strong{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:800;line-height:1.25;color:#1F2A3D}
+  .nj-sh__wty-opt.on .nj-sh__wty-copy strong{color:#0D77B6}
+  .nj-sh__wty-copy small{font-size:12px;font-weight:500;color:#5F6B7A;line-height:1.25}
+  .nj-sh__wty-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:#EBF8F2;color:#0F8A5F;font-size:10.5px;font-weight:700;font-style:normal;line-height:1.4}
+  .nj-sh__wty-opt i{flex:0 0 auto;white-space:nowrap;font-size:13.5px;font-weight:800;color:#0D77B6}
+  .nj-sh__wty-opt i.is-free{color:#0F8A5F}
+  .nj-sh__wty-policy{display:inline-block;margin:4px 0 2px;font-size:12.5px;font-weight:600;color:#0D77B6;text-decoration:underline;text-underline-offset:2px}
+}
+/* 10 Dec: wishlist + share in the rating row on all views */
+html body .product-content-wrapper > .nj-pdp-a-rating.nj-has-row-actions{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:8px}
+html body .nj-has-row-actions .nj-img-actions{position:static !important;display:flex !important;flex-direction:row !important;gap:8px !important;margin-left:auto}
+html body .nj-has-row-actions .nj-img-actions > button{display:flex !important;align-items:center !important;justify-content:center !important;width:36px !important;height:36px !important;min-width:36px !important;max-width:36px !important;max-height:36px !important;flex:0 0 36px !important;margin:0 !important;padding:0 !important;border-radius:50% !important;border:1px solid rgb(221,226,231) !important;background:rgb(255,255,255) !important;box-shadow:0 1px 4px rgba(46,66,112,.16) !important;cursor:pointer}
+html body .nj-has-row-actions .nj-img-actions .nm-wishlist-button span:not(:has(svg)){display:none !important}
+html body .nj-has-row-actions .nj-img-actions svg{width:17px !important;height:17px !important}
+html body .nj-has-row-actions .nj-img-actions .share-icon-mobile{display:flex !important;width:17px !important;height:17px !important}
+html body .nj-has-row-actions .nj-img-actions .Share-mobile svg *{stroke:rgb(46,66,112) !important}
+/* 10 Dec: delivery box - compact sizing on all views (match mobile) */
+html body .clickpost-edd__container{padding:14px 16px !important;max-width:100% !important}
+html body .clickpost-edd__container .clickpost-edd__heading{margin:0 0 8px !important}
+html body .clickpost-edd__container .clickpost-edd__heading::after{font-size:16px !important;font-weight:800 !important}
+html body .clickpost-edd__container .clickpost-edd__form{height:46px !important;border-radius:10px !important;padding:0 4px 0 40px !important;background-position:12px center !important;background-size:20px 20px !important}
+html body .clickpost-edd__container .clickpost-edd__drop_pincode-input{height:42px !important;font-size:15px !important;font-weight:600 !important}
+html body .clickpost-edd__container .clickpost-edd__drop_pincode-input::placeholder{font-weight:500;color:rgb(150,158,170)}
+html body .clickpost-edd__container .clickpost-edd__submit-button{height:42px !important;font-size:15px !important}
+html body .clickpost-edd__container .response{font-size:14px !important;margin-top:6px !important}
+/* 10 Dec: mobile - option boxes look tappable (arrow), new subtitle, no icon */
+@media only screen and (max-width:767px){
+  html body .nj-cfg-sum .nj-cfg-sum__ico{display:none !important}
+  html body .nj-cfg-sum .nj-cfg-sum__top > div::after{content:"Tap a box to change it" !important}
+  html body .nj-cfg-sum .nj-cfg-sum__pills .nj-cfg-pill{position:relative !important;padding-right:30px !important;cursor:pointer}
+  html body .nj-cfg-sum .nj-cfg-sum__pills .nj-cfg-pill::after{content:"\203A";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;line-height:1;color:rgb(13,119,182)}
+  html body .nj-cfg-sum .nj-cfg-sum__pills .nj-cfg-pill:active{background:rgb(243,248,252) !important}
+}
+/* 10 Dec: delivery box v3 - compact soft-blue, results on one line (all views) */
+html body .clickpost-edd__container{padding:12px 14px !important;border-radius:12px !important}
+html body .clickpost-edd__container .clickpost-edd__heading{margin:0 0 8px !important}
+html body .clickpost-edd__container .clickpost-edd__heading::after{font-size:14px !important;font-weight:800 !important}
+html body .clickpost-edd__container .clickpost-edd__form{height:44px !important}
+html body .clickpost-edd__container .clickpost-edd__drop_pincode-input{height:40px !important;font-size:15px !important;font-weight:700 !important}
+html body .clickpost-edd__container .clickpost-edd__submit-button{height:40px !important;font-size:15px !important;font-weight:800 !important}
+html body .clickpost-edd__container .response{display:inline-flex !important;align-items:center !important;gap:5px !important;margin:8px 0 0 !important;font-size:13px !important;font-weight:700 !important;line-height:1.3 !important;vertical-align:middle}
+html body .clickpost-edd__container .response + .response{margin-left:6px !important}
+
+html body .clickpost-edd__container .response img,html body .clickpost-edd__container .response svg{width:18px !important;height:auto !important;max-height:16px !important;margin:0 !important}
+html body .clickpost-edd__container .response sup{font-size:inherit !important;vertical-align:baseline !important}
+html body .clickpost-edd__container .response{margin-right:10px !important}
+html body .clickpost-edd__container .response + .response{margin-left:0 !important}
+/* 10 Dec: Buyback / Service centres / Returns slider after the price on ALL views; old desktop cards under the image hidden */
+#desktop-bb-container{display:none !important}
+.nj-hero-src{display:none !important}
+.nj-hero{overflow:hidden;margin:12px 0 14px;position:relative}
+.nj-hero__track{display:flex;transition:transform .45s ease}
+.nj-hero__slide{flex:0 0 100%;min-width:100%}
+.nj-hero__slide > .custom-bb-child{width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;padding:10px 14px !important;background:linear-gradient(90deg,rgb(255,246,214),rgb(255,253,245)) !important;border:1px solid rgb(255,199,44) !important;border-radius:12px !important;box-shadow:none !important}
+.nj-hero__dots{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.nj-hero__dots i{width:4px;height:4px;border-radius:4px;background:rgb(201,211,220);transition:width .3s}
+.nj-hero__dots i.on{width:14px;background:rgb(13,119,182)}
+.nj-hero__slide [data-nj-svc]{cursor:default !important}
+.nj-hero__slide [data-nj-svc] > svg{display:none !important}
+
+/* Desktop + Tablet: Add to cart + Buy now side by side, equal width */
+@media (min-width:769px){
+  .product-content-wrapper .pdp-action-wrapper{display:flex;flex-wrap:nowrap;gap:12px;align-items:stretch}
+  .product-content-wrapper .pdp-action-wrapper > .ATC-desktop,
+  .product-content-wrapper .pdp-action-wrapper > .breeze_button_desktop{box-sizing:border-box;flex:1 1 50%;width:auto;min-width:0;max-width:none;margin:0}
+  .product-content-wrapper .pdp-action-wrapper > .ATC-desktop{display:inline-flex;align-items:center;justify-content:center;min-height:50px}
+  .product-content-wrapper .pdp-action-wrapper > .breeze_button_desktop breeze-button,
+  .product-content-wrapper .pdp-action-wrapper > .breeze_button_desktop button{display:block;width:100%}
+  .product-content-wrapper .pdp-action-wrapper > .nm-portal:empty,
+  .product-content-wrapper .pdp-action-wrapper > .popin-floating-button-mobile{display:none}
+}
+
+/* Hide Clearance Sale timer chip under reviews (all views) */
+body .nj-bf-pdp.nj-bf-pdp-timer{display:none !important}
+
+/* Tighter space around rating row (all views) */
+body .nj-pdp-a-bf{display:none !important}
+@media (min-width:768px){body .product-content-wrapper .nj-pdp-a-rating{margin:4px 0 6px !important}}
+@media (min-width:768px){body .product-content-wrapper .product-price.nj-bb-top{margin-top:4px !important;padding-top:0 !important}}
+
+/* Mobile: keep "Buying 2+ Desktops" box before the sale card */
+@media (max-width:767px){body .product-content-wrapper > .nj-vo{order:6 !important}}
+
+/* Stop option tiles flashing before the Build-your-device card loads */
+.product_variant_options.nj-bb-bottom:not(.nj-cfg-open):not(.nj-cfg-inline){display:none !important}
+
+/* Tighter title -> rating -> price spacing (all views) */
+body .product-content-wrapper > .custom-liquid{margin-bottom:0 !important}
+@media (min-width:768px){body .product-content-wrapper > .nj-pdp-a-rating{margin:-4px 0 8px !important}}
+
+/* ===== Quick view (14 Dec): match the new PDP top half ===== */
+.nj-qv{font-family:Urbanist,sans-serif}
+.nj-qv .emi-wrapper,.nj-qv .product-tax-shipping,.nj-qv .nj-bf-stock,.nj-qv .nj-bb-urgency,.nj-qv .nj-bb-pill--stock,.nj-qv .product-dispatch-info{display:none !important}
+.nj-qv .product-heading,.nj-qv a.h3,.nj-qv .product-title{font-size:20px !important;line-height:1.3 !important;font-weight:700 !important;color:rgb(17,17,17) !important}
+.nj-qv .product-price.nj-bb-top{margin:6px 0 10px !important;padding:0 !important;display:block !important}
+html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pdp-a-price__now{color:rgb(17,17,17) !important;font-weight:900 !important;font-size:30px !important}
+html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pp__mrp,html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pp__mrp span{color:rgb(122,132,148) !important;font-size:16px !important;font-weight:500 !important}
+html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pp__off{background:rgb(229,0,71) !important;border-radius:6px !important;padding:2px 8px !important}
+html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pp__off span{color:rgb(255,255,255) !important;font-weight:800 !important;font-size:14px !important}
+html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pp__note,html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pp__note span{color:rgb(122,132,148) !important;font-size:13px !important}
+html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pp__note b{color:rgb(6,112,74) !important}
+.nj-qv .emi-strip{margin-top:8px !important;border:1px solid rgb(213,226,238) !important;border-radius:12px !important;background:rgb(255,255,255) !important;padding:10px 12px !important}
+html body .nj-qv .emi-strip [data-emi-from],html body .nj-qv .emi-strip__from b{color:rgb(17,17,17) !important;font-weight:900 !important}
+.nj-qv .emi-strip__from{color:rgb(122,132,148) !important}
+.nj-qv .ATC,.nj-qv .breeze_button button,.nj-qv .beginCheckoutBuyNow{border-radius:12px !important;font-family:Urbanist,sans-serif !important;font-weight:800 !important}
+@media (max-width:767px){html body .nj-qv .product-price.nj-bb-top .nj-pp .nj-pdp-a-price__now{font-size:26px !important}}
+
+/* Quick view options: labelled rows, compact chips */
+html body .nj-qv .nj-vp-more{display:none !important}
+html body .nj-qv .product_variant_options.nj-vp.nj-bb-bottom{display:block !important;position:static !important;transform:none !important;width:auto !important;max-height:none !important;box-shadow:none !important;background:rgb(255,255,255) !important;border:1px solid rgb(226,232,240) !important;border-radius:14px !important;padding:4px 14px !important;margin:12px 0 !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option{display:block !important;width:100% !important;grid-column:auto !important;padding:10px 0 !important;margin:0 !important;border:0 !important;border-bottom:1px solid rgb(238,242,246) !important;background:none !important;box-shadow:none !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option:last-child{border-bottom:0 !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option.js-hidden{display:none !important}
+html body .nj-qv .product_variant_options.nj-vp .variant-title{display:none !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option::before{display:block;margin:0 0 6px;font-size:12px;font-weight:600;color:rgb(122,132,148)}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option.select-ram::before{content:"Memory"}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option[class*="select-hard"]::before{content:"Storage"}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option.select-warranty::before{content:"Warranty"}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option.select-condition::before{content:"Condition"}
+html body .nj-qv .product_variant_options.nj-vp .selected-option{display:none !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option .product-selector-option-list,html body .nj-qv .product_variant_options.nj-vp .nj-vp-single .product-selector-option-list{display:flex !important;flex-wrap:wrap !important;gap:6px !important;grid-template-columns:none !important;position:static !important;inset:auto !important;width:100% !important;min-width:0 !important;opacity:1 !important;visibility:visible !important;transform:none !important;max-height:none !important;overflow:visible !important;box-shadow:none !important;background:none !important;border:0 !important;padding:0 !important;margin:0 !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option{display:block !important;flex:0 0 auto !important;width:auto !important;margin:0 !important;padding:0 !important;border:0 !important;background:none !important;list-style:none !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option input{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;pointer-events:none !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option .option,html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option label{display:inline-flex !important;flex-direction:row !important;align-items:center !important;justify-content:center !important;width:auto !important;min-width:0 !important;min-height:34px !important;height:auto !important;padding:6px 12px !important;margin:0 !important;border-radius:999px !important;background:rgb(255,255,255) !important;border:1.5px solid rgb(213,222,231) !important;color:rgb(17,17,17) !important;font-size:13px !important;font-weight:600 !important;line-height:1.2 !important;white-space:nowrap !important;overflow:visible !important;box-shadow:none !important;text-decoration:none !important;opacity:1 !important;cursor:pointer !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option .option::before,html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option .option::after{display:none !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option input:checked + label{background:rgb(233,241,248) !important;border-color:rgb(13,119,182) !important;color:rgb(13,119,182) !important;font-weight:800 !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option input:checked + label *{color:rgb(13,119,182) !important}
+html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .not-available + .option,html body .nj-qv .product_variant_options.nj-vp .product-selector-option-list .variant-option input:disabled + label,html body .nj-qv .product_variant_options.nj-vp .nj-bb-cond-off label{opacity:.4 !important;text-decoration:line-through !important;border-style:dashed !important;cursor:not-allowed !important}
+html body .nj-qv .product_variant_options.nj-vp .nj-bb-delta,html body .nj-qv .product_variant_options.nj-vp .nj-vp-addon{font-size:11px !important;font-weight:600 !important;color:rgb(6,112,74) !important;margin-left:4px !important}
+html body .nj-qv .nj-bb-cond-note{display:none !important}
+@media (max-width:767px){html body .nj-qv .product-price.nj-bb-top{padding:12px 14px !important;border-radius:14px !important}}
+
+/* Quick view: desktop details scroll with the images */
+@media (min-width:768px){.quickview-drawer-content-inner.nj-qv{position:relative !important;top:auto !important}}
+
+/* Quick view sticky price + Add to cart / Buy Now bar (mobile) */
+.nj-qvbar{display:none}
+@media (max-width:768px){
+ .nj-has-qvbar .nj-qvbar{display:flex;position:sticky;bottom:0;z-index:20;align-items:center;gap:8px;background:rgb(255,255,255);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(46,66,112,.14);font-family:Urbanist,sans-serif}
+ .nj-qvbar__p{flex:0 0 auto;display:flex;flex-direction:column;line-height:1.15;margin-right:2px}
+ .nj-qvbar__p b{font-size:17px;font-weight:900;color:rgb(17,17,17)}
+ .nj-qvbar__p span{font-size:11px;font-weight:700;color:rgb(17,17,17)}
+ .nj-qvbar button{flex:1 1 0;min-width:0;min-height:46px;border-radius:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+ .nj-qvbar__atc{background:rgb(255,255,255);color:rgb(13,119,182);border:1.5px solid rgb(13,119,182)}
+ .nj-qvbar__buy{background:rgb(13,119,182);color:rgb(255,255,255);border:0}
+ .nj-has-qvbar .nj-qv .pdp-action-wrapper{display:none !important}
+}
+/* 28 Dec: phones - hide the bottom Add to Cart / Buy Now bar while the cart or options sheet is open. */
+@media only screen and (max-width:767px){
+  html body:has(.cart-drawer.sidebar-visible) .nj-mbar,
+  html body:has(.nj-sh.on) .nj-mbar{display:none !important}
+}
+/* 29 Dec: warranty sheet on phones - radio, total cover badge, one clear selected row */
+@media only screen and (max-width:767px){
+  .nj-sh__list.is-single .nj-sh__wty-opt{gap:10px;padding:12px;min-height:62px;border-color:#DDE4EA}
+  .nj-sh__wty-opt.is-included:not(.on){border-color:#DDE4EA;background:#fff}
+  .nj-sh__list.is-single .nj-sh__wty-opt.on{border-color:#0D77B6;background:#F0F7FC;box-shadow:0 2px 10px rgba(13,119,182,.12)}
+  .nj-sh__wty-radio{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.5px solid #B6C5D1;background:#fff;box-sizing:border-box}
+  .nj-sh__wty-opt.on .nj-sh__wty-radio{border:6px solid #0D77B6}
+  .nj-sh__wty-copy{gap:3px}
+  .nj-sh__wty-copy strong{gap:4px 6px;font-size:14.5px}
+  .nj-sh__wty-opt.on .nj-sh__wty-copy strong{color:#1F2A3D}
+  .nj-sh__wty-copy small{font-size:12.5px}
+  .nj-sh__wty-pill{padding:2px 7px;font-size:11px;white-space:nowrap}
+  .nj-sh__wty-pill.is-total{background:#E4F1F9;color:#0B6399}
+  .nj-sh__wty-opt.on .nj-sh__wty-pill.is-total{background:#0D77B6;color:#fff}
+  .nj-sh__wty-opt i{font-size:15px;font-variant-numeric:tabular-nums}
+}
+/* 29 Dec: draft previews only - Shopify's black preview bar (68px) covers the bottom of the phone screen and takes the taps.
+   Lift Add to Cart / Buy Now, the options sheet and the cart above it. Customers never have this bar, so the published store is unchanged. */
+@media only screen and (max-width:767px){
+  html body:has(> #PBarNextFrameWrapper) .nj-mbar{bottom:calc(68px + env(safe-area-inset-bottom,0px)) !important}
+  html body:has(> #PBarNextFrameWrapper) .nj-sh{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  html body:has(> #PBarNextFrameWrapper) .cart-drawer{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px)) !important}
+}
+/* 29 Dec: phones - the stock limit message ("Only 1 unit ... already in your cart") was hidden behind the Add to Cart bar. Show it just above the bar. */
+@media only screen and (max-width:767px){
+  html body.nj-has-mbar .nj-qty-limit-msg--bar:not([hidden]){bottom:calc(64px + env(safe-area-inset-bottom,0px)) !important;z-index:2147483001 !important;box-sizing:border-box;margin:0 !important;padding:10px 14px !important;background:#FFF4F4 !important;border-top:1px solid #F3C5C9;box-shadow:0 -6px 16px rgba(46,66,112,.1)}
+  html body.nj-has-mbar:has(> #PBarNextFrameWrapper) .nj-qty-limit-msg--bar:not([hidden]){bottom:calc(132px + env(safe-area-inset-bottom,0px)) !important}
+  html body:has(.cart-drawer.sidebar-visible) .nj-qty-limit-msg--bar,
+  html body:has(.nj-sh.on) .nj-qty-limit-msg--bar{display:none !important}
+}
+/* 29 Dec: warranty sheet on phones - blue box with Add buttons (same design as desktop) */
+@media only screen and (max-width:767px){
+  .nj-sh__wty-box{display:grid;gap:6px;padding:6px;border-radius:16px;background:linear-gradient(120deg,#0D77B6 0%,#0A5C93 100%)}
+  .nj-sh__wty-base{padding:7px 8px;text-align:center;font-size:13.5px;font-weight:500;line-height:1.35;color:#fff}
+  .nj-sh__wty-base b{font-weight:800;color:#fff}
+  .nj-sh__list.is-single .nj-sh__wty-box .nj-sh__wty-opt{gap:10px;width:100%;margin:0;padding:12px 10px;border:1.5px solid transparent;border-radius:11px;background:#fff;box-shadow:none;text-align:left}
+  .nj-sh__list.is-single .nj-sh__wty-box .nj-sh__wty-opt.on{background:#EAF5FC;border-color:#7CC0E6}
+  .nj-sh__wty-opt .nj-sh__wty-ico{flex:0 0 38px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:#E4F1F9;color:#0D77B6}
+  .nj-sh__wty-opt.on .nj-sh__wty-ico{background:#0D77B6;color:#fff}
+  .nj-sh__wty-price{font-size:15px;font-weight:800;color:#1F2A3D;font-variant-numeric:tabular-nums}
+  .nj-sh__wty-opt .nj-sh__wty-add{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:74px;height:40px;padding:0 12px;box-sizing:border-box;border:1.5px solid #0D77B6;border-radius:10px;background:#0D77B6;color:#fff;font-size:14px;font-weight:800;line-height:1;white-space:nowrap}
+  .nj-sh__wty-opt.on .nj-sh__wty-add{background:#fff;color:#0D77B6}
+  .nj-sh__wty-opt.on .nj-sh__wty-add::before{content:"";width:10px;height:5px;margin-top:-3px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg)}
+}
+/* 29 Dec: warranty dropdown on phones - same Navy / Coral design as desktop */
+@media only screen and (max-width:767px){
+  .nj-sh__wty-box{gap:0;padding:0;overflow:hidden;background:#2E4270}
+  .nj-sh__wty-base{padding:10px 8px}
+  .nj-sh__wty-toggle{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:12px 10px;box-sizing:border-box;border:0;border-top:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
+  .nj-sh__wty-toggle .nj-sh__wty-ico{flex:0 0 38px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:#EB7555;color:#fff}
+  .nj-sh__wty-toggle-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .nj-sh__wty-toggle-copy b{font-size:15px;font-weight:800;line-height:1.25;color:#fff}
+  .nj-sh__wty-toggle-copy span{font-size:12.5px;font-weight:600;line-height:1.35;color:#D5DEF0}
+  .nj-sh__wty-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 11px;box-sizing:border-box;border-radius:10px;background:#fff;color:#2E4270;font-size:13.5px;font-weight:800;line-height:1;white-space:nowrap}
+  .nj-sh__wty-cta u{width:8px;height:8px;margin-top:-4px;border-right:2.5px solid #EB7555;border-bottom:2.5px solid #EB7555;transform:rotate(45deg)}
+  .nj-sh__wty-toggle.is-open .nj-sh__wty-cta u{margin-top:4px;transform:rotate(-135deg)}
+  .nj-sh__wty-menu{display:grid;gap:6px;padding:0 6px 6px}
+  .nj-sh__wty-menu[hidden]{display:none}
+  .nj-sh__list.is-single .nj-sh__wty-box .nj-sh__wty-opt.on{background:#fff;border-color:#EB7555}
+  .nj-sh__wty-opt.on .nj-sh__wty-ico{background:#EB7555}
+  .nj-sh__wty-opt.on .nj-sh__wty-pill.is-total{background:#2E4270}
+}

@@ -1,0 +1,201 @@
+{%- comment -%}
+  NJ Diwali featured deals (page.diwali). Named "deals" because sections/nj-diwali-products.liquid already exists for page.diwali-sale.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+{%- render 'nj-card-assets' -%}
+
+{%- liquid
+  assign deals_collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+  assign product_count = 0
+  if deals_collection != blank
+    assign product_count = deals_collection.products_count | at_most: limit
+  endif
+
+  assign desktop_cols = section.settings.desktop_columns | plus: 0
+  if product_count > 0
+    assign desktop_cols = desktop_cols | at_most: product_count
+  endif
+
+  assign view_all_url = section.settings.view_all_url | default: deals_collection.url
+  assign card_px = 2560 | divided_by: desktop_cols
+  assign sizes = '(min-width: 1200px) ' | append: card_px | append: 'px, (min-width: 990px) calc((100vw - 120px) / ' | append: desktop_cols | append: ' * 2), (min-width: 750px) calc((100vw - 80px) / 3), calc((100vw - 44px) / 2)'
+-%}
+
+{%- if product_count > 0 or request.design_mode -%}
+  <section
+    class="nj-diwali-section nj-diwali-deals nj-diwali-tone--{{ section.settings.tone }}"
+    id="NjDiwaliDeals-{{ section.id }}"
+    style="--nj-diwali-cols: {{ desktop_cols }}; --nj-diwali-ratio: {{ section.settings.image_ratio }};"
+  >
+    <div class="nj-diwali-container">
+      {%- render 'nj-diwali-heading',
+        eyebrow: section.settings.eyebrow,
+        heading: section.settings.heading,
+        subheading: section.settings.subheading,
+        action_label: section.settings.view_all_label,
+        action_url: view_all_url
+      -%}
+
+      {%- if product_count > 0 -%}
+        <ul class="nj-diwali-deals__grid" role="list" data-nj-reveal>
+          {%- for product in deals_collection.products limit: limit -%}
+            <li class="nj-diwali-deals__item">
+              {%- comment -%} NJ (27 Oct 2026): the main collection card, so deals match every other product grid {%- endcomment -%}
+              {%- assign placeholderIndex = forloop.index | modulo: 4 | plus: 1 -%}
+              {%- render 'collection-card-grid', cardProduct: product, comparePrice: true, unitPrice: true, showCount: true, cycleIndex: placeholderIndex, compareTrue: true, quickViewtrue: true -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="nj-diwali-editor-note nj-diwali-editor-note--block">Featured Diwali Deals: select a collection that contains products. This message is only visible in the theme editor.</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali featured deals",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Diwali Deals"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting copy",
+      "default": "Top Picks for a Smarter Celebration"
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "label": "Add to cart button",
+      "info": "Products with options (RAM, storage, warranty) link to the product page so customers choose them there.",
+      "options": [
+        { "value": "single", "label": "Only for products without options" },
+        { "value": "default", "label": "Add the lowest-priced available option" },
+        { "value": "none", "label": "Never (always link to product page)" }
+      ],
+      "default": "single"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show original price when discounted",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount",
+      "label": "Show discount badge",
+      "info": "Calculated from the real compare-at price.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show product badge",
+      "info": "Uses the existing custom.best_seller product metafield.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Products per row on desktop",
+      "info": "Tablet shows 3, mobile shows 2.",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 3", "label": "Landscape" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "ivory", "label": "Festive ivory" },
+        { "value": "white", "label": "Clean white" }
+      ],
+      "default": "white"
+    },
+    {
+      "type": "header",
+      "content": "View all button"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Label",
+      "info": "Leave empty to hide.",
+      "default": "View All Deals"
+    },
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "Custom link",
+      "info": "Optional. Defaults to the selected collection."
+    },
+    {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":72},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":60},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":58},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali featured deals"
+    }
+  ]
+}
+{% endschema %}

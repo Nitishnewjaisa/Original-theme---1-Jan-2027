@@ -1,0 +1,355 @@
+{% comment %}
+  snippets/bfsi-top.liquid
+  hero · stats bar · compliance banner · solutions · products · case studies · trust strip
+  No topbar · No breadcrumb (handled globally by breadcrumb-bar.liquid)
+{% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+<section class="bfsi-hero" aria-labelledby="bfsi-h1">
+  <div class="bfsi-wrap">
+    <div class="bfsi-hero-layout">
+
+      <div class="bfsi-hero-copy">
+        <div class="bfsi-hero-pill">🏦 BFSI · Banks, NBFCs &amp; Insurance</div>
+        <h1 id="bfsi-h1" class="bfsi-h1">
+          {{ section.settings.hero_title_line1 | default: 'Compliant, Secure IT for' }}<br>
+          <span>{{ section.settings.hero_title_line2 | default: "India's Financial Services Sector" }}</span>
+        </h1>
+        <p class="bfsi-hero-desc">{{ section.settings.hero_desc | default: 'RBI-compliant, NBFCs and insurance companies. Branch office setups, back-office workstations, and secure deployments with full audit trails — at 70% below new hardware cost.' }}</p>
+        <div class="bfsi-bullets">
+          <span><b class="bfsi-chk">✔</b> RBI &amp; IRDAI compliant documentation</span>
+          {% comment %} <span><b class="bfsi-chk">✔</b> DoD 5220.22-M data wipe certified</span> {% endcomment %}
+          <span><b class="bfsi-chk">✔</b> ISO & R2 Certified</span>
+          <span><b class="bfsi-chk">✔</b> Full audit trail per device</span>
+        </div>
+        <div class="bfsi-btn-row">
+          <a href="#bfsi-cta" class="bfsi-btn-primary">Get BFSI IT Quote →</a>
+          <button class="bfsi-btn-ghost" id="bfsi-dl-deck">Download Compliance Deck</button>
+        </div>
+      </div>
+
+      <div class="bfsi-comp-card bfsi-reveal">
+        <div class="bfsi-cc-title">Compliance Documentation Included</div>
+
+        {% comment %} <div class="bfsi-comp-row">
+          <div class="bfsi-comp-icon bfsi-icon-green">🔒</div>
+          <div class="bfsi-comp-text">
+            <span class="bfsi-comp-sub">Per-device destruction certificate</span>
+          </div>
+          <span class="bfsi-comp-badge bfsi-badge-green">Included</span>
+        </div> {% endcomment %}
+
+        <div class="bfsi-comp-row">
+          <div class="bfsi-comp-icon bfsi-icon-cyan">📋</div>
+          <div class="bfsi-comp-text">
+            <span class="bfsi-comp-name">Asset Register</span>
+            <span class="bfsi-comp-sub">Serial numbers + full inventory</span>
+          </div>
+          <span class="bfsi-comp-badge bfsi-badge-cyan">Included</span>
+        </div>
+
+        <div class="bfsi-comp-row">
+          <div class="bfsi-comp-icon bfsi-icon-green">🏛️</div>
+          <div class="bfsi-comp-text">
+            <span class="bfsi-comp-name">ISO & R2 Certified</span>
+            <span class="bfsi-comp-sub">Facility certification docs</span>
+          </div>
+          <span class="bfsi-comp-badge bfsi-badge-green">Included</span>
+        </div>
+
+        <div class="bfsi-comp-row">
+          <div class="bfsi-comp-icon bfsi-icon-cyan">🧾</div>
+          <div class="bfsi-comp-text">
+            <span class="bfsi-comp-name">GST Invoice &amp; Warranty Docs</span>
+            <span class="bfsi-comp-sub">Audit-ready format</span>
+          </div>
+          <span class="bfsi-comp-badge bfsi-badge-cyan">Included</span>
+        </div>
+
+        <div class="bfsi-comp-row">
+          <div class="bfsi-comp-icon bfsi-icon-gold">📈</div>
+          <div class="bfsi-comp-text">
+            <span class="bfsi-comp-name">NSE Listed Vendor</span>
+            <span class="bfsi-comp-sub">NEWJAISA · Public company</span>
+          </div>
+          <span class="bfsi-comp-badge bfsi-badge-green">NSE</span>
+        </div>
+
+        <a href="#bfsi-cta" class="bfsi-comp-cta">Request Compliance Documentation Pack →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="bfsi-stats-bar" role="region" aria-label="BFSI deployment statistics">
+  <div class="bfsi-stats-inner bfsi-wrap">
+    <div class="bfsi-stat-item">
+      <span class="bfsi-stat-num">80+</span>
+      <span class="bfsi-stat-lbl">Branches Equipped</span>
+    </div>
+    <div class="bfsi-stat-item">
+      <span class="bfsi-stat-num">70%</span>
+      <span class="bfsi-stat-lbl">CapEx Savings</span>
+    </div>
+    <div class="bfsi-stat-item">
+      <span class="bfsi-stat-num">350+</span>
+      <span class="bfsi-stat-lbl">Better Service Coverage than OEMs</span>
+    </div>
+    <div class="bfsi-stat-item">
+      <span class="bfsi-stat-num">ISO/R2</span>
+      <span class="bfsi-stat-lbl">Certified</span>
+    </div>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="bfsi-section" aria-labelledby="bfsi-sol-h">
+  <div class="bfsi-wrap">
+
+    <div class="bfsi-comp-banner bfsi-reveal">
+      <div class="bfsi-cb-content">
+        <span class="bfsi-cb-title">🔒 Every NewJaisa deployment to a BFSI entity ships with a full compliance documentation pack</span>
+        <span class="bfsi-cb-desc">Designed to satisfy RBI, IRDAI, and internal audit requirements — so your vendor onboarding team can approve us in days, not months.</span>
+        <div class="bfsi-cb-docs">
+          {% comment %} <span class="bfsi-cb-doc"></span> {% endcomment %}
+          <span class="bfsi-cb-doc">Asset Register</span>
+          <span class="bfsi-cb-doc">ISO & R2 Certified</span>
+          <span class="bfsi-cb-doc">GST Invoice</span>
+          <span class="bfsi-cb-doc">Warranty Docs</span>
+          <span class="bfsi-cb-doc">NSE Listing Proof</span>
+        </div>
+      </div>
+      <button class="bfsi-cb-btn" id="bfsi-dl-banner">Download Compliance Pack →</button>
+    </div>
+
+    <div class="bfsi-sec-head bfsi-center bfsi-reveal">
+      <span class="bfsi-eyebrow">Solutions for BFSI</span>
+      <h2 class="bfsi-sec-h2" id="bfsi-sol-h">BFSI-Specific IT Solutions - Built Around Compliance</h2>
+      <p class="bfsi-sec-sub">Designed around the compliance, security and audit requirements of regulated financial institutions — banks, NBFCs, insurance companies and co-operatives.</p>
+    </div>
+
+    <div class="bfsi-sol-grid">
+      <div class="bfsi-sol-card bfsi-reveal">
+        <span class="bfsi-sc-icon">🏦</span>
+        <span class="bfsi-sc-title">Branch Office Setup</span>
+        <span class="bfsi-sc-desc">End-to-end IT for new branch openings. 50 to 500 seats. Dedicated project coordinator. Staggered delivery aligned to your branch opening calendar. Same-day replacement SLA available.</span>
+        <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-company&tab=trust"><span class="bfsi-sc-link">Learn More →</span> </a>
+      </div>
+      <div class="bfsi-sol-card bfsi-reveal">
+        <span class="bfsi-sc-icon">🛡️</span>
+        <span class="bfsi-sc-title">1-Year Free Warranty</span>
+        <span class="bfsi-sc-desc">Every device comes with a 1-year warranty, ensuring reliable performance and hassle-free support. Dedicated assistance is available whenever you need it.</span>
+        <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-company&tab=trust" class="bfsi-sc-link">Learn More →</a>
+      </div>
+      <div class="bfsi-sol-card bfsi-reveal">
+        <span class="bfsi-sc-icon">📋</span>
+        <span class="bfsi-sc-title">Audit Documentation</span>
+        <span class="bfsi-sc-desc">Full audit trail: asset register with serial numbers, data destruction certs, warranty docs, GST invoices — all formatted for RBI and internal audit teams. Vendor onboarding pack included.</span>
+        <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-company&tab=trust" class="bfsi-sc-link">Learn More →</a>
+      </div>
+      <div class="bfsi-sol-card bfsi-reveal">
+        <span class="bfsi-sc-icon">💰</span>
+        <span class="bfsi-sc-title">OpEx Leasing</span>
+        <span class="bfsi-sc-desc">Convert branch hardware CapEx to predictable monthly OpEx. 24 and 36-month terms via Siemens Financial Services. Ideal for NBFCs expanding branches with tight capital budgets.</span>
+       <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-company&tab=trust" class="bfsi-sc-link">Learn More →</a>
+      </div>
+      <div class="bfsi-sol-card bfsi-reveal">
+        <span class="bfsi-sc-icon">🔄</span>
+        <span class="bfsi-sc-title">Device Maintenance</span>
+        <span class="bfsi-sc-desc">Planned annual or biennial refresh with trade-in credit. Keep fleet within manufacturer support windows without CapEx spikes. Wipe-and-dispose documentation for every retired device.</span>
+        <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-company&tab=trust" class="bfsi-sc-link">Learn More →</a>
+      </div>
+      <div class="bfsi-sol-card bfsi-reveal">
+        <span class="bfsi-sc-icon">🌍</span>
+        <span class="bfsi-sc-title">Pan-India Branch Rollout</span>
+        <span class="bfsi-sc-desc">Multi-branch simultaneous delivery across 20,000+ pincodes. Branch-wise delivery schedule, real-time tracking, and per-branch inventory manifests. Managed across 80+ Muthoot Finance branches.</span>
+        <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-company&tab=trust" class="bfsi-sc-link">Learn More →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── RECOMMENDED PRODUCTS ────────────────────{%- endcomment -%}
+{% comment %} <section class="bfsi-section bfsi-alt" aria-labelledby="bfsi-prod-h">
+  <div class="bfsi-wrap">
+    <div class="bfsi-sec-head bfsi-reveal">
+      <span class="bfsi-eyebrow">Recommended Devices</span>
+      <h2 class="bfsi-sec-h2" id="bfsi-prod-h">Top BFSI Devices — <span>Compliance-Ready</span></h2>
+      <p class="bfsi-sec-sub">Suitable for RBI-regulated environments, audit-documented, 1-year warranty on every unit.</p>
+    </div>
+
+    <div class="bfsi-prod-grid">
+      <div class="bfsi-prod-card bfsi-reveal">
+        <div class="bfsi-pc-img">
+          <span class="bfsi-badge bfsi-badge-cyan-bg">Top Seller</span>💻
+        </div>
+        <div class="bfsi-pc-body">
+          <span class="bfsi-pc-name">Dell Latitude 5410</span>
+          <span class="bfsi-pc-spec">Intel i5 · 8GB RAM · 256GB SSD · 14"</span>
+          <div class="bfsi-pc-cert"><span></span><span>ISO & R2</span></div>
+          <span class="bfsi-pc-price"><span class="bfsi-from">from</span> ₹26,000</span>
+          <a href="#bfsi-cta" class="bfsi-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="bfsi-prod-card bfsi-reveal">
+        <div class="bfsi-pc-img" style="background:linear-gradient(135deg,#fffbeb,#fef3c7)">
+          <span class="bfsi-badge bfsi-badge-gold-bg">Premium</span>💻
+        </div>
+        <div class="bfsi-pc-body">
+          <span class="bfsi-pc-name">HP EliteBook 840 G6</span>
+          <span class="bfsi-pc-spec">Intel i7 · 16GB RAM · 512GB SSD · 14"</span>
+          <div class="bfsi-pc-cert"><span></span><span>ISO & R2</span></div>
+          <span class="bfsi-pc-price"><span class="bfsi-from">from</span> ₹34,000</span>
+          <a href="#bfsi-cta" class="bfsi-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="bfsi-prod-card bfsi-reveal">
+        <div class="bfsi-pc-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">
+          <span class="bfsi-badge bfsi-badge-blue-bg">Bulk Avail</span>🖥️
+        </div>
+        <div class="bfsi-pc-body">
+          <span class="bfsi-pc-name">Lenovo ThinkCentre M720s</span>
+          <span class="bfsi-pc-spec">Intel i5 · 8GB RAM · 256GB SSD · SFF</span>
+          <div class="bfsi-pc-cert"><span></span><span>ISO & R2</span></div>
+          <span class="bfsi-pc-price"><span class="bfsi-from">from</span> ₹20,000</span>
+          <a href="#bfsi-cta" class="bfsi-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="bfsi-prod-card bfsi-reveal">
+        <div class="bfsi-pc-img" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe)">
+          <span class="bfsi-badge bfsi-badge-navy-bg">Branch Kit</span>📺
+        </div>
+        <div class="bfsi-pc-body">
+          <span class="bfsi-pc-name">24" FHD Business Monitor</span>
+          <span class="bfsi-pc-spec">1080p · VGA + HDMI · Business-grade</span>
+          <div class="bfsi-pc-cert"><span>3-yr Warranty</span></div>
+          <span class="bfsi-pc-price"><span class="bfsi-from">from</span> ₹9,500</span>
+          <a href="#bfsi-cta" class="bfsi-btn-add">Add to Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bfsi-prod-more">
+      <a href="#bfsi-cta" class="bfsi-btn-primary">Request BFSI Product Catalogue →</a>
+    </div>
+  </div>
+</section> {% endcomment %}
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+
+{%- comment -%}── CASE STUDIES ────────────────────────────{%- endcomment -%}
+<section class="bfsi-section" aria-labelledby="bfsi-cs-h">
+  <div class="bfsi-wrap">
+    <div class="bfsi-sec-head bfsi-reveal">
+      <span class="bfsi-eyebrow">Case Studies</span>
+      <h2 class="bfsi-sec-h2" id="bfsi-cs-h">Trusted by India's <span>Leading Financial Institutions</span></h2>
+      <p class="bfsi-sec-sub">Real BFSI deployments. Compliance verified. Savings proven.</p>
+    </div>
+
+    <div class="bfsi-case-grid">
+      <div class="bfsi-case-card bfsi-reveal">
+        <div class="bfsi-cc-head">
+          <div class="bfsi-cc-head-left">
+          <span class="bfsi-cc-co">Muthoot Finance · NBFC · 80 Branches</span>
+          <div class="bfsi-cc-tags"><span class="bfsi-cc-tag">Pan-India Rollout</span><span class="bfsi-cc-tag">Branch Setup</span></div>
+          </div>
+          <div class="bfsi-cc-stat-block">
+          <span class="bfsi-cc-stat">70%</span>
+          <span class="bfsi-cc-stat-lbl">Reduction in hardware CapEx</span>
+        </div>
+      </div>
+        <div class="bfsi-cc-body">
+          <span class="bfsi-cc-titles">80+ branch offices equipped simultaneously. Full audit documentation delivered per branch.</span>
+          <span class="bfsi-cc-outcome">✅ Simultaneous rollout across 80+ branches. Per-branch inventory manifests.</span>
+          <span class="bfsi-cc-quote">"NewJaisa understood our compliance requirements from day one. Documentation was spot on for our auditors."</span>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="bfsi-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="bfsi-case-card bfsi-reveal">
+        <div class="bfsi-cc-head">
+          <div class="bfsi-cc-head-left">
+          <span class="bfsi-cc-co">Chola MS Insurance · BFSI</span>
+          <div class="bfsi-cc-tags"><span class="bfsi-cc-tag">Multi-City</span><span class="bfsi-cc-tag">Compliance</span></div>
+          </div>
+          <div class="bfsi-cc-stat-block">
+          <span class="bfsi-cc-stat">500</span>
+          <span class="bfsi-cc-stat-lbl">Workstations across 12 offices</span>
+        </div>
+      </div>
+        <div class="bfsi-cc-body">
+          <span class="bfsi-cc-titles">500 workstations deployed across 12 regional offices. Full data destruction audit trail delivered.</span>
+          <span class="bfsi-cc-outcome">1 Year Free Warranty - Hassle-free support on every device</span>
+          <span class="bfsi-cc-quote">"The data-wiping certificates gave our audit team complete confidence in the vendor and the hardware."</span>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="bfsi-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      {% comment %} <div class="bfsi-case-card bfsi-reveal">
+        <div class="bfsi-cc-head">
+          <div class="bfsi-cc-head-left">
+          <span class="bfsi-cc-co">Regional Co-op Bank · 30 Branches</span>
+          <div class="bfsi-cc-tags"><span class="bfsi-cc-tag">Branch Kits</span><span class="bfsi-cc-tag">Rapid Deploy</span></div>
+         </div>
+          <div class="bfsi-cc-stat-block">
+          <span class="bfsi-cc-stat">350</span>
+          <span class="bfsi-cc-stat-lbl">Kits delivered<br>within 3 weeks</span>
+        </div>
+      </div>
+        <div class="bfsi-cc-body">
+          <span class="bfsi-cc-titles">350 plug-and-play branch setup kits delivered across 30 locations in under 3 weeks.</span>
+          <span class="bfsi-cc-outcome">✅ Pre-configured devices. Staff trained within days of delivery. RBI audit passed first time.</span>
+          <span class="bfsi-cc-quote">"Plug-and-play delivery meant staff were training on the system, not waiting for IT to configure PCs."</span>
+          <a href="#" class="bfsi-cc-link">Read Case Study →</a>
+        </div>
+      </div> {% endcomment %}
+    </div>
+
+    <div class="bfsi-doc-strip bfsi-reveal">
+      <div class="bfsi-ds-content">
+        <span class="bfsi-ds-title">📁 Download BFSI Compliance Documentation Pack</span>
+        <span class="bfsi-ds-sub">All the documents your vendor onboarding, IT and compliance teams need — formatted for RBI and IRDAI requirements.</span>
+        <div class="bfsi-ds-items">
+          <div class="bfsi-ds-item" data-doc="1 Year Free Warranty"><span>📄</span> 1 Year Free Warranty</div>
+          <div class="bfsi-ds-item" data-doc="ISO & R2 Certified"><span>📋</span> ISO & R2 certified</div>
+          <div class="bfsi-ds-item" data-doc="Asset Register Template"><span>📊</span> Asset Register Template</div>
+          <div class="bfsi-ds-item" data-doc="NSE Listing Proof"><span>📈</span> NSE Listing Proof</div>
+        </div>
+      </div>
+      <button class="bfsi-ds-btn" id="bfsi-dl-full">Get Full Pack →</button>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="bfsi-trust-strip">
+  <div class="bfsi-trust-inner bfsi-wrap">
+    <div class="bfsi-ti">
+      <span class="bfsi-ti-icon">🔒</span>
+      <div><span class="bfsi-ti-title">ISO & R2 Certified</span><span class="bfsi-ti-sub">Certified Data Security & Recycling</span></div>
+    </div>
+    <div class="bfsi-ti-sep"></div>
+    <div class="bfsi-ti">
+      <span class="bfsi-ti-icon">🛡️</span>
+      <div><span class="bfsi-ti-title">1-Year Assured Warranty</span><span class="bfsi-ti-sub">Reliable coverage with dedicated support</span></div>
+    </div>
+    <div class="bfsi-ti-sep"></div>
+    <div class="bfsi-ti">
+      <span class="bfsi-ti-icon">📈</span>
+      <div><span class="bfsi-ti-title">NSE Listed · NEWJAISA</span><span class="bfsi-ti-sub">Publicly traded company</span></div>
+    </div>
+    <div class="bfsi-ti-sep"></div>
+    <div class="bfsi-ti">
+      <span class="bfsi-ti-icon">🤝</span>
+      <div><span class="bfsi-ti-title">Siemens Lease Partner</span><span class="bfsi-ti-sub">India's only refurb IT lease</span></div>
+    </div>
+    <div class="bfsi-ti-sep"></div>
+    <div class="bfsi-ti">
+      <span class="bfsi-ti-icon">♻️</span>
+      <div><span class="bfsi-ti-title">EPR Certified Disposal</span><span class="bfsi-ti-sub">CPCB-registered e-waste recycler</span></div>
+    </div>
+  </div>
+</div>

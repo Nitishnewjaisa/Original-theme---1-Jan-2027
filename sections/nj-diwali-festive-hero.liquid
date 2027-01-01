@@ -1,0 +1,305 @@
+{%- comment -%}
+  NJ Diwali festive hero (page.diwali). A live, code-drawn banner: night sky with crackers, swinging
+  kandils, string lights and a slowly turning rangoli, sale headline on the left and a showcase of real
+  products (title and price from the store) cycling on the right.
+  Motion runs in nj-diwali-page.js, only while on screen; prefers-reduced-motion gets a still version.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign showcase = section.settings.showcase_collection
+  assign showcase_count = 0
+  if showcase != blank
+    assign showcase_count = showcase.products_count | at_most: section.settings.showcase_limit
+  endif
+-%}
+
+<section
+  class="nj-diwali-section nj-diwali-fhero"
+  id="NjDiwaliHero-{{ section.id }}"
+  data-nj-diwali-motion
+>
+  <span class="nj-diwali-fhero__stars" aria-hidden="true"></span>
+  <span class="nj-diwali-fhero__rangoli" aria-hidden="true">{% render 'nj-diwali-icon', name: 'rangoli' %}</span>
+  {%- if section.settings.show_crackers -%}
+    <canvas class="nj-diwali-crackers" aria-hidden="true" data-nj-crackers data-rate="1.6" data-size="0.62"></canvas>
+  {%- endif -%}
+  <span class="nj-diwali-fhero__lights" aria-hidden="true"></span>
+  <span class="nj-diwali-fhero__kandils" aria-hidden="true">
+    {%- for i in (1..4) -%}
+      <span class="nj-diwali-kandil nj-diwali-kandil--{{ i }}">{% render 'nj-diwali-icon', name: 'kandil' %}</span>
+    {%- endfor -%}
+  </span>
+
+  <div class="nj-diwali-container nj-diwali-fhero__inner">
+    <div class="nj-diwali-fhero__content" data-nj-crackers-avoid>
+      {%- if section.settings.badge != blank -%}
+        <p class="nj-diwali-fhero__badge"><span class="nj-diwali-fhero__pulse" aria-hidden="true"></span>{{ section.settings.badge | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nj-diwali-fhero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="nj-diwali-fhero__title">
+        {%- if section.settings.title_line_1 != blank -%}<span class="nj-diwali-fhero__line1">{{ section.settings.title_line_1 | escape }}</span>{%- endif -%}
+        {%- if section.settings.title_line_2 != blank -%}{{ ' ' }}<span class="nj-diwali-fhero__line2">{{ section.settings.title_line_2 | escape }}</span>{%- endif -%}
+      </h1>
+      {%- if section.settings.offer != blank -%}
+        <p class="nj-diwali-fhero__offer">
+          {%- if section.settings.offer_prefix != blank -%}<span class="nj-diwali-fhero__offer-prefix">{{ section.settings.offer_prefix | escape }}</span>{%- endif -%}
+          <span class="nj-diwali-fhero__offer-value">{{ section.settings.offer | escape }}</span>
+        </p>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="nj-diwali-fhero__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="nj-diwali-fhero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="nj-diwali-btn nj-diwali-btn--gold nj-diwali-fhero__cta" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            <span>{{ section.settings.button_label | escape }}</span>
+            {% render 'nj-diwali-icon', name: 'arrow' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button2_label != blank and section.settings.button2_link != blank -%}
+          <a class="nj-diwali-btn nj-diwali-fhero__ghost" href="{{ section.settings.button2_link }}">
+            <span>{{ section.settings.button2_label | escape }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="nj-diwali-fhero__chips" role="list">
+          {%- for block in section.blocks -%}
+            <li class="nj-diwali-fhero__chip" {{ block.shopify_attributes }}>
+              {% render 'nj-diwali-icon', name: block.settings.icon %}
+              <span>{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if showcase_count > 0 -%}
+      <div class="nj-diwali-fhero__stage">
+        <span class="nj-diwali-fhero__rays" aria-hidden="true"></span>
+        <div class="nj-diwali-fhero__showcase" data-nj-crackers-avoid data-nj-showcase data-interval="{{ section.settings.showcase_interval | times: 1000 }}" aria-roledescription="carousel" aria-label="{{ section.settings.showcase_label | escape }}">
+          {%- for product in showcase.products limit: showcase_count -%}
+            {%- liquid
+              assign variant = product.selected_or_first_available_variant
+              if product.price_varies
+                for v in product.variants
+                  if v.available and v.price < variant.price
+                    assign variant = v
+                  endif
+                endfor
+              endif
+              assign compare_price = variant.compare_at_price | default: 0
+              assign discount_percent = 0
+              if compare_price > variant.price
+                assign discount_percent = compare_price | minus: variant.price | times: 100 | divided_by: compare_price
+              endif
+            -%}
+            <a
+              class="nj-diwali-fhero__slide{% if forloop.first %} is-active{% endif %}"
+              href="{{ product.url }}"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="{{ forloop.index }} / {{ showcase_count }}"
+              {% unless forloop.first %}aria-hidden="true" tabindex="-1"{% endunless %}
+            >
+              {%- if section.settings.showcase_label != blank -%}
+                <span class="nj-diwali-fhero__tag">{{ section.settings.showcase_label | escape }}</span>
+              {%- endif -%}
+              <span class="nj-diwali-fhero__frame">
+                {%- if product.featured_media != blank -%}
+                  {{
+                    product.featured_media.preview_image
+                    | image_url: width: 1000
+                    | image_tag:
+                      class: 'nj-diwali-fhero__img',
+                      alt: product.featured_media.alt | default: product.title,
+                      widths: '360, 480, 600, 800, 1000',
+                      sizes: '(min-width: 990px) 340px, 62vw',
+                      loading: 'eager',
+                      fetchpriority: 'high'
+                  }}
+                {%- endif -%}
+                {%- if discount_percent > 0 -%}
+                  <span class="nj-diwali-fhero__save">{{ discount_percent }}% off</span>
+                {%- endif -%}
+              </span>
+              <span class="nj-diwali-fhero__ptitle">{{ product.title | escape }}</span>
+              <span class="nj-diwali-fhero__price">
+                {%- if product.price_varies -%}<small>From</small>{%- endif -%}
+                <strong>{{ variant.price | money }}</strong>
+                {%- if compare_price > variant.price -%}<s>{{ compare_price | money }}</s>{%- endif -%}
+              </span>
+            </a>
+          {%- endfor -%}
+          {%- if showcase_count > 1 -%}
+            <span class="nj-diwali-fhero__dots" aria-hidden="true">
+              {%- for i in (1..showcase_count) -%}<i{% if forloop.first %} class="is-active"{% endif %}></i>{%- endfor -%}
+            </span>
+          {%- endif -%}
+        </div>
+        <span class="nj-diwali-fhero__pedestal" aria-hidden="true">
+          {%- for i in (1..5) -%}<span class="nj-diwali-diya nj-diwali-fhero__diya">{% render 'nj-diwali-icon', name: 'diya' %}</span>{%- endfor -%}
+        </span>
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="nj-diwali-editor-note nj-diwali-editor-note--block">Festive hero: pick a showcase collection to show live products here. This message is only visible in the theme editor.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NJ Diwali festive hero",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Sale is live"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shubh Deepavali"
+    },
+    {
+      "type": "text",
+      "id": "title_line_1",
+      "label": "Heading line 1",
+      "default": "Maha Diwali"
+    },
+    {
+      "type": "text",
+      "id": "title_line_2",
+      "label": "Heading line 2",
+      "default": "Sale"
+    },
+    {
+      "type": "text",
+      "id": "offer_prefix",
+      "label": "Offer prefix",
+      "default": "Up to"
+    },
+    {
+      "type": "text",
+      "id": "offer",
+      "label": "Offer",
+      "info": "Leave empty to hide the offer line."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Certified refurbished laptops, desktops and MacBooks for every celebration."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Diwali Deals"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Second button label"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Product showcase"
+    },
+    {
+      "type": "collection",
+      "id": "showcase_collection",
+      "label": "Collection",
+      "info": "Live product photos, titles and prices cycle in the showcase."
+    },
+    {
+      "type": "range",
+      "id": "showcase_limit",
+      "label": "Products",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "showcase_interval",
+      "label": "Seconds per product",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "showcase_label",
+      "label": "Showcase tag",
+      "default": "Diwali pick"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crackers",
+      "label": "Show crackers animation",
+      "default": true,
+      "info": "Visitors who prefer reduced motion see a still version."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Highlight",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "quality", "label": "Quality badge" },
+            { "value": "return", "label": "Return" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "card", "label": "Card" },
+            { "value": "support", "label": "Support" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Quality checked"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali festive hero"
+    }
+  ]
+}
+{% endschema %}

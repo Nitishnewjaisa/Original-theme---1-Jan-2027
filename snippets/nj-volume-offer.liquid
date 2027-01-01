@@ -1,0 +1,164 @@
+{%- comment -%}
+  NJ volume pricing box (added 30 Nov 2026). Desktop / Mini PC pages, in-stock only.
+  Shows 3+ units 3% off, 5+ units 5% off, 10+ units -> B2B quote page.
+  Display only: the actual discount must exist as Shopify automatic discounts
+  (see hand-over notes). Per-unit prices follow the selected variant
+  (price read from the EMI strip's data-price, which updates on variant change).
+{%- endcomment -%}
+{%- liquid
+  assign vo_types = 'Desktop Computers,Desktops,Mini PC' | split: ','
+  assign vo_v = product.selected_or_first_available_variant
+-%}
+{%- if vo_types contains product.type and product.available -%}
+{%- liquid
+  assign vo_p = vo_v.price
+  assign vo_s3 = vo_p | times: 0.0009 | round | times: 100
+  assign vo_s5 = vo_p | times: 0.0025 | round | times: 100
+-%}
+<details class="nj-vo" data-nj-vo data-price="{{ vo_p }}">
+  <summary class="nj-vo__sum">
+    <span class="nj-vo__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-5h6v5M9 11h.01M15 11h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="nj-vo__sumtext">
+      <span class="nj-vo__title">Buying 2+ Desktops? Save More!</span>
+      <span class="nj-vo__sub">Pick a quantity to see your price per unit</span>
+    </span>
+    <span class="nj-vo__pill">Save up to <b data-max-save>{{ vo_s5 | money_without_currency | remove: '.00' | prepend: '₹' }}</b></span>
+    <svg class="nj-vo__chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </summary>
+  <div class="nj-vo__body">
+    <div class="nj-vo__tiles">
+      <button type="button" class="nj-vo__tile" data-min="3" data-pct="3" data-nj-vo-set="3" aria-label="Buy 3 units and save 3% per unit">
+        <span class="nj-vo__radio" aria-hidden="true"></span>
+        <span class="nj-vo__l">
+          <span class="nj-vo__qty">Buy 3 units <span class="nj-vo__off">3% off</span></span>
+          <span class="nj-vo__save">You save <b data-save>{{ vo_s3 | money_without_currency | remove: '.00' | prepend: '₹' }}</b> in total</span>
+        </span>
+        <span class="nj-vo__r"><s data-orig>{{ vo_p | money_without_currency | remove: '.00' | prepend: '₹' }}</s><b data-unit>{{ vo_p | times: 0.97 | money_without_currency | remove: '.00' | prepend: '₹' }}</b><small>per unit</small></span>
+      </button>
+      <button type="button" class="nj-vo__tile nj-vo__tile--best" data-min="5" data-pct="5" data-nj-vo-set="5" aria-label="Buy 5 units and save 5% per unit">
+        <span class="nj-vo__tag">Best value</span>
+        <span class="nj-vo__radio" aria-hidden="true"></span>
+        <span class="nj-vo__l">
+          <span class="nj-vo__qty">Buy 5 units <span class="nj-vo__off">5% off</span></span>
+          <span class="nj-vo__save">You save <b data-save>{{ vo_s5 | money_without_currency | remove: '.00' | prepend: '₹' }}</b> in total</span>
+        </span>
+        <span class="nj-vo__r"><s data-orig>{{ vo_p | money_without_currency | remove: '.00' | prepend: '₹' }}</s><b data-unit>{{ vo_p | times: 0.95 | money_without_currency | remove: '.00' | prepend: '₹' }}</b><small>per unit</small></span>
+      </button>
+      <a class="nj-vo__tile nj-vo__tile--quote" data-min="10" href="/pages/b2b-pricing#prc-quote">
+        <span class="nj-vo__radio" aria-hidden="true"></span>
+        <span class="nj-vo__l">
+          <span class="nj-vo__qty">Buying 10 or more units?</span>
+          <span class="nj-vo__save">Get a custom bulk price for your business</span>
+        </span>
+        <span class="nj-vo__btn">Request a quote</span>
+      </a>
+    </div>
+    <p class="nj-vo__note"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Discount applies automatically at checkout. <strong>GST</strong> invoice available for business purchases.</p>
+  </div>
+</details>
+<style>
+  .nj-vo{--vo-dark:#2E4270;--vo-denim:#0D77B6;--vo-sky:#16B4D8;--vo-green:#0DD688;--vo-gdark:#078a57;--vo-yellow:#FFC72C;--vo-coral:#EB7555;--vo-ink:#353332;margin:10px 0 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(46,66,112,.14),0 6px 18px rgba(46,66,112,.08);overflow:hidden}
+  .nj-vo__sum{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(100deg,var(--vo-dark) 0%,#24537f 60%,var(--vo-denim) 100%);color:#fff;cursor:pointer;list-style:none;user-select:none}
+  .nj-vo__sum::-webkit-details-marker{display:none}
+  .nj-vo__sum:focus-visible{outline:3px solid var(--vo-yellow);outline-offset:-3px}
+  .nj-vo__ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--vo-yellow);color:var(--vo-dark)}
+  .nj-vo__sumtext{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .nj-vo__title{font-size:15.5px;font-weight:700;line-height:1.25}
+  .nj-vo__sub{font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.3}
+  .nj-vo__pill{flex:none;padding:6px 11px;border-radius:999px;background:var(--vo-yellow);color:var(--vo-dark);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .nj-vo__pill b{font-weight:800}
+  .nj-vo__chev{flex:none;transition:transform .2s ease}
+  .nj-vo[open] .nj-vo__chev{transform:rotate(180deg)}
+  .nj-vo__body{padding:12px 12px 10px;background:linear-gradient(180deg,#f1fafd,#fff 70%)}
+  .nj-vo__tiles{display:flex;flex-direction:column;gap:8px}
+  .nj-vo__tile{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 14px;border:1.5px solid #d9e8f2;border-radius:12px;background:#fff;color:var(--vo-ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s,background .15s}
+  .nj-vo__tile:hover{border-color:var(--vo-sky)}
+  .nj-vo__tile:focus-visible{outline:2px solid var(--vo-denim);outline-offset:2px}
+  .nj-vo__tile--best{border-color:rgba(235,117,85,.55)}
+  .nj-vo__tile.is-active{border-color:var(--vo-green);background:#effdf7;box-shadow:0 0 0 3px rgba(13,214,136,.18)}
+  .nj-vo__tag{position:absolute;top:-9px;right:14px;padding:2px 9px;border-radius:999px;background:var(--vo-coral);color:#fff;font-size:11px;font-weight:700;line-height:1.4}
+  .nj-vo__radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #b8cfe0;background:#fff;display:grid;place-items:center}
+  .nj-vo__tile.is-active .nj-vo__radio{border-color:var(--vo-green);background:var(--vo-green)}
+  .nj-vo__tile.is-active .nj-vo__radio::after{content:"";width:9px;height:5px;margin-top:-2px;border:solid #fff;border-width:0 0 2.4px 2.4px;transform:rotate(-45deg)}
+  .nj-vo__l{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .nj-vo__qty{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:700;line-height:1.3;color:var(--vo-dark)}
+  .nj-vo__off{padding:1px 8px;border-radius:6px;background:rgba(13,214,136,.16);color:var(--vo-gdark);font-size:12.5px;font-weight:800}
+  .nj-vo__save{font-size:12.5px;color:#5d6577;line-height:1.3}
+  .nj-vo__save b{color:var(--vo-gdark);font-weight:800}
+  .nj-vo__r{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.15;white-space:nowrap}
+  .nj-vo__r s{font-size:12px;color:#9aa3b2}
+  .nj-vo__r b{font-size:18px;font-weight:800;color:var(--vo-ink)}
+  .nj-vo__r small{font-size:11px;color:#6b7280}
+  .nj-vo__tile--quote{background:#f6f9fd;border-style:dashed}
+  .nj-vo__btn{flex:none;padding:8px 14px;border-radius:9px;background:var(--vo-denim);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap}
+  .nj-vo__tile--quote:hover .nj-vo__btn{background:var(--vo-dark)}
+  .nj-vo__note{display:flex;align-items:center;gap:6px;margin:10px 2px 0;font-size:12px;color:#5d6577;line-height:1.35}
+  .nj-vo__note svg{flex:none;color:var(--vo-gdark)}
+  @media (max-width:767px){
+    .nj-vo__sum{flex-wrap:wrap;gap:8px 10px;padding:11px 12px}
+    .nj-vo__ico{width:34px;height:34px}
+    .nj-vo__sumtext{flex:1 1 calc(100% - 80px)}
+    .nj-vo__title{font-size:14.5px}
+    .nj-vo__pill{order:4;margin-left:44px;font-size:12px;padding:4px 10px}
+    .nj-vo__chev{order:3}
+    .nj-vo__tile{gap:10px;padding:11px 11px}
+    .nj-vo__qty{font-size:14px}
+    .nj-vo__r b{font-size:16px}
+    .nj-vo__btn{padding:7px 11px;font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){.nj-vo__tile,.nj-vo__chev{transition:none}}
+</style>
+<script>
+  (function () {
+    if (window.njVolumeOffer) return;
+    window.njVolumeOffer = true;
+    var nf = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+    function priceRupees(box) {
+      var emi = document.querySelector('.emi-strip[data-price]');
+      return +((emi && emi.getAttribute('data-price')) || box.getAttribute('data-price')) / 100;
+    }
+    function qtyInputs() {
+      return [document.querySelector('[data-desktop-quantity]'), document.querySelector('.mobile-only-button[name="quantity"]')].filter(Boolean);
+    }
+    function qty() {
+      var i = qtyInputs()[0];
+      return Math.max(1, parseInt(i && i.value, 10) || 1);
+    }
+    // Tile click: set both quantity fields (desktop box + the real form field) and fire the
+    // same events the theme listens to, so assets/nj-qty-limit.js can still cap it to stock.
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-nj-vo-set]');
+      if (!t) return;
+      var want = +t.getAttribute('data-nj-vo-set');
+      qtyInputs().forEach(function (inp) {
+        var max = parseInt(inp.getAttribute('max'), 10);
+        inp.value = max && inp.classList.contains('mobile-only-button') ? Math.min(want, max) : want;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+    function update() {
+      var q = qty();
+      document.querySelectorAll('[data-nj-vo]').forEach(function (box) {
+        var p = priceRupees(box), best = null;
+        box.querySelectorAll('.nj-vo__tile').forEach(function (t) {
+          var pct = +t.getAttribute('data-pct'), u = t.querySelector('[data-unit]');
+          if (u && pct && p) u.textContent = '₹' + nf.format(Math.round(p * (100 - pct) / 100));
+          var o = t.querySelector('[data-orig]'); if (o && p) o.textContent = '₹' + nf.format(Math.round(p));
+          var sv = t.querySelector('[data-save]'); if (sv && pct && p) sv.textContent = '₹' + nf.format(Math.round(p * pct / 100 * +t.getAttribute('data-min')));
+          if (q >= +t.getAttribute('data-min')) best = t;
+          t.classList.remove('is-active');
+        });
+        if (best) best.classList.add('is-active');
+        var mx = box.querySelector('[data-max-save]'); if (mx && p) mx.textContent = '₹' + nf.format(Math.round(p * 0.05 * 5));
+      });
+    }
+    // Quantity buttons / input and variant changes all bubble to document; no work on scroll.
+    ['click', 'change', 'input'].forEach(function (ev) {
+      document.addEventListener(ev, function () { setTimeout(update, 60); });
+    });
+    document.addEventListener('variant:changed', function () { setTimeout(update, 60); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update); else update();
+  })();
+</script>
+{%- endif -%}

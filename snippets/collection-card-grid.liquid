@@ -1,0 +1,548 @@
+{%- comment -%}
+  NewJaisa collection product card (used by sections/main-collection.liquid
+  and sections/main-search.liquid).
+
+  FUNCTIONAL HOOKS PRESERVED (do not rename without checking the JS):
+    - [data-product-grid] + .product-card-item  : theme.js card lookups / focus return after quick view
+    - [data-product-wrapper]                     : cart.js initATC() needs a wrapper to find [data-form-error]
+    - form[action=/cart/add] + input[name=id]    : cart.js addItemtoCart() posts FormData(form) to /cart/add.js
+    - button[data-add-to-cart].ATC + data-*-atc  : cart.js click handler + theme.js Meta/Google AddToCart tracking
+    - input.js-compare-checkboxs + compareProductlisting(event) : theme.js compare system
+    - a[data-quick-view].product-quickview       : theme.js quickviewElements()/initQuickviewAction()
+    - .product-card-badges + product-badge       : persona / sold-out / preorder badges (snippets/product-badge.liquid)
+    - .loox-rating[data-id]                      : Loox app star injection
+    - .product-full-clickable-link               : full-card link (z-index below controls)
+    - .product-title                             : theme.js focuses it after the quick view drawer closes
+
+  PREORDER SOURCE OF TRUTH (same rule as snippets/product-form-buttons.liquid
+  and theme.js ProductButtonText()): variant.inventory_policy == 'continue'
+  AND variant.inventory_quantity <= 0  =>  "Pre-order Now".
+
+  VARIANT SELECTION: one variant (card_variant) drives the spec pills, price,
+  MRP, EMI, warranty, CTA state and the submitted variant id. It is the
+  cheapest purchasable variant (in stock OR preorder); when nothing is
+  purchasable it falls back to the cheapest configured variant so the card
+  can still show a price with a disabled Sold Out button.
+{%- endcomment -%}
+{%- liquid
+  comment
+    Priority (must stay in step with the grouping in sections/main-collection.liquid):
+      1. cheapest IN-STOCK variant  (purchasable + stock > 0, or untracked inventory)
+      2. cheapest PRE-ORDER variant (purchasable, continue selling, no stock)
+      3. cheapest configured variant (nothing purchasable -> Sold out)
+    So a product that has any in-stock variant always shows "Add to cart" and
+    sits in the in-stock group, even if a cheaper variant is on pre-order.
+  endcomment
+  assign cheapest_any = cardProduct.variants.first
+  assign card_variant = cardProduct.variants.first
+  assign card_instock = cardProduct.variants.first
+  assign has_purchasable = false
+  assign has_instock = false
+  for variant in cardProduct.variants
+    if variant.price < cheapest_any.price
+      assign cheapest_any = variant
+    endif
+    if variant.available
+      if has_purchasable == false
+        assign card_variant = variant
+        assign has_purchasable = true
+      elsif variant.price < card_variant.price
+        assign card_variant = variant
+      endif
+      if variant.inventory_quantity > 0 or variant.inventory_management == blank
+        if has_instock == false
+          assign card_instock = variant
+          assign has_instock = true
+        elsif variant.price < card_instock.price
+          assign card_instock = variant
+        endif
+      endif
+    endif
+  endfor
+  if has_instock
+    assign card_variant = card_instock
+  elsif has_purchasable == false
+    assign card_variant = cheapest_any
+  endif
+
+  comment
+    PRE-ORDER FLAG (ERP): metafield custom.pre_order_status, values seen: 'pre_order' / 'ready_stock'.
+    Variant-level value wins (the card is variant based); product-level value is the fallback when the
+    variant has none. Inventory quantity is deliberately NOT used any more (ERP now sends stock for
+    pre-order variants). Supporting ERP field: variant custom.estimated_time_of_dispatch (informational).
+  endcomment
+  assign card_preorder = false
+  assign nj_po_status = card_variant.metafields.custom.pre_order_status | default: cardProduct.metafields.custom.pre_order_status | append: '' | downcase | strip | replace: '-', '_' | replace: ' ', '_'
+  if card_variant.available and nj_po_status == 'pre_order'
+    assign card_preorder = true
+  endif
+
+  comment
+    Option lookup by name so RAM / storage / warranty stay correct even if
+    the option order differs between products. Falls back to option1/2/3.
+  endcomment
+  assign ram_idx = 0
+  assign storage_idx = 1
+  assign warranty_idx = 2
+  unless cardProduct.has_only_default_variant
+    for opt in cardProduct.options
+      assign opt_name = opt | downcase
+      if opt_name contains 'ram'
+        assign ram_idx = forloop.index0
+      elsif opt_name contains 'disk' or opt_name contains 'storage' or opt_name contains 'ssd' or opt_name contains 'hdd'
+        assign storage_idx = forloop.index0
+      elsif opt_name contains 'warranty' or opt_name contains 'wty'
+        assign warranty_idx = forloop.index0
+      endif
+    endfor
+  endunless
+  assign spec_warranty = ''
+  unless cardProduct.has_only_default_variant
+    assign spec_warranty = card_variant.options[warranty_idx]
+  endunless
+
+  comment
+    AVAILABLE CONFIGURATIONS (display only, see .nj-card__configs below).
+    Unique RAM / storage values read from cardProduct.variants, never from metafields.
+    Options are matched by NAME only (store uses "RAM", "RAM Size", "RAM Capacity",
+    "Storage", "Storage Capacity", "Hard Disk Size", "Hard Disk Drive" ...). There is
+    deliberately no option1/option2 fallback: some products have Storage as option1
+    and no RAM option at all, so an unmatched option simply renders nothing.
+    A value is listed only when at least one variant carrying it is available
+    (variant.available: in stock or pre-order, same rule as card_variant above).
+    Values are kept in the option's admin order. Nothing here reads or changes
+    card_variant, so price / MRP / CTA / submitted variant id are unaffected.
+  endcomment
+  assign cfg_ram_idx = -1
+  assign cfg_storage_idx = -1
+  assign cfg_ram_avail = '|'
+  assign cfg_storage_avail = '|'
+  unless cardProduct.has_only_default_variant
+    for opt in cardProduct.options
+      assign cfg_opt = opt | downcase | strip
+      if cfg_opt contains 'ram' or cfg_opt contains 'memory'
+        if cfg_ram_idx == -1
+          assign cfg_ram_idx = forloop.index0
+        endif
+      elsif cfg_opt contains 'storage' or cfg_opt contains 'ssd' or cfg_opt contains 'hdd' or cfg_opt contains 'disk' or cfg_opt contains 'hard'
+        if cfg_storage_idx == -1
+          assign cfg_storage_idx = forloop.index0
+        endif
+      endif
+    endfor
+    for cfg_v in cardProduct.variants
+      if cfg_v.available
+        if cfg_ram_idx > -1
+          assign cfg_val = cfg_v.options[cfg_ram_idx] | strip
+          assign cfg_key = '|' | append: cfg_val | append: '|'
+          unless cfg_val == blank or cfg_ram_avail contains cfg_key
+            assign cfg_ram_avail = cfg_ram_avail | append: cfg_val | append: '|'
+          endunless
+        endif
+        if cfg_storage_idx > -1
+          assign cfg_val = cfg_v.options[cfg_storage_idx] | strip
+          assign cfg_key = '|' | append: cfg_val | append: '|'
+          unless cfg_val == blank or cfg_storage_avail contains cfg_key
+            assign cfg_storage_avail = cfg_storage_avail | append: cfg_val | append: '|'
+          endunless
+        endif
+      endif
+    endfor
+  endunless
+  assign cfg_has_any = false
+  if cfg_ram_avail != '|' or cfg_storage_avail != '|'
+    assign cfg_has_any = true
+  endif
+
+  assign processor_type = cardProduct.metafields.custom.processor_type
+  assign processor_gen = cardProduct.metafields.custom.gen
+  assign spec_processor = ''
+  if processor_type != blank
+    assign spec_processor = processor_type | split: ',' | first | replace: 'CORE ', '' | replace: 'Core ', '' | strip
+  elsif processor_gen != blank
+    assign spec_processor = processor_gen | split: ',' | first | replace: 'CORE ', '' | replace: 'Core ', '' | strip
+  endif
+  assign spec_display = ''
+  if cardProduct.metafields.custom.display_size != blank
+    assign spec_display = cardProduct.metafields.custom.display_size | append: ' inch'
+  endif
+  if cardProduct.metafields.custom.display_resolution != blank
+    assign spec_display = spec_display | append: ' ' | append: cardProduct.metafields.custom.display_resolution | strip
+  endif
+  comment
+    OS pill: the feed sends values like "Windows 11/24H2" or "Win 10".
+    Show only the OS name: anything after "/" is dropped, and Windows
+    variants are normalised to "Windows 11" / "Windows 10". Other systems
+    (macOS, Chrome OS ...) are shown as sent, minus any "/build" suffix.
+  endcomment
+  assign spec_os = cardProduct.metafields.custom.os | append: '' | split: '/' | first | strip
+  assign spec_os_lc = spec_os | downcase
+  if spec_os_lc contains 'win'
+    if spec_os_lc contains '11'
+      assign spec_os = 'Windows 11'
+    elsif spec_os_lc contains '10'
+      assign spec_os = 'Windows 10'
+    endif
+  endif
+  assign model_raw = cardProduct.metafields.custom.model
+  if model_raw contains '('
+    assign model_raw = model_raw | split: '(' | first | strip
+  endif
+
+  assign productUrl = cardProduct.url | within: collection | split: '?' | first
+  if settings.hide_collection_from_url
+    assign productUrl = cardProduct.url | split: '?' | first
+  endif
+
+  comment
+    Price / list price. Same source as the product page (snippets/nj-list-price.liquid):
+    entered compare-at price (capped at the formula value) or the tiered formula. No badge when neither applies.
+  endcomment
+  capture card_cmp_s
+    render 'nj-list-price', product: cardProduct, price: card_variant.price, compare: card_variant.compare_at_price
+  endcapture
+  assign card_cmp = card_cmp_s | strip | plus: 0
+  assign has_real_mrp = false
+  if card_cmp > card_variant.price
+    assign has_real_mrp = true
+    assign discount_pct = card_cmp | minus: card_variant.price | times: 100 | divided_by: card_cmp
+  endif
+  assign price_rupees = card_variant.price | divided_by: 100
+  assign gst_price = price_rupees | times: 1.05
+  assign monthly_price = gst_price | divided_by: 12 | round
+
+  comment
+    Estimated dispatch on the card = the MINIMUM 'N Days' value of variant metafield
+    custom.estimated_time_of_dispatch across the IN-STOCK variants only (same stock rule as
+    card_instock above: purchasable AND stock > 0, or untracked inventory). Out-of-stock
+    variants never contribute; blank / non-numeric values are ignored.
+    Desktop PC products (product type contains "desktop" / "mini pc", or is "aio") never show the dispatch line.
+  endcomment
+  assign nj_min_days = 0
+  for nj_dv in cardProduct.variants
+    if nj_dv.available
+      comment
+        17 Oct 2026: a purchasable pre-order variant (continue selling, stock <= 0) counts too;
+        only genuinely unavailable variants are excluded from the dispatch minimum.
+      endcomment
+      if nj_dv.inventory_quantity > 0 or nj_dv.inventory_policy == 'continue' or nj_dv.inventory_management == blank
+        assign nj_dtxt = nj_dv.metafields.custom.estimated_time_of_dispatch | append: '' | strip
+        if nj_dtxt != blank
+          assign nj_dnum = nj_dtxt | split: ' ' | first | plus: 0
+          if nj_dnum > 0
+            if nj_min_days == 0 or nj_dnum < nj_min_days
+              assign nj_min_days = nj_dnum
+            endif
+          endif
+        endif
+      endif
+    endif
+  endfor
+  assign nj_ptype = cardProduct.type | downcase
+  if nj_ptype contains 'desktop' or nj_ptype contains 'mini pc' or nj_ptype == 'aio'
+    assign nj_min_days = 0
+  endif
+  assign media_count = cardProduct.media.size
+  if media_count > 5
+    assign media_count = 5
+  endif
+  assign compare_id = 'productitem__compare-checkbox-' | append: cardProduct.id
+  if settings.enable_animation
+    assign aosAnimation = 'data-aos="zoom-in"'
+  else
+    assign aosAnimation = ''
+  endif
+-%}
+<div
+  class="product-card-item nj-card-item{% if card_preorder %} nj-card-item--preorder{% elsif card_variant.available == false %} nj-card-item--soldout{% endif %}"
+  data-product-grid
+  data-product-wrapper
+  data-product-id="{{ cardProduct.id }}"
+  {{ aosAnimation }}
+>
+  <div class="product-card nj-card">
+    {%- if cardProduct != blank -%}
+      <a
+        href="{{ productUrl }}"
+        class="product-full-clickable-link nj-card__overlay"
+        aria-label="View {{ cardProduct.title | escape }}"
+        tabindex="-1"
+        data-product-id="{{ cardProduct.id }}"
+      ></a>
+    {%- endif -%}
+
+    {%- comment -%} ================= IMAGE HEADER ================= {%- endcomment -%}
+    <div class="product-card-img nj-card__media">
+      {%- if settings.nj_bf_enable and settings.nj_bf_card_ribbon and cardProduct != blank and complementary != true -%}<span class="nj-ny-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><b>New Year</b><em>Sale</em></span>{%- endif -%}
+      <div class="product-img nj-card__img" product-image title="{{ cardProduct.title | escape }}">
+        <div class="media nj-card__frame" style="--imageRatio:78%">
+          {%- if cardProduct.featured_media != blank -%}
+            {%- render 'lazy-image',
+              image: cardProduct.featured_media.preview_image,
+              class: 'product-image',
+              sizes: '[300,400,500,600,800,1000]',
+              lazypreload: priorityImage
+            -%}
+          {%- else -%}
+            {{ 'product-apparel-' | append: cycleIndex | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if cardProduct.available and settings.show_countdown and showCount and complementary != true -%}
+        {%- render 'product-countdown', cardProduct: cardProduct -%}
+      {%- endif -%}
+
+      {%- if cardProduct != blank and complementary != true -%}
+        <div class="product-card-badges {{ settings.badge_style }} nj-card__badges">
+          {%- render 'product-badge', cardProduct: cardProduct, new_date_tag_enable: new_date_tag_enable, hideBadgeStyle: hideBadgeStyle -%}
+        </div>
+      {%- endif -%}
+
+      {%- if stampImage != blank -%}
+        <img
+          class="nj-card__stamp"
+          src="{{ stampImage | image_url: width: 160 }}"
+          srcset="{{ stampImage | image_url: width: 160 }} 1x, {{ stampImage | image_url: width: 320 }} 2x"
+          width="{{ stampImage.width }}"
+          height="{{ stampImage.height }}"
+          alt="{{ stampImage.alt | default: 'NewJaisa certified' | escape }}"
+          loading="lazy"
+        >
+      {%- endif -%}
+
+      {%- if settings.quickview and cardProduct != blank and quickViewtrue -%}
+        <a
+          href="{{ productUrl }}"
+          class="nj-card__quickview product-quickview"
+          tabindex="-1"
+          aria-label="{{ cardProduct.title | escape }} quick view"
+          title="Quick View"
+          data-quick-view
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      {%- endif -%}
+
+      {%- if compareTrue and settings.compare and cardProduct != blank -%}
+        <div class="compare-add-button nj-card__compare" data-compare-item>
+          <div class="compare-checkboxs">
+            <input
+              type="checkbox"
+              onClick="compareProductlisting(event);"
+              name="productCompare{{ cardProduct.id }}"
+              id="{{ compare_id }}"
+              class="js-compare-checkboxs"
+              data-product-url="{{ cardProduct.url | split: '?' | first }}"
+              data-product-id="{{ cardProduct.id }}"
+              data-compare-checkbox
+            >
+            <label class="compare-label" for="{{ compare_id }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3v18M15 3v18M3 8h6M15 8h6M3 16h6M15 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="compare-text">{{ 'onboarding.compare' | t | default: 'Compare' }}</span>
+            </label>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if media_count > 1 -%}
+        <div class="nj-card__dots" role="group" aria-label="Product images">
+          {%- for media in cardProduct.media limit: media_count -%}
+            <button
+              type="button"
+              class="nj-card__dot{% if forloop.first %} is-active{% endif %}"
+              data-nj-dot
+              data-src="{{ media.preview_image | image_url: width: 600 }}"
+              aria-label="Image {{ forloop.index }} of {{ media_count }}"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ================= PRODUCT INFO ================= {%- endcomment -%}
+    <div class="nj-card__body">
+      <a href="{{ productUrl }}" class="product-title nj-card__title">
+        {{- cardProduct.title | strip_html -}}
+      </a>
+
+      <div class="nj-card__rating">
+        {%- if cardProduct.metafields.loox.num_reviews > 0 -%}
+          <div
+            class="loox-rating"
+            data-id="{{ cardProduct.id }}"
+            data-rating="{{ cardProduct.metafields.loox.avg_rating }}"
+            data-raters="{{ cardProduct.metafields.loox.num_reviews }}"
+          ></div>
+          <span class="nj-card__rating-count">{{ cardProduct.metafields.loox.avg_rating | round: 1 }} ({{ cardProduct.metafields.loox.num_reviews }})</span>
+        {%- endif -%}
+      </div>
+
+      <ul class="nj-card__specs" aria-label="Specifications">
+        {%- if spec_processor != blank -%}<li class="nj-card__pill">{{ spec_processor }}</li>{%- endif -%}
+        {%- if spec_display != blank -%}<li class="nj-card__pill">{{ spec_display }}</li>{%- endif -%}
+        {%- if spec_os != blank -%}<li class="nj-card__pill">{{ spec_os }}</li>{%- endif -%}
+      </ul>
+
+      {%- comment -%} Price is hidden when the card variant is sold out AND not preorder-eligible (card_variant.available is true for in-stock and preorder variants) {%- endcomment -%}
+      {%- if card_variant.available -%}
+      <div class="nj-card__price-row">
+        {%- comment -%} NJ product coupon (11 Dec 2026): a flat-coupon product shows its price after the coupon with the listed price struck through {%- endcomment -%}
+        {%- capture nj_pc_cut -%}{% render 'nj-product-coupon', part: 'off', product: cardProduct %}{%- endcapture -%}
+        {%- assign nj_pc_cut = nj_pc_cut | strip | plus: 0 -%}
+        {%- if nj_pc_cut > 0 -%}
+        <span class="nj-pc-pricebox"><span class="nj-card__price nj-pc-cardprice">{{- card_variant.price | minus: nj_pc_cut | at_least: 0 | money | replace: '.00', '' | replace: 'Rs.', '₹' -}}</span>
+        <s class="nj-card__mrp nj-pc-cardwas">{{ card_variant.price | money | replace: '.00', '' | replace: 'Rs.', '₹' }}</s></span>
+        {%- else -%}
+        <span class="nj-card__price">
+          {{- card_variant.price | money | replace: '.00', '' | replace: 'Rs.', '₹' -}}
+        </span>
+        {%- if has_real_mrp -%}
+          <s class="nj-card__mrp">{{ card_cmp | money | replace: '.00', '' | replace: 'Rs.', '₹' }}</s>
+          <span class="nj-card__discount">{{ discount_pct }}% Off</span>
+        {%- endif -%}
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+      {%- if card_variant.available -%}
+        <div class="nj-card__emi">EMI from <strong>₹{{ monthly_price | times: 100 | money_without_currency | replace: '.00', '' }}</strong>/mo</div>
+      {%- endif -%}
+      {%- capture nj_pc_card -%}{%- if card_variant.available -%}{% render 'nj-product-coupon', part: 'card', product: cardProduct %}{%- endif -%}{%- endcapture -%}{%- assign nj_pc_card_on = nj_pc_card | strip -%}{{ nj_pc_card }}{% comment %} NJ product coupon chip (10 Dec 2026); a flat-coupon product hides the free-gift line below {% endcomment %}
+      {%- comment -%} NJ Black Friday (23 Nov 2026): free-gift line (per the sale T&C: bag + QuickHeal on laptops, extra warranty on laptops and desktops; not Apple or accessories) and the real low-stock meter. {%- endcomment -%}
+      {%- if settings.nj_bf_enable and card_variant.available and card_preorder != true -%}
+        {%- liquid
+          assign nj_bf_type = cardProduct.type | downcase
+          assign nj_bf_vendor = cardProduct.vendor | downcase
+          assign nj_bf_gift = ''
+          unless nj_bf_vendor contains 'apple' or nj_bf_type contains 'mac' or nj_bf_type contains 'accessor'
+            if nj_bf_type contains 'laptop' or nj_bf_type contains 'chromebook'
+              assign nj_bf_gift = 'Free QuickHeal + 1.5Y extra warranty'
+            elsif nj_bf_type contains 'desktop' or nj_bf_type contains 'mini pc' or nj_bf_type == 'aio'
+              assign nj_bf_gift = 'Free extra 1.5-year warranty'
+            endif
+          endunless
+          assign nj_bf_is_apple = false
+          if nj_bf_vendor contains 'apple' or nj_bf_type contains 'mac'
+            assign nj_bf_is_apple = true
+          endif
+        -%}
+        {%- if nj_pc_card_on != '' and nj_bf_gift != '' -%}
+        {%- elsif settings.nj_bf_card_gift and nj_bf_gift != '' -%}
+          <div class="nj-bf-gift">{% render 'nj-bf-icon', name: 'gift' %}<span>{{ nj_bf_gift }}</span></div>
+        {%- elsif settings.nj_bf_card_gift and nj_bf_is_apple and settings.nj_bf_card_apple_line != blank -%}
+          <div class="nj-bf-gift nj-bf-gift--apple">{% render 'nj-bf-icon', name: 'shield' %}<span>{{ settings.nj_bf_card_apple_line | escape }}</span></div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- comment -%}
+        Available RAM / storage configurations: RAM on one row, storage on the next,
+        each row scrolls horizontally. Each row is a plain link to the same productUrl
+        as the rest of the card (no ?variant=, no inputs, no data-variant attributes,
+        no JS), so a click opens the product exactly like the card does and never
+        selects a variant or changes price. Values computed above.
+      {%- endcomment -%}
+      {%- if cfg_has_any -%}
+        <div class="nj-card__configs">
+          {%- if cfg_ram_avail != '|' -%}
+            <a href="{{ productUrl }}" class="nj-card__configs-scroll nj-card__configs-scroll--ram" tabindex="-1" aria-label="{{ cardProduct.title | escape }}: available RAM">
+              {%- for cfg_ov in cardProduct.options_with_values[cfg_ram_idx].values -%}
+                {%- assign cfg_key = cfg_ov.name | strip | prepend: '|' | append: '|' -%}
+                {%- if cfg_ram_avail contains cfg_key -%}
+                  <span class="nj-card__config nj-card__config--ram">{{ cfg_ov.name | strip }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+            </a>
+          {%- endif -%}
+          {%- if cfg_storage_avail != '|' -%}
+            <a href="{{ productUrl }}" class="nj-card__configs-scroll nj-card__configs-scroll--storage" tabindex="-1" aria-label="{{ cardProduct.title | escape }}: available storage">
+              {%- for cfg_ov in cardProduct.options_with_values[cfg_storage_idx].values -%}
+                {%- assign cfg_key = cfg_ov.name | strip | prepend: '|' | append: '|' -%}
+                {%- if cfg_storage_avail contains cfg_key -%}
+                  <span class="nj-card__config nj-card__config--storage">{{ cfg_ov.name | strip }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%}
+        Warranty + shipping window on one row (desktop) / stacked (mobile, CSS).
+        "Ships Within X-Y Days": X = nj_min_days (minimum custom.estimated_time_of_dispatch
+        across the IN-STOCK variants, computed above), Y = X + 2. Hidden on sold-out cards
+        and on desktop PC products (nj_min_days forced to 0 above).
+        Collection card only; the PDP badge (snippets/estimated-dispatch.liquid) is unchanged.
+      {%- endcomment -%}
+      {%- liquid
+        assign nj_show_ship = false
+        if nj_min_days > 0 and card_variant.available
+          assign nj_show_ship = true
+          assign nj_max_days = nj_min_days | plus: 2
+        endif
+      -%}
+      {%- if spec_warranty != blank or nj_show_ship -%}
+      <div class="nj-card__meta-row">
+        {%- if spec_warranty != blank -%}
+          <div class="nj-card__warranty">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>{{ spec_warranty }}</span>
+          </div>
+        {%- endif -%}
+        {%- if nj_show_ship -%}
+          <div class="nj-card__dispatch">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Ships within {{ nj_min_days }}-{{ nj_max_days }} business days</span>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+
+      {%- comment -%}
+        CTA. The form is a real /cart/add form: cart.js intercepts the
+        [data-add-to-cart] click, posts FormData(form) via AJAX and opens the
+        cart drawer. Without JS the form still submits natively.
+      {%- endcomment -%}
+      <div class="nj-card__cta">
+        {%- comment -%} NJ Black Friday low-stock meter, pinned to the bottom of the card just above the button. {%- endcomment -%}
+        {%- if settings.nj_bf_enable and card_variant.available and card_preorder != true -%}
+          {%- render 'nj-bf-stock', variant: card_variant, class: 'nj-bf-stock--card' -%}
+        {%- endif -%}
+        {%- if cardProduct != blank -%}
+          <form
+            method="post"
+            action="{{ routes.cart_add_url }}"
+            enctype="multipart/form-data"
+            class="nj-card__form"
+            data-nj-atc-form
+          >
+            <input type="hidden" name="id" value="{{ card_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            {%- if card_variant.available -%}
+              <button
+                type="submit"
+                name="add"
+                class="nj-card__btn ATC{% if card_preorder %} nj-card__btn--preorder{% endif %}"
+                data-add-to-cart
+                data-product-title-atc="{{ cardProduct.title | escape }}"
+                data-product-id-atc="{{ cardProduct.id }}"
+                data-product-price-atc="{{ card_variant.price | divided_by: 100 }}"
+                data-shop-currency-atc="{{ shop.currency }}"
+                data-variant-id="{{ card_variant.id }}"
+                {% if card_preorder %}data-nj-preorder="pre-order"{% endif %}
+                data-nj-etd="{{ card_variant.metafields.custom.estimated_time_of_dispatch | escape }}"
+              >
+                <span>{% if card_preorder %}Pre-order Now{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}</span>
+              </button>
+            {%- else -%}
+              <button type="button" class="nj-card__btn nj-card__btn--soldout" disabled data-sold-out>
+                <span>{{ 'products.product.sold_out' | t }}</span>
+              </button>
+            {%- endif -%}
+            <div class="nj-card__error" data-form-error hidden></div>
+          </form>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- comment -%}bf-v2{%- endcomment -%}

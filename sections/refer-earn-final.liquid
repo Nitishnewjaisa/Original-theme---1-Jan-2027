@@ -1,0 +1,53 @@
+{%- comment -%} Refer & Earn — 8. Closing CTA (image + content), scrolls back to the one form {%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+{%- assign s = section.settings -%}
+{%- assign final_pos = 'object-position:' | append: s.focus | append: ' center' -%}
+
+<section class="re re-final" aria-labelledby="re-final-title-{{ section.id }}">
+  <div class="re-final__grid">
+    <div class="re-final__media">
+      {%- if s.image != blank -%}
+        {%- assign final_alt = s.image.alt | default: '' -%}
+        {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(max-width: 767px) 100vw, 55vw', alt: final_alt, style: final_pos }}
+      {%- else -%}
+        <div class="re-ph">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+      {%- endif -%}
+    </div>
+    <div class="re-final__body">
+      <div class="re-geo re-geo--chamfer re-final__geo" aria-hidden="true"></div>
+      <h2 class="re-final__title" id="re-final-title-{{ section.id }}" data-re-rv>{{ s.heading }}</h2>
+      <p class="re-final__sub" data-re-rv data-re-d="80">
+        {{ s.sub_before }} &#8377;{{ s.friend_amount }}. <span class="re-mark">{{ s.sub_after }} <span class="re-amt">&#8377;{{ s.reward_amount }}</span>.</span>
+      </p>
+      <div class="re-final__cta" data-re-rv data-re-d="160">
+        <a class="re-btn re-btn--navy" href="#{{ s.target_id | default: 'refer-form' }}" data-re-scroll>
+          <span>{{ s.cta_label }}</span>{%- render 'refer-earn-icon', name: 'arrow' -%}
+        </a>
+      </div>
+      {%- if s.note != blank -%}<p class="re-final__note" data-re-rv data-re-d="200">{{ s.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: Closing",
+  "tag": "div",
+  "class": "re-section re-section--final",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photograph", "info": "Laptop / lifestyle photo, 1600 × 1000." },
+    { "type": "select", "id": "focus", "label": "Photo focus", "default": "right", "options": [
+      { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Right" }
+    ]},
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good tech travels further." },
+    { "type": "text", "id": "friend_amount", "label": "Friend saves (₹)", "default": "499" },
+    { "type": "text", "id": "reward_amount", "label": "Referrer reward (₹)", "default": "1,000" },
+    { "type": "text", "id": "sub_before", "label": "Text before friend amount", "default": "They save" },
+    { "type": "text", "id": "sub_after", "label": "Text before reward amount", "default": "You get" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get my referral link" },
+    { "type": "text", "id": "target_id", "label": "Scrolls to (section anchor)", "default": "refer-form" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Store credit or an Amazon Voucher — your choice." }
+  ],
+  "presets": [{ "name": "Refer & Earn: Closing" }]
+}
+{% endschema %}

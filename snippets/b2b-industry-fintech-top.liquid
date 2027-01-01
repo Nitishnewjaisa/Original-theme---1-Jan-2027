@@ -1,0 +1,307 @@
+{% comment %}
+  snippets/fintech-top.liquid
+  hero · stats bar · compliance banner · solutions · products · opex lease · case studies · trust strip
+  No topbar · No breadcrumb (handled globally) · No footer
+{% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+<section class="ft-hero" aria-labelledby="ft-h1">
+  <div class="ft-wrap">
+    <div class="ft-hero-layout">
+
+      <div class="ft-hero-copy">
+        <div class="ft-hero-pill">💳 Fintech &amp; Payments · IT Solutions</div>
+        <h1 id="ft-h1" class="ft-h1">
+          {{ section.settings.hero_title_line1 | default: 'Secure, Compliant IT for' }}<br>
+          <span>{{ section.settings.hero_title_line2 | default: "India's Fastest-Growing Fintech Sector" }}</span>
+        </h1>
+        <p class="ft-hero-desc">{{ section.settings.hero_desc | default: 'From payment gateway ops to neo-banking centres, NewJaisa delivers certified refurbished workstations with documentation that meets PCI-DSS and RBI mandates — at 70% less than new hardware, with OpEx lease options designed for your burn rate.' }}</p>
+        <div class="ft-bullets">
+          <span><b class="ft-chk">✔</b> PCI-DSS &amp; RBI compliant docs</span>
+          <span><b class="ft-chk">✔</b> Dedicated Support</span>
+          <span><b class="ft-chk">✔</b> ISO & R2 certified</span>
+          <span><b class="ft-chk">✔</b> Siemens-backed OpEx leasing</span>
+        </div>
+        <div class="ft-btn-row">
+          <a href="#ft-cta" class="ft-btn-primary">Get Fintech IT Quote →</a>
+          <button class="ft-btn-ghost" id="ft-dl-guide">Download Fintech Industry Guide</button>
+        </div>
+      </div>
+
+      <div class="ft-burn-card ft-reveal">
+        <div class="ft-bc-title">Burn Rate Estimator</div>
+        <div class="ft-bc-sub">See your buy cost vs monthly OpEx lease — by funding stage.</div>
+
+        <div class="ft-stage-group">
+          <div class="ft-stage-label">Funding Stage</div>
+          <div class="ft-stage-pills">
+            <div class="ft-stage-pill" data-stage="seed">🌱 Seed</div>
+            <div class="ft-stage-pill ft-on" data-stage="seriesa">🚀 Series A</div>
+            <div class="ft-stage-pill" data-stage="seriesb">📈 Series B+</div>
+            <div class="ft-stage-pill" data-stage="cashflow">✅ Cash-Flow +ve</div>
+          </div>
+        </div>
+
+        <div class="ft-bc-row">
+          <label for="ft-bc-seats">Number of Seats</label>
+          <input class="ft-bc-input" id="ft-bc-seats" type="number" min="1" value="100">
+        </div>
+
+        <div class="ft-bc-row">
+          <label for="ft-bc-device">Device Type</label>
+          <select class="ft-bc-input" id="ft-bc-device">
+            <option value="18500">Desktop i5/8GB (Ops/KYC/Support)</option>
+            <option value="22000" selected>Desktop i5/16GB (Payment Ops)</option>
+            <option value="26000">Laptop i5/8GB (Remote Team)</option>
+            <option value="36000">Laptop i7/16GB (Engineering)</option>
+          </select>
+        </div>
+
+        <div class="ft-bc-result" aria-live="polite">
+          <div class="ft-bcr-item">
+            <span class="ft-bcr-lbl">Buy Outright</span>
+            <span class="ft-bcr-val" id="ft-bcr-buy">—</span>
+          </div>
+          <div class="ft-bcr-item">
+            <span class="ft-bcr-lbl">Monthly Lease</span>
+            <span class="ft-bcr-val ft-amber" id="ft-bcr-lease">—</span>
+          </div>
+          <div class="ft-bcr-item ft-bcr-full">
+            <span class="ft-bcr-lbl">vs Buying New</span>
+            <span class="ft-bcr-val ft-green" id="ft-bcr-save">—</span>
+          </div>
+        </div>
+
+        <div id="ft-bcr-disc" class="ft-bcr-disc" style="display:none;"></div>
+
+        <a href="#ft-cta" class="ft-bc-cta">Get Full Fintech Proposal →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="ft-stats-bar" role="region" aria-label="Key numbers">
+  <div class="ft-stats-inner ft-wrap">
+    <div class="ft-stat-item"><span class="ft-stat-num">70%</span><span class="ft-stat-lbl">CapEx Savings</span></div>
+    <div class="ft-stat-item"><span class="ft-stat-num">Premium</span><span class="ft-stat-lbl">Deployment SLA</span></div>
+    <div class="ft-stat-item"><span class="ft-stat-num">ESG Certified</span><span class="ft-stat-lbl">Reduced CO₂ footprint</span></div>
+    <div class="ft-stat-item"><span class="ft-stat-num">ISO & R2</span><span class="ft-stat-lbl">Certified</span></div>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="ft-section" aria-labelledby="ft-sol-h">
+  <div class="ft-wrap">
+
+    <div class="ft-comp-banner ft-reveal">
+      <div class="ft-cb-content">
+        <span class="ft-cb-title">🔒 Every NewJaisa deployment to a Fintech entity ships with a full PCI-DSS &amp; RBI compliance documentation pack</span>
+        <span class="ft-cb-desc">Designed to meet PCI-DSS Level 2, RBI IT framework, and SOC 2 audit requirements — so your compliance team can approve vendor onboarding in days.</span>
+        <div class="ft-cb-docs">
+          <span class="ft-cb-doc">Priority Support</span>
+          <span class="ft-cb-doc">Asset Register</span>
+          <span class="ft-cb-doc">ISO & R2 Certified</span>
+          <span class="ft-cb-doc">NSE Listing Proof</span>
+          <span class="ft-cb-doc">GST Invoice</span>
+          <span class="ft-cb-doc">Warranty Docs</span>
+        </div>
+      </div>
+      <a href="#ft-cta" class="ft-cb-btn">Request Compliance Pack →</a>
+    </div>
+
+    <div class="ft-sec-head ft-center ft-reveal">
+      <span class="ft-eyebrow">What We Deliver</span>
+      <h2 class="ft-sec-h2" id="ft-sol-h">End-to-End IT Solutions <span>for Fintech &amp; Payments</span></h2>
+      <p class="ft-sec-sub">Every solution designed around the real procurement, compliance and capital-efficiency challenges of payment companies, neo-banks and lending platforms.</p>
+    </div>
+
+    <div class="ft-sol-grid">
+      <div class="ft-sol-card ft-reveal">
+        <span class="ft-sc-icon">🏗️</span>
+        <span class="ft-sc-title">Ops Centre Build-Out</span>
+        <span class="ft-sc-desc">Full workstation deployment for payment ops, KYC, fraud, and customer support teams. Standardised kits, single invoice, asset-tagged. 50 to 2,000+ seats across any number of locations.</span>
+        <span class="ft-sc-tag ft-tag-cyan">Ops Teams</span>
+      </div>
+      <div class="ft-sol-card ft-reveal">
+        <span class="ft-sc-icon">🏅</span>
+        <span class="ft-sc-title">ISO & R2 Certification</span>
+        <span class="ft-sc-desc">Certified e-waste disposal with globally recognized ISO and R2 standards.
+Ensures secure data destruction, responsible recycling, and full compliance with environmental regulations.
+Complete chain-of-custody and audit-ready documentation for enterprise needs.</span>
+        <span class="ft-sc-tag ft-tag-green">Compliance</span>
+      </div>
+      <div class="ft-sol-card ft-reveal">
+        <span class="ft-sc-icon">📅</span>
+        <span class="ft-sc-title">Hiring-Aligned Delivery</span>
+        <span class="ft-sc-desc">Match IT delivery to your batch joining dates. 50-seat weekly batches or 500-seat quarterly launches — we phase shipments to your HR calendar. No hardware sitting idle, no new hires waiting.</span>
+        <span class="ft-sc-tag ft-tag-cyan">HR-Aligned</span>
+      </div>
+      <div class="ft-sol-card ft-reveal">
+        <span class="ft-sc-icon">💰</span>
+        <span class="ft-sc-title">Siemens-Backed OpEx Leasing</span>
+        <span class="ft-sc-desc">Convert hardware CapEx to predictable monthly OpEx via our Siemens Financial Services partnership. 12–24–36 month terms for seed-stage to Series C. Fixed monthly cost, fully tax-deductible.</span>
+        <span class="ft-sc-tag ft-tag-amber">Seed → Series C</span>
+      </div>
+      <div class="ft-sol-card ft-reveal">
+        <span class="ft-sc-icon">🔄</span>
+        <span class="ft-sc-title">Device Lifecycle Management</span>
+        <span class="ft-sc-desc">Planned annual or biennial refresh with trade-in value credited toward your next order. Keep your fleet within manufacturer support on zero CapEx spikes. We alert you before warranty expiry.</span>
+        <span class="ft-sc-tag ft-tag-cyan">Lifecycle</span>
+      </div>
+      <div class="ft-sol-card ft-reveal">
+        <span class="ft-sc-icon">♻️</span>
+        <span class="ft-sc-title">ESG Certified</span>
+        <span class="ft-sc-desc">Drive sustainability with certified e-waste management, reduced carbon footprint, and full regulatory compliance.</span>
+        <span class="ft-sc-tag ft-tag-green">SOC 2 / ESG</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── PRODUCTS ────────────────────────────────{%- endcomment -%}
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+
+{%- comment -%}── OPEX LEASE COMPARISON ───────────────────{%- endcomment -%}
+<section class="ft-section" aria-labelledby="ft-lease-h">
+  <div class="ft-wrap">
+    <div class="ft-sec-head ft-center ft-reveal">
+      <span class="ft-eyebrow">OpEx Leasing · Siemens Financial Services</span>
+      <h2 class="ft-sec-h2" id="ft-lease-h">Preserve Your Runway.<br><span>Hardware on Lease, Not Balance Sheet.</span></h2>
+      <p class="ft-sec-sub">India's only refurbished IT OpEx lease — backed by Siemens Financial Services. Zero upfront, fixed monthly payments, upgrade at end of term.</p>
+    </div>
+
+    <div class="ft-lease-compare">
+      <div class="ft-lc-card ft-reveal">
+        <div class="ft-lc-head">
+          <div class="ft-lc-term">12 Months</div>
+          <div class="ft-lc-sub">High flexibility · Short commitment</div>
+        </div>
+        <div class="ft-lc-body">
+          <div class="ft-lc-example">Example: 100 × i5 Desktop</div>
+          <div class="ft-lc-price">₹1.76L/mo</div>
+          <div class="ft-lc-per">≈ ₹1,760 / seat / month</div>
+          <ul class="ft-lc-feats">
+            <li><span class="ft-lc-chk">✔</span> Zero upfront CapEx</li>
+            <li><span class="ft-lc-chk">✔</span> 1-year warranty included</li>
+            <li><span class="ft-lc-chk">✔</span> Upgrade at term end</li>
+            <li><span class="ft-lc-chk">✔</span> Tax-deductible OpEx</li>
+          </ul>
+        </div>
+        <a href="#ft-cta" class="ft-lc-cta">Get 12-Month Quote →</a>
+      </div>
+
+      <div class="ft-lc-card ft-featured ft-reveal">
+        <div class="ft-lc-head">
+          <div class="ft-lc-term">24 Months ⭐</div>
+          <div class="ft-lc-sub">Most popular · Best balance</div>
+        </div>
+        <div class="ft-lc-body">
+          <div class="ft-lc-example">Example: 100 × i5 Desktop</div>
+          <div class="ft-lc-price">₹96K/mo</div>
+          <div class="ft-lc-per">≈ ₹960 / seat / month</div>
+          <ul class="ft-lc-feats">
+            <li><span class="ft-lc-chk">✔</span> Zero upfront CapEx</li>
+            <li><span class="ft-lc-chk">✔</span> 2-year warranty included</li>
+            <li><span class="ft-lc-chk">✔</span> Mid-term swap option</li>
+            <li><span class="ft-lc-chk">✔</span> Siemens-backed SLA</li>
+          </ul>
+        </div>
+        <a href="#ft-cta" class="ft-lc-cta">Get 24-Month Quote →</a>
+      </div>
+
+      <div class="ft-lc-card ft-reveal">
+        <div class="ft-lc-head">
+          <div class="ft-lc-term">36 Months</div>
+          <div class="ft-lc-sub">Lowest monthly cost</div>
+        </div>
+        <div class="ft-lc-body">
+          <div class="ft-lc-example">Example: 100 × i5 Desktop</div>
+          <div class="ft-lc-price">₹70K/mo</div>
+          <div class="ft-lc-per">≈ ₹700 / seat / month</div>
+          <ul class="ft-lc-feats">
+            <li><span class="ft-lc-chk">✔</span> Zero upfront CapEx</li>
+            <li><span class="ft-lc-chk">✔</span> 3-year warranty included</li>
+            <li><span class="ft-lc-chk">✔</span> Best for stable fleets</li>
+            <li><span class="ft-lc-chk">✔</span> Lowest cost/seat/month</li>
+          </ul>
+        </div>
+        <a href="#ft-cta" class="ft-lc-cta">Get 36-Month Quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── CASE STUDIES ────────────────────────────{%- endcomment -%}
+{% comment %} <section class="ft-section ft-alt" aria-labelledby="ft-cs-h">
+  <div class="ft-wrap">
+    <div class="ft-sec-head ft-reveal">
+      <span class="ft-eyebrow">Client Success Stories</span>
+      <h2 class="ft-sec-h2" id="ft-cs-h">How Fintech Leaders <span>Save &amp; Scale</span></h2>
+      <p class="ft-sec-sub">Real results from payment companies, neo-banks and lending platforms across India.</p>
+    </div>
+    <div class="ft-case-grid">
+      <div class="ft-case-card ft-reveal">
+        <div class="ft-cc-head">
+          <span class="ft-cc-co">Razorpay · Payment Ops · Bengaluru</span>
+          <div class="ft-cc-tags"><span class="ft-cc-tag">Rapid Deployment</span><span class="ft-cc-tag">Ops Expansion</span></div>
+          <span class="ft-cc-stat">200+</span>
+          <span class="ft-cc-stat-lbl">Workstations deployed in 8 days</span>
+        </div>
+        <div class="ft-cc-body">
+          <span class="ft-cc-title">Ops centre expansion. 200+ workstations needed across Bengaluru ops floor in under 2 weeks.</span>
+          <span class="ft-cc-outcome">✅ All 200 seats live on day 8. certs delivered. PCI-DSS audit passed first time.</span>
+          <span class="ft-cc-quote">"Quality and delivery speed exceeded anything we'd seen from new equipment vendors. Zero surprises."</span>
+          <a href="#" class="ft-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="ft-case-card ft-reveal">
+        <div class="ft-cc-head">
+          <span class="ft-cc-co">Series B Neo-bank · 400-Seat Launch</span>
+          <div class="ft-cc-tags"><span class="ft-cc-tag">OpEx Lease</span><span class="ft-cc-tag">Burn Optimised</span></div>
+          <span class="ft-cc-stat">65%</span>
+          <span class="ft-cc-stat-lbl">CapEx reduction via OpEx lease</span>
+        </div>
+        <div class="ft-cc-body">
+          <span class="ft-cc-title">400-seat ops launch with tight runway. Switched from CapEx buy to Siemens-backed OpEx lease model.</span>
+          <span class="ft-cc-outcome">✅ ₹0 upfront hardware spend. Fixed monthly lease. Preserved ₹88L in working capital for growth.</span>
+          <span class="ft-cc-quote">"The Siemens leasing partnership made this possible at our growth-stage budget. Game-changer."</span>
+          <a href="#" class="ft-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="ft-case-card ft-reveal">
+        <div class="ft-cc-head">
+          <span class="ft-cc-co">Fintech Lending Platform · Remote Team</span>
+          <div class="ft-cc-tags"><span class="ft-cc-tag">Remote Delivery</span><span class="ft-cc-tag">CapEx Saved</span></div>
+          <span class="ft-cc-stat">₹45L</span>
+          <span class="ft-cc-stat-lbl">Saved vs new for 300-seat team</span>
+        </div>
+        <div class="ft-cc-body">
+          <span class="ft-cc-title">300-person distributed team across 12 cities. Pre-configured laptops delivered to employee homes.</span>
+          <span class="ft-cc-outcome">✅ ₹45L saved. Zero IT overhead. Remote onboarding across 12 cities completed in 9 days.</span>
+          <span class="ft-cc-quote">"Devices arrived pre-configured. Onboarding across 12 cities was completely seamless."</span>
+          <a href="#" class="ft-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> {% endcomment %}
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="ft-trust-strip">
+  <div class="ft-trust-inner ft-wrap">
+    <div class="ft-ti"><span class="ft-ti-icon">🛡️</span><div><span class="ft-ti-title">1-Year Assured Warranty</span><span class="ft-ti-sub">Reliable & Dedicated</span></div></div>
+    <div class="ft-ti-sep"></div>
+    <div class="ft-ti"><span class="ft-ti-icon">🏛️</span><div><span class="ft-ti-title">ISO & R2 Certified</span><span class="ft-ti-sub">Certified Data Security & Recycling</span></div></div>
+    <div class="ft-ti-sep"></div>
+    <div class="ft-ti"><span class="ft-ti-icon">📈</span><div><span class="ft-ti-title">NSE Listed · NEWJAISA</span><span class="ft-ti-sub">Institutional credibility</span></div></div>
+    <div class="ft-ti-sep"></div>
+    <div class="ft-ti"><span class="ft-ti-icon">🤝</span><div><span class="ft-ti-title">Siemens Lease Partner</span><span class="ft-ti-sub">India's only refurb IT lease</span></div></div>
+    <div class="ft-ti-sep"></div>
+    <div class="ft-ti"><span class="ft-ti-icon">♻️</span><div><span class="ft-ti-title">ESG Certified </span><span class="ft-ti-sub">Reduced carbon footprint.</span></div></div>
+  </div>
+</div>

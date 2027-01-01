@@ -1,0 +1,565 @@
+/* ============================================================
+   ott-warranty.css - NewJaisa PDP Offer Widget v8.6
+   Ganesh Chaturthi THEME
+
+   v8.6 COLOUR PASS (Krishna Janmashtami -> Ganesh Chaturthi)
+   - Royal blue / sky blue / deep navy palette replaced with
+     saffron / deep orange / golden-yellow / warm cream, matching
+     the Ganesh Chaturthi Sale banner already in use elsewhere on
+     the PDP.
+   - Header wash is now a warm-cream -> white -> warm-cream
+     gradient.
+   - The 3px top rule is now saffron / amber / gold instead of
+     deep blue / royal blue / sky blue.
+   - Primary CTA moved from royal-blue-to-sky-blue to a saffron-
+     to-gold gradient.
+   - Footer bar and the CTA hover state stay deep navy, unchanged
+     - navy is kept only where it was already providing contrast
+     (body text, and the dark footer/hover surfaces behind white
+     and gold elements), per the "navy only for contrast" brief.
+   - Layout, spacing, animations, responsive behaviour, and every
+     class name / JS hook are UNCHANGED from the previous version
+     - only custom property values and the rules that referenced
+     blue directly were touched. No new selectors, no new
+     requests, no new images or fonts, so this has no measurable
+     load-time impact versus the file it replaces.
+    ============================================================ */
+
+.njcp-strip {
+  --nj-primary-blue:    #16B8E5;
+  --nj-deep-blue:       #073B7A;
+  --nj-secondary-blue:  #168FD1;
+  --nj-sky-blue:        #49D5F2;
+  --nj-light-blue:      #DDF5FC;
+  --nj-blue-50:         #F4FCFF;
+  --nj-navy:            #082B57;
+  --nj-navy-soft:       #124B7D;
+  --nj-muted:           #536A82;
+  --nj-hairline:        rgba(8, 43, 87, .12);
+}
+
+/* Card shell */
+.card-container { position: relative; display: block; }
+
+.promo-card {
+  position: relative;
+  width: 100%;
+  margin: 12px 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--nj-light-blue);
+  box-shadow: 0 4px 16px rgba(8, 43, 87, .08);
+  background: #fff;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--nj-navy);
+  contain: layout style;
+}
+
+.promo-card *,
+.promo-card *::before,
+.promo-card *::after { box-sizing: border-box; }
+
+.njcp-wrap { position: relative; margin: 0; }
+.njcp-pend { display: block; }
+.njcp-pend[hidden], .njcp-done[hidden] { display: none !important; }
+
+/* TOP RULE - cyan / blue / sky */
+.njcp-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 5;
+  background: linear-gradient(
+    90deg,
+    #16B8E5 0%,
+    #168FD1 50%,
+    #49D5F2 100%
+  );
+}
+
+/* HEADER - light blue -> white -> light blue wash */
+.njcp-sale-hd {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 10px 9px;
+  background: linear-gradient(
+    115deg,
+    #EAF8FF 0%,
+    #F4FCFF 38%,
+    #FFFFFF 58%,
+    #EAF8FF 100%
+  );
+  border-bottom: 1px solid var(--nj-light-blue);
+}
+
+/* RAY BURST - soft blue behind the Save pill */
+.njcp-sale-hd::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -34px;
+  transform: translateY(-50%);
+  width: 190px;
+  height: 190px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(22, 184, 229, .15) 0deg 5deg,
+    transparent 5deg 12deg
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.njcp-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+
+.njcp-confetti i {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  opacity: .5;
+  background: var(--nj-primary-blue);
+}
+
+.njcp-confetti i:nth-child(1) { left: 12%; top: 26%; }
+.njcp-confetti i:nth-child(2) { left: 36%; top: 72%; background: var(--nj-sky-blue); }
+.njcp-confetti i:nth-child(3) { left: 60%; top: 22%; background: var(--nj-secondary-blue); }
+.njcp-confetti i:nth-child(4) { left: 78%; top: 66%; background: var(--nj-sky-blue); }
+
+.njcp-hd-r1 {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 7px;
+}
+
+.njcp-flash-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  flex-shrink: 0;
+  background: var(--nj-primary-blue);
+  color: #fff;
+  font-size: 8.5px; font-weight: 900;
+  letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.njcp-flash-badge svg { width: 8px; height: 10px; color: #fff; flex-shrink: 0; }
+
+.njcp-disc-lbl {
+  font-size: 10px; font-weight: 700;
+  color: var(--nj-muted);
+  white-space: nowrap;
+}
+
+.njcp-disc-lbl strong { font-weight: 900; color: var(--nj-deep-blue); }
+
+.njcp-hd-r2 {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; flex-wrap: nowrap; gap: 7px;
+  margin-top: 6px;
+}
+
+.njcp-rakhi-icon { flex-shrink: 0; display: inline-flex; color: var(--nj-sky-blue); }
+
+.njcp-rakhi-icon svg {
+  width: 16px; height: 16px;
+}
+
+.njcp-hd-title {
+  flex: 1; min-width: 0;
+  font-size: 14px; font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  background: linear-gradient(
+    90deg,
+    #073B7A 0%,
+    #168FD1 50%,
+    #16B8E5 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.njcp-hd-save {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #073B7A 0%, #168FD1 100%);
+  border: none;
+  color: #fff;
+  font-size: 9.5px; font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* COUNTDOWN */
+.njcp-timer {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; flex-wrap: wrap;
+  padding: 9px 10px 0;
+}
+
+.njcp-timer-label {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9px; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--nj-deep-blue);
+}
+
+.njcp-timer-label svg { width: 9px; height: 11px; color: var(--nj-primary-blue); flex-shrink: 0; }
+
+.njcp-timer-cards { display: flex; gap: 5px; }
+
+.njcp-tc {
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid var(--nj-light-blue);
+  border-top: 2.5px solid var(--nj-sky-blue);
+  box-shadow: 0 1px 4px rgba(8, 43, 87, .06);
+  padding: 3px 6px;
+  min-width: 36px;
+  text-align: center;
+}
+
+.njcp-tc span {
+  display: block;
+  font-size: 13.5px; font-weight: 900; line-height: 1.1;
+  color: var(--nj-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.njcp-tc small {
+  display: block;
+  font-size: 7px; font-weight: 800;
+  text-transform: uppercase;
+  color: var(--nj-muted);
+  margin-top: 1px;
+}
+
+/* BENEFITS */
+.njcp-body { position: relative; padding: 9px 10px 10px; }
+
+.njcp-chips-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.njcp-bchip {
+  position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-start;
+  text-align: center;
+  gap: 4px;
+  width: 100%; min-width: 0;
+  margin: 0;
+  padding: 10px 4px 7px;
+  background: #fff;
+  border: 1px solid var(--nj-hairline);
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(8, 43, 87, .05);
+  color: var(--nj-navy);
+  font-family: inherit;
+  transition: transform .18s ease, border-color .18s ease;
+}
+
+.njcp-tile-btn { cursor: pointer; }
+.njcp-bchip:hover { transform: translateY(-1px); border-color: var(--nj-primary-blue); }
+.njcp-tile-btn:focus-visible { outline: 2px solid var(--nj-primary-blue); outline-offset: 2px; }
+
+.njcp-static-chip {
+  cursor: default;
+  background: var(--nj-blue-50);
+  border-color: var(--nj-light-blue);
+}
+
+.njcp-free-tag {
+  position: absolute;
+  top: -7px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--nj-secondary-blue);
+  color: #fff;
+  font-size: 7.5px; font-weight: 900;
+  letter-spacing: .07em; text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.njcp-ic {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--nj-light-blue);
+  color: var(--nj-primary-blue);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.njcp-c-stand .njcp-ic { background: var(--nj-light-blue); color: var(--nj-primary-blue); }
+.njcp-c-qh    .njcp-ic { background: var(--nj-light-blue); color: var(--nj-primary-blue); }
+.njcp-bico { width: 13px; height: 13px; }
+
+.njcp-btxt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.njcp-b-title { font-size: 9.5px; font-weight: 900; line-height: 1.15; }
+.njcp-b-sub   { font-size: 8px; font-weight: 600; line-height: 1.2; color: var(--nj-muted); white-space: nowrap; }
+
+.njcp-lbl-full  { display: none; }
+.njcp-lbl-short { display: inline; }
+
+.njcp-chevron {
+  position: absolute;
+  right: 5px; bottom: 5px;
+  width: 9px; height: 9px;
+  color: var(--nj-muted);
+  opacity: .4;
+  transition: transform .2s ease;
+}
+
+.njcp-bchip.njcp-tile-open { border-color: var(--nj-secondary-blue); background: var(--nj-blue-50); }
+.njcp-tile-open .njcp-chevron { transform: rotate(180deg); opacity: .85; color: var(--nj-primary-blue); }
+
+/* Expandable image panel */
+.njcp-img-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s ease;
+}
+
+.njcp-img-panel.njcp-panel-open { grid-template-rows: 1fr; }
+.njcp-img-panel > * { overflow: hidden; min-height: 0; }
+
+.njcp-img-inner { padding-top: 8px; }
+.njcp-img-inner[hidden] { display: none; }
+
+.njcp-img-inner img {
+  display: block;
+  width: 100%; height: auto;
+  border: 1px solid var(--nj-hairline);
+  border-radius: 8px;
+}
+
+/* NOTE */
+.njcp-disclaimer {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  margin: 8px 0 0;
+  font-size: 9px; font-weight: 600;
+  color: var(--nj-muted);
+  text-align: center;
+}
+
+.njcp-disclaimer svg { width: 10px; height: 10px; flex-shrink: 0; color: var(--nj-secondary-blue); }
+
+/* FOOTER - Dussehra/NewJaisa navy */
+.njcp-coupon-row {
+  position: relative;
+  background: var(--nj-navy);
+  padding: 9px 10px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px;
+}
+
+.njcp-code-wrap {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; flex-wrap: wrap;
+}
+
+.njcp-clabel {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: rgba(255,255,255,.92);
+  font-size: 9.5px; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+
+.njcp-clabel svg { width: 12px; height: 12px; color: var(--nj-sky-blue); flex-shrink: 0; }
+
+.njcp-divider { color: rgba(255,255,255,.28); font-size: 11px; font-weight: 300; }
+
+.njcp-chip {
+  display: inline-flex; align-items: center;
+  background: #fff;
+  color: var(--nj-navy);
+  font-size: 11.5px; font-weight: 900; letter-spacing: .07em;
+  padding: 4px 12px;
+  border-radius: 5px;
+  border: 1.2px dashed var(--nj-sky-blue);
+  white-space: nowrap;
+}
+
+/* Primary CTA - blue gradient */
+.njcp-apply-btn {
+  width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: linear-gradient(
+    135deg,
+    #073B7A 0%,
+    #168FD1 55%,
+    #16B8E5 100%
+  );
+  color: #fff;
+  font-family: inherit;
+  font-size: 11.5px; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .03em;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.njcp-apply-btn:hover { background: var(--nj-navy); }
+.njcp-apply-btn:active { transform: translateY(1px); }
+.njcp-apply-btn:focus-visible { outline: 2px solid var(--nj-primary-blue); outline-offset: 2px; }
+.njcp-apply-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.njcp-arrow-ico { width: 12px; height: 12px; flex-shrink: 0; }
+
+.njcp-tnc {
+  color: rgba(255,255,255,.78);
+  font-size: 9.5px; font-weight: 700;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 3px;
+  border-bottom: 1px dashed rgba(255,255,255,.4);
+  transition: color .2s ease;
+}
+
+.njcp-tnc:hover { color: var(--nj-sky-blue); }
+.njcp-tnc svg { width: 8px; height: 8px; flex-shrink: 0; }
+
+/* APPLIED STATE */
+.njcp-done { position: relative; padding: 11px 10px; }
+
+.njcp-done-top { display: flex; align-items: center; gap: 9px; }
+
+.njcp-done-circle {
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--nj-primary-blue);
+}
+
+.njcp-done-circle svg { width: 15px; height: 15px; color: #fff; }
+
+.njcp-done-title { font-size: 12.5px; font-weight: 900; line-height: 1.3; }
+.njcp-done-sub   { font-size: 9.5px; font-weight: 600; color: var(--nj-muted); margin-top: 1px; line-height: 1.3; }
+
+.njcp-done-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.njcp-done-box {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px;
+  min-width: 0;
+  padding: 7px 4px;
+  background: var(--nj-blue-50);
+  border: 1px solid var(--nj-light-blue);
+  border-radius: 8px;
+  font-size: 8.5px; font-weight: 900; line-height: 1.2;
+}
+
+.njcp-done-box svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--nj-primary-blue); }
+
+.njcp-remove-btn {
+  width: 100%;
+  margin-top: 9px;
+  padding: 7px 14px;
+  background: none;
+  border: 1px solid var(--nj-hairline);
+  border-radius: 999px;
+  color: var(--nj-muted);
+  font-family: inherit;
+  font-size: 10px; font-weight: 800;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.njcp-remove-btn:hover { border-color: var(--nj-primary-blue); color: var(--nj-deep-blue); }
+
+/* Live store button - UNCHANGED. #0D77B6 is the site's own brand blue
+   used for Live Store everywhere else on the site, not a campaign
+   color, so it's left exactly as-is for visual consistency with
+   the rest of the PDP. */
+.live-pdp-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  margin: 10px 0 18px;
+  padding: 9px 18px;
+  background: #fff;
+  border: 1px solid #0D77B6;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.live-pdp-btn .live-sep   { color: #C7D3E3; }
+.live-pdp-btn .live-label { color: #0D77B6; font-size: 13px; font-weight: 800; }
+.live-zoom-ico { width: 22px; height: 22px; }
+.live-icon     { width: 46px; height: auto; }
+
+@media (max-width: 768px) {
+  .live-pdp-btn {
+    display: flex !important;
+    margin: 20px 0 18px;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 359px) {
+  .njcp-hd-title { font-size: 13px; }
+  .njcp-hd-save  { font-size: 8.5px; padding: 3px 8px; }
+  .njcp-b-sub    { display: none; }
+  .njcp-tc       { min-width: 32px; padding: 3px 5px; }
+  .njcp-tc span  { font-size: 12.5px; }
+  .njcp-chevron  { display: none; }
+  .njcp-sale-hd::after { width: 150px; height: 150px; right: -30px; }
+}
+
+/* Wider PDP column / desktop */
+@media (min-width: 560px) {
+  .njcp-sale-hd   { padding: 12px 14px 11px; }
+  .njcp-sale-hd::after { width: 230px; height: 230px; right: -40px; }
+  .njcp-hd-r2     { margin-top: 7px; }
+  .njcp-hd-title  { font-size: 17.5px; }
+  .njcp-flash-badge { font-size: 9.5px; padding: 4px 11px; }
+  .njcp-disc-lbl  { font-size: 11px; }
+  .njcp-hd-save   { font-size: 10.5px; padding: 4px 12px; }
+  .njcp-rakhi-icon svg { width: 18px; height: 18px; }
+
+  .njcp-timer     { justify-content: flex-start; padding: 10px 14px 0; }
+  .njcp-tc        { min-width: 42px; padding: 4px 8px; }
+  .njcp-tc span   { font-size: 16px; }
+
+  .njcp-body      { padding: 10px 14px 11px; }
+  .njcp-chips-col { gap: 8px; }
+
+  .njcp-bchip     { flex-direction: row; align-items: center; text-align: left; padding: 8px 10px; gap: 8px; }
+  .njcp-free-tag  { top: -7px; left: auto; right: 7px; transform: none; }
+  .njcp-b-title   { font-size: 11px; }
+  .njcp-b-sub     { font-size: 9px; }
+  .njcp-lbl-full  { display: inline; }
+  .njcp-lbl-short { display: none; }
+  .njcp-chevron   { position: static; margin-left: auto; width: 10px; height: 10px; }
+
+  .njcp-disclaimer { font-size: 9.5px; }
+
+  .njcp-coupon-row { flex-direction: row; justify-content: space-between; padding: 10px 14px; gap: 12px; }
+  .njcp-apply-btn  { width: auto; padding: 9px 20px; }
+
+  .njcp-done       { padding: 13px 14px; }
+  .njcp-done-box   { flex-direction: row; text-align: left; gap: 6px; font-size: 10px; padding: 8px 10px; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .promo-card * { transition: none !important; }
+}

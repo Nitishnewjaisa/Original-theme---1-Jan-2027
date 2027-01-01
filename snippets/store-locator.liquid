@@ -1,0 +1,41 @@
+{% comment %} Original Store icon — replaced with Wishlist icon below (25th Aug 2026) {% endcomment %}
+{% comment %}
+<div
+  style="cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;margin-left:10px;"
+  onclick="window.location.href='https://newjaisa.com/pages/store-newjaisa'"
+>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="white" stroke-width="2"/>
+    <circle cx="12" cy="9" r="2.5" stroke="white" stroke-width="2"/>
+  </svg>
+  <span style="font-size:10px;color:white;">Store</span>
+</div>
+{% endcomment %}
+
+{%- comment -%}
+  Wishlist icon (replaces Store, 25th Aug 2026). This is a real
+  native theme element — not app-injected — so it needs no
+  positioning workarounds. On click, it triggers the "Notify Me!"
+  app's own real wishlist-list button (kept in the DOM, just
+  hidden — see snippets/custom-style-overrides.liquid section 3),
+  so the app's actual, working functionality opens the wishlist.
+  This does not duplicate or reimplement any app logic — it just
+  gives that existing button a clean, reliable trigger point.
+
+  Text label removed (25th Aug 2026) — icon only, per feedback.
+
+  26th Aug 2026: swapped in a properly symmetric heart path (the
+  earlier hand-drawn one looked visibly tilted/lopsided) and added
+  a small count badge, kept in sync with the wishlist's real item
+  count — see snippets/custom-style-overrides.liquid for the
+  script that reads and updates it.
+{%- endcomment -%}
+<div
+  style="cursor:pointer;display:flex;align-items:center;justify-content:center;margin-left:10px;position:relative;"
+  onclick="document.querySelector('.nm-wishlist-open-list-button')?.click();"
+>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="white" stroke-width="1.8"/>
+  </svg>
+  <span class="wishlist-header-count">0</span>
+</div>

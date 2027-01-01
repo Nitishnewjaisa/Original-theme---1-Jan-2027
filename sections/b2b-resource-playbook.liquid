@@ -1,0 +1,399 @@
+{% comment %}
+  ================================================================
+  Section : b2b-resource-playbook
+  File    : sections/b2b-resource-playbook.liquid
+  Scope   : .b2b-page  (all CSS/JS isolated — zero global conflicts)
+  Assets  : b2b-resource-playbook.css / b2b-resource-playbook.js
+  Header  : b2b-header-enterprise  (global — NOT modified here)
+  Footer  : b2b-footer-enterprise  (global — NOT modified here)
+  Snippet : b2b-resource-card.liquid (reused for explore cards)
+  ================================================================
+{% endcomment %}
+ {{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+{% render 'b2b-header-enterprise' %}
+{{ 'b2b-resource-playbook.css' | asset_url | stylesheet_tag }}
+
+<div class="b2b-page">
+
+  {%- comment -%}
+  ╔═══════════════════════════════════════════════════════════╗
+    SCREEN 1 — RESOURCES HUB  (deck listing + filter tabs)
+  ╚═══════════════════════════════════════════════════════════╝
+  {%- endcomment -%}
+  <div class="b2b-screen b2b-screen--active" id="b2b-screen-resources">
+
+    <div class="b2b-accent-bar"></div>
+
+    {%- comment -%}── Hero ─────────────────────────────────────────{%- endcomment -%}
+    <section class="b2b-hero">
+      <div class="b2b-wrap">
+        <div class="b2b-hero__grid">
+
+          <div class="b2b-hero__copy">
+            <div class="b2b-badge">
+              <span class="b2b-badge__dot"></span>
+              {{ section.settings.hero_eyebrow }}
+            </div>
+            <h1 class="b2b-hero__h1">
+              {{ section.settings.hero_heading }}
+              <span class="b2b-grad">{{ section.settings.hero_heading_grad }}</span>
+            </h1>
+            <p class="b2b-hero__sub">{{ section.settings.hero_sub }}</p>
+
+            <div class="b2b-stats">
+              <div class="b2b-stat">
+                <div class="b2b-stat__val">1000+</div>
+                <div class="b2b-stat__lbl">Enterprise Clients</div>
+              </div>
+              <div class="b2b-stat">
+                <div class="b2b-stat__val">9</div>
+                <div class="b2b-stat__lbl">Industries Covered</div>
+              </div>
+              <div class="b2b-stat">
+                <div class="b2b-stat__val">4 hrs</div>
+                <div class="b2b-stat__lbl">Deck Delivery</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="b2b-trust-card">
+            <p class="b2b-trust-card__label">What's inside every playbook</p>
+
+            <div class="b2b-tc-row">
+              <span class="b2b-tc-icon b2b-tc-icon--cyan">📊</span>
+              <div>
+                <div class="b2b-tc-strong">Cost benchmarks</div>
+                <div class="b2b-tc-sub">Real savings data from Indian enterprise deployments</div>
+              </div>
+            </div>
+
+            <div class="b2b-tc-row">
+              <span class="b2b-tc-icon b2b-tc-icon--green">🏢</span>
+              <div>
+                <div class="b2b-tc-strong">Industry-specific guides</div>
+                <div class="b2b-tc-sub">Tailored IT procurement strategies for your sector</div>
+              </div>
+            </div>
+
+            <div class="b2b-tc-row">
+              <span class="b2b-tc-icon b2b-tc-icon--denim">✅</span>
+              <div>
+                <div class="b2b-tc-strong">Compliance checklists</div>
+                <div class="b2b-tc-sub">ISO, R2, ESG &amp; global audit-ready documentation</div>
+              </div>
+            </div>
+
+            <div class="b2b-tc-row">
+              <span class="b2b-tc-icon b2b-tc-icon--navy">⚡</span>
+              <div>
+                <div class="b2b-tc-strong">Delivered in 4 hours</div>
+                <div class="b2b-tc-sub">Personalised deck sent to your work email</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    {%- comment -%}── Section intro ────────────────────────────────{%- endcomment -%}
+    <div class="b2b-sec-intro b2b-wrap">
+      <span class="b2b-sec-tag">{{ section.settings.sec_tag }}</span>
+      <h2 class="b2b-sec-title">{{ section.settings.sec_title }}</h2>
+      <p class="b2b-sec-sub">{{ section.settings.sec_sub }}</p>
+    </div>
+
+    {%- comment -%}── Industry filter tabs ─────────────────────────{%- endcomment -%}
+    <div class="b2b-tab-bar b2b-wrap" role="tablist" aria-label="Filter by industry">
+      <button class="b2b-tab b2b-tab--active" onclick="b2bFilterDecks('all',this)"          role="tab" aria-selected="true">All Industries</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('bfsi',this)"                          role="tab" aria-selected="false">🏦 BFSI</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('bpo',this)"                           role="tab" aria-selected="false">📞 BPO &amp; Call Centers</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('it',this)"                            role="tab" aria-selected="false">💻 IT &amp; Tech</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('edtech',this)"                        role="tab" aria-selected="false">🎓 EdTech</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('fintech',this)"                       role="tab" aria-selected="false">💳 Fintech</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('healthcare',this)"                    role="tab" aria-selected="false">🏥 Healthcare</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('startup',this)"                       role="tab" aria-selected="false">🚀 Startups</button>
+      <button class="b2b-tab" onclick="b2bFilterDecks('manufacturing',this)"                 role="tab" aria-selected="false">🏭 Manufacturing</button>
+       <button class="b2b-tab" onclick="b2bFilterDecks('retail',this)"                        role="tab" aria-selected="false">🏭 Retail</button>
+    </div>
+
+    {%- comment -%}── Deck grid — rendered by b2b-resource-playbook.js ──{%- endcomment -%}
+    <div class="b2b-decks-grid b2b-wrap" id="b2b-decks-grid" role="list" aria-label="Industry playbooks"></div>
+
+  </div>
+  {%- comment -%}/b2b-screen-resources{%- endcomment -%}
+
+
+  {%- comment -%}
+  ╔═══════════════════════════════════════════════════════════╗
+    SCREEN 2 — PLAYBOOK DETAIL + LEAD CAPTURE FORM
+  ╚═══════════════════════════════════════════════════════════╝
+  {%- endcomment -%}
+  <div class="b2b-screen" id="b2b-screen-playbook" aria-hidden="true">
+
+    <div class="b2b-accent-bar"></div>
+
+    {%- comment -%}── Back / breadcrumb bar ────────────────────────{%- endcomment -%}
+    <div class="b2b-topbar">
+      <button class="b2b-back-btn" onclick="b2bGoBack()" aria-label="Back to all playbooks">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M10 12L6 8l4-4"/>
+        </svg>
+        Back to Playbooks
+      </button>
+      <nav class="b2b-crumb" aria-label="Breadcrumb">
+        Resources &rsaquo; Playbooks &rsaquo;
+        <span id="b2b-crumb-name"></span>
+      </nav>
+    </div>
+
+    {%- comment -%}── Playbook hero (JS-populated) ─────────────────{%- endcomment -%}
+    <section class="b2b-pb-hero">
+      <div class="b2b-wrap">
+        <div class="b2b-pb-hero__grid">
+
+          <div class="b2b-pb-hero__copy">
+            <div class="b2b-ind-badge">
+              <span id="b2b-pb-badge-icon" aria-hidden="true"></span>&nbsp;<span id="b2b-pb-badge-label"></span>
+            </div>
+            <h2 class="b2b-pb-hero__h1" id="b2b-pb-title"></h2>
+            <p class="b2b-pb-hero__sub" id="b2b-pb-subtitle"></p>
+            <div class="b2b-pb-chips">
+              <span class="b2b-pb-chip">📄 <span id="b2b-pb-pages"></span></span>
+              <span class="b2b-pb-chip">⚡ Delivered in 4 hrs</span>
+              <span class="b2b-pb-chip">🔒 Free to access</span>
+            </div>
+          </div>
+
+          <div class="b2b-pb-visual" aria-hidden="true">
+            <div class="b2b-pb-visual__glow"></div>
+            <span id="b2b-pb-hero-emoji" class="b2b-pb-visual__emoji"></span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    {%- comment -%}── What's inside + Lead form ────────────────────{%- endcomment -%}
+    <div class="b2b-pb-main b2b-wrap">
+
+      {%- comment -%} LEFT — playbook content list {%- endcomment -%}
+      <div class="b2b-pb-inside">
+        <p class="b2b-pb-inside__title">What's inside this playbook</p>
+        <p class="b2b-pb-inside__sub">
+          A comprehensive PDF deck covering the most critical IT decisions for your sector.
+        </p>
+        <div class="b2b-pb-list" id="b2b-pb-list" role="list"></div>
+      </div>
+
+      {%- comment -%} RIGHT — lead capture form {%- endcomment -%}
+      <div class="b2b-form-card">
+
+        <div class="b2b-form-head">
+          <div class="b2b-form-head__icon" aria-hidden="true">📬</div>
+          <div>
+            <p class="b2b-form-head__title">Get the Full Deck</p>
+            <p class="b2b-form-head__sub">Sent to your inbox within 4 hours</p>
+          </div>
+        </div>
+
+        <div class="b2b-form-row">
+          <div class="b2b-fg">
+            <label for="b2b-f-first">First Name <abbr title="required" aria-label="required">*</abbr></label>
+            <input type="text" id="b2b-f-first" placeholder="Rahul" autocomplete="given-name" />
+          </div>
+          <div class="b2b-fg">
+            <label for="b2b-f-last">Last Name</label>
+            <input type="text" id="b2b-f-last" placeholder="Sharma" autocomplete="family-name" />
+          </div>
+        </div>
+
+        {% comment %} <div class="b2b-fg">
+          <label for="b2b-f-mobile">Mobile Number <abbr title="required" aria-label="required">*</abbr></label>
+          <input type="tel" id="b2b-f-mobile" placeholder="+91 98765 43210" autocomplete="tel" />
+        </div> {% endcomment %}
+        <div class="b2b-fg">
+         <label for="b2b-f-mobile"> Mobile Number <abbr title="required" aria-label="required">*</abbr></label>
+         <input type="tel" id="b2b-f-mobile"placeholder="9876543210"autocomplete="tel" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"/>
+          </div>
+
+        <div class="b2b-fg">
+          <label for="b2b-f-email">Work Email <abbr title="required" aria-label="required">*</abbr></label>
+          <input type="email" id="b2b-f-email" placeholder="rahul@company.com" autocomplete="email" />
+        </div>
+
+        <div class="b2b-fg">
+          <label for="b2b-f-company">Company Name <abbr title="required" aria-label="required">*</abbr></label>
+          <input type="text" id="b2b-f-company" placeholder="Acme Pvt. Ltd." autocomplete="organization" />
+        </div>
+
+        <div class="b2b-fg">
+          <label for="b2b-f-jobtitle">Your Title <abbr title="required" aria-label="required">*</abbr></label>
+          <select id="b2b-f-jobtitle" autocomplete="organization-title">
+            <option value="">Select your role</option>
+            <option>Founder / CEO</option>
+            <option>Co-founder / CTO</option>
+            <option>VP / Director</option>
+            <option>Head of IT / CIO</option>
+            <option>IT Manager / Admin</option>
+            <option>Procurement Manager</option>
+            <option>CFO / Finance Head</option>
+            <option>Operations Manager</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        {%- comment -%} Dynamic industry field — label + options injected by JS {%- endcomment -%}
+        <div class="b2b-fg" id="b2b-dyn-wrap" style="display:none;">
+          <label id="b2b-dyn-label"></label>
+          <select id="b2b-dyn-select">
+            <option value="">Select</option>
+          </select>
+        </div>
+
+        <button class="b2b-submit-btn" onclick="b2bSubmitForm()">
+          Request this Playbook →
+        </button>
+
+        <p class="b2b-form-privacy">
+          🔒 No spam. Your data is safe.
+          <a href="{% render 'locale-prefix' %}/pages/privacy-policy-1">Privacy Policy</a>
+        </p>
+
+      </div>
+      {%- comment -%}/b2b-form-card{%- endcomment -%}
+
+    </div>
+    {%- comment -%}/b2b-pb-main{%- endcomment -%}
+
+    {%- comment -%}── Explore more (JS-populated) ──────────────────{%- endcomment -%}
+    <div class="b2b-explore">
+      <div class="b2b-wrap">
+        <div class="b2b-explore__head">
+          <div>
+            <span class="b2b-sec-tag">Explore More</span>
+            <h2 class="b2b-sec-title b2b-sec-title--sm">Other Industry Playbooks</h2>
+          </div>
+          <button class="b2b-btn-ghost" onclick="b2bGoBack()">View all playbooks →</button>
+        </div>
+        <div class="b2b-explore-grid" id="b2b-explore-grid" role="list"></div>
+      </div>
+    </div>
+
+  </div>
+  {%- comment -%}/b2b-screen-playbook{%- endcomment -%}
+
+
+  {%- comment -%}
+  ╔═══════════════════════════════════════════════════════════╗
+    SCREEN 3 — SUCCESS CONFIRMATION
+  ╚═══════════════════════════════════════════════════════════╝
+  {%- endcomment -%}
+  <div class="b2b-screen" id="b2b-screen-success" aria-hidden="true">
+
+    <div class="b2b-accent-bar"></div>
+
+    <div class="b2b-success-wrap">
+      <div class="b2b-success-card" role="status" aria-live="polite">
+
+        <div class="b2b-success-ring" aria-hidden="true">✅</div>
+        <h2 class="b2b-success-card__h2">You're all set!</h2>
+        <p class="b2b-success-card__body">
+          Thanks for requesting the <strong id="b2b-s-deck"></strong>.
+          Our team is preparing your personalised deck and will send it to
+          <strong id="b2b-s-email"></strong>.
+        </p>
+
+        <div class="b2b-eta-badge">
+          <span class="b2b-eta-dot" aria-hidden="true"></span>
+          Expect it within 4 hours
+        </div>
+
+        <div class="b2b-success-actions">
+          <button class="b2b-btn-ghost2" onclick="b2bGoBack()">← Browse more playbooks</button>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote" class="b2b-btn-primary">Request a Quote →</a>
+        </div>
+
+        <p class="b2b-sc-contact">
+          Questions? Call <a href="tel:9535698866">9535698866</a>
+          or email <a href="mailto:business@newjaisa.com">business@newjaisa.com</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+  {%- comment -%}/b2b-screen-success{%- endcomment -%}
+
+</div>
+{%- comment -%}/b2b-page{%- endcomment -%}
+
+<script src="{{ 'b2b-resource-playbook.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "B2B Resource Playbook",
+  "tag": "section",
+  "class": "b2b-resource-playbook-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Badge / eyebrow text",
+      "default": "Playbooks & Resources"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Heading (plain)",
+      "default": "Industry Playbooks"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading_grad",
+      "label": "Heading — gradient words",
+      "default": "Built for Scale"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_sub",
+      "label": "Hero subtext",
+      "default": "Download enterprise-grade strategy decks tailored to your industry — real frameworks used by 1,000+ companies across India."
+    },
+    {
+      "type": "header",
+      "content": "Section Intro"
+    },
+    {
+      "type": "text",
+      "id": "sec_tag",
+      "label": "Section eyebrow tag",
+      "default": "Downloadable Decks"
+    },
+    {
+      "type": "text",
+      "id": "sec_title",
+      "label": "Section heading",
+      "default": "Pick Your Industry Playbook"
+    },
+    {
+      "type": "textarea",
+      "id": "sec_sub",
+      "label": "Section subtext",
+      "default": "Click any deck to request access. We'll send the full PDF to your inbox within 4 hours — free of charge."
+    }
+  ],
+  "presets": [
+    {
+      "name": "B2B Resource Playbook"
+    }
+  ]
+}
+{% endschema %}
+{% render 'b2b-footer-enterprise' %}
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>

@@ -1,0 +1,748 @@
+{%- comment -%}
+  NJ (26 Nov 2026) - ONE search module for the whole site. Rendered once from sections/header.liquid.
+  Replaces: snippets/nj-search-early.liquid and Scripts 0-5 that lived inside
+  snippets/predictive-search-drawer.liquid (that snippet is rendered twice, so every script ran twice,
+  and Script 0 overrode window.fetch for the whole site).
+
+  Dropdown (predictive search)
+    - 150 ms debounce, per-term cache, aborts stale requests. theme.js search calls are routed here.
+    - Asks Shopify for products (10, sold-out last) + its own query suggestions.
+    - Opens the dropdown whenever results arrive (they used to load into a hidden box), and stops
+      theme.js's outside-click handler from closing it when the click is inside the search.
+    - Ranks the 10 products by how many typed words match the title (typo-tolerant), hides products
+      that match none of the words, shows the best 5, and builds "Suggestions" from model names
+      (e.g. "Dell Latitude 5420"), so multi-word searches get suggestions too.
+  Search results page
+    - Submit adds the product-type and brand filters as before, but desktops now include every desktop
+      type (Desktops, Desktop Computers, Mini PC, AIO) and Chromebook is checked before Laptop.
+    - Searches title, type, variant titles and brand only (not long descriptions), so "thinkpad" no
+      longer returns most of the catalogue. If a search finds nothing, filters are relaxed step by step.
+    - Removed: the page-1 reset that made page 2+ impossible to open, and the dead "AND filter".
+  Instant results (26 Nov 2026, later the same day): a small list of every published product
+  (templates/search.nj-index.liquid, ~60 KB) is loaded when the shopper reaches for the search box
+  (or when the page settles, if they already searched earlier in this visit). Typing then matches that list in the
+  browser, with no server round-trip, so suggestions appear as you type. The server is only asked
+  when the list has no product matching every typed word (typos, unusual words).
+  Kept unchanged: price-sort class sync (old Script 5) and its style.
+{%- endcomment -%}
+<style>
+  .nj-search-grid[data-nj-priority] > .nj-product-grid__item { order: 0 !important; }
+  .nj-col-products .tranding-product-item.nj-ps-hide { display: none !important; }
+  .nj-ps-empty { padding: 16px 4px; }
+  .nj-ps-empty[hidden], .nj-col-suggestions[hidden] { display: none !important; }
+  [data-result-container].nj-ps-loading { opacity: 0.55; transition: opacity 0.15s; }
+</style>
+<script>
+(function () {
+  'use strict';
+  if (window.__njSearch) return;
+  window.__njSearch = true;
+
+  var SEARCH_URL = '{{ routes.search_url }}';
+  var FIELDS = 'title,product_type,variants.title,vendor';
+  var SHOW = 5;
+  var INDEX_URL = SEARCH_URL + '?q=*&type=product&options[unavailable_products]=show&view=nj-index&page=';
+  /* the list is kept in memory only (reading ~0.5 MB back from localStorage blocked the page for
+     ~0.3 s on every visit); clear copies saved by earlier versions */
+  try { window.localStorage.removeItem('nj-search-index-v1'); window.localStorage.removeItem('nj-search-index-v2'); } catch (e) {}
+  var LABELS = {
+    sugg: {{ 'templates.search.suggestions' | t | json }},
+    products: {{ 'templates.search.product' | t | json }},
+    all: {{ 'templates.search.all_result' | t | json }}
+  };
+
+  /* ---------- shared: type + brand detection, search URL ---------- */
+  var DESKTOP_ALL = ['Desktops', 'Desktop Computers', 'Mini PC', 'AIO'];
+  var NJ_PHRASE_MAP = [
+    ['all in one', ['Desktop Computers', 'AIO']],
+    ['all-in-one', ['Desktop Computers', 'AIO']],
+    ['mini pc', ['Mini PC']],
+    ['mini-pc', ['Mini PC']],
+    ['gaming pc', DESKTOP_ALL]
+  ];
+  /* most specific first: "chromebook laptop" is a Chromebook, not a Laptop */
+  var NJ_WORD_MAP = [
+    [['chromebook', 'chromebooks'], ['Chromebooks']],
+    [['chromebox', 'chromeboxes'], ['Chromeboxes']],
+    [['monitor', 'monitors'], ['Computer Monitors']],
+    [['tablet', 'tablets'], ['Tablet Computers']],
+    [['aio'], ['Desktop Computers', 'AIO']],
+    [['laptop', 'laptops', 'notebook', 'notebooks'], ['Laptops']],
+    [['desktop', 'desktops'], DESKTOP_ALL]
+  ];
+  var NJ_BRAND_MAP = [
+    [['dell'], ['Dell']],
+    [['hp'], ['HP']],
+    [['lenovo', 'lenevo', 'lenova', 'thinkpad'], ['Lenovo']],
+    [['acer'], ['Acer']],
+    [['asus'], ['Asus']],
+    [['apple', 'macbook', 'macbooks', 'imac'], ['Apple']],
+    [['toshiba'], ['Toshiba']],
+    [['hcl'], ['HCL']]
+  ];
+
+  function njDetectType(q) {
+    var lower = (q || '').toLowerCase().trim();
+    for (var i = 0; i < NJ_PHRASE_MAP.length; i++) {
+      if (lower.indexOf(NJ_PHRASE_MAP[i][0]) > -1) return NJ_PHRASE_MAP[i][1];
+    }
+    var words = lower.split(/\s+/);
+    for (var j = 0; j < NJ_WORD_MAP.length; j++) {
+      var tw = NJ_WORD_MAP[j][0];
+      for (var k = 0; k < tw.length; k++) {
+        if (words.indexOf(tw[k]) > -1) return NJ_WORD_MAP[j][1];
+      }
+    }
+    return null;
+  }
+  function njDetectBrand(q) {
+    var words = (q || '').toLowerCase().trim().split(/[\s,]+/);
+    var found = null;
+    for (var i = 0; i < NJ_BRAND_MAP.length; i++) {
+      var bw = NJ_BRAND_MAP[i][0];
+      for (var k = 0; k < bw.length; k++) {
+        if (words.indexOf(bw[k]) > -1) {
+          if (found && found !== NJ_BRAND_MAP[i][1]) return null;
+          found = NJ_BRAND_MAP[i][1];
+        }
+      }
+    }
+    return found;
+  }
+  window._njDetectType = njDetectType;
+  window._njDetectBrand = njDetectBrand;
+
+  function njResultsUrl(q) {
+    var type = njDetectType(q);
+    var brands = njDetectBrand(q);
+    /* Apple laptops are product type "MacBooks", not "Laptops" */
+    if (brands && brands[0] === 'Apple' && type && type[0] === 'Laptops') type = ['MacBooks'];
+    var p = new URLSearchParams();
+    p.set('q', q);
+    p.set('type', 'product');
+    p.set('options[prefix]', 'last');
+    p.set('options[unavailable_products]', 'last');
+    p.set('options[fields]', FIELDS);
+    (type || []).forEach(function (t) { p.append('filter.p.product_type', t); });
+    (brands || []).forEach(function (b) { p.append('filter.p.vendor', b); });
+    return SEARCH_URL + '?' + p.toString();
+  }
+  function njSubmitSearch(q) {
+    q = (q || '').trim();
+    if (!q) return false;
+    window.location.href = njResultsUrl(q);
+    return true;
+  }
+  window._njSubmitSearch = njSubmitSearch;
+
+  /* ---------- dropdown ---------- */
+  var DEBOUNCE_MS = 150;
+  var CACHE_MAX = 60;
+  var cache = {};
+  var cacheKeys = [];
+  var controller = null;
+
+  function searchTypes() {
+    var t = 'product';
+    try { if (typeof predictiveSearchTypes !== 'undefined' && predictiveSearchTypes) t = predictiveSearchTypes; } catch (e) {}
+    return t.indexOf('query') > -1 ? t : t + ',query';
+  }
+  function loaderHtml() {
+    try { if (typeof preLoadLoadGif !== 'undefined' && preLoadLoadGif) return preLoadLoadGif; } catch (e) {}
+    return '<div class="loader text-center" style="padding:20px;">Searching&hellip;</div>';
+  }
+  function remember(url, html) {
+    if (!cache[url]) cacheKeys.push(url);
+    cache[url] = html;
+    if (cacheKeys.length > CACHE_MAX) delete cache[cacheKeys.shift()];
+  }
+
+  /* typo-tolerant word match: exact substring, prefix of a title word, or 1-2 letters off */
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var best = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  var INVIS = new RegExp('[' + String.fromCharCode(0x200b) + '-' + String.fromCharCode(0x200f) + String.fromCharCode(0xfeff) + ']', 'g');
+  function njNorm(s) {
+    return (s || '').replace(INVIS, '').toLowerCase();
+  }
+  function wordMatches(word, text, tokens) {
+    if (text.indexOf(word) > -1) return true;
+    if (word.length > 4 && word.slice(-1) === 's' && text.indexOf(word.slice(0, -1)) > -1) return true;
+    if (word.length < 4) return false;
+    var max = word.length >= 7 ? 2 : 1;
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (t.length < 3) continue;
+      /* typos almost always keep the first or second letter - skips most of the slow comparisons */
+      if (t.charCodeAt(0) !== word.charCodeAt(0) && t.charCodeAt(1) !== word.charCodeAt(1)) continue;
+      if (lev(word, t, max) <= max) return true;
+      if (t.length > word.length && lev(word, t.slice(0, word.length), max) <= max) return true;
+    }
+    return false;
+  }
+  function njModel(title) {
+    var parts = title.replace(INVIS, '').split('|').map(function (s) { return s.replace(/\s+/g, ' ').trim(); });
+    var p0 = parts[0].replace(/\s+laptops?\b/i, '').trim();
+    var p1 = (parts[1] || '').replace(/\([^)]*\)/g, '').replace(/^(PB|EB)\s+/i, '').trim();
+    if (p1 && p1.length <= 25 && !/^(intel|core|amd|ryzen|i[3579]\b|m\d|\d+(\.\d+)?\s*")/i.test(p1)) {
+      var w0 = p0.split(' ');
+      if (p1.toLowerCase().indexOf(w0[w0.length - 1].toLowerCase()) === 0 && w0.length > 1) w0.pop();
+      return (w0.join(' ') + ' ' + p1).trim().split(' ').slice(0, 6).join(' ');
+    }
+    return p0.split(' ').slice(0, 4).join(' ');
+  }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  var STOP = { 'in': 1, 'of': 1, 'for': 1, 'with': 1, 'and': 1, 'the': 1, 'under': 1, 'best': 1, 'buy': 1 };
+  function njWords(term) {
+    return njNorm(term).split(/[\s,|]+/).filter(function (w) { return w.length > 1 && !STOP[w]; });
+  }
+  function njScore(words, title) {
+    var text = njNorm(title);
+    var tokens = text.split(/[^a-z0-9]+/);
+    var score = 0;
+    words.forEach(function (w) { if (wordMatches(w, text, tokens)) score++; });
+    return score;
+  }
+
+  /* add products from a second response that the first one did not have */
+  function njMergeProducts(base, extra) {
+    var list = base.querySelector('.nj-col-products .tranding-product-list');
+    var exList = extra && extra.querySelector('.nj-col-products .tranding-product-list');
+    if (!list || !exList) return;
+    var have = {};
+    list.querySelectorAll('.tranding-product-item a.product-title').forEach(function (a) { have[a.getAttribute('href')] = 1; });
+    Array.prototype.slice.call(exList.querySelectorAll('.tranding-product-item')).forEach(function (li) {
+      var a = li.querySelector('a.product-title');
+      if (a && !have[a.getAttribute('href')]) { have[a.getAttribute('href')] = 1; list.appendChild(li); }
+    });
+  }
+
+  /* rank + filter the products in a freshly rendered dropdown, then build suggestions.
+     Returns how many products match every typed word. */
+  function njEnhance(root, term) {
+    var words = njWords(term);
+    var list = root.querySelector('.nj-col-products .tranding-product-list');
+    var items = list ? Array.prototype.slice.call(list.querySelectorAll('.tranding-product-item')) : [];
+    var scored = items.map(function (li, idx) {
+      var tEl = li.querySelector('.product-title');
+      var title = tEl ? tEl.textContent.trim() : '';
+      return { li: li, idx: idx, title: title, score: njScore(words, title) };
+    });
+    var full = scored.filter(function (s) { return words.length && s.score === words.length; }).length;
+    var shown = scored.filter(function (s) { return s.score > 0 || !words.length; });
+    shown.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+    shown = shown.slice(0, SHOW);
+    /* shown products first (best match first), the rest after them and hidden */
+    scored.forEach(function (s) { s.li.classList.add('nj-ps-hide'); });
+    shown.forEach(function (s) { s.li.classList.remove('nj-ps-hide'); list.appendChild(s.li); });
+    scored.forEach(function (s) { if (s.li.classList.contains('nj-ps-hide')) list.appendChild(s.li); });
+
+    /* suggestions: Shopify's own query suggestions (server-rendered) + model names of shown products */
+    var sugBox = root.querySelector('.nj-col-suggestions');
+    var sugList = root.querySelector('.nj-col-suggestions .predictive-suggestion-list');
+    if (sugList) {
+      var seen = {};
+      /* Shopify's own suggestions can be loose ("400 g3 ..." for "440 g8"): keep only close ones */
+      var need = Math.ceil(words.length / 2);
+      Array.prototype.slice.call(sugList.querySelectorAll('a')).forEach(function (a) {
+        if (words.length && njScore(words, a.textContent) < need) a.parentNode.removeChild(a);
+      });
+      var links = Array.prototype.slice.call(sugList.querySelectorAll('a'));
+      links.forEach(function (a) { seen[njNorm(a.textContent).trim()] = true; });
+      var count = links.length;
+      var icon = sugList.getAttribute('data-icon') || '';
+      shown.forEach(function (s) {
+        if (count >= SHOW) return;
+        var m = njModel(s.title);
+        var key = njNorm(m).trim();
+        if (!m || seen[key]) return;
+        seen[key] = true;
+        count++;
+        var a = document.createElement('a');
+        a.href = njResultsUrl(m);
+        a.setAttribute('data-nj-q', m);
+        a.title = m;
+        a.innerHTML = '<span class="nj-sugg-text">' + escHtml(m) + '</span>' + icon;
+        sugList.appendChild(a);
+      });
+      if (sugBox) sugBox.hidden = count === 0;
+    }
+
+    var products = root.querySelector('.nj-col-products');
+    var empty = root.querySelector('.nj-ps-empty');
+    var none = !shown.length;
+    if (products) products.style.display = none ? 'none' : '';
+    if (empty) empty.hidden = !(none && (!sugList || !sugList.children.length));
+    var all = root.querySelector('.search_all_link a');
+    if (all) { all.href = njResultsUrl(term); all.setAttribute('data-nj-q', term); }
+    return full;
+  }
+
+  /* ---------- instant results from the product list ---------- */
+  var IDX = null;
+  var idxLoading = null;
+  function njUnits(s) {
+    return s.replace(/(\d+)\s+(gb|tb|inch|inches)\b/g, '$1$2').replace(/\b2\s*-?\s*in\s*-?\s*1\b/g, '2in1');
+  }
+  /* 2 = word found as typed, 1 = found with a typo, 0 = not found. Model numbers (any digit) must match as typed. */
+  function njMatchKind(word, text, tokens) {
+    if (/\d/.test(word)) {
+      /* "440" must not match "4440s"; "t480" may match "t480s" */
+      for (var i = 0; i < tokens.length; i++) if (tokens[i].indexOf(word) === 0) return 2;
+      return word.indexOf(' ') > -1 && text.indexOf(word) > -1 ? 2 : 0;
+    }
+    if (text.indexOf(word) > -1) return 2;
+    return wordMatches(word, text, tokens) ? 1 : 0;
+  }
+  function njCompact(items) {
+    var have = {};
+    items = items.filter(function (it) { if (!it || !it.u || have[it.u]) return false; have[it.u] = 1; return true; });
+    /* k = the product's option values (RAM, storage ...), already short - see templates/search.nj-index.liquid */
+    return items.map(function (it) {
+      return { t: it.t, u: it.u, i: it.i, p: it.p, a: !!it.a, y: it.y || '', k: it.k || '' };
+    });
+  }
+  function njPrep(items) {
+    return items.map(function (it) {
+      var tn = njUnits(njNorm(it.t));
+      var xn = njUnits(njNorm(it.y + ' ' + it.k));
+      return { t: it.t, u: it.u, i: it.i, p: it.p, a: it.a, tn: tn, tt: tn.split(/[^a-z0-9]+/), xn: xn, xt: xn.split(/[^a-z0-9]+/) };
+    });
+  }
+  function loadIndex() {
+    if (IDX) return Promise.resolve(IDX);
+    if (idxLoading) return idxLoading;
+    function page(n) {
+      return fetch(INDEX_URL + n, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+    }
+    /* ask for the first 4 pages at once (about 1,000 products), then any further pages */
+    var GUESS = 4;
+    var firstBatch = [];
+    for (var g = 1; g <= GUESS; g++) firstBatch.push(page(g));
+    idxLoading = Promise.all(firstBatch).then(function (batch) {
+      var first = batch[0];
+      var rest = [];
+      for (var n = GUESS + 1; n <= first.pages; n++) rest.push(page(n));
+      return Promise.all(rest).then(function (pages) {
+        var items = [];
+        batch.concat(pages).forEach(function (pg, idx) {
+          if (idx < GUESS && idx + 1 > first.pages) return;
+          items = items.concat((pg && pg.items) || []);
+        });
+        IDX = njPrep(njCompact(items));
+        window.__njIndexReady = IDX.length;
+        rerunOpenSearch();
+        return IDX;
+      });
+    }).catch(function (e) {
+      idxLoading = null;
+      console.warn('NJ search index', e);
+    });
+    return idxLoading;
+  }
+  /* the list arrived while the shopper was already typing: show instant results for what is typed */
+  function rerunOpenSearch() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-search-input]'), function (input) {
+      if (!input.value.trim() || document.activeElement !== input) return;
+      var parent = input.closest('[data-search-parent]');
+      if (!parent) return;
+      parent.__njTerm = null;
+      njSearchResult(input.value, parent);
+    });
+  }
+
+  function njLocal(term) {
+    if (!IDX) return null;
+    var words = njWords(njUnits(njNorm(term)));
+    if (!words.length) return null;
+    var res = [];
+    for (var i = 0; i < IDX.length; i++) {
+      var it = IDX[i];
+      var full = true;
+      var exact = true;
+      var sc = 0;
+      for (var w = 0; w < words.length; w++) {
+        /* title counts more than variant / type text; a typo counts less than an exact word */
+        var k = njMatchKind(words[w], it.tn, it.tt);
+        if (k) { sc += k === 2 ? 4 : 2; if (k === 1) exact = false; continue; }
+        k = njMatchKind(words[w], it.xn, it.xt);
+        if (k) { sc += k === 2 ? 2 : 1; if (k === 1) exact = false; continue; }
+        full = false;
+        exact = false;
+      }
+      if (sc > 0) res.push({ it: it, sc: sc, full: full, exact: exact });
+    }
+    var fullCount = 0;
+    var exactCount = 0;
+    res.forEach(function (r) { if (r.full) fullCount++; if (r.exact) exactCount++; });
+    /* all words found exactly -> only those; else all words found (with typos) -> those;
+       else products matching at least half the words in the title */
+    var list = exactCount ? res.filter(function (r) { return r.exact; })
+      : fullCount ? res.filter(function (r) { return r.full; })
+      : res.filter(function (r) { return r.sc >= words.length * 2; });
+    list.sort(function (a, b) { return (b.sc - a.sc) || ((b.it.a ? 1 : 0) - (a.it.a ? 1 : 0)) || (a.it.t.length - b.it.t.length); });
+    return { list: list, full: fullCount };
+  }
+
+  function njLocalHtml(term, local) {
+    var icon = '<span class="suggestion-icon"><svg width="10" height="10" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M0.965622 0.666214L0.965657 2.10146L7.91963 2.10149L1.19464 8.82648L2.20955 9.84138L8.93454 3.11639L8.93454 10.0703L10.3698 10.0704L10.3698 0.666179L0.965622 0.666214Z" fill="currentColor"/></svg></span>';
+    var seen = {};
+    var sugg = [];
+    for (var i = 0; i < local.list.length && sugg.length < SHOW && i < 25; i++) {
+      var m = njModel(local.list[i].it.t);
+      var key = njNorm(m).trim();
+      if (!m || seen[key]) continue;
+      seen[key] = 1;
+      sugg.push('<a href="' + escHtml(njResultsUrl(m)) + '" data-nj-q="' + escHtml(m) + '" title="' + escHtml(m) + '"><span class="nj-sugg-text">' + escHtml(m) + '</span>' + icon + '</a>');
+    }
+    var cards = local.list.slice(0, SHOW).map(function (r) {
+      var it = r.it;
+      var img = it.i ? '<img src="' + escHtml(it.i) + '" alt="' + escHtml(it.t) + '" width="160" height="160" loading="lazy">' : '';
+      return '<li class="tranding-product-item"><div class="search-product-card">' +
+        '<a href="' + escHtml(it.u) + '" class="search-product-img"><div class="media" style="--imageRatio:100%">' + img + '</div></a>' +
+        '<div class="search-product-info text-left"><a href="' + escHtml(it.u) + '" class="product-title text-medium">' + escHtml(it.t) + '</a>' +
+        '<div class="product-price"><span class="price-item actual-price">' + escHtml(it.p) + '</span></div></div></div></li>';
+    }).join('');
+    return '<div class="nj-search-two-col">' +
+      (sugg.length ? '<div class="nj-col-suggestions"><div class="predictive-search-suggestion"><span class="predictive-search--label heading-font">' + escHtml(LABELS.sugg) + '</span><div class="predictive-suggestion-list">' + sugg.join('') + '</div></div></div>' : '') +
+      '<div class="nj-col-products"><div class="predictive-search-tabs"><div class="product-tab-content"><div id="predictiveSearch-resources-products" class="tab-content active" style="display:block;">' +
+      '<div class="predictive-search-products searchbar__result-product"><span class="predictive-search--label heading-font">' + escHtml(LABELS.products) + '</span>' +
+      '<div class="predictive-search-tranding-products"><ul class="tranding-product-list">' + cards + '</ul></div></div></div></div></div></div>' +
+      '</div><div class="search_all_link"><a href="' + escHtml(njResultsUrl(term)) + '" data-nj-q="' + escHtml(term) + '" class="hyperlink">' + escHtml(LABELS.all) + '</a></div>';
+  }
+
+  function openDrawerFor(resultContainer) {
+    var drawer = resultContainer.closest('[data-search-drawer]');
+    if (!drawer || drawer.getAttribute('data-header') !== 'logo_with_search_bar') return;
+    /* the shopper clicked away (theme.js clears the box): do not pop the dropdown back open */
+    var parent = drawer.closest('[data-search-parent]');
+    var input = parent && parent.querySelector('[data-search-input]');
+    if (input && !input.value.trim()) return;
+    drawer.classList.remove('hidden');
+  }
+
+  function njSearchResult(searchTerm, searchParent) {
+    if (!searchParent || typeof searchTerm !== 'string') return;
+    var resultContainer = searchParent.querySelector('[data-result-container]');
+    var suggestionContainer = searchParent.querySelector('[data-suggestions-container]');
+    if (!resultContainer) return;
+
+    var searchDrawer = resultContainer.closest('[data-search-drawer]');
+    var headerStyle = searchDrawer ? searchDrawer.getAttribute('data-header') : null;
+    var fullwidth = document.querySelector('[data-search-drawer][data-fullwidth="true"]');
+    var style = headerStyle === 'logo_with_search_bar' || fullwidth ? 'fullwidth' : 'drawer';
+    var term = searchTerm.trim();
+
+    if (term.replace(/\s/g, '').length === 0) {
+      searchParent.__njTerm = '';
+      if (controller) controller.abort();
+      if (suggestionContainer) suggestionContainer.classList.remove('hidden');
+      resultContainer.classList.add('hidden');
+      resultContainer.innerHTML = '';
+      return;
+    }
+
+    /* theme.js fires again 300 ms after us with the same term - nothing to do. */
+    if (searchParent.__njTerm === term && resultContainer.innerHTML) { openDrawerFor(resultContainer); return; }
+    searchParent.__njTerm = term;
+
+    if (suggestionContainer) suggestionContainer.classList.add('hidden');
+    resultContainer.classList.remove('hidden');
+    openDrawerFor(resultContainer);
+
+    /* instant: answer from the product list in the browser. If every typed word was found in at
+       least one product, that is the answer - no server request at all. */
+    var local = null;
+    try { local = njLocal(term); } catch (e) { local = null; }
+    if (local && local.list.length) {
+      resultContainer.innerHTML = njLocalHtml(term, local);
+      if (style === 'drawer') {
+        resultContainer.querySelectorAll('.predictive-search-tranding-products').forEach(function (el) { el.classList.add('product-vertical'); });
+      }
+      resultContainer.classList.remove('nj-ps-loading');
+      openDrawerFor(resultContainer);
+      if (local.full > 0) { if (controller) controller.abort(); return; }
+    } else if (IDX) {
+      resultContainer.innerHTML = '';
+    }
+
+    /* 1st request: in-stock first (Shopify returns only 10). If fewer than 5 of them match every
+       typed word, a 2nd request ranks by relevance only, so an exact but sold-out model
+       (e.g. "chromebook cp5", "keyboard") is not crowded out by in-stock partial matches. */
+    var base = SEARCH_URL + '/suggest?section_id=predictive-search&q=' + encodeURIComponent(term) +
+      '&resources[type]=' + searchTypes() + '&resources[limit]=10&resources[limit_scope]=each' +
+      '&resources[style]=' + style + '&resources[options][unavailable_products]=';
+    var url = base + 'last';
+    var url2 = base + 'show';
+
+    function parse(html) {
+      return html ? new DOMParser().parseFromString(html, 'text/html').querySelector('#shopify-section-predictive-search') : null;
+    }
+    function render(html, html2) {
+      if (searchParent.__njTerm !== term) return SHOW;
+      var section = parse(html);
+      if (!section) return SHOW;
+      if (html2) {
+        var section2 = parse(html2);
+        var hasList = !!section.querySelector('.nj-col-products .tranding-product-list');
+        if (!hasList && section2 && section2.querySelector('.nj-col-products .tranding-product-list')) section = section2;
+        else njMergeProducts(section, section2);
+      }
+      if (style === 'drawer') {
+        section.querySelectorAll('.predictive-search-tranding-products').forEach(function (el) { el.classList.add('product-vertical'); });
+      }
+      var full = SHOW;
+      try { full = njEnhance(section, term); } catch (e) { console.error('NJ search enhance', e); }
+      resultContainer.innerHTML = section.innerHTML;
+      resultContainer.classList.remove('hidden', 'nj-ps-loading');
+      openDrawerFor(resultContainer);
+      return full;
+    }
+    function get(u) {
+      if (cache[u]) return Promise.resolve(cache[u]);
+      return fetch(u, controller ? { signal: controller.signal } : {})
+        .then(function (res) { return res.text(); })
+        .then(function (html) { remember(u, html); return html; });
+    }
+
+    /* keep what is on screen while the next answer loads; spinner only for an empty box */
+    if (!cache[url]) {
+      if (resultContainer.innerHTML.replace(/\s/g, '') && !resultContainer.querySelector('.loader')) resultContainer.classList.add('nj-ps-loading');
+      else resultContainer.innerHTML = loaderHtml();
+    }
+    if (controller) controller.abort();
+    controller = window.AbortController ? new AbortController() : null;
+    get(url)
+      .then(function (html) {
+        var full = render(html);
+        if (full >= SHOW || searchParent.__njTerm !== term || !njWords(term).length) return;
+        return get(url2).then(function (html2) { render(html, html2); });
+      })
+      .catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        searchParent.__njTerm = null;
+        console.error('NJ predictive search error', err);
+      });
+  }
+  window.__njSearchResult = njSearchResult;
+
+  /* Search icon: open the full-width drawer if theme.js has not loaded yet. */
+  function toggleDrawer() {
+    var drawer = document.querySelector('[data-search-drawer][data-fullwidth="true"]');
+    if (!drawer) return false;
+    var body = document.body;
+    if (drawer.classList.contains('active')) {
+      drawer.classList.add('hidden');
+      drawer.classList.remove('active');
+      body.classList.remove('no-scroll', 'search-drawer-open');
+    } else {
+      drawer.classList.add('active');
+      drawer.classList.remove('hidden');
+      body.classList.add('no-scroll', 'search-drawer-open');
+      setTimeout(function () {
+        var input = drawer.querySelector('[data-search-input]');
+        if (input) input.focus();
+      }, 50);
+    }
+    return true;
+  }
+
+  var SEARCH_AREA = '.header-search, [data-search-drawer], [data-search-parent], [data-search-open]';
+  /* theme.js closes the dropdown on any click unless its mouseover flag is set; the flag is missed
+     when the mouse was already over the box before theme.js loaded, or on touch. Set it here first. */
+  function markInside(e) {
+    var t = e.target;
+    if (t && t.closest && t.closest(SEARCH_AREA)) { try { window.mouse_is_inside = true; } catch (x) {} }
+  }
+  document.addEventListener('pointerdown', markInside, true);
+  document.addEventListener('click', markInside, true);
+
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+
+    var sug = target.closest('[data-result-container] a[data-nj-q]');
+    if (sug) { e.preventDefault(); njSubmitSearch(sug.getAttribute('data-nj-q')); return; }
+
+    var opener = target.closest('[data-search-open]');
+    if (opener) {
+      /* theme.js calls preventDefault() when its own handler runs - then leave it alone. */
+      if (!e.defaultPrevented && toggleDrawer()) e.preventDefault();
+      return;
+    }
+    var input = target.closest('[data-search-input]');
+    if (input) openForInput(input);
+  });
+
+  function openForInput(input) {
+    var parent = input.closest('[data-search-parent]');
+    var drawer = parent ? parent.querySelector('[data-search-drawer]') : document.querySelector('[data-search-drawer]');
+    if (!drawer || drawer.getAttribute('data-header') !== 'logo_with_search_bar') return;
+    if (drawer.getAttribute('data-suggestionStatus') === 'true' || input.value.trim()) drawer.classList.remove('hidden');
+  }
+  document.addEventListener('focusin', function (e) {
+    var input = e.target;
+    if (input && input.matches && input.matches('[data-search-input]')) openForInput(input);
+  });
+
+  var timer = null;
+  document.addEventListener('input', function (e) {
+    var input = e.target;
+    if (!input || !input.matches || !input.matches('[data-search-input]')) return;
+    var parent = input.closest('[data-search-parent]');
+    if (!parent) return;
+    loadIndex();
+    try { window.sessionStorage.setItem('nj-search-used', '1'); } catch (x) {}
+    clearTimeout(timer);
+    timer = setTimeout(function () { njSearchResult(input.value, parent); }, IDX ? 40 : DEBOUNCE_MS);
+  });
+
+  /* load the product list (~60 KB) early: when the shopper reaches for the search box, or - if they
+     already searched earlier in this visit - as soon as the page settles */
+  function warm(e) {
+    var t = e.target;
+    if (t && t.closest && t.closest(SEARCH_AREA + ', [data-search-input]')) loadIndex();
+  }
+  document.addEventListener('pointerover', warm, { passive: true });
+  document.addEventListener('pointerdown', warm, { passive: true });
+  document.addEventListener('focusin', warm);
+  function warmLater() {
+    var used = false;
+    try { used = window.sessionStorage.getItem('nj-search-used') === '1'; } catch (x) {}
+    if (!used) return;
+    setTimeout(function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(loadIndex, { timeout: 1500 });
+      else loadIndex();
+    }, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', warmLater);
+  else warmLater();
+
+  /* After theme.js has loaded, route its own search calls through this module. */
+  function takeOver() {
+    if (typeof window.__searchResult === 'function' && window.__searchResult !== njSearchResult) {
+      window.__njThemeSearchResult = window.__searchResult;
+    }
+    window.__searchResult = njSearchResult;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', takeOver);
+  else takeOver();
+
+  /* ---------- submit: Enter key, search button, form submit ---------- */
+  function njIsSearchForm(form) {
+    if (!form || form.tagName !== 'FORM') return false;
+    if (form.classList.contains('predictive-search')) return true;
+    if (form.hasAttribute('data-mg-search')) return true;
+    var action = form.getAttribute('action') || '';
+    if (action === SEARCH_URL || action.indexOf(SEARCH_URL + '?') === 0) return true;
+    return !!form.querySelector('input[name="q"]');
+  }
+  function njGetSearchForm(el) {
+    var node = el;
+    while (node && node !== document.body) {
+      if (njIsSearchForm(node)) return node;
+      node = node.parentElement;
+    }
+    return null;
+  }
+  document.addEventListener('submit', function (e) {
+    var form = njGetSearchForm(e.target);
+    if (!form) return;
+    var input = form.querySelector('input[name="q"]');
+    if (input && njSubmitSearch(input.value)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.keyCode !== 13) return;
+    if (!e.target || e.target.name !== 'q') return;
+    var form = njGetSearchForm(e.target);
+    if (form && njSubmitSearch(e.target.value)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button[type="submit"], button:not([type]), input[type="submit"]') : null;
+    if (!btn) return;
+    var form = btn.form || njGetSearchForm(btn);
+    if (!form || !njIsSearchForm(form)) return;
+    var input = form.querySelector('input[name="q"]');
+    if (input && njSubmitSearch(input.value)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* ---------- search results page ---------- */
+  if (window.location.pathname.indexOf(SEARCH_URL) === 0) {
+    var params = new URLSearchParams(window.location.search);
+    var q = (params.get('q') || '').trim();
+
+    /* A plain /search?q= link (old bookmark, Google, a suggestion link): apply the same rules as the
+       search box, once. Not when the shopper came from a search page and changed the filters. */
+    (function () {
+      if (!q || params.getAll('filter.p.product_type').length || params.get('options[fields]')) return;
+      var ref = document.referrer || '';
+      if (ref.indexOf(SEARCH_URL) > -1 && ref.indexOf(window.location.hostname) > -1) return;
+      window.location.replace(njResultsUrl(q));
+    })();
+
+    /* Nothing found: relax one step at a time - brand, then type, then description fields. */
+    function njCheckEmpty() {
+      if (!document.querySelector('#CollectionProductsParent .empty-card-box')) return;
+      var p = new URLSearchParams(window.location.search);
+      if (p.getAll('filter.p.vendor').length) p.delete('filter.p.vendor');
+      else if (p.getAll('filter.p.product_type').length) p.delete('filter.p.product_type');
+      else if (p.get('options[fields]')) p.delete('options[fields]');
+      else return;
+      p.delete('page');
+      window.location.replace(SEARCH_URL + '?' + p.toString());
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', njCheckEmpty);
+    else njCheckEmpty();
+  }
+
+  /* ---------- price sorts: keep the sort class in step (was Script 5, unchanged) ---------- */
+  var NJ_SORTS = ['manual', 'most-relevant', 'relevance', 'best-selling', 'title-ascending', 'title-descending',
+                  'price-ascending', 'price-descending', 'created-ascending', 'created-descending'];
+  var njDefaultSort = null;
+  function njSyncSortClass() {
+    var p = document.getElementById('CollectionProductsParent');
+    if (!p) return;
+    if (njDefaultSort === null) {
+      njDefaultSort = '';
+      for (var j = 0; j < NJ_SORTS.length; j++) if (p.classList.contains(NJ_SORTS[j])) njDefaultSort = NJ_SORTS[j];
+    }
+    var s = new URLSearchParams(window.location.search).get('sort_by') || njDefaultSort;
+    if (!s || NJ_SORTS.indexOf(s) === -1 || p.classList.contains(s)) return;
+    for (var i = 0; i < NJ_SORTS.length; i++) p.classList.remove(NJ_SORTS[i]);
+    p.classList.add(s);
+  }
+  ['pushState', 'replaceState'].forEach(function (m) {
+    var orig = history[m];
+    if (typeof orig !== 'function') return;
+    history[m] = function () {
+      var r = orig.apply(this, arguments);
+      try { njSyncSortClass(); } catch (e) {}
+      return r;
+    };
+  });
+  window.addEventListener('popstate', njSyncSortClass);
+  function njAttachSort() {
+    njSyncSortClass();
+    var p = document.getElementById('CollectionProductsParent');
+    if (p && window.MutationObserver) new MutationObserver(njSyncSortClass).observe(p, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', njAttachSort);
+  else njAttachSort();
+})();
+</script>

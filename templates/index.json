@@ -1,0 +1,1681 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_3PV3xy": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_XiwxFY": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/image-upscaled-4K_11zon.webp",
+            "image_mobile": "shopify://shop_images/image-upscaled-4K_1__11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "https://newjaisa.com/pages/new-year-sale",
+            "slide_as_link": true,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        },
+        "slide_rJFjcR": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/indians_most_trusted_banner-01_3.webp",
+            "image_mobile": "shopify://shop_images/indians_most_trusted_banner_2-02_1_6_11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        },
+        "slide_qPwCNC": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Desktop_Live_trusted.webp",
+            "image_mobile": "shopify://shop_images/mobile_Live_trusted_4_11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        },
+        "slide_Gb4T6U": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/1_929fbbbc-d45e-4363-b0be-bcedd30a5f95.webp",
+            "image_mobile": "shopify://shop_images/M-11_3_11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "body",
+            "description": "",
+            "button_size": "small",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "medium",
+            "desktop_content_position": "d-center-left",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#ffffff",
+            "text_color": "#ffffff",
+            "description_color": "#ffffff",
+            "btn_bg_color": "#ffffff",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#0d77b6",
+            "btn_border_color": "#ffffff",
+            "btn_hover_color": "#0d77b6",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#0d77b6",
+            "m_subtext_color": "#ffffff",
+            "m_text_color": "#ffffff",
+            "m_description_color": "#ffffff",
+            "m_btn_bg_color": "#0d77b6",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#0d77b6"
+          }
+        },
+        "slide_MJDnCH": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2024-09-11_at_6.14.16_PM.webp",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2024-09-11_at_6.07.48_PM_1_2_11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "body",
+            "description": "",
+            "button_size": "small",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "medium",
+            "desktop_content_position": "d-center-left",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#ffffff",
+            "text_color": "#ffffff",
+            "description_color": "#ffffff",
+            "btn_bg_color": "#ffffff",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#0d77b6",
+            "btn_border_color": "#0d77b6",
+            "btn_hover_color": "#0d77b6",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#0d77b6",
+            "m_subtext_color": "#ffffff",
+            "m_text_color": "#ffffff",
+            "m_description_color": "#ffffff",
+            "m_btn_bg_color": "#0d77b6",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#0d77b6"
+          }
+        },
+        "slide_9Yp8nq": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/newjaisa_Jaishankar_banner_Recovered_-01_1_1.webp",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2024-09-11_at_6.31.32_PM_1_11zon.webp",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0b0e0d",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5c5b5b",
+            "btn_hover_color": "#0b0e0d",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5c5b5b",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#b3b3b3",
+            "m_description_color": "#b3b3b3",
+            "m_btn_bg_color": "#0b0e0d",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#b3b3b3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_XiwxFY",
+        "slide_rJFjcR",
+        "slide_qPwCNC",
+        "slide_Gb4T6U",
+        "slide_MJDnCH",
+        "slide_9Yp8nq"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "section_style": "section_fullwidth",
+        "auto_rotate": true,
+        "change_slides_speed": 9,
+        "slider_thumbnail": "dots",
+        "slider_transition": "slide",
+        "desktop_height": "adapt_image",
+        "mobile_height": "adapt_image",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "multi_column_FLjhEF": {
+      "type": "multi-column",
+      "blocks": {
+        "icon_with_text_zyXUCx": {
+          "type": "icon-with-text",
+          "settings": {
+            "icon_list": "smile",
+            "icon": "",
+            "image": "shopify://shop_images/happiness.png",
+            "image_size": "small",
+            "heading": "<strong>HAPPY CUSTOMERS</strong>",
+            "heading_size": "h6",
+            "seo_heading": "h6",
+            "description": "50000",
+            "column_border_color": "#d4d4d4",
+            "column_shadow": "#d4d4d4",
+            "column_background_color": "#ffffff",
+            "icon_background_color": "#d4d4d4",
+            "text_color": "#353332",
+            "custom_icon_color": "#000000"
+          }
+        },
+        "icon_with_text_cRNLFd": {
+          "type": "icon-with-text",
+          "settings": {
+            "icon_list": "shipping",
+            "icon": "",
+            "image": "shopify://shop_images/mailbox_1.png",
+            "image_size": "small",
+            "heading": "<strong>PINCODE DELIVERED</strong>",
+            "heading_size": "h6",
+            "seo_heading": "h6",
+            "description": "15000",
+            "column_border_color": "#d4d4d4",
+            "column_shadow": "#d4d4d4",
+            "column_background_color": "#ffffff",
+            "icon_background_color": "#d4d4d4",
+            "text_color": "#353332",
+            "custom_icon_color": "#000000"
+          }
+        },
+        "icon_with_text_wtxnAW": {
+          "type": "icon-with-text",
+          "settings": {
+            "icon_list": "shipping",
+            "icon": "",
+            "image": "shopify://shop_images/plant_1.png",
+            "image_size": "small",
+            "heading": "<strong>CO2 REDUCED</strong>",
+            "heading_size": "h6",
+            "seo_heading": "h6",
+            "description": "28452800",
+            "column_border_color": "#d4d4d4",
+            "column_shadow": "#d4d4d4",
+            "column_background_color": "#ffffff",
+            "icon_background_color": "#d4d4d4",
+            "text_color": "#353332",
+            "custom_icon_color": "#000000"
+          }
+        },
+        "icon_with_text_Wa7GCb": {
+          "type": "icon-with-text",
+          "settings": {
+            "icon_list": "shipping",
+            "icon": "",
+            "image": "shopify://shop_images/google_2.png",
+            "image_size": "small",
+            "heading": "<strong>GOOGLE RATING</strong>",
+            "heading_size": "h6",
+            "seo_heading": "h6",
+            "description": "4.6",
+            "column_border_color": "#d4d4d4",
+            "column_shadow": "#d4d4d4",
+            "column_background_color": "#ffffff",
+            "icon_background_color": "#d4d4d4",
+            "text_color": "#353332",
+            "custom_icon_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "icon_with_text_zyXUCx",
+        "icon_with_text_cRNLFd",
+        "icon_with_text_wtxnAW",
+        "icon_with_text_Wa7GCb"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "container_width": "global_setting",
+        "heading": "",
+        "highlight_style": "underline",
+        "bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h3",
+        "seo_heading": "h3",
+        "heading_alignment": "text-left",
+        "column_count": 4,
+        "column_count_mobile": "2",
+        "column_background": false,
+        "show_border": false,
+        "enable_card_shadow": false,
+        "divider": true,
+        "content_alignment": "text-left",
+        "icon_position": "left",
+        "icon_size": "medium",
+        "icon_background": false,
+        "icon_border": true,
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 10,
+        "bottom_space_desktop": 10,
+        "top_space_mobile": 10,
+        "bottom_space_mobile": 10
+      }
+    },
+    "home_countdown": {
+      "type": "nj-diwali-countdown",
+      "blocks": {
+        "b_bag": {
+          "type": "benefit",
+          "settings": {
+            "icon": "gift",
+            "title": "Offers worth ₹10K FREE",
+            "text": "With code NEWSAAL"
+          }
+        },
+        "b_quickheal": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lock",
+            "title": "Free QuickHeal 1 Year",
+            "text": "Worth ₹1,900"
+          }
+        },
+        "b_warranty": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Free Additional 1.5 Years Warranty",
+            "text": "6 months + 1.5 years FREE = 2 years"
+          }
+        },
+        "b_returns": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "title": "14 Days Easy Return",
+            "text": "Hassle-free returns"
+          }
+        },
+        "b_delivery": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Fast & Safe Delivery",
+            "text": "Pan India delivery"
+          }
+        }
+      },
+      "block_order": [
+        "b_bag",
+        "b_quickheal",
+        "b_warranty",
+        "b_returns",
+        "b_delivery"
+      ],
+      "settings": {
+        "eyebrow": "New Year mein Bachao Paisa",
+        "countdown_label": "SALE ENDS IN",
+        "end_date": "2027-01-04T23:59:59",
+        "promo_title": "New Year Dhamaka Sale",
+        "discount_prefix": "Up to",
+        "discount_text": "70% OFF",
+        "button_text": "Shop Now",
+        "sale_page_url": "https://newjaisa.com/pages/new-year-sale",
+        "coupon_code": "NEWSAAL",
+        "bottom_note": "Apply at checkout to unlock offers worth ₹10K",
+        "tnc_url": "https://newjaisa.com/pages/new-year-sale-policy",
+        "tnc_label": "T&C apply",
+        "benefits_heading": "New Year Dhamaka Sale Offers",
+        "nj_pad_top": 46,
+        "nj_pad_bottom": 0,
+        "nj_pad_top_m": 38,
+        "nj_pad_bottom_m": 0
+      }
+    },
+    "featured_collection_iBJPrA": {
+      "type": "featured-collection",
+      "settings": {
+        "section_visibility": "always",
+        "collection_grid": "most-popular-products",
+        "collection_style": "carousel",
+        "grid_style": "vertical",
+        "swipe_on_mobile": false,
+        "products_to_show": 20,
+        "card_size": "small",
+        "grid_image_size": "square",
+        "grid_image_fit": "contain",
+        "slider_thumbnail": "only-arrow",
+        "show_sale": false,
+        "content": "Content here",
+        "year": 2024,
+        "month": "07",
+        "day": "08",
+        "hours": "08",
+        "minutes": "08",
+        "heading": "Trending Tech, [Earth-Friendly Vibes]",
+        "highlight_style": "underline",
+        "highlight_bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h3",
+        "seo_heading": "h1",
+        "btn_text": "",
+        "btn_link": "shopify://collections/all",
+        "button_as_link": false,
+        "button_size": "medium",
+        "button_position": "center",
+        "text__color": "",
+        "counter_text__color": "",
+        "background_style": "solid",
+        "bg__color": "",
+        "background_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 20,
+        "bottom_space_desktop": 60,
+        "top_space_mobile": 10,
+        "bottom_space_mobile": 30
+      }
+    },
+    "hot_deals_F9EAaV": {
+      "type": "hot-deals",
+      "blocks": {
+        "product_card_3rcxeC": {
+          "type": "product_card",
+          "settings": {
+            "product": "hp-notebook-240-g8-core-i3-11th-gen-14-hd-windows-10-refurbished",
+            "title_override": "",
+            "specifications": "Intel core i3 - 11th Gen | 8 GB RAM | 256 GB SSD",
+            "discount_badge_text": "",
+            "button_text": "Quick View",
+            "rating": 5,
+            "review_count": "125"
+          }
+        },
+        "product_card_63TWm9": {
+          "type": "product_card",
+          "settings": {
+            "product": "dell-latitude-7410-core-i7-10th-gen-14-hd-windows-11-refurbished-1",
+            "title_override": "",
+            "specifications": "Intel Core i7 10th Gen | 16GB RAM | 256GB SSD",
+            "discount_badge_text": "",
+            "button_text": "Quick View",
+            "rating": 5,
+            "review_count": "128"
+          }
+        },
+        "product_card_6BjRMK": {
+          "type": "product_card",
+          "settings": {
+            "product": "dell-latitude-laptop-3410-intel-i5-10th-gen-14-hd-win-11-pro-refurbished",
+            "title_override": "",
+            "specifications": "Intel Core i7 11th Gen | 16 GB RAM | 256 GB SSD",
+            "discount_badge_text": "",
+            "button_text": "Quick View",
+            "rating": 5,
+            "review_count": "96"
+          }
+        }
+      },
+      "block_order": [
+        "product_card_3rcxeC",
+        "product_card_63TWm9",
+        "product_card_6BjRMK"
+      ],
+      "disabled": true,
+      "name": "NewJaisa Hot Deals",
+      "settings": {
+        "bg_color": "#f8f9fd",
+        "ribbon_text": "BEST LAPTOP OFFERS – LIMITED TIME ONLY!",
+        "badge_1_text": "6 Months Warranty",
+        "badge_2_text": "Quality Tested",
+        "badge_3_text": "Fast & Safe Delivery",
+        "badge_4_text": "14 Days Returns/Replacement"
+      }
+    },
+    "bf_home_receipt": {
+      "type": "nj-bf-receipt-deal",
+      "blocks": {
+        "drop_1": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-3410-intel-i5-10th-gen-14-hd-win-11-pro-refurbished",
+            "label": "Thu 24 Dec",
+            "open_at": "2026-12-24T00:00:00+05:30",
+            "close_at": "2026-12-25T11:59:59+05:30"
+          }
+        },
+        "drop_2": {
+          "type": "drop",
+          "settings": {
+            "product": "lenovo-thinkpad-laptop-l13-gen-2-intel-i5-11th-gen-13-3-hd-win-11-pro-refurbished",
+            "label": "Fri 25 Dec",
+            "open_at": "2026-12-25T12:00:00+05:30",
+            "close_at": "2026-12-26T11:59:59+05:30"
+          }
+        },
+        "drop_3": {
+          "type": "drop",
+          "settings": {
+            "product": "hp-notebook-240-g8-core-i3-11th-gen-14-hd-windows-10-refurbished",
+            "label": "Sat 26 Dec",
+            "open_at": "2026-12-26T12:00:00+05:30",
+            "close_at": "2026-12-27T11:59:59+05:30"
+          }
+        },
+        "drop_4": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-3420-intel-i5-11th-gen-14-hd-win-11-pro-refurbished",
+            "label": "Sun 27 Dec",
+            "open_at": "2026-12-27T12:00:00+05:30",
+            "close_at": "2026-12-28T11:59:59+05:30"
+          }
+        },
+        "drop_5": {
+          "type": "drop",
+          "settings": {
+            "product": "hp-notebook-348-g7-core-i5-10th-gen-14-hd-windows-11-24h2-refurbished",
+            "label": "Mon 28 Dec",
+            "open_at": "2026-12-28T12:00:00+05:30",
+            "close_at": "2026-12-29T11:59:59+05:30"
+          }
+        },
+        "drop_6": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-5400-core-i7-8th-gen-14-hd-windows-10-refurbished",
+            "label": "Tue 29 Dec",
+            "open_at": "2026-12-29T12:00:00+05:30",
+            "close_at": "2026-12-30T11:59:59+05:30"
+          }
+        },
+        "drop_7": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-5430-core-i5-12th-gen-14-hd-windows-11-refurbished",
+            "label": "Wed 30 Dec",
+            "open_at": "2026-12-30T12:00:00+05:30",
+            "close_at": "2026-12-31T11:59:59+05:30"
+          }
+        },
+        "drop_8": {
+          "type": "drop",
+          "settings": {
+            "product": "dell-latitude-laptop-3410-intel-i5-10th-gen-14-hd-win-11-pro-refurbished",
+            "label": "Thu 31 Dec · Last deal",
+            "open_at": "2026-12-31T12:00:00+05:30",
+            "close_at": "2026-12-31T23:59:59+05:30"
+          }
+        }
+      },
+      "block_order": [
+        "drop_1",
+        "drop_2",
+        "drop_3",
+        "drop_4",
+        "drop_5",
+        "drop_6",
+        "drop_7",
+        "drop_8"
+      ],
+      "settings": {
+        "eyebrow": "New Year Dhamaka Sale · Deal of the Day",
+        "heading_1": "Today's New Year",
+        "heading_2": "Deal",
+        "subheading": "One handpicked device every day at 12 PM. Scratch the bill to see what you save.",
+        "perks": "2-Year Warranty | Quality Tested | Fast & Safe Delivery | 14 Days Returns/Replacement",
+        "cta_label": "Grab today's deal",
+        "all_label": "See all New Year deals",
+        "show_scratch": true,
+        "show_coupon": true,
+        "tnc_url": ""
+      }
+    },
+    "1742561645b26974ec": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_trust_badge_JMPVzE": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-trust-badge/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "disabled": true,
+          "settings": {
+            "layout": "horizontal-slim",
+            "alignment": "fillContainer",
+            "scheme-type": "default",
+            "review-title": "Reviews",
+            "rating-icon": true,
+            "average-rating": true,
+            "loox-branding": false,
+            "review-count": true,
+            "open-reviews": true,
+            "show-border": false,
+            "border-radius": 8,
+            "font-size": 20,
+            "background-color": "#f8f9fd",
+            "secondary-background-color": "",
+            "text-color": "",
+            "rating-icon-color": "",
+            "border-color": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_trust_badge_JMPVzE"
+      ],
+      "settings": {}
+    },
+    "home_categories": {
+      "type": "nj-diwali-categories",
+      "blocks": {
+        "cat_laptops": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-refurbished-laptops-online-in-india",
+            "link": "https://newjaisa.com/collections/buy-refurbished-laptops-online-in-india",
+            "title": "Laptops",
+            "subtitle": "",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_desktops": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-high-quality-refurbished-desktops",
+            "link": "",
+            "title": "Desktops",
+            "subtitle": "",
+            "art": "desktop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_mini": {
+          "type": "category",
+          "settings": {
+            "collection": "buy-refurbished-mini-pcs-online-at-best-price",
+            "link": "",
+            "title": "Mini PCs",
+            "subtitle": "",
+            "art": "mini-pc",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_aio": {
+          "type": "category",
+          "settings": {
+            "collection": "refurbished-all-in-one-desktops-set",
+            "link": "",
+            "title": "All-in-One PCs",
+            "subtitle": "",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_mac": {
+          "type": "category",
+          "settings": {
+            "collection": "refurbished-macbook",
+            "link": "",
+            "title": "MacBooks",
+            "subtitle": "",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        },
+        "cat_deals": {
+          "type": "category",
+          "settings": {
+            "collection": "budget-student-laptops",
+            "link": "",
+            "title": "Best Deals",
+            "subtitle": "",
+            "art": "gift",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "cat_laptops",
+        "cat_desktops",
+        "cat_mini",
+        "cat_aio",
+        "cat_mac",
+        "cat_deals"
+      ],
+      "custom_css": [],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Category",
+        "subheading": "Certified refurbished tech for every need",
+        "tone": "ivory",
+        "mobile_columns": "2",
+        "nj_pad_top": 72,
+        "nj_pad_bottom": 60,
+        "nj_pad_top_m": 58,
+        "nj_pad_bottom_m": 44
+      }
+    },
+    "custom_liquid_ND9VaB": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".mob-live-img {display: none;}",
+        "@media (max-width: 500px) {.mob-live-img {display: block; } .web-live-img {display: none; }}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "{{ 'nj-sale-refresh.css' | asset_url | stylesheet_tag }}\n{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}\n<script>/* NJ home: the whole Clearance Sale countdown strip opens the Clearance Sale page; its buttons and links keep their own targets */document.addEventListener(\"DOMContentLoaded\",function(){var s=document.querySelector('[id$=\"__home_countdown\"] .nj-diwali-cd');if(!s)return;s.classList.add(\"nj-home-cd-link\");s.addEventListener(\"click\",function(e){if(e.target.closest(\"a,button\"))return;window.location.href=\"{% render 'locale-prefix' %}/pages/clearance-sale\";});});</script>\n<div onclick=\"window.location.href='https://newjaisa.com/pages/newjaisas-live-store'\" style=\"cursor:pointer;\">\n<img class=\"web-live-img\" alt=\"Watch a live video call demo with a NewJaisa expert\" loading=\"lazy\" src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/live_call_demo-2.webp?v=1779513728\"/>\n<img class=\"mob-live-img\"\n alt=\"NewJaisa Live Store — shop with a live video call demo\" loading=\"lazy\" src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Live_Store_Banner_for_Home_Page.webp?v=1787812026\"\n/>\n<div>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 40,
+        "bottom_space_desktop": 10,
+        "top_space_mobile": 20,
+        "bottom_space_mobile": 10
+      }
+    },
+    "collection_tab_ty6E3Q": {
+      "type": "collection-tab",
+      "blocks": {
+        "collection_dKRHUR": {
+          "type": "collection",
+          "settings": {
+            "tab-heading": "Best Sellers",
+            "collection": "best-sellers"
+          }
+        },
+        "collection_9rVGHk": {
+          "type": "collection",
+          "settings": {
+            "tab-heading": "New Arrivals",
+            "collection": "new-arrivals"
+          }
+        }
+      },
+      "block_order": [
+        "collection_dKRHUR",
+        "collection_9rVGHk"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "section_fullwidth": true,
+        "enable_background": true,
+        "collection_layout": "style2",
+        "tabs_layout": "pills",
+        "heading": "<strong>New Drops, Don’t Miss Them! [Grab Yours Now!]</strong>",
+        "highlight_style": "no_shape",
+        "highlight_bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h2",
+        "seo_heading": "h2",
+        "heading_alignment": "text-left",
+        "collection_style": "carousel",
+        "products_to_show": 10,
+        "card_size": "large",
+        "grid_image_size": "square",
+        "grid_image_fit": "contain",
+        "tab_alignment": "left",
+        "hide_tab_heading": false,
+        "slider_thumbnail": "only-arrow",
+        "tab_bg_image": "shopify://shop_images/laptop-glowing-in-the-dark.webp",
+        "bg__color": "solid",
+        "gradient_color": "linear-gradient(320deg, rgba(3, 9, 15, 1) 16%, rgba(203, 68, 194, 1) 52%, rgba(255, 201, 104, 1) 87%)",
+        "solid_color": "#0d77b6",
+        "text_color": "#ffffff",
+        "hover_text_color": "#ffffff",
+        "color_scheme": "scheme-cd42b064-0c36-40bf-afc3-e282f99cb69a",
+        "enable_gradient": false,
+        "top_space_desktop": 50,
+        "bottom_space_desktop": 50,
+        "top_space_mobile": 30,
+        "bottom_space_mobile": 30
+      }
+    },
+    "home_budget": {
+      "type": "nj-diwali-budget-banners",
+      "blocks": {
+        "budget_9999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹9,999",
+            "caption": "",
+            "collection": "buy-high-quality-refurbished-desktops",
+            "link": "",
+            "art": "laptop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_14999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹19,999",
+            "caption": "",
+            "collection": "14-inch-refurbished-laptops",
+            "link": "",
+            "art": "desktop",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_24999": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Under",
+            "amount": "₹24,999",
+            "caption": "",
+            "collection": "under-24-999",
+            "link": "",
+            "art": "aio",
+            "cta_label": "Shop Now"
+          }
+        },
+        "budget_30000": {
+          "type": "budget",
+          "settings": {
+            "prefix": "Above",
+            "amount": "₹30,000",
+            "caption": "",
+            "collection": "more-than-30000",
+            "link": "",
+            "art": "macbook",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "budget_9999",
+        "budget_14999",
+        "budget_24999",
+        "budget_30000"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Budget",
+        "subheading": "Great Devices for Every Budget",
+        "show_crackers": false,
+        "tone": "blue",
+        "nj_pad_top": 56,
+        "nj_pad_bottom": 60,
+        "nj_pad_top_m": 40,
+        "nj_pad_bottom_m": 44
+      }
+    },
+    "home_snapmint": {
+      "type": "nj-diwali-snapmint",
+      "blocks": {
+        "snap_simple": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "label": "Simple Process"
+          }
+        },
+        "snap_flexible": {
+          "type": "benefit",
+          "settings": {
+            "icon": "calendar",
+            "label": "Flexible EMIs"
+          }
+        },
+        "snap_instalments": {
+          "type": "benefit",
+          "settings": {
+            "icon": "card",
+            "label": "Easy Instalments"
+          }
+        }
+      },
+      "block_order": [
+        "snap_simple",
+        "snap_flexible",
+        "snap_instalments"
+      ],
+      "settings": {
+        "layout": "image",
+        "image": "shopify://shop_images/Festive_Zero-Interest_EMI_Banner.webp",
+        "image_mobile": "shopify://shop_images/Festive_Zero-Interest_EMI_Banner.webp",
+        "image_alt": "0% Interest EMI with Bajaj Finance, Snapmint and UPI Credit Line",
+        "eyebrow": "Pay your way, your pace",
+        "heading": "Easy EMIs with",
+        "brand_name": "Bajaj Finance & Snapmint",
+        "offer_text": "0% Interest EMI",
+        "text": "Spread the cost of your upgrade into easy instalments on eligible orders.",
+        "cta_label": "Know More",
+        "cta_link": "",
+        "terms": "",
+        "tone": "ivory",
+        "nj_pad_top": 56,
+        "nj_pad_bottom": 60,
+        "nj_pad_top_m": 6,
+        "nj_pad_bottom_m": 6
+      }
+    },
+    "custom_liquid_efbbmX": {
+      "type": "custom-liquid",
+      "custom_css": [],
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "{% render 'hexaTrust-scroll-jacking', product: product %}",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 5,
+        "bottom_space_desktop": 5,
+        "top_space_mobile": 5,
+        "bottom_space_mobile": 5
+      }
+    },
+    "custom_liquid_a4iwyE": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "{%  render 'ceo-photo' , product: product %}",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 5,
+        "bottom_space_desktop": 5,
+        "top_space_mobile": 5,
+        "bottom_space_mobile": 5
+      }
+    },
+    "rich_text_YcAhaV": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_3QyXeM": {
+          "type": "heading",
+          "settings": {
+            "heading": "How We’re Changing the [Game] & the [Planet]",
+            "highlight_style": "underline",
+            "bg__color": "gradient",
+            "heading_animation": false,
+            "heading_size": "h2",
+            "seo_heading": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3QyXeM"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "content_width": "large",
+        "content_alignment": "text-center",
+        "content_postion": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 50,
+        "bottom_space_desktop": 5,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 5
+      }
+    },
+    "video_banner_DMbgDi": {
+      "type": "video-banner",
+      "settings": {
+        "section_visibility": "always",
+        "video_full_width": false,
+        "autoplay": true,
+        "hide_content": true,
+        "video_height": "550px",
+        "mobile_video_height": "350px",
+        "cover_image": "shopify://shop_images/Screenshot_2024-11-30_154128_4b94ea25-30de-4b5a-91b9-8e2ce4d24165.jpg",
+        "video_url": "https://youtu.be/X2HkgghG4ew?si=jxRkXoK9HgN2BoEd",
+        "heading": "",
+        "heading_size": "h2",
+        "seo_heading": "h1",
+        "description": "",
+        "play_btn_text": "",
+        "content_width": "large",
+        "content_position": "center",
+        "content_alignment": "center_center",
+        "heading_marquee": false,
+        "direction": "rtl",
+        "scrolling_speed": 15,
+        "scrolling_speed_mobile": 20,
+        "desktop_heading_size": 20,
+        "mobile_heading_size": 20,
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "text": "#ffffff",
+        "button": "#000000",
+        "btn_shadow_color": "#ececec",
+        "button_text": "#ffffff",
+        "button_hover": "#000000",
+        "button_hover_text": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 30
+      }
+    },
+    "service_locator_UDxhpj": {
+      "type": "service-locator",
+      "name": "Service Locator",
+      "settings": {}
+    },
+    "before_after_image_6tnzjw": {
+      "type": "before-after-image",
+      "custom_css": [],
+      "settings": {
+        "section_visibility": "always",
+        "heading": "The NewJaisa Impact: [Sustainability Meets Style]",
+        "highlight_style": "underline",
+        "bg__color": "solid",
+        "heading_animation": false,
+        "heading_size": "h2",
+        "seo_heading": "h2",
+        "heading_alignment": "text-center",
+        "before_image": "shopify://shop_images/slider_2-02_1_1.webp",
+        "before_text": "",
+        "before_text_alignment": "center",
+        "after_image": "shopify://shop_images/slider_2-01_1_1.webp",
+        "after_text": "",
+        "after_text_alignment": "center",
+        "drag_position": 50,
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": true,
+        "top_space_desktop": 70,
+        "bottom_space_desktop": 50,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 30
+      }
+    },
+    "logo_list_zHGrgg": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_cEXDY9": {
+          "type": "logo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/hp-business-partner-logo.png",
+            "image_url": "",
+            "image_link": "",
+            "image_width": 100
+          }
+        },
+        "logo_MGUnAk": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/ibm.png",
+            "image_url": "",
+            "image_link": "",
+            "image_width": 100
+          }
+        },
+        "logo_gHfipH": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/lenovo_df88abe1-01f2-45b4-8c45-14c243b6f25c.png",
+            "image_url": "",
+            "image_link": "",
+            "image_width": 100
+          }
+        },
+        "logo_NLeccL": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/cytel.png",
+            "image_url": "",
+            "image_link": "",
+            "image_width": 100
+          }
+        },
+        "logo_eJLdj9": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/asus_logo.jpg",
+            "image_url": "",
+            "image_link": "",
+            "image_width": 100
+          }
+        },
+        "logo_Ktm9i3": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dell.png",
+            "image_url": "",
+            "image_link": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "logo_cEXDY9",
+        "logo_MGUnAk",
+        "logo_gHfipH",
+        "logo_NLeccL",
+        "logo_eJLdj9",
+        "logo_Ktm9i3"
+      ],
+      "custom_css": [
+        "h2 {color: black !important;}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "images_height": true,
+        "show_borders": false,
+        "show_card_background": true,
+        "enable_card_shadow": false,
+        "carousel_type": "marquee",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "column_spacing": 10,
+        "grid_alignment": "left",
+        "swipe_mobile": true,
+        "scrolling_speed": 15,
+        "scrolling_speed_mobile": 15,
+        "direction": "ltr",
+        "heading": "Our Partners in [Green Crime]",
+        "highlight_style": "underline",
+        "bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h2",
+        "seo_heading": "h2",
+        "heading_alignment": "text-center",
+        "card_color": "#ffffff",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 30,
+        "bottom_space_desktop": 30,
+        "top_space_mobile": 30,
+        "bottom_space_mobile": 40
+      }
+    },
+    "nj_video_reels_HdNnM6": {
+      "type": "nj-video-reels",
+      "blocks": {
+        "video_card_TT48hL": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_32a251f7-3de3-4716-a39f-3b04d4e0c265.mp4",
+            "product": "lenovo-thinkpad-laptop-x270-intel-i7-7th-gen-12-5-hd-win-10-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_p9ddzn": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_e234e681-d00a-4341-bb35-a765aad15199.mp4",
+            "product": "dell-latitude-laptop-5420-intel-i5-11th-gen-14-hd-touchscreen-win-11-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_DrYemF": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_a99dfab3-5b95-47fb-9982-ede14dc74b66.mp4",
+            "product": "dell-latitude-laptop-5410-intel-i5-10th-gen-14-hd-win-11-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_t9GW6q": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_a83c2f32-cfbe-42dd-858d-71c14264e4c4.mp4",
+            "product": "hp-elitebook-laptop-840-g1-intel-i5-4th-gen-14-hd-win-10-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_eTx37P": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_3fa1532f-eee7-4849-97fb-4b8001f57412.mp4",
+            "product": "hp-elitebook-laptop-840-g1-intel-i7-4th-gen-14-hd-win-10-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_gEznHw": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_cb280e9a-cb70-4b07-86b7-03ad5e7a01d8.mp4",
+            "product": "lenovo-thinkpad-laptop-l450-intel-i5-5th-gen-14-hd-win-10-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_U3xyzm": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_bf1bfb8d-3e0c-4c1d-90cb-a5c31278c35f.mp4",
+            "product": "hp-probook-laptop-430-g5-intel-i7-8th-gen-13-3-hd-win-11-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_DTnqE8": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_119eb4a6-acf0-44fb-a2ae-1bf28ac87ee4.mp4",
+            "product": "dell-latitude-laptop-3410-intel-i7-10th-gen-14-hd-win-11-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_FRkLRq": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_ed7f16f8-bd0e-47e5-a69f-925461eb7ff9.mp4",
+            "product": "lenovo-thinkpad-laptop-x260-intel-i7-6th-gen-12-5-hd-win-10-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_Aq4eCM": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_54cb51c3-b649-4973-b137-52fe2ad1bbc0.mp4",
+            "product": "dell-latitude-laptop-7390-intel-i5-8th-gen-13-3-hd-2-in-1-touchscreen-win-11-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        },
+        "video_card_NPydEG": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/video_6295e59b-8308-45fb-8c46-7d5c7a9fd07a.mp4",
+            "product": "dell-latitude-laptop-5480-intel-i5-7th-gen-14-hd-win-10-pro-refurbished",
+            "custom_title": "",
+            "manual_price": "",
+            "button_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_card_TT48hL",
+        "video_card_p9ddzn",
+        "video_card_DrYemF",
+        "video_card_t9GW6q",
+        "video_card_eTx37P",
+        "video_card_gEznHw",
+        "video_card_U3xyzm",
+        "video_card_DTnqE8",
+        "video_card_FRkLRq",
+        "video_card_Aq4eCM",
+        "video_card_NPydEG"
+      ],
+      "name": "Video Reels Carousel",
+      "settings": {
+        "heading": "<em>Real</em> Reviews, <em>Real</em> Experiences",
+        "subheading": "",
+        "accent_color": "#0dd688",
+        "default_button_text": "ADD TO CART",
+        "section_padding_top": 48,
+        "section_padding_bottom": 48
+      }
+    },
+    "product_short_videos_WnCTMn": {
+      "type": "product-short-videos",
+      "blocks": {
+        "video_Dtk63p": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/🔥 Intel i7 Refurbished Laptop Review _ Best Student Laptop 2026_(1080P_HD) (1) (1).mp4",
+            "product": "",
+            "view_count": ""
+          }
+        },
+        "video_gL7eW6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Inside NewJaisa Factory 💻 Refurbished Laptop Scam Truth_(1080P_HD).mp4",
+            "product": "",
+            "view_count": ""
+          }
+        },
+        "video_CGHDy8": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Lenovo Thinkpad Low Budget  Unboxing _ Under 1500 Rupees Laptop newJaisa _ Surujmedia995(1080P_HD).mp4",
+            "product": "",
+            "view_count": ""
+          }
+        },
+        "video_HVJTNj": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/I Bought A Refurbished 🔥 Laptop From New jaisa For programming Use 💻 _newjaisa _captainr2(1080P_HD).mp4",
+            "product": "",
+            "view_count": ""
+          }
+        },
+        "video_JWN6Pm": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Insta.mov",
+            "product": "",
+            "view_count": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_Dtk63p",
+        "video_gL7eW6",
+        "video_CGHDy8",
+        "video_HVJTNj",
+        "video_JWN6Pm"
+      ],
+      "name": "t:sections.product-short-videos.presets.name",
+      "settings": {
+        "section_visibility": "always",
+        "desktop_height": 500,
+        "mobile_height": 400,
+        "show_view_count": false,
+        "heading": "What's [Expert] Says",
+        "highlight_style": "no_shape",
+        "bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h3",
+        "seo_heading": "h2",
+        "heading_alignment": "text-center",
+        "description": "",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 40,
+        "bottom_space_desktop": 40,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 40
+      }
+    },
+    "custom_liquid_gxBfwQ": {
+      "type": "custom-liquid",
+      "custom_css": [
+        "@media (max-width: 767px) {.image-containers {display: flex; flex-direction: column; align-items: center; position: static !important; margin-bottom: 15px; } .image-containers .award-image, .image-containers .hover-image {position: static !important; opacity: 1 !important; max-width: 180px; height: auto; object-fit: contain; margin-bottom: 5px; } .nse-awardcard {position: relative; top: 30px; margin-top: 23px; } .nse-awarddesc {margin-top: 30px !important; } .r2Standard-image {margin: 10px !important; height: 35px !important; }}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<div class=\"awards-page-container\" style=\" max-width: 1200px; margin: auto; padding: 10px 20px;\">\n\n<h2 class=h2>Our Wins? They’re <span style=\"color:#0DD688;\">Green and Clean</span></h2>\n   \n    <div class=\"awards-grid\" style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;\">\n\n      <!-- AWARD TEMPLATE -->\n\n      <div class=\"award-card\" style=\"background: white; border-radius: 12px;padding: 20px;text-align: left; transition: transform 0.3s ease;\">\n        <div class=\"image-containers\" style=\"position: relative; margin-bottom: 15px;\">\n          <img style=\" width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s ease;\" src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/logos_for_award-12_2__34_11zon.webp?v=1779456827\" alt=\"ET Logo\" class=\"award-image\"  loading=\"lazy\"/>\n          <img style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s ease;\" src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Artboard_1_2_1__26_11zon.webp?v=1779456827\" alt=\"Award Image\" class=\"hover-image\" loading=\"lazy\"/>\n        </div>\n        <div class=\"award-title\" style=\" color: #0d77b6; font-weight: bold; margin-top: 10px; text-align: center;\">Top Performing Listed Indian MSME</div>\n        <div class=\"award-desc\" style=\"color: #555; margin-top: 10px;\">\n          Honored at the Economic Times, the Top Performing Listed Indian MSME award celebrates our excellence and outstanding contribution in MSME sector.\n        </div>\n      </div>\n\n      <!-- 2 AWARD TEMPLATE -->\n      <div class=\"award-card\" style=\"background: white; border-radius: 12px;padding: 20px;text-align: left; transition: transform 0.3s ease;\">\n        <div class=\"image-containers\" style=\"position: relative; margin-bottom: 15px;\">\n          <img  style=\" width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s ease;\" loading=\"lazy\" src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/nse_logo_36_11zon.webp?v=1779456828\" alt=\"ET Logo\" class=\"award-image\" />\n          <img style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s ease;\"  loading=\"lazy\" src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/WhatsApp_Image_2024-08-06_at_12.01.06_PM_39_11zon.webp?v=1779456828\" alt=\"Award Image\" class=\"hover-image\" />\n        </div>\n        <div class=\"award-title nse-awardcard\" style=\" color: #0d77b6; font-weight: bold; \">NSE Listed 2023</div>\n        <div class=\"award-desc nse-awarddesc\" style=\"color: #555;\">\n                  A historic milestone: On October 5, 2023, NewJaisa joined the ranks of NSE-listed companies, cementing our place as a trusted name in the refurbished tech industry\n        </div>\n      </div>\n\n\n      <!-- 3 AWARD TEMPLATE -->\n          <div class=\"award-card\" style=\"background: white; border-radius: 12px;padding: 20px;text-align: left; transition: transform 0.3s ease;\">\n        <div class=\"image-containers\" style=\"position: relative; margin-bottom: 15px;\">\n          <img class=\"r2Standard-image\" style=\" width: 100%; height: 40%;margin-top:70px; object-fit: contain; transition: opacity 0.4s ease;\" src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/amtivo-logo-new_1__25_11zon.webp?v=1779456828\" alt=\"ET Logo\" class=\"award-image\" loading=\"lazy\"/>\n          <img style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s ease;\"  src=\"https://cdn.shopify.com/s/files/1/0571/1996/5366/files/New_Jaisa_Technology_R2_Certificate_2025_1_1__page-0002_1__35_11zon.webp?v=1779456828\" alt=\"Award Image\" class=\"hover-image\" loading=\"lazy\"/>\n        </div>\n        <div class=\"award-title nse-awardcard\" style=\" color: #0d77b6; font-weight: bold; \"> R2 Standard v3 Certification</div>\n        <div class=\"award-desc nse-awarddesc\" style=\"color: #555;\">Certified by Amtivo, NewJaisa proudly meets the R2v3 (Responsible Recycling) Standard, showcasing our commitment to responsible electronics reuse, downstream vendor management, and IT asset testing and repair.\n        </div>\n      </div>\n      <!-- End AWARD TEMPLATE -->\n\n    </div>\n\n    <div class=\"back-link\" style=\"text-align: center; margin-top: 30px;\">\n      <a href=\"{% render 'locale-prefix' %}/pages/about-newjaisa?view=award-page\" style=\"color: white; text-decoration: none; padding: 7px 20px;\n      font-size: 14px; border-radius: 50px; display: inline-block; font-weight: bold; transition: background 0.3s ease;\">View More</a>\n    </div>\n  </div>\n\n<style>\n.award-card:hover {\n  transform: translateY(-5px);\n}\n.image-containers {\n  height: 180px;\n}\n.hover-image {\n  opacity: 0;\n}\n.award-card:hover .hover-image {\n  opacity: 1;\n}\n.award-card:hover .award-image {\n  opacity: 0;\n}\n.award-title {\n  font-size: 16px;\nmargin-top: 10px;\ntext-align:center;\n}\n.award-desc {\n  font-size: 14px;\n  margin-top: 10px;\n}\n.back-link a {\n  background: #0d77b6;\n}\n.back-link a:hover {\n  background: #03b4d7;\n}\n\n</style>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 5,
+        "bottom_space_desktop": 10,
+        "top_space_mobile": 5,
+        "bottom_space_mobile": 10
+      }
+    },
+    "blog_posts_khM3pz": {
+      "type": "blog-posts",
+      "blocks": {
+        "post_EjpAw3": {
+          "type": "post",
+          "settings": {
+            "article": "technology/the-cost-benefit-analysis-of-buying-refurbished-laptops"
+          }
+        },
+        "post_B3MaEq": {
+          "type": "post",
+          "settings": {
+            "article": "technology/refurbished-laptops-vs-used-laptops-key-differences-you-need-to-know"
+          }
+        },
+        "post_F8MpNj": {
+          "type": "post",
+          "settings": {
+            "article": "technology/the-complete-guide-to-refurbished-desktops-for-small-businesses"
+          }
+        },
+        "post_8hLzWm": {
+          "type": "post",
+          "settings": {
+            "article": "technology/refurbished-laptops-for-students-the-perfect-blend-of-affordability-and-functionality"
+          }
+        },
+        "post_MewkmJ": {
+          "type": "post",
+          "settings": {
+            "article": "technology/tech-trends-2025-why-refurbished-electronics-are-the-future"
+          }
+        },
+        "post_GCKckC": {
+          "type": "post",
+          "settings": {
+            "article": "technology/what-to-check-before-purchasing-a-refurbished-macbook"
+          }
+        }
+      },
+      "block_order": [
+        "post_EjpAw3",
+        "post_B3MaEq",
+        "post_F8MpNj",
+        "post_8hLzWm",
+        "post_MewkmJ",
+        "post_GCKckC"
+      ],
+      "custom_css": [
+        "h2 {color: black !important;}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "heading": "[Eco] Tips & [Tech] Talks",
+        "highlight_style": "underline",
+        "blog_style": "carousel",
+        "card_layout": true,
+        "top_border_radius": false,
+        "bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h2",
+        "seo_heading": "h2",
+        "description": "",
+        "heading_alignment": "text-center",
+        "btn_text": "Button text",
+        "btn_link": "",
+        "button_size": "large",
+        "button_alignment": "center",
+        "button_as_link": false,
+        "show_date": true,
+        "show_author": true,
+        "show_excerpt": true,
+        "article_image_ratio": "square",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 30,
+        "bottom_space_desktop": 50,
+        "top_space_mobile": 30,
+        "bottom_space_mobile": 30
+      }
+    },
+    "collapsible_content_Jy9NbK": {
+      "type": "Collapsible-content",
+      "blocks": {
+        "text_DxKADg": {
+          "type": "text",
+          "settings": {
+            "heading": "<a href=\"https://newjaisa.com/?_ab=0&_fd=0&_sc=1#\">Why Choose Refurbished Laptops?</a>",
+            "page_content": "",
+            "description": "<ol><li><strong>Affordability:</strong>Refurbished laptops are often sold at a fraction of the cost of a new laptop. This means that you can get a high-quality laptop that fits your budget.</li><li><strong>Environmentally friendly:</strong>When you buy a refurbished laptop, you're helping to reduce electronic waste. Electronic waste is a significant problem worldwide, and by recycling electronic devices like laptops, we can help reduce the amount of waste that ends up in landfills.</li><li><strong>Quality:</strong>Refurbished laptops are tested and repaired by professionals to ensure that they're in good condition. This means that you can get a high-quality laptop that's just like new.</li></ol>"
+          }
+        },
+        "text_eW4TAT": {
+          "type": "text",
+          "settings": {
+            "heading": "<a href=\"https://newjaisa.com/?_ab=0&_fd=0&_sc=1#\">What are some benefits of buying a refurbished laptop from NewJaisa?</a>",
+            "page_content": "",
+            "description": "<p>There are several benefits to buying a refurbished laptop from Newjaisa. First and foremost, our refurbished laptops are significantly more affordable than buying a brand new laptop, making it a great option for customers on a tight budget. Additionally, buying a refurbished laptop from Newjaisa helps reduce electronic waste by extending the life of an existing device, and it's a more environmentally - friendly option than buying a new laptop.</p>"
+          }
+        },
+        "text_bEXPGn": {
+          "type": "text",
+          "settings": {
+            "heading": "<a href=\"https://newjaisa.com/?_ab=0&_fd=0&_sc=1#\">How do we know about the support and warranty services at NewJaisa?</a>",
+            "page_content": "",
+            "description": "<p>At Newjaisa we provide a 6 Month warranty to all customers for our every product. and Customer Support for our users. Any customer can contact +91-9026265699 (Mon-Sat between 10AM to 7PM) or drop the mail at -<a href=\"mailto:support@newjaisa.com\">support@newjaisa.com</a></p>"
+          }
+        },
+        "text_MkYg7f": {
+          "type": "text",
+          "settings": {
+            "heading": "<a href=\"https://newjaisa.com/?_ab=0&_fd=0&_sc=1#\">How do I Return or Cancel an Order?</a>",
+            "page_content": "",
+            "description": "<ul><li>If, for any reason, You are not completely satisfied with a purchase We invite You to review our policy on refunds and returns. The following terms are applicable for any products that You purchased with Us. You are entitled to return your order within 14 days of receiving it.To start a return, you can contact us at support@newjaisa.com. If your return is accepted, we’ll send you instructions on how and where to send your package. Items sent back to us without first requesting a return will not be accepted. For Return/Replacement Queries you can reach out to us on :</li><li>Email ID :<a href=\"mailto:support@newjaisa.com\">support@newjaisa.com</a></li><li>Contact no. : +91-9026265699 (Mon-Sat between 10AM to 7PM)</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "text_DxKADg",
+        "text_eW4TAT",
+        "text_bEXPGn",
+        "text_MkYg7f"
+      ],
+      "custom_css": [
+        "h2 {color: black !important;}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "style": "vertical",
+        "heading": "<strong>4 questions</strong> people always ask",
+        "highlight_style": "underline",
+        "bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h2",
+        "seo_heading": "h2",
+        "heading_alignment": "text-center",
+        "description": "",
+        "enable_blur_overlay": true,
+        "default_open": "none",
+        "heading_color": "#000000",
+        "description_color": "#000000",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 50,
+        "bottom_space_desktop": 30,
+        "top_space_mobile": 30,
+        "bottom_space_mobile": 20
+      }
+    },
+    "custom_liquid_tAnfXK": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".know-more {width: fit-content; border: none; outline: none; padding: 5px 8px; font-weight: 600; color: white; background-color: #0d77b6; border-radius: 3px; cursor: pointer;}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<!-- Elfsight Google Reviews | PDP v2 -->\n<script src=\"https://elfsightcdn.com/platform.js\" async></script>\n<div class=\"elfsight-app-8394312b-4433-4a52-b0ba-b896879c1fac\" data-elfsight-app-lazy></div>\n\n<br>\n<button class=\"know-more\"><a href=\"{% render 'locale-prefix' %}/pages/get-quick-answers\" style=\"text-decoration:none;color:white\">Know More</a></button>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 30,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 15,
+        "bottom_space_mobile": 25
+      }
+    }
+  },
+  "order": [
+    "slideshow_3PV3xy",
+    "multi_column_FLjhEF",
+    "home_countdown",
+    "featured_collection_iBJPrA",
+    "hot_deals_F9EAaV",
+    "bf_home_receipt",
+    "1742561645b26974ec",
+    "home_categories",
+    "custom_liquid_ND9VaB",
+    "collection_tab_ty6E3Q",
+    "home_budget",
+    "home_snapmint",
+    "custom_liquid_efbbmX",
+    "custom_liquid_a4iwyE",
+    "rich_text_YcAhaV",
+    "video_banner_DMbgDi",
+    "service_locator_UDxhpj",
+    "before_after_image_6tnzjw",
+    "logo_list_zHGrgg",
+    "nj_video_reels_HdNnM6",
+    "product_short_videos_WnCTMn",
+    "custom_liquid_gxBfwQ",
+    "blog_posts_khM3pz",
+    "collapsible_content_Jy9NbK",
+    "custom_liquid_tAnfXK"
+  ]
+}

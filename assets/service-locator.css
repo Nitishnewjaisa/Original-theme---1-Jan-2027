@@ -1,0 +1,222 @@
+/* ============================================================
+   Service Locator — assets/service-locator.css
+   Extracted verbatim from sections/store-locator.liquid
+   No visual changes. Performance-only refactor.
+   ============================================================ */
+
+/* ================= MAIN WRAPPER ================= */
+.sl-body-wrapper {
+    margin: 0;
+    display: flex;
+    width: 100%;
+    font-family: inherit;
+    position: relative;
+}
+
+/* ================= CARD CONTAINER ================= */
+.service-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 12px 20px 12px 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 1px solid #e5e7eb;
+    width: 100%;
+}
+
+/* ================= HEADING ================= */
+.main-service-heading {
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    margin: 0 0 20px 0;
+    color: #111;
+}
+
+/* ================= SIDEBAR ================= */
+#sidebar {
+    width: 550px;
+    padding: 10px !important;
+    background: #f8f9fd;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* ================= MAP (hidden — used internally by Leaflet) ================= */
+#sidebar #map {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ================= STATIC COVERAGE IMAGE ================= */
+.coverage-static {
+    margin-top: 14px;
+    border-radius: 12px;
+    border: 1px solid #d7deea;
+    background: #fff;
+    overflow: hidden;
+}
+
+.coverage-static img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 390px;
+    object-fit: cover;
+}
+
+/* ================= IMAGE SECTION ================= */
+#image-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 20px;
+}
+
+#image-container img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* ================= SEARCH FORM ================= */
+.search-container input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.search-container button {
+    width: 100%;
+    padding: 15px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.2s ease;
+}
+
+.search-container button:hover {
+    background: #155ec9;
+}
+
+/* ================= RESULT CARD ================= */
+.result-card {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    display: none;
+    background: #fff;
+}
+
+.result-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.result-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.result-btn-directions {
+    background: #111;
+    color: #fff;
+}
+
+.result-btn-call {
+    border: 1px solid #d94a3d;
+    color: #d94a3d;
+    background: #fff;
+}
+
+/* ================= LEAFLET ================= */
+.leaflet-control-attribution {
+    display: none !important;
+}
+
+.bg-marker-dot {
+    background: #007bff;
+    border: 1px solid white;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* ================= MOBILE VIEW ================= */
+@media screen and (max-width: 768px) {
+
+    .main-service-heading {
+        font-size: 20px;
+        margin: 0 0 15px 0;
+    }
+
+    .service-card {
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .sl-body-wrapper {
+        flex-direction: column;
+    }
+
+    #sidebar {
+        width: 100%;
+        padding: 12px !important;
+        display: block;
+    }
+
+    .coverage-static {
+        margin-top: 10px;
+    }
+
+    .coverage-static img {
+        max-height: 240px;
+    }
+
+    .search-container input {
+        margin: 0 0 8px 0;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .search-container button {
+        margin: 0;
+        padding: 11px;
+        font-size: 15px;
+        border-radius: 8px;
+    }
+
+    .result-card {
+        margin-top: 12px;
+    }
+
+    #image-container {
+        padding-left: 0;
+        margin-top: 15px;
+    }
+}

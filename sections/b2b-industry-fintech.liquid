@@ -1,0 +1,55 @@
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+{{ 'b2b-industry-fintech.css' | asset_url | stylesheet_tag }}
+
+{% render 'b2b-header-enterprise' %}
+
+{% render 'b2b-industry-fintech-top' %}
+{% render 'b2b-industry-fintech-bottom' %}
+
+{% render 'b2b-footer-enterprise' %}
+
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+<script src="{{ 'b2b-industry-fintech.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Fintech Industry Page",
+  "tag": "section",
+  "class": "ft-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "Secure, Compliant IT for"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted)",
+      "default": "India's Fastest-Growing Fintech Sector"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "From payment gateway ops to neo-banking centres, NewJaisa delivers certified refurbished workstations documentation that meets PCI-DSS and RBI mandates — at 70% less than new hardware, with OpEx lease options designed for your burn rate."
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Page URL"
+    },
+    {
+      "type": "url",
+      "id": "pricing_url",
+      "label": "Pricing Page URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fintech Industry Page"
+    }
+  ]
+}
+{% endschema %}

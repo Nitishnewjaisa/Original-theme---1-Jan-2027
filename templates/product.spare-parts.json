@@ -1,0 +1,83 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "section_visibility": "always",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 10,
+        "bottom_space_desktop": 5,
+        "top_space_mobile": 15,
+        "bottom_space_mobile": 15
+      }
+    },
+    "main": {
+      "type": "main-product-parts",
+      "blocks": {
+        "sample_offer": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "enabled": true,
+            "style": "coupon",
+            "badge": "Parts offer",
+            "title": "Sample offer - edit before showing",
+            "text": "<p>Describe the spare parts offer here.</p>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": { "picker_type": "button", "show_varaint_labels": true }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": { "show_quantity_label": true }
+        },
+        "clickpost_edd": {
+          "type": "shopify://apps/estimated-delivery-date-cp/blocks/clickpost-edd/052d4955-0ec2-4e86-8e1f-f971acb44560",
+          "settings": {
+            "heading": "Check Delivery",
+            "color": "#1077b6",
+            "submit_color": "#fff",
+            "submit": "Check",
+            "edd_text": "Delivery between",
+            "edd_color": "#008000",
+            "fail_color": "#ff0000",
+            "cod_text": "Cash on delivery",
+            "unservicable_text": "Pincode not serviceable",
+            "cod": true,
+            "date_range": true,
+            "only_min": false,
+            "month": false,
+            "placeholder": "Enter your pincode",
+            "date_format": "1",
+            "enable_countdown": false,
+            "invalid_text": "Please enter a valid pincode",
+            "extra_text": "",
+            "max_date_additional_text": "",
+            "helping_text": "",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": { "show_dynamic_checkout": true }
+        }
+      },
+      "block_order": ["sample_offer", "variant_picker", "quantity_selector", "clickpost_edd", "buttons"],
+      "settings": {}
+    }
+  },
+  "order": ["breadcrumb", "main"]
+}

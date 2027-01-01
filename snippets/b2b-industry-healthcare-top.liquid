@@ -1,0 +1,269 @@
+{% comment %}
+  snippets/healthcare-top.liquid
+  hero · stats bar · sanitisation banner · solutions · products · case studies · compliance callout · trust strip
+  No topbar · No breadcrumb (handled globally) · No footer
+{% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+<section class="hc-hero" aria-labelledby="hc-h1">
+  <div class="hc-wrap">
+    <div class="hc-hero-layout">
+
+      <div class="hc-hero-copy">
+        <div class="hc-hero-pill">🏥 Healthcare &amp; Pharma · IT Solutions</div>
+        <h1 id="hc-h1" class="hc-h1">
+          {{ section.settings.hero_title_line1 | default: 'Reliable, Sanitised IT for' }}<br>
+          <span>{{ section.settings.hero_title_line2 | default: 'Healthcare Facilities Across India' }}</span>
+        </h1>
+        <p class="hc-hero-desc">{{ section.settings.hero_desc | default: 'From hospital admin workstations to pharmacy counters, diagnostic lab PCs and pharma field force laptops — NewJaisa delivers certified, sanitised refurbished hardware with full NABH/NABL compliance documentation at 70% below new hardware cost.' }}</p>
+        <div class="hc-bullets">
+          <span><b class="hc-chk">✔</b> Sanitised before dispatch</span>
+          <span><b class="hc-chk">✔</b> ISO & R2 Certified</span>
+          <span><b class="hc-chk">✔</b> 1–3 year warranty options</span>
+          <span><b class="hc-chk">✔</b> Advance replacement SLA available</span>
+        </div>
+        <div class="hc-btn-row">
+          <a href="#hc-cta" class="hc-btn-primary">Get Healthcare IT Quote →</a>
+          <button class="hc-btn-ghost" id="hc-dl-guide">Download Healthcare Guide</button>
+        </div>
+      </div>
+
+      <div class="hc-dept-card hc-reveal">
+        <div class="hc-dc-title">Department Selector</div>
+        <div class="hc-dc-sub">Pick a department — see the right device for it.</div>
+
+        <div class="hc-dept-tiles">
+          <div class="hc-dept-tile hc-on" data-dept="admin">
+            <span class="hc-dt-icon">🏢</span>Admin / Billing
+          </div>
+          <div class="hc-dept-tile" data-dept="nursing">
+            <span class="hc-dt-icon">🩺</span>Nursing Station
+          </div>
+          <div class="hc-dept-tile" data-dept="pharmacy">
+            <span class="hc-dt-icon">💊</span>Pharmacy Counter
+          </div>
+          <div class="hc-dept-tile" data-dept="radiology">
+            <span class="hc-dt-icon">🔬</span>Radiology / PACS
+          </div>
+          <div class="hc-dept-tile" data-dept="lab">
+            <span class="hc-dt-icon">🧪</span>Diagnostic Lab
+          </div>
+          <div class="hc-dept-tile" data-dept="pharmafield">
+            <span class="hc-dt-icon">🚗</span>Pharma Field Force
+          </div>
+        </div>
+
+        <div class="hc-dept-rec" aria-live="polite">
+          <span class="hc-dr-label">Recommended Device</span>
+          <span class="hc-dr-device" id="hc-dr-device">Dell OptiPlex 5060 SFF</span>
+          <span class="hc-dr-spec"   id="hc-dr-spec">i5 · 8GB · 256GB SSD</span>
+          <span class="hc-dr-note"   id="hc-dr-note">Compact, reliable, silent fan</span>
+          <div class="hc-dr-price-row">
+            <div>
+              <span class="hc-dr-price-lbl">NewJaisa price</span>
+              <span class="hc-dr-price" id="hc-dr-price">₹22,000</span>
+            </div>
+            <span class="hc-dr-save" id="hc-dr-save">58% cheaper than new</span>
+          </div>
+        </div>
+
+        <a href="#hc-cta" class="hc-dc-cta">Get a Quote for This Dept →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="hc-stats-bar" role="region" aria-label="Key numbers">
+  <div class="hc-stats-inner hc-wrap">
+    <div class="hc-stat-item"><span class="hc-stat-num">500+</span><span class="hc-stat-lbl">Healthcare Devices Deployed</span></div>
+    <div class="hc-stat-item"><span class="hc-stat-num">70%</span><span class="hc-stat-lbl">CapEx Savings</span></div>
+    <div class="hc-stat-item"><span class="hc-stat-num">72 hrs</span><span class="hc-stat-lbl">Emergency Replacement SLA</span></div>
+    <div class="hc-stat-item"><span class="hc-stat-num">Certification</span><span class="hc-stat-lbl">ISO 9001, & R2</span></div>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="hc-section" aria-labelledby="hc-sol-h">
+  <div class="hc-wrap">
+
+    <div class="hc-sanit-banner hc-reveal">
+      <div class="hc-sb-icon">🧼</div>
+      <div>
+        <span class="hc-sb-title">Every device is sanitised before dispatch. This is standard for all healthcare orders.</span>
+        <span class="hc-sb-desc">Hospitals need hardware that is clean before it comes in. So every device in a healthcare order goes through our sanitisation protocol before it leaves our Bengaluru facility.</span>
+        <div class="hc-sb-steps">
+          <div class="hc-sb-step"><span class="hc-step-num">1</span>Exterior wipe-down with hospital-grade isopropyl alcohol</div>
+          <div class="hc-sb-step"><span class="hc-step-num">2</span>Keyboard &amp; port cleaning</div>
+          <div class="hc-sb-step"><span class="hc-step-num">3</span>Internal dust blowout</div>
+          <div class="hc-sb-step"><span class="hc-step-num">4</span>Sealed in anti-static bag before boxing</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hc-sec-head hc-center hc-reveal">
+      <span class="hc-eyebrow">What We Deliver</span>
+      <h2 class="hc-sec-h2" id="hc-sol-h">End-to-End Healthcare IT<br><span>Solutions</span></h2>
+      <p class="hc-sec-sub">Built for hospitals, diagnostic chains, pharma companies and healthcare trusts. We meet your procurement, compliance and reliability needs.</p>
+    </div>
+
+    <div class="hc-sol-grid">
+      <div class="hc-sol-card hc-reveal">
+        <span class="hc-sc-icon">🏥</span>
+        <span class="hc-sc-title">Hospital Workstation Programme</span>
+        <span class="hc-sc-desc">Reliable desktops for registration, billing, nursing stations and admin teams. You get standard specs, bulk pricing and fast delivery. Orders of 50+ seats get a dedicated on-site installation engineer.</span>
+        <span class="hc-sc-tag hc-tag-teal">Multi-Dept</span>
+      </div>
+      <div class="hc-sol-card hc-reveal">
+        <span class="hc-sc-icon">💊</span>
+        <span class="hc-sc-title">Pharmacy &amp; Billing Terminals</span>
+        <span class="hc-sc-desc">Low-profile AiOs and micro PCs for pharmacy counters and patient billing. They are ultra-compact, nearly silent and reliable in all-day use. The built-in display option means no cable clutter at the counter.</span>
+        <span class="hc-sc-tag hc-tag-cyan">Counter-Ready</span>
+      </div>
+      <div class="hc-sol-card hc-reveal">
+        <span class="hc-sc-icon">🔬</span>
+        <span class="hc-sc-title">Diagnostic Lab Workstations</span>
+        <span class="hc-sc-desc">High-memory i7 16GB setups for PACS, radiology, pathology and LIS software. Each one is tested under imaging workloads. Available in bulk, with the same specs on every station.</span>
+        <span class="hc-sc-tag hc-tag-teal">PACS Ready</span>
+      </div>
+      <div class="hc-sol-card hc-reveal">
+        <span class="hc-sc-icon">📋</span>
+        <span class="hc-sc-title">NABH / NABL Audit Documentation</span>
+        <span class="hc-sc-desc">You get a complete asset register with serial numbers, warranty documents and GST invoices. It is formatted for NABH hospital accreditation and NABL laboratory certification audits.</span>
+        <span class="hc-sc-tag hc-tag-green">Audit Ready</span>
+      </div>
+      <div class="hc-sol-card hc-reveal">
+        <span class="hc-sc-icon">🚗</span>
+        <span class="hc-sc-title">On-Site Installation Service</span>
+        <span class="hc-sc-desc">A dedicated installation engineer for hospital-wide rollouts. Asset tagging, setup by department, network profile loading and delivery scheduling are all included for 50+ seat orders.</span>
+        <span class="hc-sc-tag hc-tag-cyan">White-Glove</span>
+      </div>
+      <div class="hc-sol-card hc-reveal">
+        <span class="hc-sc-icon">💰</span>
+        <span class="hc-sc-title">Trust &amp; NGO Leasing</span>
+        <span class="hc-sc-desc">12–36 month leases for hospital trusts, charitable healthcare groups and non-profits. Monthly payments match your annual budget cycle. Payments are tax-deductible as operating expenses. Zero upfront CapEx.</span>
+        <span class="hc-sc-tag hc-tag-green">Trust / NGO</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── PRODUCTS ────────────────────────────────{%- endcomment -%}
+{% comment %} <section class="hc-section hc-alt" aria-labelledby="hc-prod-h">
+  <div class="hc-wrap">
+    <div class="hc-sec-head hc-reveal">
+      <span class="hc-eyebrow">Recommended Devices</span>
+      <h2 class="hc-sec-h2" id="hc-prod-h">Top Healthcare Devices — <span>Sanitised &amp; Certified</span></h2>
+      <p class="hc-sec-sub">Sanitised before dispatch, 1-year warranty included. Suitable across hospital departments, diagnostic labs and pharma offices.</p>
+    </div>
+    <div class="hc-prod-grid">
+      <div class="hc-prod-card hc-reveal">
+        <div class="hc-pc-img"><span class="hc-badge hc-badge-cyan">Hospital Pick</span>🖥️</div>
+        <div class="hc-pc-body">
+          <span class="hc-pc-name">Dell OptiPlex 5060 SFF</span>
+          <span class="hc-pc-spec">Intel i5 · 8GB · 256GB SSD · Compact</span>
+          <div class="hc-pc-tags"><span>Sanitised</span><span></span></div>
+          <span class="hc-pc-price"><span class="hc-from">from</span> ₹22,000 <span class="hc-newp">₹52,000 new</span></span>
+          <a href="#hc-cta" class="hc-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="hc-prod-card hc-reveal">
+        <div class="hc-pc-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)"><span class="hc-badge hc-badge-blue">Diagnostic WS</span>🖥️</div>
+        <div class="hc-pc-body">
+          <span class="hc-pc-name">Lenovo ThinkCentre M720q</span>
+          <span class="hc-pc-spec">Intel i7 · 16GB · 512GB SSD · Tiny</span>
+          <div class="hc-pc-tags"><span>PACS Ready</span><span class="hc-tag-green-badge">16GB RAM</span></div>
+          <span class="hc-pc-price"><span class="hc-from">from</span> ₹34,000 <span class="hc-newp">₹82,000 new</span></span>
+          <a href="#hc-cta" class="hc-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="hc-prod-card hc-reveal">
+        <div class="hc-pc-img" style="background:linear-gradient(135deg,#fdf4ff,#f3e8ff)"><span class="hc-badge hc-badge-cyan">AiO Counter</span>🖥️</div>
+        <div class="hc-pc-body">
+          <span class="hc-pc-name">HP ProOne 400 G5 AiO</span>
+          <span class="hc-pc-spec">Intel i5 · 8GB · 21.5" integrated</span>
+          <div class="hc-pc-tags"><span>No Tower</span><span>Sanitised</span></div>
+          <span class="hc-pc-price"><span class="hc-from">from</span> ₹26,000 <span class="hc-newp">₹62,000 new</span></span>
+          <a href="#hc-cta" class="hc-btn-add">Add to Quote</a>
+        </div>
+      </div>
+      <div class="hc-prod-card hc-reveal">
+        <div class="hc-pc-img" style="background:linear-gradient(135deg,#fff7ed,#ffedd5)"><span class="hc-badge hc-badge-navy">Radiology</span>📺</div>
+        <div class="hc-pc-body">
+          <span class="hc-pc-name">27" QHD IPS Monitor</span>
+          <span class="hc-pc-spec">2560×1440 · Medical use · IPS panel</span>
+          <div class="hc-pc-tags"><span class="hc-tag-green-badge">QHD</span><span>Wide Colour</span></div>
+          <span class="hc-pc-price"><span class="hc-from">from</span> ₹22,000 <span class="hc-newp">₹52,000 new</span></span>
+          <a href="#hc-cta" class="hc-btn-add">Add to Quote</a>
+        </div>
+      </div>
+    </div>
+    <div class="hc-prod-more">
+      <a href="#hc-cta" class="hc-btn-primary">View Full Healthcare Product Catalogue →</a>
+    </div>
+  </div>
+</section> {% endcomment %}
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+
+{%- comment -%}── CASE STUDIES ────────────────────────────{%- endcomment -%}
+<section class="hc-section" aria-labelledby="hc-cs-h">
+  <div class="hc-wrap">
+    <div class="hc-sec-head hc-reveal">
+      <span class="hc-eyebrow">Case Studies</span>
+      <h2 class="hc-sec-h2" id="hc-cs-h">How Healthcare Organisations <span>Save &amp; Scale</span></h2>
+      <p class="hc-sec-sub">Real deployments across hospital chains, diagnostic labs and pharma companies across India.</p>
+    </div>
+    <div class="hc-case-grid">
+       <div class="hc-case-card hc-reveal">
+        <div class="hc-cc-head">
+          <span class="hc-cc-co">Metropolis Healthcare · Pan-India</span>
+          <div class="hc-cc-tags"><span class="hc-cc-tag">100% Remote Closure</span><span class="hc-cc-tag">ESG Compliance</span></div>
+          <span class="hc-cc-stat">100%</span>
+          <span class="hc-cc-stat-lbl">Remote Contract Closure</span>
+        </div>
+        <div class="hc-cc-body">
+          <span class="hc-cc-title">Metropolis had bought refurbished IT before, but post-sale support kept failing. NewJaisa deployed 500 workstations across Mumbai, Bangalore, Pune, Chennai and Kolkata. Every location had on-site support teams and full model-level traceability.</span>
+          <span class="hc-cc-outcome">✅ 5 Cities Covered · 0 Unresolved Tickets · ISO & R2 Certified · NSE Listed Vendor</span>
+          <span class="hc-cc-quote">"Metropolis finally moved away from unreliable post-sale vendors — establishing a structured, long-term IT partnership backed by SLA commitments and real accountability."</span>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies#metropolis" class="hc-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hc-comp-callout hc-reveal">
+      <div>
+        <span class="hc-cco-title">📋 NABH / NABL Compliance Documentation Pack. Included in every healthcare order.</span>
+        <span class="hc-cco-desc">Every device order to a healthcare facility ships with a complete audit documentation pack. It is formatted for NABH hospital accreditation and NABL laboratory certification.</span>
+        <div class="hc-cco-docs">
+          <span class="hc-cco-doc">ESG Certified</span>
+          <span class="hc-cco-doc">Asset Register</span>
+          <span class="hc-cco-doc">ISO & R2 certified</span>
+          <span class="hc-cco-doc">GST Invoice</span>
+          <span class="hc-cco-doc">Warranty Documents</span>
+          <span class="hc-cco-doc">NSE Listing Proof</span>
+        </div>
+      </div>
+      <a href="#hc-cta" class="hc-cco-btn">Request Compliance Pack →</a>
+    </div>
+
+  </div>
+</section>
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="hc-trust-strip">
+  <div class="hc-trust-inner hc-wrap">
+    <div class="hc-ti"><span class="hc-ti-icon">🧼</span><div><span class="hc-ti-title">Sanitised Before Dispatch</span><span class="hc-ti-sub">Hospital-grade protocol</span></div></div>
+    <div class="hc-ti-sep"></div>
+    <div class="hc-ti"><span class="hc-ti-icon">♻️</span><div><span class="hc-ti-title">ESG Certified</span><span class="hc-ti-sub">Reduced carbon footprint</span></div></div>
+    <div class="hc-ti-sep"></div>
+    <div class="hc-ti"><span class="hc-ti-icon">📋</span><div><span class="hc-ti-title">NABH / NABL Audit Docs</span><span class="hc-ti-sub">Full compliance pack included</span></div></div>
+    <div class="hc-ti-sep"></div>
+    <div class="hc-ti"><span class="hc-ti-icon">🔄</span><div><span class="hc-ti-title">72-hr Emergency SLA</span><span class="hc-ti-sub">Advance replacement available</span></div></div>
+    <div class="hc-ti-sep"></div>
+    <div class="hc-ti"><span class="hc-ti-icon">📈</span><div><span class="hc-ti-title">NSE Listed · NEWJAISA</span><span class="hc-ti-sub">ISO certified</span></div></div>
+  </div>
+</div>

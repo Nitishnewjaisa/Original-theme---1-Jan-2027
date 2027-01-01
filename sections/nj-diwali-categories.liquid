@@ -1,0 +1,217 @@
+{%- comment -%}
+  NJ Diwali — Phase 1.1 Shop by Category (page.diwali). Styles: nj-diwali-page.css.
+  Cards without a collection or link are hidden on the live page and flagged in the theme editor.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign visible_count = 0
+  for block in section.blocks
+    if block.settings.link != blank or block.settings.collection != blank
+      assign visible_count = visible_count | plus: 1
+    endif
+  endfor
+  if request.design_mode
+    assign visible_count = section.blocks.size
+  endif
+  assign desktop_cols = visible_count | at_most: 6 | at_least: 1
+  assign tablet_cols = desktop_cols | at_most: 3
+-%}
+
+<section
+  class="nj-diwali-section nj-diwali-categories nj-diwali-tone--{{ section.settings.tone }}"
+  id="NjDiwaliCategories-{{ section.id }}"
+  style="--nj-diwali-cols: {{ desktop_cols }}; --nj-diwali-cols-tablet: {{ tablet_cols }}; --nj-diwali-cols-mobile: {{ section.settings.mobile_columns }};"
+>
+  <div class="nj-diwali-container">
+    {%- render 'nj-diwali-heading',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      subheading: section.settings.subheading
+    -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="nj-diwali-categories__grid" role="list" data-nj-reveal>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign cat_collection = block.settings.collection
+            assign cat_link = block.settings.link | default: cat_collection.url
+            assign cat_image = block.settings.image
+            if cat_image == blank and cat_collection != blank
+              assign cat_image = cat_collection.featured_image | default: cat_collection.products.first.featured_image
+            endif
+            assign cat_title = block.settings.title | default: cat_collection.title
+          -%}
+          {%- if cat_link != blank or request.design_mode -%}
+            <li class="nj-diwali-categories__item" {{ block.shopify_attributes }}>
+              <a
+                class="nj-diwali-cat{% if cat_link == blank %} nj-diwali-is-unlinked{% endif %}"
+                {% if cat_link != blank %}href="{% render 'locale-url', url: cat_link %}"{% else %}role="link" aria-disabled="true"{% endif %}
+              >
+                <span class="nj-diwali-cat__visual">
+                  <span class="nj-diwali-cat__halo" aria-hidden="true"></span>
+                  {%- if cat_image != blank -%}
+                    {{
+                      cat_image
+                      | image_url: width: 1000
+                      | image_tag:
+                        class: 'nj-diwali-cat__img',
+                        alt: '',
+                        widths: '300, 400, 500, 600, 800, 1000',
+                        sizes: '(min-width: 990px) 420px, (min-width: 750px) 28vw, 44vw',
+                        loading: 'lazy'
+                    }}
+                  {%- else -%}
+                    {% render 'nj-diwali-icon', name: block.settings.art, art: true %}
+                  {%- endif -%}
+                </span>
+                <span class="nj-diwali-cat__title">{{ cat_title | escape }}</span>
+                {%- if block.settings.subtitle != blank -%}
+                  <span class="nj-diwali-cat__sub">{{ block.settings.subtitle | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.cta_label != blank -%}
+                  <span class="nj-diwali-cat__cta">{{ block.settings.cta_label | escape }} {% render 'nj-diwali-icon', name: 'arrow' %}</span>
+                {%- endif -%}
+                {%- if cat_link == blank -%}
+                  <span class="nj-diwali-editor-note">Select a collection or link. Hidden on the live page until set.</span>
+                {%- endif -%}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali categories",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting copy",
+      "default": "Certified refurbished tech for every celebration"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "ivory", "label": "Festive ivory" },
+        { "value": "white", "label": "Clean white" },
+        { "value": "blue", "label": "NewJaisa blue" }
+      ],
+      "default": "ivory"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Cards per row on mobile",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "2"
+    },
+    {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":72},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":60},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":58},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Supplies the link, and the image when no custom image is set."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link",
+          "info": "Optional. Overrides the collection link."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Defaults to the collection title."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Short description",
+          "info": "Optional."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Optional. A product cut-out on a white or transparent background works best."
+        },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Fallback illustration",
+          "info": "Shown when neither the block nor the collection has an image.",
+          "options": [
+            { "value": "laptop", "label": "Laptop" },
+            { "value": "desktop", "label": "Desktop" },
+            { "value": "mini-pc", "label": "Mini PC" },
+            { "value": "aio", "label": "All-in-one" },
+            { "value": "macbook", "label": "MacBook" },
+            { "value": "gift", "label": "Gift" }
+          ],
+          "default": "laptop"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Call to action",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali categories",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Refurbished Laptops", "art": "laptop" } },
+        { "type": "category", "settings": { "title": "Refurbished Desktops", "art": "desktop" } },
+        { "type": "category", "settings": { "title": "Mini PCs", "art": "mini-pc" } },
+        { "type": "category", "settings": { "title": "All-in-One PCs", "art": "aio" } },
+        { "type": "category", "settings": { "title": "Refurbished MacBooks", "art": "macbook" } },
+        { "type": "category", "settings": { "title": "Best Deals", "art": "gift" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

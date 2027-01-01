@@ -1,0 +1,90 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale hero (23 Nov 2026, v3). Calm, banner-matched band: headline + offer on the left, a New Year Dhamaka Sale
+  price tag on the right holding the real countdown (Theme settings > NJ New Year Dhamaka Sale > Sale ends) and the coupon.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+{%- liquid
+  assign bf_end = settings.nj_bf_end | default: '2026-12-05T23:59:59+05:30'
+  assign bf_code = settings.nj_bf_code
+-%}
+<section class="bf-hero">
+  <div class="bf-wrap bf-hero__grid">
+    <div class="bf-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="bf-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="bf-hero__title">{{ section.settings.title | escape }}{% if section.settings.title_2 != blank %} <span>{{ section.settings.title_2 | escape }}</span>{% endif %}</h1>
+      {%- if section.settings.offer != blank -%}<p class="bf-hero__offer">{{ section.settings.offer | escape }}</p>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="bf-hero__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      <div class="bf-hero__ctas">
+        {%- if section.settings.button_label != blank -%}
+          <a class="bf-pill-btn bf-pill-btn--light" href="{{ section.settings.button_link | default: '#bf-drops' }}">{{ section.settings.button_label | escape }} {% render 'nj-bf-icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- if section.settings.button2_label != blank -%}
+          <a class="bf-pill-btn bf-pill-btn--ghost" href="{{ section.settings.button2_link | default: routes.all_products_collection_url }}">{{ section.settings.button2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="bf-tag" role="group" aria-label="New Year Dhamaka Sale sale details">
+      <span class="bf-tag__hole" aria-hidden="true"></span>
+      <p class="bf-tag__brand">New Year Dhamaka Sale</p>
+      <div class="bf-tag__timer" data-bf-countdown="{{ bf_end | escape }}" role="timer" aria-live="off">
+        <p class="bf-tag__label">{{ section.settings.timer_label | escape }}</p>
+        <div class="bf-tag__units">
+          <span><b data-bf-unit="d">00</b><small>Days</small></span>
+          <span><b data-bf-unit="h">00</b><small>Hrs</small></span>
+          <span><b data-bf-unit="m">00</b><small>Min</small></span>
+          <span><b data-bf-unit="s">00</b><small>Sec</small></span>
+        </div>
+      </div>
+      {%- if bf_code != blank -%}
+        <div class="bf-tag__code">
+          <span>Use code <b>{{ bf_code | escape }}</b></span>
+          <button type="button" class="bf-tag__copy" data-bf-copy="{{ bf_code | escape }}" aria-label="Copy coupon code {{ bf_code | escape }}"><span data-bf-copy-label>Copy</span></button>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.tag_note != blank -%}<p class="bf-tag__note">{{ section.settings.tag_note | escape }}</p>{%- endif -%}
+      {%- if section.settings.tnc_url != blank -%}<a class="bf-tag__tnc" href="{{ section.settings.tnc_url }}">Sale T&amp;C</a>{%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <ul class="bf-wrap bf-hero__perks">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>{% render 'nj-bf-icon', name: block.settings.icon %}<span><strong>{{ block.settings.title | escape }}</strong>{% if block.settings.text != blank %} <small>{{ block.settings.text | escape }}</small>{% endif %}</span></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "NJ BF Hero",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Countdown and coupon come from Theme settings > NJ New Year Dhamaka Sale." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New Year Dhamaka Sale · Till 31 Dec" },
+    { "type": "text", "id": "title", "label": "Headline", "default": "New Year Dhamaka Sale" },
+    { "type": "text", "id": "title_2", "label": "Headline (second word)", "default": "Sale" },
+    { "type": "text", "id": "offer", "label": "Offer line", "default": "Up to 70% off certified refurbished laptops & desktops" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Quality checked, backed by warranty, delivered across India." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "See today's deal" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Empty = jumps to Deal of the Day on this page." },
+    { "type": "text", "id": "button2_label", "label": "Second button", "default": "Shop all deals" },
+    { "type": "url", "id": "button2_link", "label": "Second button link" },
+    { "type": "text", "id": "timer_label", "label": "Timer label", "default": "Sale ends in" },
+    { "type": "text", "id": "tag_note", "label": "Note on the tag", "default": "Free laptop bag, QuickHeal & extra 1.5-year warranty with code NEWSAAL" },
+    { "type": "url", "id": "tnc_url", "label": "T&C link" }
+  ],
+  "blocks": [
+    { "type": "perk", "name": "Perk", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "shield", "options": [
+        { "value": "shield", "label": "Shield" }, { "value": "bag", "label": "Bag" }, { "value": "lock", "label": "Lock" },
+        { "value": "return", "label": "Return" }, { "value": "truck", "label": "Truck" }, { "value": "emi", "label": "Card / EMI" }, { "value": "gift", "label": "Gift" } ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "Extra 1.5-year warranty" },
+      { "type": "text", "id": "text", "label": "Text" } ] }
+  ],
+  "presets": [ { "name": "NJ BF Hero" } ]
+}
+{% endschema %}
+{%- comment -%}v3{%- endcomment -%}

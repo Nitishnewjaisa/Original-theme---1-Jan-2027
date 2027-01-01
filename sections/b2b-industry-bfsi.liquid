@@ -1,0 +1,55 @@
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+{{ 'b2b-component-bfsi.css' | asset_url | stylesheet_tag }}
+
+{% render 'b2b-header-enterprise' %}
+
+{% render 'b2b-industry-bfsi-top' %}
+{% render 'b2b-industry-bfsi-bottom' %}
+
+{% render 'b2b-footer-enterprise' %}
+
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+<script src="{{ 'b2b-component-bfsi.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "BFSI Industry Page",
+  "tag": "section",
+  "class": "bfsi-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "Compliant, Secure IT for"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted in cyan)",
+      "default": "India's Financial Services Sector"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "RBI-compliant, NBFCs and insurance companies. Branch office setups, back-office workstations, and secure deployments with full audit trails — at 70% below new hardware cost."
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Page URL"
+    },
+    {
+      "type": "url",
+      "id": "pricing_url",
+      "label": "Pricing Page URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BFSI Industry Page"
+    }
+  ]
+}
+{% endschema %}

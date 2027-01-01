@@ -1,0 +1,94 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-page": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "banner_image": "shopify://shop_images/warranty_9a458153-02d2-48ae-bd4e-13db89988eeb.png",
+        "desktop_height": "200px",
+        "mobile_height": "100px",
+        "heading_size": "h1",
+        "seo_heading": "h2",
+        "heading_alignment": "text-center",
+        "page_content": false,
+        "color_scheme": "scheme-d0070b5e-8f91-40a2-951b-38db01eb287d",
+        "enable_gradient": false,
+        "banner_background_color": "#ffffff",
+        "text_color": "",
+        "background_color": "#ffffff",
+        "background_opacity": 0,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "rich_text_gA4HmF": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_4pJU9E": {
+          "type": "heading",
+          "settings": {
+            "heading": "Warranty Policy",
+            "highlight_style": "underline",
+            "bg__color": "gradient",
+            "heading_animation": false,
+            "heading_size": "h2",
+            "seo_heading": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_4pJU9E"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "section_visibility": "always",
+        "content_width": "large",
+        "content_alignment": "text-center",
+        "content_postion": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 40,
+        "bottom_space_desktop": 10,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 10
+      }
+    },
+    "custom_liquid_38acx9": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".policy-container {width: 90%; margin: 0 auto; text-align: left;}",
+        ".policy-title {font-size: 20px; font-weight: 700; margin-top: 2%;}",
+        ".policy-content {margin-top: 1%;}",
+        "a {color: #e50047;}",
+        "@media (max-width: 600px) {.policy-title {font-size: 14px; font-weight: 700; margin-top: 2%; }}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<style>\n.warranty-container {\n  margin: 0 auto;\n  padding: 10px;\n  line-height: 1.6;\n  color: #000;\n}\n\n.warranty-container h1,\n.warranty-container h2 {\n  text-align: center;\n  margin-bottom: 10px;\n}\n\n.warranty-container h3 {\n  margin-top: 0px;\n  font-size: 20px;\n}\n\n.warranty-container p {\n  margin: 10px 0;\nfont-size:16px;\n}\n\n.warranty-container ul {\n  margin-left: 20px;\n}\n\n.warranty-container li {\n  margin-bottom: 6px;\n}\n\n.warranty-container .section {\n  margin-bottom: 20px;\n}\n</style>\n\n<div class=\"warranty-container\">\n<div class=\"section\">\n<h3>1. APPLICABILITY</h3>\n<p>This Warranty applies exclusively to products purchased directly from NewJaisa, including via <a href=\"https://newjaisa.com\" style=\"color:#03B4D7;font-weight:bold;\">https://newjaisa.com</a>, authorized retail stores, and direct B2B / institutional transactions executed through quotations, purchase orders, or agreements unless otherwise mentioned in the respective Sales order/agreements. The Warranty is valid only for the original purchaser named on the tax invoice and is strictly non-transferable and applicable only in India. Warranty will be void if product serial numbers, asset tags, or identification labels are removed, altered, or tampered with.</p>\n</div>\n\n<div class=\"section\">\n<h3>2. WARRANTY PERIOD</h3>\n<ul>\n<li>Non-Apple Devices: 6 Month from invoice date</li>\n<li>Apple Devices: 6 Month from invoice date</li>\n</ul>\n<p>Extended Warranty applies only if purchased. Warranty always starts from invoice date.</p>\n</div>\n\n<div class=\"section\">\n<h3>3. NATURE OF REFURBISHED PRODUCTS</h3>\n<p>All products are professionally refurbished and may show minor cosmetic wear consistent with prior usage. Warranty covers functional performance only and does not guarantee cosmetic condition.</p>\n</div>\n\n<div class=\"section\">\n<h3>4. WHAT THIS WARRANTY COVERS</h3>\n<p>NewJaisa will repair, replace, or provide a functionally equivalent unit for hardware malfunction under normal use.</p>\n\n<p><strong>Covered Components:</strong></p>\n<ul>\n<li>Motherboard and circuitry</li>\n<li>Processor, RAM, storage drives</li>\n<li>Display (functional defects only)</li>\n<li>Keyboard, trackpad, built-in peripherals</li>\n<li>Internal ports and networking</li>\n</ul>\n\n<p><strong>Limited Warranty Components:</strong></p>\n<ul>\n<li>Battery – Covered for six (6) months against functional failure. Capacity degradation is normal wear and not covered.</li>\n<li>Power Adapter / Charger – Covered for six (6) months against manufacturing or functional defects.</li>\n</ul>\n\n<p>After six months, replacement of these items is chargeable irrespective of device warranty.</p>\n<p>Damage caused by installation of unauthorized or incompatible components, accessories, or upgrades is not covered.</p>\n</div>\n\n<div class=\"section\">\n<h3>5. WHAT THIS WARRANTY DOES NOT COVER</h3>\n<p>This Warranty does not cover software-related issues including operating systems, applications, virus or malware infections, configuration issues, or data recovery.</p>\n\n<p>The Warranty also does not cover any damage caused by customer actions or external factors, including but not limited to misuse, accidental damage including drops, cracked screens, or physical impact, liquid exposure, electrical surge, unauthorized repair or modification, improper handling, or use of the product outside recommended operating conditions. Determination of warranty eligibility shall be made by NewJaisa based on technical inspection and diagnostic evaluation.</p>\n\n<p>Cosmetic damage that does not affect functionality and normal wear and tear arising from regular usage are also excluded from coverage.</p>\n</div>\n\n<div class=\"section\">\n<h3>6. CUSTOMER RESPONSIBILITIES</h3>\n\n<p><strong>1. Backup of Data</strong><br>\nIf your refurbished product is capable of storing software programs, data, and other information, you are responsible for maintaining periodic backup copies of the information stored on the product. Customers must remove confidential, proprietary, or sensitive data before submitting devices for service. NewJaisa is not responsible for any data loss that may occur during repair, replacement, or any other warranty service</p>\n\n<p><strong>2. Proof of Purchase</strong><br>\nBefore receiving warranty service, you may be required to provide proof of purchase, respond to questions designed to assist with diagnosing potential issues, and follow NewJaisa's instructions for troubleshooting and seeking warranty service.</p>\n\n</div>\n\n<div class=\"section\">\n<h3>7. WARRANTY SERVICE PROCESS</h3>\n\n<p><strong>1. Contacting NewJaisa Support:</strong><br>\nTo initiate a warranty claim, customers must contact the NewJaisa Customer Support team through the ‘Contact Us’ page or via the official support email. A detailed description of the issue along with valid proof of purchase must be provided to begin the service process.</p>\n\n<p><strong>2. Initial Complaint Resolution</strong><br>\nOnce the complaint is raised, NewJaisa will attempt to resolve the issue remotely within 24 hours to 48 hours. Our support team may guide you through troubleshooting steps or perform a remote diagnosis to address the issue.</p>\n\n<p><strong>3. Engineer/ Technical Expert Visit</strong><br>\nWithin 5–6 working days, our onsite engineer will visit your location to diagnose the issue (for onsite serviceable locations). For non-serviceable locations, our ASP will guide you to walk in to the nearest Authorized Service Center.</p>\n\n<p><strong>4. Facility Inspection</strong><br>\nIf the engineer’s visit does not resolve the issue, NewJaisa may pickup the product / require you to send the unit to our service facility. At the facility, the product will undergo a thorough inspection and necessary repairs will be made.</p>\n\n<p><strong>5. Replacement</strong><br>\nIf, after the facility inspection, the issue still cannot be resolved, NewJaisa may replace the unit with another one of equivalent value and specifications</p>\n\n<p><strong>6. Replacement and Refunds</strong><br>\nIf a replacement is provided, the replacement product will be covered under the remaining term of the original warranty. Refunds, if offered, will be processed back to your original payment method, with the depreciation value specified in the return process.</p>\n\n<p><strong>7. Shipping Costs</strong><br>\nIf warranty service is required due to a defect covered under this policy, NewJaisa will cover the shipping costs to and from the service center. If the service request is found to be ineligible, you may be responsible for the shipping costs.</p>\n\n<p><strong>8. Packaging for Return</strong><br>\nWhen returning a product for warranty service, ensure that it is properly packaged to prevent damage during transit. NewJaisa is not responsible for any damage that occurs during shipping due to improper packaging.</p>\n\n</div>\n\n<div class=\"section\">\n<h3>9. LIMITATION OF LIABLITY</h3>\n<p>NewJaisa does not guarantee that the operation of the refurbished product will be uninterrupted or error-free. The warranty covers defects in materials and workmanship, but it does not cover software issues, user errors, or other non-hardware-related problems.</p>\n\n<p>Except as provided in this warranty and to the maximum extent permitted by law, NewJaisa is not responsible for direct, indirect, special, incidental, or consequential damages resulting from any breach of warranty or condition, or under any other legal theory, including but not limited to loss of use, loss of revenue, loss of actual or anticipated profits (including loss of profits on contracts), loss of the use of money, loss of anticipated savings, loss of business, loss of opportunity, loss of goodwill, or loss of reputation.</p>\n\n<p>Any decision made by NewJaisa regarding warranty claims, service options, or any related matters will be final and binding.</p>\n\n<p>Remedies under this Warranty are exclusive. NewJaisa shall not be liable for loss of business, profits, downtime, data, or any indirect or consequential damages.</p>\n</div>\n\n<div class=\"section\">\n<h3>10. SERVICE AVAILABILITY</h3>\n<p>Repair timelines depend on spare availability, model type, and logistics constraints. No guaranteed turnaround time applies unless contractually agreed.</p>\n</div>\n\n<div class=\"section\">\n<h3>11. FORCE MAJEURE</h3>\n<p>Newjaisa is not liable for delays, interruptions, or inability to fulfil warranty obligations due to events beyond its reasonable control, including but not limited to natural disasters, acts of war, terrorism, government restrictions, pandemics, strikes, supply shortages, or other unforeseen events. In such cases, warranty obligations will be adjusted or deferred until the resolution of the event, as permitted by law.</p>\n</div>\n\n<div class=\"section\">\n<h3>12. NON-TRANSFERABILITY</h3>\n<p>This Warranty is extended solely to the original purchaser and cannot be assigned or transferred.</p>\n</div>\n\n<div class=\"section\">\n<h3>13. SPECIAL TERMS FOR B2B / INSTITUTIONAL PURCHASES</h3>\n<p>This Warranty operates alongside executed commercial agreements. In case of conflict, the signed agreement prevails. No Service Level Agreement is implied unless expressly defined. Devices used in high-utilization environments are subject to commercial wear exclusions.</p>\n</div>\n\n<div class=\"section\">\n<h3>14. GOVERNING LAW AND JURISDICTION</h3>\n<p>This Warranty shall be governed by the laws of India. Courts at Bengaluru, Karnataka shall have exclusive jurisdiction.</p>\n</div>\n\n<div class=\"section\">\n<h3>15. POLICY MODIFICATION</h3>\n<p>NewJaisa reserves the right to modify, amend, or update this Warranty Policy at any time, without prior notice. Any such changes shall become effective immediately upon being posted on the official NewJaisa website.</p>\n\n<p>It is the responsibility of customers to review this Warranty Policy periodically to stay informed of any revisions. Continued use of the product or services after such publication shall constitute acceptance of the updated terms.</p>\n</div>\n\n<div class=\"section\">\n<h3>16. CUSTOMER SUPPORT</h3>\n<p>Please refer to <a href=\"https://newjaisa.com/pages/get-in-touch-with-newjaisa\" style=\"color:#03B4D7;font-weight:bold;\">Support Team</a></p>\n</div>\n\n<div class=\"section\">\n<h3>17. CONDUCT OF CUSTOMERS AND STAFF</h3>\n<p>NewJaisa Technologies Limited is committed to maintaining a respectful, safe, and professional environment for both customers and employees.</p>\n\n<p>Customers are expected to treat NewJaisa staff with courtesy and respect at all times. Any abusive behaviour, including verbal or physical threats, harassment, intimidation, or disruptive conduct, shall not be tolerated and may result in suspension or limitation of warranty services or support, without prejudice to any other legal remedies available to NewJaisa.</p>\n\n<p>NewJaisa likewise requires its employees and authorized representatives to uphold the highest standards of professionalism, courtesy, and ethical conduct. If a customer believes they have experienced inappropriate behaviour, they are encouraged to report the matter promptly for review.</p>\n\n<p>Such concerns may be escalated to: <a href=\"mailto:cs@newjaisa.com\" style=\"color:#03B4D7;font-weight:bold;\">cs@newjaisa.com</a>. All reported incidents will be treated seriously and investigated in accordance with company policy, and appropriate corrective action shall be taken where necessary.</p>\n</div>\n<hr>\n  <p style=\"font-size:14px;color:#555;margin-top:30px;\">\n    <strong>Last Updated:</strong> June 01, 2026\n  </p>\n\n</div>",
+        "text_alignment": "left",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 10,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 10,
+        "bottom_space_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "main-page",
+    "rich_text_gA4HmF",
+    "custom_liquid_38acx9"
+  ]
+}

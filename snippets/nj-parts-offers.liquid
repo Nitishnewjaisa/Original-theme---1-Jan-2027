@@ -1,0 +1,60 @@
+{%- comment -%}
+  Parts & Accessories offers. Accepts: section.
+  Reads only the "Parts offer" blocks of the Parts template: no theme-wide sale settings, no laptop coupons.
+  Prints nothing at all when no offer is switched on and inside its dates.
+{%- endcomment -%}
+{%- assign nj_now = 'now' | date: '%s' | plus: 0 -%}
+{%- capture nj_offers -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'offer' and block.settings.enabled -%}
+      {%- liquid
+        assign nj_live = true
+        assign nj_end_s = 0
+        if block.settings.start_at != blank
+          assign nj_start_s = block.settings.start_at | date: '%s' | plus: 0
+          if nj_now < nj_start_s
+            assign nj_live = false
+          endif
+        endif
+        if block.settings.end_at != blank
+          assign nj_end_s = block.settings.end_at | date: '%s' | plus: 0
+          if nj_now >= nj_end_s
+            assign nj_live = false
+          endif
+        endif
+        if block.settings.title == blank and block.settings.text == blank and block.settings.code == blank and block.settings.image == blank
+          assign nj_live = false
+        endif
+      -%}
+      {%- if nj_live -%}
+        <li class="nj-parts-offer nj-parts-offer--{{ block.settings.style }}" {% if nj_end_s > 0 %}data-nj-parts-offer-end="{{ nj_end_s }}"{% endif %} {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400,700,1000', sizes: '(max-width: 768px) 92vw, 560px', class: 'nj-parts-offer__image', loading: 'lazy' }}
+          {%- endif -%}
+          <div class="nj-parts-offer__body">
+            {%- if block.settings.badge != blank -%}<span class="nj-parts-offer__badge">{{ block.settings.badge | escape }}</span>{%- endif -%}
+            {%- if block.settings.title != blank -%}<strong class="nj-parts-offer__title">{{ block.settings.title | escape }}</strong>{%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="nj-parts-offer__text">{{ block.settings.text }}</div>{%- endif -%}
+            {%- if block.settings.show_countdown and nj_end_s > 0 -%}
+              <span class="nj-parts-offer__timer">Ends in <b data-nj-parts-timer>--:--:--</b></span>
+            {%- endif -%}
+            {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+              <a class="nj-parts-offer__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.code != blank -%}
+            <button type="button" class="nj-parts-offer__code" data-nj-parts-copy="{{ block.settings.code | escape }}" aria-label="Copy coupon code {{ block.settings.code | escape }}">
+              <span>{{ block.settings.code | escape }}</span><em data-nj-parts-copy-label aria-live="polite">Copy</em>
+            </button>
+          {%- endif -%}
+        </li>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if nj_offers contains 'nj-parts-offer' -%}
+  <div class="nj-parts-offers" data-nj-parts-offers>
+    {%- if section.settings.offers_heading != blank -%}<h2 class="nj-parts-offers__heading">{{ section.settings.offers_heading | escape }}</h2>{%- endif -%}
+    <ul class="nj-parts-offers__list">{{ nj_offers }}</ul>
+  </div>
+{%- endif -%}

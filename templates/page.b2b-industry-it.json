@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "it_page": {
+      "type": "b2b-industry-it-page",
+      "settings": {
+        "hero_title_line1": "High-Performance Certified IT",
+        "hero_title_line2": "for Teams That Know Hardware",
+        "hero_desc": "IT companies demand the most from their hardware. We deliver enterprise-grade ThinkPads, EliteBooks, and OptiPlex workstations - , Performance-benchmarked, pre-configured to your exact build — for dev, QA, ops and remote teams.",
+        "quote_url": "/pages/about-newjaisa?view=b2b-enterprise-quote",
+        "pricing_url": "/pages/about-newjaisa?view=b2b-pricing"
+      }
+    }
+  },
+  "order": [
+    "it_page"
+  ]
+}

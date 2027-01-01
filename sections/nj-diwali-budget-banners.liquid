@@ -1,0 +1,230 @@
+{%- comment -%}
+  NJ Diwali — Phase 1.2 Shop by Budget (page.diwali). Named "budget-banners" because sections/nj-diwali-budget.liquid
+  already exists. Cards use .nj-diwali-pricecard because assets/nj-diwali-hero.css (loaded by the existing banner)
+  already styles .nj-diwali-budget.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign visible_count = 0
+  for block in section.blocks
+    if block.settings.link != blank or block.settings.collection != blank
+      assign visible_count = visible_count | plus: 1
+    endif
+  endfor
+  if request.design_mode
+    assign visible_count = section.blocks.size
+  endif
+  assign desktop_cols = visible_count | at_most: 4 | at_least: 1
+-%}
+
+<section
+  class="nj-diwali-section nj-diwali-budget-band nj-diwali-tone--{{ section.settings.tone }}"
+  id="NjDiwaliBudget-{{ section.id }}"
+  style="--nj-diwali-cols: {{ desktop_cols }};"
+>
+  {%- if section.settings.show_crackers -%}
+    <canvas class="nj-diwali-crackers" aria-hidden="true" data-nj-crackers data-rate="0.9" data-size="0.8"></canvas>
+  {%- endif -%}
+  <div class="nj-diwali-budget-band__hangers" aria-hidden="true">
+    <span class="nj-diwali-hanger nj-diwali-hanger--1">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+    <span class="nj-diwali-hanger nj-diwali-hanger--2">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+  </div>
+  <div class="nj-diwali-container">
+    {%- render 'nj-diwali-heading',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      subheading: section.settings.subheading
+    -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="nj-diwali-budget-band__grid" role="list" data-nj-reveal>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b_collection = block.settings.collection
+            assign b_link = block.settings.link | default: b_collection.url
+            assign b_image = block.settings.image
+            if b_image == blank and b_collection != blank
+              assign b_image = b_collection.featured_image | default: b_collection.products.first.featured_image
+            endif
+          -%}
+          {%- if b_link != blank or request.design_mode -%}
+            <li class="nj-diwali-budget-band__item" {{ block.shopify_attributes }}>
+              <a
+                class="nj-diwali-pricecard{% if b_link == blank %} nj-diwali-is-unlinked{% endif %}"
+                {% if b_link != blank %}href="{% render 'locale-url', url: b_link %}"{% else %}role="link" aria-disabled="true"{% endif %}
+              >
+                <span class="nj-diwali-pricecard__glow" aria-hidden="true"></span>
+                <span class="nj-diwali-pricecard__text">
+                  {%- if block.settings.prefix != blank -%}
+                    <span class="nj-diwali-pricecard__prefix">{{ block.settings.prefix | escape }}</span>
+                  {%- endif -%}
+                  <span class="nj-diwali-pricecard__amount">{{ block.settings.amount | escape }}</span>
+                  {%- if block.settings.caption != blank -%}
+                    <span class="nj-diwali-pricecard__caption">{{ block.settings.caption | escape }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="nj-diwali-pricecard__visual">
+                  <span class="nj-diwali-pricecard__stage" aria-hidden="true"></span>
+                  {%- if b_image != blank -%}
+                    {{
+                      b_image
+                      | image_url: width: 1200
+                      | image_tag:
+                        class: 'nj-diwali-pricecard__img',
+                        alt: '',
+                        widths: '360, 480, 600, 800, 1000, 1200',
+                        sizes: '(min-width: 990px) 560px, 44vw',
+                        loading: 'lazy'
+                    }}
+                  {%- else -%}
+                    {% render 'nj-diwali-icon', name: block.settings.art, art: true %}
+                  {%- endif -%}
+                  <span class="nj-diwali-pricecard__diya nj-diwali-pricecard__diya--l" aria-hidden="true">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+                  <span class="nj-diwali-pricecard__diya nj-diwali-pricecard__diya--r" aria-hidden="true">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+                </span>
+                {%- if block.settings.cta_label != blank -%}
+                  <span class="nj-diwali-pricecard__cta">{{ block.settings.cta_label | escape }} {% render 'nj-diwali-icon', name: 'arrow' %}</span>
+                {%- endif -%}
+                {%- if b_link == blank -%}
+                  <span class="nj-diwali-editor-note">Select a collection or link. Hidden on the live page until set.</span>
+                {%- endif -%}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali budget banners",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Budget"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting copy",
+      "default": "Great Devices for Every Celebration"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crackers",
+      "label": "Show crackers animation",
+      "default": true,
+      "info": "Best on the NewJaisa blue background. Visitors who prefer reduced motion see a still image instead."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "blue", "label": "NewJaisa blue" },
+        { "value": "ivory", "label": "Festive ivory" }
+      ],
+      "default": "blue"
+    },
+    {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":56},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":60},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":40},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "blocks": [
+    {
+      "type": "budget",
+      "name": "Budget card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Small label",
+          "default": "Under"
+        },
+        {
+          "type": "text",
+          "id": "amount",
+          "label": "Price range",
+          "info": "Use a label that matches the selected collection.",
+          "default": "₹9,999"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "info": "Optional."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Supplies the link, and the image when no custom image is set."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link",
+          "info": "Optional. Overrides the collection link."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Optional. Product cut-outs on white or transparent backgrounds work best."
+        },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Fallback illustration",
+          "options": [
+            { "value": "laptop", "label": "Laptop" },
+            { "value": "desktop", "label": "Desktop" },
+            { "value": "mini-pc", "label": "Mini PC" },
+            { "value": "aio", "label": "All-in-one" },
+            { "value": "macbook", "label": "MacBook" }
+          ],
+          "default": "laptop"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Call to action",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali budget banners",
+      "blocks": [
+        { "type": "budget", "settings": { "amount": "₹9,999", "art": "laptop" } },
+        { "type": "budget", "settings": { "amount": "₹14,999", "art": "desktop" } },
+        { "type": "budget", "settings": { "amount": "₹24,999", "art": "aio" } },
+        { "type": "budget", "settings": { "prefix": "Above", "amount": "₹29,999", "art": "macbook" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

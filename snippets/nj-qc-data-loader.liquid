@@ -1,0 +1,15 @@
+{%- comment -%}
+  Vryse SEO (Nov 2026): loads the QC report data for all variants once per page from
+  templates/product.nj-qc-data.liquid, instead of printing it into the HTML twice.
+  Rendered by snippets/nj-qc-report.liquid and snippets/nj-qc-reports.liquid; both wait for
+  window.njQcDataPromise, which resolves to { variants: [{ id, qc }] } (same shape as before) or null.
+{%- endcomment -%}
+<script>
+  window.njQcDataPromise = window.njQcDataPromise || fetch({{ product.url | append: '?view=nj-qc-data' | json }}, { credentials: 'same-origin' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.v) return null;
+      return { variants: d.v.map(function (x) { return { id: x[0], qc: x[1] === null ? null : d.q[x[1]] }; }) };
+    })
+    .catch(function (e) { console.error('NJ QC: failed to load QC data', e); return null; });
+</script>

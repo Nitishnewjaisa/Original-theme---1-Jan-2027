@@ -1,0 +1,460 @@
+{% comment %} ============================================================
+   Product Media Carousel — Performance-Optimised
+
+   Key changes from original:
+   ① <link rel="preload"> for first product image (LCP element)
+   ② fetchpriority="high" on LCP <img>
+   ③ sizes="" on every <img> — stops mobile downloading desktop images
+   ④ Meta video: autoplay=false + preload="metadata" — prevents video
+      hijacking LCP and avoids downloading video bytes during paint
+   ⑤ active class baked into first slide — no flash before defer fires
+   ⑥ Fullscreen image widths: 2000 → 1600 (23 % smaller)
+   ⑦ Thumbnail image widths: 1200 → 800 (55 % smaller file transfer)
+   ⑧ loading="lazy" added to all video thumbnails
+   ⑨ Inline setInterval (200 ms poll) → MutationObserver + change events
+   ⑩ Fullscreen modal moved to <template> — zero DOM impact until open
+   ⑪ Gallery skeleton div — shimmer shown until JS initialises carousel
+   ⑫ Persona JSON whitespace removed to shrink inline HTML payload
+   ============================================================ {% endcomment %}
+
+{{ 'product-featured-media.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-featured-media.js' | asset_url }}" defer></script>
+
+{% liquid
+  assign current_variant       = current_variant | default: product.selected_or_first_available_variant
+  assign featured_media        = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+  assign slides_data           = product.metafields.custom.carousel_slides.value | default: blank
+
+  assign fullscreen_images_from_meta = null
+  assign has_fullscreen_override     = false
+  for slide in slides_data limit: 1
+    if slide.fullscreen_images != blank
+      assign fullscreen_images_from_meta = slide.fullscreen_images
+      assign has_fullscreen_override     = true
+    endif
+  endfor
+
+  assign has_meta_video        = false
+  assign first_meta_video_file = blank
+  if slides_data != blank
+    for slide in slides_data
+      if slide.product_videos != blank
+        assign video_list = slide.product_videos.value
+        if video_list != blank
+          assign first_meta_video_file = video_list | first
+          if first_meta_video_file == blank
+            assign first_meta_video_file = video_list
+          endif
+          if first_meta_video_file != blank
+            assign has_meta_video = true
+          endif
+        endif
+      endif
+      if has_meta_video
+        break
+      endif
+    endfor
+  endif
+
+  assign slide_offset = 0
+  if has_meta_video
+    assign slide_offset = 1
+  endif
+%}
+
+{% comment %}
+  ── LCP Optimisation ─────────────────────────────────────────────────────
+  Inject a <link rel="preload"> for the first product image ONLY when there
+  is no meta video (the video would be the first visible element instead).
+  imagesrcset + imagesizes must match the <img> srcset/sizes exactly so the
+  browser reuses the prefetched response.
+  ─────────────────────────────────────────────────────────────────────────
+{% endcomment %}
+{% unless has_meta_video %}
+  {% assign lcp_media = product.media | first %}
+  {% if lcp_media and lcp_media.media_type == 'image' %}
+    <link rel="preload" as="image"
+          href="{{ lcp_media | image_url: width: 800 }}"
+          imagesrcset="{{ lcp_media | image_url: width: 400 }} 400w,
+                       {{ lcp_media | image_url: width: 800 }} 800w,
+                       {{ lcp_media | image_url: width: 1200 }} 1200w"
+          imagesizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 600px"
+          fetchpriority="high">
+  {% endif %}
+{% endunless %}
+
+<div class="product-media-container" data-product-media-container>
+  {% render 'vc-item' %}
+
+  {% comment %} Fullscreen-override image data (width reduced 2000 → 1600) {% endcomment %}
+  {% if has_fullscreen_override %}
+    <script type="application/json" id="fullscreen-images-data">
+      [{% for fs_image in fullscreen_images_from_meta.value %}{"url":"{{ fs_image | image_url: width: 1600 }}","index":{{ forloop.index0 }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+    </script>
+  {% endif %}
+
+  <div class="product-carousel-wrapper" data-carousel-wrapper>
+
+    {% comment %} ── Gallery skeleton ─────────────────────────────────────
+       Covers the carousel area with a shimmer while JS is deferred.
+       JS calls hideSkeleton() after init, setting display:none.
+       Position/size inherited from the wrapper's aspect-ratio rule.
+    ─────────────────────────────────────────────────────────────────────{% endcomment %}
+    <div class="pmc-skeleton" aria-hidden="true"></div>
+
+    {% comment %} ── Persona badge ────────────────────────────────────── {% endcomment %}
+    <button
+      class="fullscreen-expand-btn persona-btn"
+      id="persona-badge-btn"
+      aria-label="{{ persona_title | default: 'Persona' }}"
+      {% if persona_title == blank %}style="display:none;"{% endif %}
+    >
+      <span
+        id="persona-badge-text"
+        class="product-badge persona-badge{% if persona_title != blank %} persona-{{ persona_title | downcase | handleize }}{% endif %}"
+      >{{ persona_title }}</span>
+    </button>
+
+    {% comment %} Compact JSON — removes whitespace from original multi-line block {% endcomment %}
+    <script id="persona-variant-data" type="application/json">
+    {"selectedVariantId":{{ product.selected_or_first_available_variant.id | json }},"variants":[{% for variant in product.variants %}{% assign vqc = variant.metafields.qcreports.report_json.value %}{% assign vpt = '' %}{% if vqc and vqc.persona %}{% assign vpt = vqc.persona.title | default: vqc.persona.persona_name | strip %}{% endif %}{"id":{{ variant.id | json }},"personaTitle":{{ vpt | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+    </script>
+
+    {% comment %}
+      ── Persona updater ──────────────────────────────────────────────────
+      BEFORE: setInterval(fn, 200) — 5 callbacks/second, runs forever.
+      AFTER:
+        ① document 'change' event   — catches select / radio pickers
+        ② Custom event listeners    — catches themes that dispatch variant events
+        ③ MutationObserver on form  — catches programmatic .value assignments
+            that update data-* attributes (common in Shopify themes)
+      This eliminates the 200 ms polling loop that contributed to TBT.
+      ─────────────────────────────────────────────────────────────────────
+    {% endcomment %}
+    <script>
+    (function () {
+      var dataEl = document.getElementById('persona-variant-data');
+      if (!dataEl) return;
+      var pd    = JSON.parse(dataEl.textContent);
+      var btn   = document.getElementById('persona-badge-btn');
+      var txt   = document.getElementById('persona-badge-text');
+      var form  = document.querySelector('form[action*="/cart/add"]');
+      var input = form && form.querySelector('input[name="id"]');
+      var lastVal = input ? input.value : String(pd.selectedVariantId);
+
+      function getPersona(id) {
+        var v = pd.variants.find(function (x) { return String(x.id) === String(id); });
+        return v ? v.personaTitle : '';
+      }
+      function updatePersona(id) {
+        var t = getPersona(id);
+        if (!t) { btn.style.display = 'none'; txt.textContent = ''; return; }
+        btn.style.display = '';
+        txt.textContent   = t;
+        btn.setAttribute('aria-label', t);
+      }
+
+      updatePersona(lastVal);
+
+      /* ① Standard change events */
+      document.addEventListener('change', function (e) {
+        if (e.target.name === 'id') { lastVal = e.target.value; updatePersona(lastVal); }
+      });
+
+      /* ② Common Shopify theme custom events */
+      ['variant:change','variantChange','variant:changed'].forEach(function (name) {
+        document.addEventListener(name, function (e) {
+          var id = e.detail && (e.detail.id || (e.detail.variant && e.detail.variant.id));
+          if (id) { lastVal = String(id); updatePersona(lastVal); }
+        });
+      });
+
+      /* ③ MutationObserver — data-* attribute changes on form descendants */
+      if (form) {
+        new MutationObserver(function () {
+          var inp = form.querySelector('input[name="id"]');
+          if (inp && inp.value !== lastVal) { lastVal = inp.value; updatePersona(lastVal); }
+        }).observe(form, { subtree: true, attributes: true,
+                           attributeFilter: ['value','data-variant-id','data-variant'] });
+      }
+    })();
+    </script>
+    {% comment %} ── End persona badge ─────────────────────────────────── {% endcomment %}
+
+    <div class="product-carousel" data-product-carousel>
+      {% liquid assign media_count = 0 %}
+
+      {% comment %} ============================================================
+         SLIDE 0 — Metaobject MP4 video
+         BEFORE: autoplay: true  → browser preloads video, video can become LCP
+         AFTER:  autoplay: false, preload: 'metadata' → browser loads only
+                 metadata; JS (tryPlayMetaVideo) fires after first paint via rAF
+      ============================================================ {% endcomment %}
+      {% if has_meta_video and first_meta_video_file != blank %}
+        <div class="carousel-slide active meta-video-slide"
+             data-slide-index="0"
+             data-slide-type="mp4-video"
+             data-is-product-media="false"
+             data-fullscreen-image="">
+          <div class="carousel-image-wrapper">
+            <div class="video-slide-wrapper" style="width:100%;height:100%;">
+              {{ first_meta_video_file | media_tag:
+                  autoplay: false,
+                  muted: true,
+                  loop: true,
+                  controls: true,
+                  preload: 'metadata',
+                  class: 'carousel-product-video meta-mp4-video',
+                  style: 'width:100%;height:100%;object-fit:contain;' }}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+      {% comment %} ============================================================
+         SLIDES 1+ — Product images / Shopify-hosted videos
+
+         LCP image (first slide, no meta video):
+           loading="eager"  fetchpriority="high"
+         All other images:
+           loading="lazy"
+
+         srcset capped at 1200w (was 3000w in some callers).
+         sizes attribute added — prevents mobile fetching desktop images.
+         data-fullscreen-image width: 2000 → 1600.
+      ============================================================ {% endcomment %}
+      {% comment %} Image delivery (Vryse log, 24 Nov 2026): slides other than the first (LCP) image carry a 1x1 placeholder; the real image is kept in data-nj-src / data-nj-srcset and assets/product-featured-media.js puts it in place when the slide is shown, or on the first touch / hover / focus on the gallery. {% endcomment %}
+      {% for media in product.media %}
+        {% liquid
+          assign is_lcp = false
+          if forloop.first and slide_offset == 0 and media.media_type == 'image'
+            assign is_lcp = true
+          endif
+        %}
+        <div class="carousel-slide{% if forloop.first and slide_offset == 0 %} active{% endif %}"
+             data-slide-index="{{ forloop.index0 | plus: slide_offset }}"
+             data-media-id="{{ media.id }}"
+             data-fullscreen-image="{{ media | image_url: width: 1600 }}"
+             data-slide-type="{% if media.media_type == 'image' %}image{% else %}video{% endif %}"
+             data-is-product-media="true"
+             data-media-index="{{ forloop.index0 }}">
+
+          <div class="carousel-image-wrapper">
+            {% if media.media_type == 'image' %}
+              <div class="overlay-box">
+                <div class="overlay-content">
+                  <span><strong>350+</strong> Service Centers</span>
+                  <span><strong>6M</strong> Warranty</span>
+                  {% assign product_type = product.type | downcase %}
+                  <span>
+                    {% if product_type contains 'laptop' %}
+                      <strong>2+</strong> Hr Backup
+                    {% else %}
+                      <strong>14</strong> Days Replacement
+                    {% endif %}
+                  </span>
+                </div>
+              </div>
+              <img
+                {% if is_lcp %}
+                src="{{ media | image_url: width: 800 }}"
+                srcset="{{ media | image_url: width: 400 }} 400w,
+                        {{ media | image_url: width: 800 }} 800w,
+                {% else %}
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-nj-src="{{ media | image_url: width: 800 }}"
+                data-nj-srcset="{{ media | image_url: width: 400 }} 400w,
+                        {{ media | image_url: width: 800 }} 800w,
+                {% endif %}
+                        {{ media | image_url: width: 1200 }} 1200w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 600px"
+                alt="{{ media.alt | escape }}"
+                class="carousel-image"
+                loading="{% if is_lcp %}eager{% else %}lazy{% endif %}"
+                {% if is_lcp %}fetchpriority="high"{% endif %}>
+            {% elsif media.media_type == 'video' or media.media_type == 'external_video' %}
+              <div class="product-media-video-wrapper">
+                {{ media | media_tag:
+                   class: 'carousel-product-video',
+                   controls: true,
+                   autoplay: false,
+                   loop: false,
+                   muted: false,
+                   preload: 'metadata' }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+        {% assign media_count = forloop.length %}
+      {% endfor %}
+
+      {% comment %} ============================================================
+         LAST SLIDES — Metaobject custom slides (YouTube / images)
+         Thumbnail widths: 1200 → 800  (saves ~55 % on these images)
+         Video thumbnails: loading="lazy" added
+         Custom image slides: srcset + sizes added (were missing in original)
+      ============================================================ {% endcomment %}
+      {% for slide in slides_data %}
+        {% liquid
+          assign current_index             = media_count | plus: forloop.index0 | plus: slide_offset
+          assign thumbnail_img             = slide.thumbnail_original_image.value
+          assign thumbnail_video           = slide.fullscreen_video_link
+          assign thumbnail_autoplay        = slide.thumbnail_video_autoplay
+          assign thumbnail_overlay         = slide.thumbnail_overlay_html
+          assign thumbnail_video_thumbnail = slide.thumbnail_video_thumbnail
+          assign fullscreen_img            = slide.fullscreen_image | default: slide.thumbnail_original_image.value
+          assign fullscreen_video          = slide.fullscreen_video_link
+          assign fullscreen_autoplay       = slide.fullscreen_video_autoplay
+          assign fullscreen_video_thumb    = slide.fullscreen_video_thumbnail | default: slide.thumbnail_video_thumbnail
+          assign is_video                  = false
+          if thumbnail_video != blank
+            assign is_video = true
+          endif
+
+          assign thumbnail_overlay_text = ''
+          if thumbnail_overlay != blank and thumbnail_overlay.value.children[0].children[0].value != blank
+            assign thumbnail_overlay_text = thumbnail_overlay.value.children[0].children[0].value
+          endif
+
+          assign fullscreen_overlay_text = ''
+          if fullscreen_overlay != blank and fullscreen_overlay.value.children[0].children[0].value != blank
+            assign fullscreen_overlay_text = fullscreen_overlay.value.children[0].children[0].value
+          elsif thumbnail_overlay_text != blank
+            assign fullscreen_overlay_text = thumbnail_overlay_text
+          endif
+        %}
+
+        <div class="carousel-slide custom-meta-slide{% if is_video %} video-slide{% endif %}"
+             data-slide-index="{{ current_index }}"
+             data-fullscreen-image="{% if fullscreen_img != blank %}{{ fullscreen_img | image_url: width: 1600 }}{% endif %}"
+             data-fullscreen-video="{{ fullscreen_video }}"
+             data-fullscreen-overlay="{{ fullscreen_overlay_text | escape }}"
+             data-fullscreen-autoplay="{{ fullscreen_autoplay }}"
+             data-fullscreen-video-thumb="{% if fullscreen_video_thumb != blank %}{{ fullscreen_video_thumb | image_url: width: 800 }}{% endif %}"
+             data-thumbnail-video-thumb="{% if thumbnail_video_thumbnail != blank %}{{ thumbnail_video_thumbnail | image_url: width: 800 }}{% endif %}"
+             data-slide-type="{% if is_video %}video{% else %}image{% endif %}"
+             data-video-autoplay="{{ thumbnail_autoplay }}"
+             data-is-product-media="false"
+             {% if is_video %}
+               {% liquid
+                 assign video_id = thumbnail_video | split: 'v=' | last | split: '&' | first
+                 if thumbnail_video contains 'youtu.be'
+                   assign video_id = thumbnail_video | split: 'youtu.be/' | last | split: '?' | first
+                 endif
+               %}
+               data-video-id="{{ video_id }}"
+             {% endif %}>
+
+          <div class="carousel-image-wrapper">
+            {% if thumbnail_overlay_text != blank %}
+              <div class="overlay-box">
+                <div class="overlay-content">{{ thumbnail_overlay_text }}</div>
+              </div>
+            {% endif %}
+
+            {% if is_video %}
+              {% liquid
+                assign video_id = thumbnail_video | split: 'v=' | last | split: '&' | first
+                if thumbnail_video contains 'youtu.be'
+                  assign video_id = thumbnail_video | split: 'youtu.be/' | last | split: '?' | first
+                endif
+              %}
+              <div class="video-slide-wrapper" data-video-slide>
+                <div class="video-thumbnail-container">
+                  {% comment %} loading="lazy" added — was missing in original {% endcomment %}
+                  <img
+                    src="{% if thumbnail_video_thumbnail != blank %}{{ thumbnail_video_thumbnail | image_url: width: 800 }}{% else %}https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg{% endif %}"
+                    class="video-thumbnail"
+                    alt="Video thumbnail"
+                    loading="lazy"
+                    data-video-thumbnail>
+                </div>
+                <button class="video-play-button" data-play-video>
+                  <svg width="68" height="48" viewBox="0 0 68 48" focusable="false" aria-hidden="true">
+                    <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20" fill="white"/>
+                  </svg>
+                </button>
+                <div class="video-iframe-container" data-video-iframe-container></div>
+              </div>
+            {% elsif thumbnail_img != blank %}
+              {% comment %} srcset + sizes added — was src-only in original {% endcomment %}
+              <img
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-nj-src="{{ thumbnail_img | image_url: width: 800 }}"
+                data-nj-srcset="{{ thumbnail_img | image_url: width: 400 }} 400w,
+                        {{ thumbnail_img | image_url: width: 800 }} 800w,
+                        {{ thumbnail_img | image_url: width: 1200 }} 1200w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 600px"
+                class="carousel-image"
+                alt="Carousel slide"
+                loading="lazy">
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+
+    </div>{% comment %} /.product-carousel {% endcomment %}
+
+    {% comment %} ── Navigation arrows + dots ───────────────────────────── {% endcomment %}
+    {% assign meta_video_count = 0 %}
+    {% if has_meta_video %}{% assign meta_video_count = 1 %}{% endif %}
+    {% assign total_slides = media_count | plus: slides_data.size | plus: meta_video_count %}
+
+    {% if total_slides > 1 %}
+      <button class="carousel-nav carousel-nav-prev" data-carousel-prev aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="carousel-nav carousel-nav-next" data-carousel-next aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <div class="carousel-dots" data-carousel-dots>
+        {% for i in (1..total_slides) %}
+          <button
+            class="carousel-dot{% if forloop.first %} active{% endif %}"
+            data-dot-index="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}">
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>{% comment %} /.product-carousel-wrapper {% endcomment %}
+
+  {% comment %}
+    ── Fullscreen modal — lazy DOM via <template> ────────────────────────
+    BEFORE: ~12 DOM nodes rendered on every page load.
+    AFTER:  zero DOM impact. JS clones this template on the FIRST openModal()
+            call and appends it to the container. Subsequent opens reuse it.
+    ─────────────────────────────────────────────────────────────────────
+  {% endcomment %}
+  <template id="fullscreen-modal-tpl">
+    <div class="fullscreen-modal" data-fullscreen-modal>
+      <div class="fullscreen-modal-background"></div>
+      <div class="fullscreen-modal-content">
+        <button class="fullscreen-close-btn" data-fullscreen-close aria-label="Close">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <button class="modal-nav modal-nav-prev" data-modal-prev aria-label="Previous">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" focusable="false" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="modal-nav modal-nav-next" data-modal-next aria-label="Next">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" focusable="false" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <div class="modal-slide-container" data-modal-slide-container></div>
+        <div class="modal-dots" data-modal-dots></div>
+      </div>
+    </div>
+  </template>
+
+</div>{% comment %} /.product-media-container {% endcomment %}

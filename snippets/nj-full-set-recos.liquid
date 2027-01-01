@@ -1,0 +1,338 @@
+{%- comment -%}
+  NJ "Also Available as a Full Set" (added 30 Nov 2026). Desktop / Mini PC pages only.
+  Sources, in order:
+    1. Manual: product metafield custom.full_set_products (list of products) - overrides auto.
+    2. Auto: in-stock sets in the brand collection "<vendor>-all-in-one-desktop-computer-set"
+       plus same-brand sets from "refurbished-all-in-one-desktops-set"; same model first, then processor.
+  Shows max one 22" and one 19" set (22" first). Server-rendered: no extra requests.
+  "Best Value" label: tag the set product best-value.
+{%- endcomment -%}
+{%- liquid
+  assign fs_types = 'Desktop Computers,Desktops,Mini PC' | split: ','
+  assign fs_self = product.title | downcase
+  assign fs_h22 = ''
+  assign fs_h19 = ''
+  assign fs_hx = ''
+  assign fs_ok = false
+  if fs_types contains product.type and product.available
+    unless fs_self contains 'computer set' or fs_self contains 'full set' or fs_self contains 'fullset'
+      assign fs_ok = true
+    endunless
+  endif
+  assign fs_refs = product.metafields.custom.full_set_products.value
+  assign fs_list = ''
+  if fs_ok and fs_refs != blank
+    for p in fs_refs
+      if p.available and p.id != product.id
+        assign fs_list = fs_list | append: '~~' | append: p.title | append: '^^' | append: p.handle | append: '^^' | append: p.price
+      endif
+    endfor
+  elsif fs_ok
+    assign fs_col_handle = product.vendor | handleize | append: '-all-in-one-desktop-computer-set'
+    assign fs_col = collections[fs_col_handle]
+  endif
+-%}
+{%- if fs_ok and fs_refs == blank and fs_col != blank -%}
+  {%- paginate fs_col.products by 250 -%}
+    {%- for p in fs_col.products -%}
+      {%- if p.available and p.id != product.id -%}
+        {%- assign fs_list = fs_list | append: '~~' | append: p.title | append: '^^' | append: p.handle | append: '^^' | append: p.price -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endpaginate -%}
+{%- endif -%}
+{%- comment -%} Also read the all-brand set collection (some sets are not in their brand collection), same vendor only, no duplicates. {%- endcomment -%}
+{%- assign fs_all = collections['refurbished-all-in-one-desktops-set'] -%}
+{%- if fs_ok and fs_refs == blank and fs_all != blank -%}
+  {%- paginate fs_all.products by 250 -%}
+    {%- for p in fs_all.products -%}
+      {%- if p.available and p.id != product.id and p.vendor == product.vendor -%}
+        {%- assign fs_key = '^^' | append: p.handle | append: '^^' -%}
+        {%- unless fs_list contains fs_key -%}
+          {%- assign fs_list = fs_list | append: '~~' | append: p.title | append: '^^' | append: p.handle | append: '^^' | append: p.price -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endpaginate -%}
+{%- endif -%}
+{%- liquid
+  if fs_list != blank
+    assign fs_stop = 'desktop,computer,set,full,fullset,pc,sff,tower,mini,micro,usff,minitower,thin,client,high,performance,business,class,small,form,factor,all,in,one' | split: ','
+    assign fs_cpu_words = 'gen,ryzen,amd,intel,xeon,core,athlon,pentium,celeron,a10,a8,a6,a12,gx' | split: ','
+    assign fs_tiers = 'i3,i5,i7,i9,ryzen3,ryzen5,ryzen7,xeon,a12,a10,a8,a6,gx' | split: ','
+    assign fs_items = product.title | append: '^^__self__^^0' | append: fs_list | split: '~~'
+    assign fs_mymk = ''
+    assign fs_mycpu = ''
+    assign fs_mytier = ''
+    assign b22 = -1
+    assign b19 = -1
+    assign bx = -1
+    assign d22 = 0
+    assign d19 = 0
+    assign dx = 0
+    for it in fs_items
+      assign it_parts = it | split: '^^'
+      assign t = it_parts[0] | replace: '‎', '' | replace: '”', '"'
+      assign segs = t | split: '|'
+      assign words = segs[0] | downcase | replace: 'all-in-one', ' ' | split: ' '
+      assign mk = ''
+      for w in words
+        unless fs_stop contains w
+          assign mk = mk | append: w | append: ' '
+        endunless
+      endfor
+      assign cpu = ''
+      for s in segs offset: 1
+        assign sl = s | downcase
+        if sl contains 'monitor' or sl contains '"'
+          continue
+        endif
+        for cw in fs_cpu_words
+          if sl contains cw
+            assign cpu = sl | remove: 'intel' | remove: 'core' | remove: 'amd' | remove: 'processor' | remove: 'gen' | remove: ' ' | remove: '-'
+            break
+          endif
+        endfor
+        if cpu != ''
+          break
+        endif
+        assign sl_s = sl | strip
+        if sl_s.size > 0 and sl_s.size <= 8
+          unless sl_s contains 'win' or sl_s contains 'dual'
+            assign mk = mk | append: sl_s | append: ' '
+          endunless
+        endif
+      endfor
+      assign mk = mk | strip
+      assign tier = ''
+      for tr in fs_tiers
+        if cpu contains tr
+          assign tier = tr
+          break
+        endif
+      endfor
+      if it_parts[1] == '__self__'
+        assign fs_mymk = mk
+        assign fs_mycpu = cpu
+        assign fs_mytier = tier
+        continue
+      endif
+      comment
+        Closeness score (model first): same model+CPU 100 > same model+CPU class 80 > same model 70 > same CPU 60 > same CPU class 30 > same brand 0.
+        Manual picks (metafield) all count as exact. Ties go to the set priced closest to this product.
+      endcomment
+      assign score = 0
+      if fs_refs != blank
+        assign score = 100
+      elsif mk == fs_mymk and cpu != '' and cpu == fs_mycpu
+        assign score = 100
+      elsif mk == fs_mymk and mk != '' and tier != '' and tier == fs_mytier
+        assign score = 80
+      elsif mk == fs_mymk and mk != ''
+        assign score = 70
+      elsif cpu != '' and cpu == fs_mycpu
+        assign score = 60
+      elsif tier != '' and tier == fs_mytier
+        assign score = 30
+      endif
+      assign diff = it_parts[2] | minus: product.price | abs
+      assign tl = t | downcase | replace: ' inch', '"' | replace: '-inch', '"'
+      if tl contains '22"'
+        if score > b22 or score == b22 and diff < d22
+          assign b22 = score
+          assign d22 = diff
+          assign fs_h22 = it_parts[1]
+        endif
+      elsif tl contains '19"'
+        if score > b19 or score == b19 and diff < d19
+          assign b19 = score
+          assign d19 = diff
+          assign fs_h19 = it_parts[1]
+        endif
+      elsif score > bx or score == bx and diff < dx
+        assign bx = score
+        assign dx = diff
+        assign fs_hx = it_parts[1]
+      endif
+    endfor
+  endif
+  assign fs_handles = fs_h22 | append: ',' | append: fs_h19 | append: ',' | append: fs_hx | split: ','
+  assign fs_cards = ''
+  assign fs_count = 0
+  assign fs_thumbs = ''
+  assign fs_base = product.selected_or_first_available_variant.price
+  for h in fs_handles
+    if h == blank or fs_count >= 2
+      continue
+    endif
+    assign p = all_products[h]
+    if p == blank
+      continue
+    endif
+    assign fs_count = fs_count | plus: 1
+    assign fs_size = ''
+    if h == fs_h22
+      assign fs_size = '22'
+    elsif h == fs_h19
+      assign fs_size = '19'
+    endif
+    assign fs_price = p.price | money | replace: '.00', '' | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+    assign fs_heading = p.title
+    if fs_size != ''
+      assign fs_heading = 'Full Set with ' | append: fs_size | append: '" Monitor'
+    endif
+    capture fs_card
+      assign fs_extra = p.price | minus: fs_base
+      echo '<a class="nj-fs-card" href="' | append: p.url | append: '">'
+      echo '<span class="nj-fs-card__img">'
+      if p.featured_image
+        echo p.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', width: 200, height: 156, widths: '200,300,400', sizes: '(max-width: 767px) 104px, 200px', alt: p.title
+      endif
+      if fs_size != ''
+        echo '<span class="nj-fs-card__size">' | append: fs_size | append: '″</span>'
+      endif
+      echo '</span>'
+      echo '<span class="nj-fs-card__body">'
+      if p.tags contains 'best-value' or p.tags contains 'Best Value'
+        echo '<span class="nj-fs-card__badge">Best Value</span>'
+      endif
+      echo '<span class="nj-fs-card__title">' | append: fs_heading | append: '</span>'
+      if fs_size != ''
+        echo '<span class="nj-fs-card__model">' | append: p.title | append: '</span>'
+      endif
+      echo '<span class="nj-fs-card__chips"><span>Desktop</span><span>'
+      if fs_size != ''
+        echo fs_size | append: '″ '
+      endif
+      echo 'Monitor</span><span>Keyboard</span><span>Mouse</span></span>'
+      echo '<span class="nj-fs-card__pricerow"><span class="nj-fs-card__price">' | append: fs_price | append: '</span>'
+      if fs_extra > 0
+        assign fs_extra_txt = fs_extra | money | replace: '.00', '' | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+        echo '<span class="nj-fs-card__extra">+' | append: fs_extra_txt | append: ' <span>for monitor, keyboard &amp; mouse</span></span>'
+      endif
+      echo '</span>'
+      echo '<span class="nj-fs-card__cta">View Full Set <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>'
+      echo '</span>'
+      echo '<svg class="nj-fs-card__chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+      echo '</a>'
+    endcapture
+    assign fs_cards = fs_cards | append: fs_card
+    if p.featured_image
+      capture fs_thumb
+        echo p.featured_image | image_url: width: 120 | image_tag: width: 48, height: 48, alt: '', loading: 'eager', class: 'nj-fs-teaser__img'
+      endcapture
+      assign fs_thumbs = fs_thumbs | append: fs_thumb
+    endif
+    if fs_min == blank or p.price < fs_min
+      assign fs_min = p.price
+    endif
+  endfor
+-%}
+{%- if mode == 'teaser' -%}
+  {%- if fs_cards != blank -%}
+  {%- comment -%} Compact teaser near the price; jumps to the full-set section below Delivery Details. {%- endcomment -%}
+  <a class="nj-fs-teaser" href="#nj-full-set" data-nj-fs-teaser onclick="var s=document.getElementById('nj-full-set');if(s){event.preventDefault();s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}">
+    <span class="nj-fs-teaser__tag">Complete setup</span>
+    <span class="nj-fs-teaser__thumbs">{{ fs_thumbs }}</span>
+    <span class="nj-fs-teaser__txt">
+      <span class="nj-fs-teaser__title">Buy the Complete Set & Save More</span>
+      <span class="nj-fs-teaser__sub">From <b>{{ fs_min | money | replace: '.00', '' | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹' }}</b> &middot; with monitor, keyboard &amp; mouse</span>
+    </span>
+    <span class="nj-fs-teaser__cta"><span class="nj-fs-teaser__cta-t">View sets</span> <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+  </a>
+  <style>
+    .nj-fs-teaser{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 6px;padding:3px 10px 3px 10px;box-sizing:border-box;border:1.5px solid #0D77B6;border-left-width:5px;border-radius:10px;background:linear-gradient(90deg,#dcefff 0%,#eef7ff 55%,#fff 100%);color:#353332;text-decoration:none;box-shadow:0 4px 14px rgba(13,119,182,.18);transition:box-shadow .2s ease,transform .2s ease}
+    .nj-fs-teaser:hover{box-shadow:0 6px 18px rgba(13,119,182,.28);transform:translateY(-1px)}
+    .nj-fs-teaser__tag{position:absolute;top:-9px;right:14px;padding:1px 8px;border-radius:999px;background:#EB7555;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:16px;text-transform:uppercase}
+    .nj-fs-teaser:focus-visible{outline:2px solid #0D77B6;outline-offset:2px}
+    .nj-fs-teaser__thumbs{flex:none;display:flex;gap:10px}
+    .nj-fs-teaser__img{display:block;width:48px;height:48px;object-fit:contain;padding:2px;border:1px solid #dbe9f4;border-radius:8px;background:#fff;box-sizing:border-box}
+    @media (max-width:480px){.nj-fs-teaser__thumbs{gap:6px}.nj-fs-teaser{gap:10px}}
+    .nj-fs-teaser__txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+    .nj-fs-teaser__title{font-size:15px;font-weight:800;color:#0b5e91}
+    .nj-fs-teaser__sub{font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nj-fs-teaser__sub b{color:#0a8a5a;font-size:13px}
+    .nj-fs-teaser__cta{flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:999px;background:#0D77B6;color:#fff;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(13,119,182,.35)}
+    .nj-fs-teaser__cta svg{animation:njFsNudge 1.6s ease-in-out infinite}
+    @keyframes njFsNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+    @media (prefers-reduced-motion:reduce){.nj-fs-teaser,.nj-fs-teaser__cta svg{transition:none;animation:none}}
+    @media (max-width:480px){.nj-fs-teaser__cta-t{display:none}.nj-fs-teaser__cta{padding:8px}.nj-fs-teaser__cta svg{width:18px;height:18px}}
+  </style>
+  {%- endif -%}
+{%- elsif fs_cards != blank -%}
+<div class="row nj-fs-row">
+  <div class="col-12">
+    <section class="nj-fs" id="nj-full-set" aria-labelledby="nj-fs-heading">
+      <div class="nj-fs__head">
+        <span class="nj-fs__icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 20.5h6M12 16.5v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <div class="nj-fs__headtxt">
+          <span class="nj-fs__eyebrow">Complete your setup</span>
+          <h2 id="nj-fs-heading" class="nj-fs__title heading-font">Buy the Complete Set & Save More</h2>
+          <p class="nj-fs__sub">Same configuration or equivalent, now with monitor, keyboard &amp; mouse.</p>
+        </div>
+      </div>
+      <div class="nj-fs__grid">{{ fs_cards }}</div>
+    </section>
+  </div>
+</div>
+<style>
+  .nj-fs-row{margin-top:24px}
+  .nj-fs{--fs-blue:#0D77B6;--fs-ink:#1d1d1f;scroll-margin-top:calc(var(--dynamicheaderHeight,120px) + 16px);position:relative;overflow:hidden;padding:22px 24px 24px;border:1px solid #cfe4f2;border-radius:18px;background:radial-gradient(120% 140% at 100% 0%,#e3f1fc 0%,#f5faff 45%,#fff 100%);box-shadow:0 6px 24px rgba(13,119,182,.08);box-sizing:border-box}
+  .nj-fs__head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .nj-fs__icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--fs-blue);color:#fff;box-shadow:0 4px 12px rgba(13,119,182,.3)}
+  .nj-fs__eyebrow{display:inline-block;margin-bottom:2px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fs-blue)}
+  .nj-fs__title{margin:0;font-size:22px;line-height:1.25;font-weight:700;color:var(--fs-ink)}
+  .nj-fs__sub{margin:3px 0 0;font-size:14px;line-height:1.4;color:#5b6470}
+  .nj-fs__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .nj-fs-card{position:relative;display:flex;align-items:center;gap:20px;padding:16px;background:#fff;border:1px solid #e6eef5;border-radius:14px;box-shadow:0 2px 8px rgba(36,40,53,.06);color:inherit;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .nj-fs-card:hover{transform:translateY(-2px);border-color:#b9d8ef;box-shadow:0 10px 24px rgba(13,119,182,.14)}
+  .nj-fs-card:focus-visible{outline:2px solid var(--fs-blue);outline-offset:2px}
+  .nj-fs-card__img{position:relative;flex:none;width:200px;aspect-ratio:200/156;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;border-radius:12px;background:linear-gradient(160deg,#f3f8fd 0%,#e9f2fa 100%)}
+  .nj-fs-card__img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+  .nj-fs-card__size{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:999px;background:var(--fs-ink);color:#fff;font-size:12px;font-weight:700;line-height:1.5}
+  .nj-fs-card__body{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  .nj-fs-card__badge{position:absolute;top:-1px;right:16px;padding:3px 10px;border-radius:0 0 8px 8px;background:#0a8a5a;color:#fff;font-size:12px;font-weight:700;line-height:1.3}
+  .nj-fs-card__title{font-size:18px;font-weight:700;line-height:1.3;color:var(--fs-ink)}
+  .nj-fs-card__model{font-size:12.5px;line-height:1.4;color:#6b7280;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nj-fs-card__chips{display:flex;flex-wrap:wrap;gap:5px}
+  .nj-fs-card__chips span{padding:3px 9px;border-radius:999px;background:#eef6fc;color:#0b5e91;font-size:11.5px;font-weight:600;line-height:1.4}
+  .nj-fs-card__pricerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+  .nj-fs-card__price{font-size:24px;font-weight:800;color:var(--fs-ink);line-height:1.15}
+  .nj-fs-card__extra{font-size:12.5px;font-weight:700;color:#0a8a5a}
+  .nj-fs-card__extra span{font-weight:500;color:#5b6470}
+  .nj-fs-card__cta{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:9px 20px;border-radius:999px;background:var(--fs-blue);color:#fff;font-size:14px;font-weight:600;line-height:1.2;transition:background .2s ease}
+  .nj-fs-card:hover .nj-fs-card__cta{background:#0a6396}
+  .nj-fs-card__chev{display:none;flex:none;color:var(--fs-blue)}
+  @media (max-width:1024px){
+    .nj-fs-card{gap:14px;padding:14px}
+    .nj-fs-card__img{width:150px}
+    .nj-fs-card__title{font-size:16px}
+    .nj-fs-card__price{font-size:20px}
+  }
+  @media (max-width:767px){
+    .nj-fs-row{margin-top:16px}
+    .nj-fs{padding:16px 12px 14px;border-radius:16px}
+    .nj-fs__head{gap:10px;margin-bottom:12px;align-items:flex-start}
+    .nj-fs__icon{width:38px;height:38px}
+    .nj-fs__icon svg{width:20px;height:20px}
+    .nj-fs__eyebrow{font-size:10px}
+    .nj-fs__title{font-size:18px}
+    .nj-fs__sub{font-size:12.5px}
+    .nj-fs__grid{grid-template-columns:1fr;gap:10px}
+    .nj-fs-card{gap:12px;padding:10px 10px 10px 10px;border-radius:12px}
+    .nj-fs-card:hover{transform:none}
+    .nj-fs-card__img{width:104px;padding:5px;border-radius:10px}
+    .nj-fs-card__size{left:5px;top:5px;padding:1px 6px;font-size:10.5px}
+    .nj-fs-card__badge{position:static;border-radius:10px;padding:2px 8px;font-size:11px}
+    .nj-fs-card__body{gap:4px}
+    .nj-fs-card__title{font-size:15px}
+    .nj-fs-card__model{font-size:11.5px;-webkit-line-clamp:1}
+    .nj-fs-card__chips,.nj-fs-card__cta{display:none}
+    .nj-fs-card__price{font-size:18px}
+    .nj-fs-card__extra{font-size:11.5px}
+    .nj-fs-card__extra span{display:none}
+    .nj-fs-card__chev{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){.nj-fs-card,.nj-fs-card__cta{transition:none}.nj-fs-card:hover{transform:none}}
+</style>
+{%- endif -%}

@@ -1,0 +1,10 @@
+{%- comment -%} Selectable product card for the Desk Setup Builder. Accepts: p, group, checked. Needs nj-bf-product-bits + nj-bf-kind included before. {%- endcomment -%}
+<label class="bf-pick">
+  <input type="radio" name="{{ group }}" value="{{ bf_variant.id }}" data-price="{{ bf_variant.price }}" data-title="{{ bf_title | escape }}" data-kind="{{ bf_kind }}" data-apple="{{ bf_apple }}" data-url="{{ p.url }}"{% if checked %} checked{% endif %}>
+  <span class="bf-pick__card">
+    <span class="bf-pick__img">{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+    <span class="bf-pick__t">{{ bf_title | escape }}</span>
+    {%- if bf_spec != blank -%}<span class="bf-pick__s">{{ bf_spec | escape }}</span>{%- endif -%}
+    <span class="bf-pick__p">{{ bf_variant.price | money | replace: '.00', '' | replace: 'Rs.', '₹' }}</span>
+  </span>
+</label>

@@ -1,0 +1,45 @@
+{%- comment -%}
+  Outputs a store-relative URL with the current language prefix (e.g. /hi) added.
+  Usage: {% render 'locale-url', url: section.settings.link, fallback: '/pages/x' %}
+{%- endcomment -%}
+{%- liquid
+  assign u = url | default: fallback | default: ''
+  assign u = u | strip
+  assign had_value = false
+  if u != ''
+    assign had_value = true
+  endif
+  assign h1 = u | slice: 0, 20
+  if h1 == 'https://newjaisa.com'
+    assign u = u | remove_first: 'https://newjaisa.com'
+  endif
+  assign h2 = u | slice: 0, 24
+  if h2 == 'https://www.newjaisa.com'
+    assign u = u | remove_first: 'https://www.newjaisa.com'
+  endif
+  if u == '' and had_value
+    assign u = '/'
+  endif
+  assign p = routes.root_url
+  assign c0 = u | slice: 0
+  assign c01 = u | slice: 0, 2
+  if p != '/' and c0 == '/' and c01 != '//'
+    assign plen = p | size
+    assign head = u | slice: 0, plen
+    assign nxt = u | slice: plen
+    assign already = false
+    if head == p
+      if nxt == '' or nxt == '/' or nxt == '?' or nxt == '#'
+        assign already = true
+      endif
+    endif
+    unless already
+      if u == '/'
+        assign u = p
+      else
+        assign u = p | append: u
+      endif
+    endunless
+  endif
+  echo u
+-%}

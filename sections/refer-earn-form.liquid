@@ -1,0 +1,71 @@
+{%- comment -%}
+  Refer & Earn — 4. The ONE referral-link form.
+  The form itself is the Loox "Onsite Referrals" app block (Loox generates the link,
+  shows the success state with copy / share buttons, and handles attribution + rewards).
+  This section only frames it in the editorial layout.
+{%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+{%- assign s = section.settings -%}
+{%- assign app_blocks = section.blocks | where: 'type', '@app' -%}
+{%- comment -%} Loox pads its iframe content; pull it back so the form lines up with the heading. {%- endcomment -%}
+{%- comment -%} Loox sizes its iframe with some empty space below the form; the reward line sits above the widget and the section's bottom padding is trimmed so that space reads as normal padding. {%- endcomment -%}
+<style>
+  .re .re-form__fine{margin-top:10px}
+  @media (max-width:767px){
+    .re-form__widget .loox-widget{margin:0 -21px -64px;width:calc(100% + 42px);max-width:none}
+    .re .re-form__body{padding-bottom:28px}
+  }
+  @media (min-width:768px){ .re .re-form__body{padding-bottom:clamp(24px,3vw,40px)} }
+</style>
+
+<section class="re re-form" id="{{ s.anchor | default: 'refer-form' }}" aria-labelledby="re-form-title-{{ section.id }}">
+  <div class="re-geo re-geo--slash re-form__geo" aria-hidden="true"></div>
+  <div class="re-form__grid">
+    <div class="re-form__media" data-re-rv>
+      {%- if s.image != blank -%}
+        {%- assign form_alt = s.image.alt | default: '' -%}
+        {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(max-width: 767px) 100vw, 50vw', alt: form_alt }}
+      {%- else -%}
+        <div class="re-ph">{{ 'lifestyle-2' | placeholder_svg_tag }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="re-form__body">
+      <span class="re-eye" data-re-rv>{{ s.eyebrow }}</span>
+      <h2 class="re-h2" id="re-form-title-{{ section.id }}" data-re-rv data-re-d="80">{{ s.heading }}</h2>
+      {%- if s.sub != blank -%}<p class="re-lead" data-re-rv data-re-d="140">{{ s.sub }}</p>{%- endif -%}
+      {%- if s.fine != blank -%}<p class="re-form__fine" data-re-rv data-re-d="160">{{ s.fine }}</p>{%- endif -%}
+
+      <div class="re-form__widget" data-re-rv data-re-d="200">
+        {%- if app_blocks.size > 0 -%}
+          <div class="re-form__loading" role="status"><i aria-hidden="true"></i><span>{{ s.loading_text }}</span></div>
+          {%- for block in app_blocks -%}{%- render block -%}{%- endfor -%}
+          <div class="re-form__error" role="alert">{{ s.error_text }}</div>
+        {%- else -%}
+          <p class="re-form__slot">Add the Loox <strong>Onsite Referrals</strong> app block to this section (Theme editor &rarr; this section &rarr; Add block).</p>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: Form",
+  "tag": "div",
+  "class": "re-section re-section--form",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photograph", "info": "Shown beside the form. 1600 × 1200." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Get your referral link" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get started in seconds." },
+    { "type": "text", "id": "sub", "label": "Supporting text", "default": "Enter your details and we’ll generate your personal referral link." },
+    { "type": "text", "id": "fine", "label": "Small print", "default": "Your reward: ₹1,000 in NewJaisa Store Credit or an Amazon Voucher — your choice." },
+    { "type": "text", "id": "loading_text", "label": "Loading message", "default": "Loading your referral form…" },
+    { "type": "richtext", "id": "error_text", "label": "Error message", "default": "<p>The referral form didn’t load. Please refresh the page, or email <a href=\"mailto:referral@newjaisa.com\">referral@newjaisa.com</a> and we’ll send your link.</p>" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "refer-form", "info": "The hero and closing buttons scroll here." }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Refer & Earn: Form" }]
+}
+{% endschema %}

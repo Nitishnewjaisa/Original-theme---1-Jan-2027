@@ -1,0 +1,55 @@
+{{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+{{ 'b2b-industry-privatecss' | asset_url | stylesheet_tag }}
+
+{% render 'b2b-header-enterprise' %}
+
+{% render 'b2b-industry-private-top' %}
+{% render 'b2b-industry-private-bottom' %}
+
+{% render 'b2b-footer-enterprise' %}
+
+<script src="{{ 'b2b-scripts.js' | asset_url }}" defer></script>
+<script src="{{ 'b2b-industry-private.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Industry Private",
+  "tag": "section",
+  "class": "ent-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "Preserve Runway. Deploy Fast."
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted)",
+      "default": "IT for Startups & Private Enterprise"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "From bootstrapped MVPs to Series B scale-ups — NewJaisa delivers certified refurbished laptops, desktops and workstations at 70% below new hardware cost, with Siemens-backed OpEx leasing that keeps hardware off your balance sheet entirely."
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Page URL"
+    },
+    {
+      "type": "url",
+      "id": "pricing_url",
+      "label": "Pricing Page URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Startups & Private Enterprise Page"
+    }
+  ]
+}
+{% endschema %}

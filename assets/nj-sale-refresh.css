@@ -1,0 +1,276 @@
+/* ==========================================================================
+   NewJaisa POST-DIWALI SALE refresh (18-19 Nov 2026)
+   Loaded by: the home custom liquid, NJ PDP / NJ Collection loader sections, the Diwali sale page,
+   and snippets/ott-warrenty.liquid (offer box). Replaces the festive Diwali look with the new banner
+   palette: deep royal blue, cyan and a restrained yellow accent on white. Remove the tags to undo.
+   ========================================================================== */
+:root {
+  --njs-navy: #0a2f6b;
+  --njs-blue: #0d5fb8;
+  --njs-brand: #0d77b6;
+  --njs-cyan: #08b9d4;
+  --njs-yellow: #ffd21f;
+}
+
+html body .nj-diwali-section {
+  --nj-diwali-blue: #0d5fb8;
+  --nj-diwali-blue-hover: #0a4f9c;
+  --nj-diwali-blue-deep: #0a2f6b;
+  --nj-diwali-navy: #0a2f6b;
+  --nj-diwali-sky: #eef5fc;
+  --nj-diwali-gold: #08b9d4;
+  --nj-diwali-gold-hi: #ffd21f;
+  --nj-diwali-gold-deep: #0a8fa6;
+  --nj-diwali-ivory: #f4f8fc;
+  --nj-diwali-cream: #ffffff;
+  --nj-diwali-ink: #0f2238;
+  --nj-diwali-line: rgba(13, 95, 184, 0.14);
+  --nj-diwali-gold-line: rgba(8, 185, 212, 0.35);
+  --nj-diwali-pattern: none;
+  --nj-warm-ink: #0f2238;
+  --nj-warm-muted: #4a6075;
+  --nj-warm-bronze: #0d77b6;
+  --nj-warm-royal: #0d5fb8;
+  --nj-warm-royal-deep: #0a2f6b;
+  --nj-warm-saffron: #0d5fb8;
+  --nj-warm-marigold: #08b9d4;
+  --nj-warm-line: rgba(13, 95, 184, 0.18);
+}
+html body .nj-diwali-section.nj-diwali-tone--ivory {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%) !important;
+}
+html body .nj-diwali-section.nj-diwali-tone--white { background: #ffffff !important; }
+html body .nj-diwali-section.nj-diwali-tone--blue,
+html body .nj-diwali-section.nj-diwali-cd,
+html body .nj-diwali-section .nj-diwali-snap__strip {
+  color: #ffffff !important;
+  box-shadow: 0 18px 40px rgba(10, 47, 107, 0.18) !important;
+  background:
+    radial-gradient(ellipse 45% 120% at 100% 0%, rgba(8, 185, 212, 0.30), transparent 65%),
+    radial-gradient(ellipse 40% 100% at 0% 100%, rgba(13, 119, 182, 0.45), transparent 70%),
+    linear-gradient(120deg, #0a2f6b 0%, #0c4596 55%, #0d5fb8 100%) !important;
+}
+
+/* Card price/offer accents */
+html body .nj-card .nj-card__badge,
+html body .nj-diwali-section .nj-card__badge {
+  background: var(--njs-yellow) !important;
+  color: var(--njs-navy) !important;
+}
+
+/* ---------- Countdown band ---------- */
+html body .nj-diwali-cd__eyebrow { letter-spacing: 0.22em; color: #8fe6f3 !important; }
+html body .nj-diwali-cd__title { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; }
+html body .nj-diwali-cd__title::after { display: none !important; }
+html body .nj-diwali-section .nj-diwali-cd__discount small { color: #ffffff !important; }
+html body .nj-diwali-section .nj-diwali-cd__discount span {
+  color: #0a2f6b !important;
+  background: #ffd21f !important;
+  animation: none !important;
+  box-shadow: 0 6px 18px rgba(255, 210, 31, 0.25) !important;
+}
+html body .nj-diwali-cd__label,
+html body .nj-diwali-section .nj-diwali-cd__coupon-label { color: #ffd21f !important; }
+html body .nj-diwali-cd__unit b {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html body .nj-diwali-cd__unit small,
+html body .nj-diwali-cd__colon { color: #d6ebf8 !important; }
+html body .nj-diwali-cd__perks {
+  border-top: 1px solid rgba(143, 230, 243, 0.25) !important;
+  background: rgba(4, 22, 54, 0.28) !important;
+}
+html body .nj-diwali-cd__ribbon span { color: #0a2f6b !important; background: #ffd21f !important; box-shadow: none !important; }
+html body .nj-diwali-cd__item strong { color: #ffffff !important; }
+html body .nj-diwali-cd__item small { color: #d6ebf8 !important; }
+html body .nj-diwali-cd__item + .nj-diwali-cd__item { border-color: rgba(143, 230, 243, 0.25) !important; }
+html body .nj-diwali-section .nj-diwali-cd__item-icon {
+  animation: none !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(143, 230, 243, 0.45) !important;
+  box-shadow: none !important;
+  color: #8fe6f3 !important;
+}
+html body .nj-diwali-section .nj-diwali-cd__code,
+html body .nj-diwali-section .nj-diwali-cd__copy { color: #0a2f6b !important; }
+html body .nj-diwali-section .nj-diwali-cd__ticket {
+  background: #ffffff !important;
+  border: 2px dashed #ffd21f !important;
+  box-shadow: 0 8px 22px rgba(4, 22, 54, 0.25) !important;
+  color: #0a2f6b !important;
+}
+html body .nj-diwali-section .nj-diwali-cd__ticket::before,
+html body .nj-diwali-section .nj-diwali-cd__ticket::after { display: none !important; }
+html body .nj-diwali-section .nj-diwali-cd__ticket * { background: transparent !important; color: #0a2f6b !important; text-shadow: none !important; }
+html body .nj-diwali-section .nj-diwali-cd__note-text { color: #d6ebf8 !important; }
+
+/* View Sale T&C: clearly visible white pill button */
+html body .nj-diwali-section .nj-diwali-cd__tnc,
+html body .nj-home-cd-link .nj-diwali-cd__tnc {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  border: 1px solid #ffffff !important;
+  background: #ffffff !important;
+  color: #0a2f6b !important;
+  -webkit-text-fill-color: #0a2f6b !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  box-shadow: 0 6px 16px rgba(4, 22, 54, 0.25) !important;
+}
+html body .nj-diwali-section .nj-diwali-cd__tnc svg { color: #0a2f6b !important; fill: currentColor; stroke: currentColor; width: 14px; height: 14px; }
+html body .nj-diwali-section .nj-diwali-cd__tnc:hover { background: #ffd21f !important; border-color: #ffd21f !important; }
+
+/* Buttons: cyan primary like the banner's Shop Now */
+html body .nj-diwali-section .nj-diwali-btn--gold {
+  color: #0a2f6b !important;
+  background: linear-gradient(180deg, #2fd3ea 0%, #08b9d4 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 22px rgba(8, 185, 212, 0.30) !important;
+}
+html body .nj-diwali-section .nj-diwali-btn--gold:hover { background: #22c6de !important; }
+
+/* Headings: solid navy, no shimmer, no ornaments */
+html body .nj-diwali-section .nj-diwali-heading__title {
+  color: #0a2f6b !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  animation: none !important;
+}
+html body .nj-diwali-tone--blue .nj-diwali-heading__title { color: #ffffff !important; }
+html body .nj-diwali-section .nj-diwali-heading__eyebrow { color: #0d77b6 !important; letter-spacing: 0.18em; }
+html body .nj-diwali-tone--blue .nj-diwali-heading__eyebrow,
+html body .nj-diwali-tone--blue .nj-diwali-heading__sub { color: #d6ebf8 !important; }
+html body .nj-diwali-heading__ornament,
+html body .nj-diwali-section .nj-diwali-heading__ornament,
+html body .nj-diwali-section .nj-diwali-heading__spark,
+html body .nj-diwali-section .nj-diwali-heading::before,
+html body .nj-diwali-section .nj-diwali-heading::after,
+html body .nj-diwali-section .nj-diwali-heading__title::before,
+html body .nj-diwali-section .nj-diwali-heading__title::after { display: none !important; }
+
+/* ---------- Product cards: clean white ---------- */
+html body [id^="shopify-section-template--"] .nj-card {
+  border: 1px solid #e3ebf5 !important;
+  background: #fff !important;
+  box-shadow: 0 2px 10px rgba(10, 47, 107, 0.05) !important;
+}
+@media (hover: hover) {
+  html body [id^="shopify-section-template--"] .nj-card:hover {
+    border-color: rgba(13, 95, 184, 0.35) !important;
+    box-shadow: 0 14px 30px rgba(10, 47, 107, 0.12) !important;
+  }
+}
+html body [id^="shopify-section-template--"] .nj-card__discount {
+  color: #0a2f6b !important;
+  background: #fff5c2 !important;
+  border: 1px solid rgba(255, 210, 31, 0.7) !important;
+}
+html body [id^="shopify-section-template--"] .nj-card__pill { color: #2b4766 !important; background: #f1f6fb !important; }
+html body [id^="shopify-section-template--"] .nj-card__config { border-color: #dbe6f2 !important; }
+html body [id^=shopify-section-template--] .nj-card::before,
+html body .nj-card::before { display: none !important; content: none !important; background: none !important; }
+
+/* Shop-by-budget cards */
+html body .nj-diwali-section .nj-diwali-pricecard {
+  background: linear-gradient(180deg, #ffffff 0%, #eef5fc 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 16px 34px rgba(4, 22, 54, 0.22) !important;
+}
+html body .nj-diwali-section .nj-diwali-pricecard__stage { background: radial-gradient(ellipse at center, rgba(13, 95, 184, 0.14), transparent 70%) !important; }
+html body .nj-diwali-section .nj-diwali-pricecard__amount { color: #0a2f6b !important; }
+html body .nj-diwali-section .nj-diwali-pricecard__prefix { color: #0d77b6 !important; }
+
+/* Category tiles: rounded cards instead of arches */
+html body .nj-diwali-section .nj-diwali-cat__visual {
+  border-radius: 18px !important;
+  border: 1px solid #dbe6f2 !important;
+  box-shadow: 0 8px 22px rgba(10, 47, 107, 0.08) !important;
+}
+html body .nj-diwali-section .nj-diwali-cat__visual::before { display: none !important; }
+
+/* ---------- No festive decoration anywhere ---------- */
+html body .nj-diwali-hero-lights,
+html body .nj-diwali-section.nj-diwali-tone--ivory::before,
+html body .nj-diwali-section.nj-diwali-tone--blue::before,
+html body .nj-diwali-section.nj-diwali-categories::after,
+html body .nj-diwali-section.nj-diwali-deals::after,
+html body .nj-diwali-section.nj-diwali-trust::after,
+html body .nj-diwali-section.nj-diwali-budget-band::after,
+html body .nj-diwali-diya,
+html body [class*=diya],
+html body .nj-diwali-kandil,
+html body .nj-diwali-rangoli,
+html body .nj-diwali-crackers,
+html body .nj-diwali-hanger,
+html body .nj-diwali-budget-band__hangers,
+html body .nj-diwali-pricecard__glow,
+html body .nj-diwali-cd__stars,
+html body .nj-diwali-cd__lights,
+html body .nj-diwali-cd__rangoli,
+html body .nj-diwali-cd__kandil,
+html body .nj-diwali-cd__fuse,
+html body .nj-diwali-cat__visual::after,
+html body .nj-diwali-pricecard__visual::after,
+html body .nj-pdp-deco,
+html body .nj-pdp-frame,
+html body .nj-col-shine,
+html body .nj-col-corner,
+html body .nj-offer-flame,
+html body .promo-card-root .njcp-rakhi-icon,
+html body .promo-card-root .njcp-confetti,
+html body .promo-card-root .njcp-sale-hd::after { display: none !important; }
+
+/* Plain clean page background */
+body main#MainContent { background: #ffffff !important; }
+
+/* Product gallery: no frame */
+html body .product-media-container .product-carousel.nj-pdp-framed {
+  border: 0 !important; outline: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html body .product-media-container [class*="thumbnail"] .active img { box-shadow: 0 0 0 2px #0d5fb8 !important; }
+
+/* Diwali sale page: keep product cards inside their grid columns */
+html body .nj-diwali-deals__item { min-width: 0 !important; overflow: hidden; }
+html body .nj-diwali-deals__item > *,
+html body .nj-diwali-deals__item .nj-card { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+
+/* ---------- Offer box on product page / quick view ---------- */
+html body .promo-card-root .njcp-strip {
+  --nj-secondary-blue: #0d77b6;
+  --nj-sky-blue: #08b9d4;
+  --nj-light-blue: #dff4fa;
+  --nj-blue-50: #f2f8fd;
+  --nj-muted: #4a6075;
+  --nj-hairline: rgba(13, 95, 184, 0.18);
+  background: #ffffff !important;
+  border-color: rgba(13, 95, 184, 0.22) !important;
+  box-shadow: 0 10px 28px rgba(10, 47, 107, 0.12) !important;
+}
+html body .promo-card-root .njcp-wrap::before { background: linear-gradient(90deg, #08b9d4, #ffd21f, #08b9d4) !important; }
+html body .promo-card-root .njcp-sale-hd {
+  background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(8, 185, 212, 0.35), transparent 65%), linear-gradient(120deg, #0a2f6b 0%, #0c4596 60%, #0d5fb8 100%) !important;
+}
+html body .promo-card-root .njcp-hd-title { background: none !important; -webkit-text-fill-color: #ffffff !important; color: #ffffff !important; }
+html body .promo-card-root .njcp-sale-hd .njcp-disc-lbl,
+html body .promo-card-root .njcp-sale-hd .njcp-disc-lbl strong { color: #ffffff !important; }
+html body .promo-card-root .njcp-flash-badge { background: #ffd21f !important; color: #0a2f6b !important; }
+html body .promo-card-root .njcp-hd-save { background: linear-gradient(135deg, #ffd21f, #f5b800) !important; color: #0a2f6b !important; }
+html body .promo-card-root .njcp-apply-btn { background: linear-gradient(135deg, #0a2f6b, #0d5fb8 55%, #0a2f6b) !important; }
+html body .promo-card-root .njcp-apply-btn:hover { background: #08b9d4 !important; }
+html body .promo-card-root .njcp-done { background: linear-gradient(180deg, #eef6fd, #ffffff) !important; }
+html body .nj-pdp-congrats {
+  border-color: #08b9d4 !important;
+  background: linear-gradient(160deg, #ffffff 0%, #e8f3fc 100%) !important;
+  box-shadow: 0 24px 60px rgba(10, 47, 107, 0.32), 0 0 0 6px rgba(255, 210, 31, 0.25) !important;
+}
+html body .nj-pdp-congrats__title { color: #0a2f6b !important; }
+html body .nj-pdp-congrats__text { color: #2b4766 !important; }

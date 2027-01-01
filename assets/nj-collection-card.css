@@ -1,0 +1,711 @@
+/* ==========================================================================
+   NewJaisa collection product grid + card
+   Scope: .nj-product-grid (sections/main-collection.liquid) and
+          .nj-card (snippets/collection-card-grid.liquid, also on search)
+   Loaded once per page from the section, replacing the per-card inline
+   <style> block of the previous card (which was emitted 18x per page).
+   ========================================================================== */
+
+.collection-contents,
+.nj-grid-container {
+  container-type: inline-size;
+  container-name: nj-collection;
+}
+
+.nj-product-grid {
+  --nj-cols: 3;
+  --nj-gap: 16px;
+  --nj-brand: #0D77B6;
+  --nj-brand-dark: #0A5F92;
+  --nj-ink: #1a1f26;
+  --nj-muted: #5f6b7a;
+  --nj-line: #e6e9ee;
+  --nj-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(var(--nj-cols), minmax(0, 1fr));
+  gap: var(--nj-gap);
+  margin: 0;
+  width: 100%;
+}
+
+/* neutralise the bootstrap-style column classes still used by promo blocks */
+.nj-product-grid > [class*="col-"] {
+  width: auto;
+  max-width: none;
+  flex: none;
+  padding: 0;
+}
+.nj-product-grid > .nj-product-grid__item {
+  min-width: 0;
+  display: flex;
+}
+.nj-product-grid > .nj-product-grid__item > .product-card-item {
+  width: 100%;
+}
+/* pagination, load more, infinite-scroll sentinel, empty state span the row */
+.nj-product-grid > :not(.nj-product-grid__item):not([class*="promotion_"]) {
+  grid-column: 1 / -1;
+}
+.nj-product-grid > [class*="promotion_"] {
+  grid-column: span 1;
+}
+.nj-product-grid > [class*="promotion_"].nj-product-grid__item--wide {
+  grid-column: span 2;
+}
+.collection_products .nj-product-grid .product-card-item {
+  margin-bottom: 0;
+}
+
+/* ---- responsive column count, driven by the grid container width ---- */
+@container nj-collection (min-width: 1280px) {
+  .nj-product-grid { --nj-cols: 4; }
+}
+@container nj-collection (min-width: 900px) and (max-width: 1279.98px) {
+  .nj-product-grid { --nj-cols: 3; }
+}
+@container nj-collection (min-width: 580px) and (max-width: 899.98px) {
+  .nj-product-grid { --nj-cols: 2; }
+}
+@container nj-collection (max-width: 579.98px) {
+  .nj-product-grid { --nj-cols: 1; --nj-gap: 10px; }
+}
+/* fallback for browsers without container queries (sidebar = 340px >= 1025px) */
+@supports not (container-type: inline-size) {
+  @media (min-width: 1620px) { .nj-product-grid { --nj-cols: 4; } }
+  @media (min-width: 1025px) and (max-width: 1619.98px) { .nj-product-grid { --nj-cols: 3; } }
+  @media (min-width: 620px) and (max-width: 1024.98px) { .nj-product-grid { --nj-cols: 2; } }
+  @media (max-width: 619.98px) { .nj-product-grid { --nj-cols: 1; --nj-gap: 10px; } }
+}
+
+/* ==========================================================================
+   CARD
+   ========================================================================== */
+.nj-card-item {
+  --nj-brand: #0D77B6;
+  --nj-brand-dark: #0A5F92;
+  --nj-ink: #1a1f26;
+  --nj-muted: #5f6b7a;
+  --nj-line: #e6e9ee;
+  --nj-radius: 12px;
+  height: 100%;
+  padding: 0;
+}
+.nj-card-item,
+.nj-card-item *,
+.nj-card-item *::before,
+.nj-card-item *::after {
+  box-sizing: border-box;
+}
+.nj-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--nj-line);
+  border-radius: var(--nj-radius);
+  overflow: hidden;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.nj-card:hover {
+  box-shadow: 0 6px 20px rgba(16, 24, 40, .08);
+  border-color: #d9dee6;
+}
+
+/* full-card link sits UNDER every interactive control */
+.nj-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.nj-card__quickview,
+.nj-card__compare,
+.nj-card__dots,
+.nj-card__title,
+.nj-card__cta,
+.nj-card__badges {
+  position: relative;
+  z-index: 2;
+}
+.nj-card__stamp,
+.nj-card__brand-row,
+.nj-card__rating,
+.nj-card__specs,
+.nj-card__price-row,
+.nj-card__emi,
+.nj-card__meta-row,
+.nj-card__warranty,
+.nj-card__dispatch {
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+}
+.nj-card__rating .loox-rating { pointer-events: auto; }
+
+/* ---------------- image header ---------------- */
+.nj-card__media {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 1px solid var(--nj-line);
+  border-radius: 0;
+}
+.nj-card__img {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border-radius: 0;
+  overflow: hidden;
+}
+.nj-card__frame {
+  position: relative;
+  width: 100%;
+  --image-fit: contain;
+}
+.nj-card__frame::before {
+  content: "";
+  display: block;
+  height: 0;
+  padding-top: var(--imageRatio, 78%);
+}
+.nj-card__frame img,
+.nj-card__frame .placeholder-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 8% 9% 12%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  transition: transform .35s ease;
+}
+.nj-card:hover .nj-card__frame img {
+  transform: scale(1.03);
+}
+.nj-card__frame img.lazyload {
+  filter: blur(6px);
+}
+.nj-card__frame img.lazyloaded {
+  filter: none;
+}
+
+.nj-card__badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 4px;
+  max-width: 55%;
+}
+.nj-card__badges .product-badge {
+  font-size: 10px;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 6px;
+  letter-spacing: .04em;
+}
+
+.nj-card__stamp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: clamp(44px, 20%, 64px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.nj-card__quickview {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--nj-ink);
+  border: 1px solid var(--nj-line);
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  text-decoration: none;
+  cursor: pointer;
+}
+.nj-card__quickview:hover {
+  color: var(--nj-brand);
+  border-color: var(--nj-brand);
+}
+/* style.css sets .product-quickview { padding: 7px 14px; width: auto } under 767px,
+   which left 0px for the icon inside the 28px round button */
+.nj-card .nj-card__quickview {
+  padding: 0;
+  min-height: 0;
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
+}
+.nj-card .nj-card__quickview svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* compare: keeps the theme .compare-checkboxs / .js-compare-checkboxs contract */
+.nj-card__compare {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: auto;
+  display: block;
+}
+.nj-card__compare .compare-checkboxs {
+  position: relative;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+}
+.nj-card__compare .compare-checkboxs input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.nj-card__compare .compare-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--nj-line);
+  background: #fff;
+  color: var(--nj-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.nj-card__compare .compare-label::after,
+.nj-card__compare .compare-label::before { display: none; }
+.nj-card__compare .compare-label:hover {
+  border-color: var(--nj-brand);
+  color: var(--nj-brand);
+}
+/* Selected state follows ONLY the theme class .checked_label (theme.js adds/removes it).
+   Do not style input:checked here: on deselect theme.js runs setAttribute("checked", false) on
+   every compare checkbox, and in HTML a present "checked" attribute means checked whatever its
+   value, so every untouched checkbox turns :checked and every button looked selected. */
+.nj-card__compare .compare-checkboxs.checked_label .compare-label {
+  background: var(--nj-brand);
+  border-color: var(--nj-brand);
+  color: #fff;
+}
+.nj-card__compare .compare-text { font-size: 11px; }
+
+.nj-card__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+}
+.nj-card__dot {
+  width: 7px;
+  height: 7px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c9d0d9;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.nj-card__dot.is-active {
+  background: var(--nj-brand);
+  transform: scale(1.25);
+}
+.nj-card__dot:focus-visible { outline: 2px solid var(--nj-brand); outline-offset: 2px; }
+
+/* ---------------- body ---------------- */
+.nj-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 14px 14px;
+  gap: 6px;
+  color: var(--nj-ink);
+}
+.nj-card__brand-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--nj-muted);
+}
+.nj-card__brand { font-weight: 700; color: var(--nj-brand); }
+.nj-card__model {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nj-card .nj-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(2 * 1.35em);
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--nj-ink);
+  text-decoration: none;
+}
+.nj-card .nj-card__title:hover { color: var(--nj-brand); }
+.nj-card__rating {
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+}
+.nj-card__rating:empty { display: none; }
+.nj-card__rating { gap: 6px; }
+.nj-card__rating-count {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--nj-muted);
+  white-space: nowrap;
+}
+.nj-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nj-card__pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f4f8;
+  color: #3b4653;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* Available RAM / storage configurations. RAM row, then storage row; each row is a
+   link to the product (same URL as the card) that also scrolls horizontally.
+   Scrollbar hidden on touch screens, thin on mouse devices. */
+.nj-card__configs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin-top: 2px;
+}
+.nj-card__configs-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0 16px 2px 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+}
+.nj-card__configs-scroll::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .nj-card__configs-scroll { scrollbar-width: thin; scrollbar-color: #d5dbe3 transparent; padding-bottom: 4px; }
+  .nj-card__configs-scroll::-webkit-scrollbar { display: block; height: 4px; }
+  .nj-card__configs-scroll::-webkit-scrollbar-thumb { background: #d5dbe3; border-radius: 4px; }
+}
+.nj-card__config {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--nj-line);
+  border-radius: 999px;
+  background: #fff;
+  color: #3b4653;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: border-color .15s ease, color .15s ease;
+}
+.nj-card__configs-scroll:hover .nj-card__config {
+  border-color: #c9d0d9;
+}
+.nj-card__configs-scroll .nj-card__config:hover {
+  border-color: var(--nj-brand);
+  color: var(--nj-brand);
+}
+
+.nj-card__price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 4px;
+}
+.nj-card__price {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--nj-ink);
+}
+.nj-card__mrp {
+  font-size: 12px;
+  color: var(--nj-muted);
+}
+.nj-card__discount {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #e8f5ec;
+  color: #1e7a3a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.nj-card__emi {
+  font-size: 11px;
+  color: var(--nj-muted);
+}
+.nj-card__emi strong { color: var(--nj-ink); font-weight: 700; }
+.nj-card__warranty {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #1e7a3a;
+  font-weight: 600;
+}
+/* Warranty + "Ships Within X-Y Days" share one row on desktop; wraps only when the
+   card is too narrow, stacks on the mobile card (see container query below). */
+.nj-card__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.nj-card__dispatch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #eb7555;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nj-card__dispatch svg { flex: none; }
+
+/* CTA pinned to the bottom of every card regardless of title length */
+.nj-card__cta {
+  margin-top: auto;
+  padding-top: 10px;
+}
+.nj-card__form { margin: 0; }
+.nj-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  margin: 0;
+  border: 1px solid var(--nj-brand);
+  border-radius: 8px;
+  background: var(--nj-brand);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  cursor: pointer;
+  text-transform: none;
+  transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.nj-card__btn:hover,
+.nj-card__btn:focus-visible {
+  background: var(--nj-brand-dark);
+  border-color: var(--nj-brand-dark);
+  color: #fff;
+}
+.nj-card__btn:active { transform: translateY(1px); }
+.nj-card__btn[disabled],
+.nj-card__btn--soldout {
+  background: #eef1f4;
+  border-color: #eef1f4;
+  color: #8a94a1;
+  cursor: not-allowed;
+  transform: none;
+}
+.nj-card__btn--soldout:hover { background: #eef1f4; border-color: #eef1f4; color: #8a94a1; }
+/* Pre-order CTA: same red as the store's pre-order badge (#E50047). Add to cart stays brand blue. */
+.nj-card__btn--preorder {
+  background: #EB7555;
+  border-color: #EB7555;
+}
+.nj-card__btn--preorder:hover,
+.nj-card__btn--preorder:focus-visible {
+  background: #C2003C;
+  border-color: #C2003C;
+}
+.nj-card__btn.shake { animation: nj-shake .5s ease; }
+@keyframes nj-shake {
+  20%, 60% { transform: translateX(-3px); }
+  40%, 80% { transform: translateX(3px); }
+}
+.nj-card__error {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #c62828;
+}
+.nj-card__error.hidden,
+.nj-card__error:empty { display: none; }
+
+/* ==========================================================================
+   COMPACT MOBILE CARD (1 per row, image left / info right)
+   ========================================================================== */
+@container nj-collection (max-width: 579.98px) {
+  .nj-card {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    align-items: stretch;
+  }
+  .nj-card__media {
+    border-bottom: 0;
+    border-right: 1px solid var(--nj-line);
+    display: flex;
+    flex-direction: column;
+  }
+  .nj-card__img { flex: 1 1 auto; display: flex; }
+  .nj-card__frame { min-height: 100%; flex: 1 1 auto; }
+  .nj-card__frame::before { padding-top: 100%; }
+  .nj-card__frame img,
+  .nj-card__frame .placeholder-svg { padding: 12% 8% 30%; }
+  .nj-card__badges { top: 6px; left: 6px; max-width: 70%; }
+  .nj-card__badges .product-badge { font-size: 9px; padding: 4px 6px; }
+  .nj-card__stamp { top: 6px; right: 6px; width: clamp(34px, 28%, 48px); }
+  .nj-card__quickview { left: 6px; bottom: 6px; width: 28px; height: 28px; }
+  .nj-card__compare { right: 6px; bottom: 6px; }
+  .nj-card__compare .compare-label { height: 26px; padding: 0 8px; font-size: 10px; }
+  .nj-card__compare .compare-label svg { display: none; }
+  .nj-card__dots { bottom: 40px; }
+  .nj-card__body { padding: 10px 10px 10px; gap: 4px; }
+  .nj-card__brand-row { font-size: 10px; }
+  .nj-card .nj-card__title { font-size: 12.5px; line-height: 1.3; min-height: calc(2 * 1.3em); }
+  .nj-card__rating { min-height: 14px; }
+  .nj-card__specs { gap: 4px; }
+  .nj-card__pill { font-size: 10px; padding: 2px 6px; }
+  .nj-card__specs .nj-card__pill:nth-child(n+5) { display: none; }
+  .nj-card__configs-scroll { gap: 4px; }
+  .nj-card__config { font-size: 10px; padding: 2px 7px; }
+  .nj-card__price { font-size: 16px; }
+  .nj-card__emi, .nj-card__warranty, .nj-card__dispatch { font-size: 10px; }
+  .nj-card__meta-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .nj-card__cta { padding-top: 6px; }
+  .nj-card__btn { height: 36px; min-height: 36px; font-size: 12px; }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 619.98px) {
+    .nj-card { display: grid; grid-template-columns: 40% minmax(0, 1fr); }
+    .nj-card__media { border-bottom: 0; border-right: 1px solid var(--nj-line); }
+    .nj-card__body { padding: 10px; gap: 4px; }
+    .nj-card__meta-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .nj-card__btn { height: 36px; min-height: 36px; font-size: 12px; }
+  }
+}
+
+/* ==========================================================================
+   Collection heading + sidebar alignment (sections/main-collection.liquid)
+   The H1 now sits above .collection-wrapper, so the sort/filter column and
+   the product column start on the same row.
+   ========================================================================== */
+.nj-collection-heading {
+  margin: 0 0 14px;
+  padding: 0 15px;
+}
+@media (min-width: 768px) {
+  .nj-collection-heading { padding: 0 20px; }
+}
+@media (min-width: 1025px) {
+  .nj-collection-heading { padding: 0 32px; }
+  .collection-filter-sidebar .collection-sortby-wrapper { padding: 0 32px 10px; }
+  .collection-filter-sidebar .select-sortby-value { margin: 8px 0 0; min-height: 40px; }
+  .collection-filter-sidebar .filter-drawer-head { padding: 12px 0; margin-bottom: 6px; }
+}
+
+/* ==========================================================================
+   STOCK-STATUS SEQUENCE (per page): in stock -> pre-order -> sold out
+   Uses the state class the card already sets from its own CTA variant
+   (.nj-card-item--preorder / --soldout), so the visual order always matches
+   the button each card shows. Within each group Shopify's chosen sort
+   (best selling, newest ...) is kept. Skipped for price sorts so a customer
+   who sorts by price still gets a strict price sequence.
+   ========================================================================== */
+.collection_products:not(.price-ascending):not(.price-descending) .nj-product-grid > .nj-product-grid__item:has(.nj-card-item--preorder) {
+  order: 1;
+}
+.collection_products:not(.price-ascending):not(.price-descending) .nj-product-grid > .nj-product-grid__item:has(.nj-card-item--soldout) {
+  order: 2;
+}
+/* pagination / load-more / infinite-scroll sentinel always stay after every card */
+.nj-product-grid > :not(.nj-product-grid__item):not([class*="promotion_"]) {
+  order: 3;
+}
+
+/* ==========================================================================
+   GLOBAL PRIORITY MODE (.nj-product-grid--priority): every card of the result
+   is in the DOM, already grouped; the pager shows one slice at a time.
+   ========================================================================== */
+.nj-product-grid > .nj-product-grid__item[hidden] { display: none; }
+.nj-vpager { margin-top: 10px; }
+.nj-vpager .pagination-item.disabled { pointer-events: none; opacity: .4; }

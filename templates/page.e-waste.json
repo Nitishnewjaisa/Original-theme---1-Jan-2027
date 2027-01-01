@@ -1,0 +1,177 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nj-ewaste",
+      "blocks": {
+        "s5": {
+          "type": "service",
+          "settings": {
+            "icon": "chat",
+            "title": "Free E-Waste Consultation",
+            "text": "Talk to our team about your volumes, compliance requirements and disposal plan."
+          }
+        },
+        "s6": {
+          "type": "service",
+          "settings": {
+            "icon": "check",
+            "title": "Free QC & Asset Valuation",
+            "text": "We assess eligible assets and provide a valuation based on their condition and reuse potential."
+          }
+        },
+        "s7": {
+          "type": "service",
+          "settings": {
+            "icon": "shield",
+            "title": "Onsite Data Destruction",
+            "text": "Discuss available onsite data wiping and physical destruction options for your assets."
+          }
+        },
+        "s8": {
+          "type": "service",
+          "settings": {
+            "icon": "doc",
+            "title": "Documentation & Paperwork",
+            "text": "Request applicable handover records, destruction records and recycling documentation."
+          }
+        },
+        "s9": {
+          "type": "service",
+          "settings": {
+            "icon": "truck",
+            "title": "Reverse Logistics & Pickup",
+            "text": "Coordinate packing and collection from your office, warehouse or store, subject to availability."
+          }
+        },
+        "s10": {
+          "type": "service",
+          "settings": {
+            "icon": "home",
+            "title": "Residential E-Waste",
+            "text": "Enquire about collection of old laptops, phones and other eligible household electronics."
+          }
+        },
+        "t11": {
+          "type": "step",
+          "settings": {
+            "title": "Enquire",
+            "text": "Share your requirement, asset details and location."
+          }
+        },
+        "t12": {
+          "type": "step",
+          "settings": {
+            "title": "Free QC & Valuation",
+            "text": "We grade eligible assets and share a quote."
+          }
+        },
+        "t13": {
+          "type": "step",
+          "settings": {
+            "title": "Pickup",
+            "text": "Arrange collection and tracked transport where available."
+          }
+        },
+        "t14": {
+          "type": "step",
+          "settings": {
+            "title": "Data Destruction",
+            "text": "Confirm the agreed data handling or destruction method."
+          }
+        },
+        "t15": {
+          "type": "step",
+          "settings": {
+            "title": "Paperwork",
+            "text": "Receive applicable documentation for your records."
+          }
+        },
+        "q16": {
+          "type": "faq",
+          "settings": {
+            "question": "What types of e-waste items do you accept?",
+            "answer": "<p>We assess laptops, desktops, servers, mobiles, printers and other IT equipment. Contact the team to confirm eligibility for specific devices.</p>"
+          }
+        },
+        "q17": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you pay for old or working electronic devices?",
+            "answer": "<p>Eligible reusable assets may have recoverable value. The final offer depends on assessment, condition, quantity and applicable terms.</p>"
+          }
+        },
+        "q18": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you ensure secure data destruction?",
+            "answer": "<p>Our team can discuss suitable data wiping or physical destruction options, availability and the documentation required for your assets. Confirm the method and scope before pickup.</p>"
+          }
+        },
+        "q19": {
+          "type": "faq",
+          "settings": {
+            "question": "What documentation do you provide after recycling?",
+            "answer": "<p>Available records depend on the service agreed and the asset lot. Discuss handover records, destruction certificates and recycling documents with the team before collection.</p>"
+          }
+        },
+        "q20": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you help us with EPR compliance?",
+            "answer": "<p>We can discuss collection, channelisation and documentation requirements for producers and importers. Confirm the scope and applicable compliance arrangements with our team.</p>"
+          }
+        },
+        "q21": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer e-waste pickup from home?",
+            "answer": "<p>Residential pickup enquiries are welcome. Availability depends on your location, device type, and quantity. Share your details and our team will confirm the options.</p>"
+          }
+        },
+        "c1": {
+          "type": "case",
+          "settings": {
+            "stat": "50+",
+            "stat_label": "government schools",
+            "title": "Improving Educational Outcomes",
+            "summary": "Refurbished laptops and learning software brought to students who had little access to technology.",
+            "details": "The problem: Many government schools in states such as Bihar, Punjab and Himachal Pradesh lacked resources and technology.\nThe solution: Funded by corporate CSR, NewJaisa supplied refurbished laptops to over 50 schools. EI-Shiksha deployed its MindSpark learning software.\nThe outcomes: Higher student engagement, test score improvements reported by schools, a repeatable model for other regions, and teachers trained on the new tools."
+          }
+        }
+      },
+      "block_order": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "q16",
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "c1"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

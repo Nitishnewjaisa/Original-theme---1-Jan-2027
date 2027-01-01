@@ -1,0 +1,253 @@
+.sticky-atc-bar,
+.sticky-atc-bar *,
+.sticky-atc-bar *::before,
+.sticky-atc-bar *::after {
+  box-sizing: border-box;
+}
+
+.sticky-atc-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  box-shadow: 0 -4px 20px rgba(13, 27, 42, 0.1);
+  padding: 8px 20px 7px;
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.32s ease,
+    visibility 0.32s;
+}
+
+.sticky-atc-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sticky-atc-bar .is-hidden {
+  display: none !important;
+}
+
+/* Desktop only — hidden on mobile and tablet */
+@media (max-width: 1199px) {
+  .sticky-atc-bar {
+    display: none !important;
+  }
+}
+
+.sticky-atc-bar__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "product price actions";
+  align-items: center;
+  column-gap: 24px;
+}
+
+.sticky-atc-bar__product {
+  grid-area: product;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sticky-atc-bar__price {
+  grid-area: price;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sticky-atc-bar__actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sticky-atc-bar__image {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.sticky-atc-bar__image img,
+.sticky-atc-bar__image svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sticky-atc-bar__details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sticky-atc-bar__brand {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #0d77b6;
+  line-height: 1.25;
+}
+
+.sticky-atc-bar__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #353332;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.sticky-atc-bar__variant {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #767472;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.sticky-atc-bar__price-now {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #353332;
+  letter-spacing: -0.01em;
+}
+
+.sticky-atc-bar__price-was {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #9a9895;
+  text-decoration: line-through;
+}
+
+.sticky-atc-bar__price-off,
+.sticky-atc-bar__price-promo {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border-radius: 5px;
+  padding: 3px 6px;
+  line-height: 1;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.sticky-atc-bar__price-off {
+  color: #0f9d63;
+  background: #e7f6ef;
+}
+
+.sticky-atc-bar__price-promo {
+  color: #a66a00;
+  background: #fff3d6;
+}
+
+.sticky-atc-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sticky-atc-bar__btn--add {
+  background: #0d77b6;
+  color: #fff;
+  border: 1px solid #0d77b6;
+  min-width: 138px;
+}
+
+.sticky-atc-bar__btn--add:hover {
+  background: #0a5f92;
+  border-color: #0a5f92;
+}
+
+.sticky-atc-bar__btn--buy {
+  background: #fff;
+  color: #0d77b6;
+  border: 1px solid #0d77b6;
+  min-width: 114px;
+}
+
+.sticky-atc-bar__btn--buy:hover {
+  background: #0d77b6;
+  color: #fff;
+}
+
+.sticky-atc-bar__btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sticky-atc-bar__trust {
+  max-width: 1360px;
+  margin: 5px auto 0;
+  padding-top: 4px;
+  border-top: 1px solid #f0f0ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 20px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #767472;
+}
+
+.sticky-atc-bar__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sticky-atc-bar__trust-icon {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  color: #0f9d63;
+}
+
+/* Lift the WhatsApp launcher and back-to-top button clear of the bar */
+body.sticky-atc-bar-visible .popin-floating-container,
+body.sticky-atc-bar-visible #back_to_top {
+  transform: translateY(calc(-1 * var(--sticky-atc-bar-h, 92px)));
+}

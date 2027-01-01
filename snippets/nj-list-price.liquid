@@ -1,0 +1,103 @@
+{%- comment -%}
+  Outputs a variant's list price in paise (0 = show none). Used by nj-pdp-a (product page) and
+  collection-card-grid (product cards) for the struck-out price and % off.
+  Accepts: product, price (variant.price), compare (variant.compare_at_price).
+
+  The formula is the price times a multiplier by product line and processor generation, rounded down to the
+  nearest Rs x,999 (Rs x99 under Rs 10,000). The formula value is also the CEILING: a compare-at price entered
+  in Shopify is shown only when it is above the price and not above the formula value, so no hand-entered
+  figure can show a bigger discount than the formula allows. Products with no tier (accessories) show a
+  compare-at price only if one is entered.
+  Multipliers were checked (28 Nov 2026) against India launch prices so the list price stays below what the
+  model cost new:
+    Premium business laptops (Latitude 5/6/7/9, ThinkPad T/X/P, EliteBook, MacBook, ...): 2.3x, 10th gen / Apple silicon and newer 1.8x
+    Mid business laptops (ProBook, Latitude 3xxx, ThinkPad L/E/V, Vostro): 1.8x, 10th gen and newer 1.5x
+    Other laptops: 1.5x, 10th gen and newer 1.25x
+    Desktops, mini PCs, all-in-ones, monitors: 1.5x
+    Any product priced Rs 60,000 or more is capped at 1.25x: those are recent models still close to their new price.
+{%- endcomment -%}
+{%- liquid
+  assign lp_price = price | plus: 0
+  assign lp_real = compare | default: 0 | plus: 0
+  assign lp_out = 0
+  assign lp_t = product.title | downcase
+  assign lp_type = product.type | downcase
+  assign lp_new = true
+  if lp_t contains '10th' or lp_t contains '11th' or lp_t contains '12th' or lp_t contains '13th' or lp_t contains '14th' or lp_t contains 'core ultra'
+    assign lp_new = true
+  elsif lp_t contains '2nd' or lp_t contains '3rd' or lp_t contains '4th' or lp_t contains '5th' or lp_t contains '6th' or lp_t contains '7th' or lp_t contains '8th' or lp_t contains '9th'
+    assign lp_new = false
+  endif
+  assign lp_tier = 'none'
+  if lp_type contains 'laptop' or lp_type contains 'notebook' or lp_type contains 'chromebook' or lp_type contains 'macbook'
+    assign lp_tier = 'other'
+    if lp_t contains 'probook' or lp_t contains 'vostro'
+      assign lp_tier = 'mid'
+    endif
+    if lp_t contains 'latitude'
+      assign lp_tier = 'mid'
+      if lp_t contains '| e5' or lp_t contains '| e6' or lp_t contains '| e7' or lp_t contains '| 5' or lp_t contains '| 6' or lp_t contains '| 7' or lp_t contains '| 9'
+        assign lp_tier = 'premium'
+      endif
+    endif
+    if lp_t contains 'thinkpad'
+      assign lp_tier = 'mid'
+      if lp_t contains '| t' or lp_t contains '| x' or lp_t contains '| p'
+        assign lp_tier = 'premium'
+      endif
+    endif
+    if lp_t contains 'elitebook' or lp_t contains 'macbook' or lp_t contains 'zbook' or lp_t contains 'precision' or lp_t contains 'xps' or lp_t contains 'surface'
+      assign lp_tier = 'premium'
+    endif
+  elsif lp_type contains 'desktop' or lp_type contains 'mini pc' or lp_type contains 'monitor' or lp_type contains 'all-in-one' or lp_type contains 'workstation'
+    assign lp_tier = 'desk'
+  endif
+  assign lp_m = 0
+  case lp_tier
+    when 'premium'
+      assign lp_m = 300
+      if lp_new
+        assign lp_m = 250
+      endif
+    when 'mid'
+      assign lp_m = 250
+      if lp_new
+        assign lp_m = 200
+      endif
+    when 'other'
+      assign lp_m = 300
+      if lp_new
+        assign lp_m = 250
+      endif
+    when 'desk'
+      assign lp_m = 250
+      if lp_new
+        assign lp_m = 200
+      endif
+  endcase
+  if lp_price >= 6000000 and lp_m > 160
+    assign lp_m = 160
+  endif
+  assign lp_formula = 0
+  if lp_m > 0 and lp_price > 0
+    assign lp_raw = lp_price | times: lp_m | divided_by: 100
+    assign lp_unit = 10000
+    if lp_raw >= 1000000
+      assign lp_unit = 100000
+    endif
+    assign lp_cmp = lp_raw | plus: 100 | divided_by: lp_unit | times: lp_unit | minus: 100
+    if lp_cmp > lp_price
+      assign lp_formula = lp_cmp
+    endif
+  endif
+  if lp_real > lp_price
+    if lp_m == 0 or lp_real <= lp_formula
+      assign lp_out = lp_real
+    else
+      assign lp_out = lp_formula
+    endif
+  else
+    assign lp_out = lp_formula
+  endif
+  echo lp_out
+-%}

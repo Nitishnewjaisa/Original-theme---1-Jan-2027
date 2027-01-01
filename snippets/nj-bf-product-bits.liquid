@@ -1,0 +1,38 @@
+{%- comment -%}
+  NJ Black Friday helper: short title, spec line and the variant whose price is shown (cheapest available,
+  in-stock first, same idea as the collection card). Sets: bf_title, bf_spec, bf_variant.
+  Accepts: p (product). Use with {% include %} so the assigns are visible to the caller.
+{%- endcomment -%}
+{%- liquid
+  assign bf_parts = p.title | split: '|'
+  assign bf_title = bf_parts[0] | strip
+  if bf_parts.size > 1
+    assign bf_p1 = bf_parts[1] | strip
+    assign bf_title = bf_title | append: ' ' | append: bf_p1
+  endif
+  assign bf_spec = ''
+  if bf_parts.size > 2
+    assign bf_spec = bf_parts[2] | strip
+    if bf_parts.size > 3
+      assign bf_p3 = bf_parts[3] | strip
+      assign bf_spec = bf_spec | append: ' · ' | append: bf_p3
+    endif
+  endif
+  assign bf_variant = p.selected_or_first_available_variant
+  assign bf_has_stock = false
+  for v in p.variants
+    if v.available
+      assign v_stock = false
+      if v.inventory_quantity > 0 or v.inventory_management == blank
+        assign v_stock = true
+      endif
+      if v_stock and bf_has_stock == false
+        assign bf_variant = v
+        assign bf_has_stock = true
+      elsif v_stock and v.price < bf_variant.price
+        assign bf_variant = v
+      endif
+    endif
+  endfor
+-%}
+{%- comment -%}bf-v2{%- endcomment -%}

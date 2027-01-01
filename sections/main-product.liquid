@@ -1,0 +1,1422 @@
+{{ 'product.css' | asset_url | stylesheet_tag }}
+<div class="scheme-{{ section.settings.color_scheme }}{% if section.settings.enable_gradient %} gradiant{% endif %} section-padding">
+  <div class="{% if section.settings.enable_sticky_product and section.settings.sticky_type != 'onscroll' %}container{% else %}container-sm{% endif %}">
+    <div class="product__wrapper" data-product-wrapper>
+      {% assign formid = 'productForm' | append: section.id | append: forloop.index %}
+      {% assign current_variant = product.selected_or_first_available_variant %}
+      <div class="row">
+        <div class="col-12 col-md-6 col-sm-12 col-lg-6 col-xl-6 product-media-sticky-col">
+          {% render 'product-featured-media',
+            section: section,
+            product: product,
+            current_variant: current_variant,
+            media_popup: true,
+            template: template
+          %}
+
+          {% comment %} 20th March for PDP Page BB & Live Store — moved here (2026-07-31) so it sits directly under the product image instead of floating below the whole row via a negative-margin hack {% endcomment %}
+          <div
+            class="custom-bb-container"
+            id="desktop-bb-container"
+            style="display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin: 12px 0 0; align-items: stretch; position: relative; z-index: 5;"
+          >
+            <div
+              class="custom-bb-child"
+              onclick="openModalBB()"
+              style="cursor:pointer; flex: 1 1 220px; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background-color:white; box-shadow: 1px 1px 2px #2428351a; border-radius: 10px; min-width: 220px; border: 1px solid #f0f0f0;"
+            >
+              <div style="width:95%; display:flex; justify-content:flex-start; align-items:center; gap:10px;">
+                <img
+                  style="width:28px; height:auto; flex-shrink:0;"
+                  src="{{ 'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/rupee_f6d96583-8f97-4c9b-ae6d-255411a8c7d6.png?v=1730199443' }}/" loading="lazy"
+                  alt="Lifetime buyback guarantee"
+                >
+                <div style="display:flex; flex-direction:column; justify-content:flex-start; gap:1px;">
+                  <span style="font-size:11px; color:#0D77B6; font-weight:bold;">Lifetime Buyback Guarantee</span>
+                  <span style="font-size:11px; color:#353332;">We will buy it at
+                    <span style="font-size:13px; font-weight:600; color:#0fb978; background-color:#defff2; border-radius:10px; padding:0px 4px;">
+                      ₹&nbsp;<span class="buy-b-price">{{ product.selected_or_first_available_variant.price | times: 0.95 | divided_by: 100 | floor }}</span>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:10px; flex-shrink:0; color:#aaa;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+
+            <div
+              class="custom-bb-child"
+              onclick="window.location.href='https://newjaisa.com/pages/store-newjaisa'"
+              style="cursor:pointer; flex: 1 1 220px; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background-color:white; box-shadow: 1px 1px 2px #2428351a; border-radius: 10px; min-width: 220px; border: 1px solid #f0f0f0;"
+            >
+              <div style="width:95%; display:flex; justify-content:flex-start; align-items:center; gap:10px;">
+                <img
+                  style="width:28px; height:auto; flex-shrink:0;"
+                  src="{{ 'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/location_1.png?v=1738573467' }}/" loading="lazy"
+                  alt="Visit our store location"
+                >
+                <div style="display:flex; flex-direction:column; justify-content:flex-start; gap:1px;">
+                  <span style="font-size:11px; color:#0D77B6; font-weight:bold;">Visit Us for Best Store Experience</span>
+                  <span style="font-size:11px; color:#353332;">Know the Location & Drop by Today📍</span>
+                </div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:10px; flex-shrink:0; color:#aaa;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+              </svg>
+            </div>
+          </div>
+          {% comment %} /BB & Live Store {% endcomment %}
+        </div>
+        <div class="col-12 col-md-6 col-lg-6 col-sm-12 col-xl-6">
+          {% if section.settings.enable_sticky_product and section.settings.sticky_type != 'onscroll' %}
+            <div class="product-right-content" data-featured-content>
+          {% endif %}
+          <div
+            class="product-content-wrapper"
+            {% if section.settings.enable_sticky_product == false or section.settings.sticky_type == 'onscroll' %}
+              data-featured-content
+            {% endif %}
+          >
+            {% render 'product-blocks',
+              product: product,
+              current_variant: current_variant,
+              section: section,
+              formid: formid,
+              show_rating_without_count: true,
+              discountPercent: true,
+            mainProduct: true,
+            payments: true
+          %}
+          {% render 'nj-breeze-cart-attributes', product: product %}
+          </div>
+          {% if section.settings.enable_sticky_product and section.settings.sticky_type != 'onscroll' %}
+            {% render 'product-sticky-blocks',
+              product: product,
+              current_variant: current_variant,
+              section: section,
+              formid: formid,
+              show_rating_without_count: true,
+              discountPercent: true,
+              mainProduct: true,
+              payments: true
+            %}
+          {% endif %}
+          {% if section.settings.enable_sticky_product and section.settings.sticky_type != 'onscroll' %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+{% comment %} Fullset Suggestions (added 30 Nov 2026){% endcomment %}
+       {% comment %} Full-set suggestions removed 21 Dec 2026: replaced by desktop add-ons (product-addons). {% render 'nj-full-set-recos', product: product %} {% endcomment %}
+
+      {% comment %} Student Experience — intentionally OUTSIDE the gallery/purchase
+        row above so it never shares a column with, and never reorders, the
+        Gallery, Product Form, Variant Selector, Add to Cart, Buy Now, Breeze,
+        Price, or Inventory markup. Full-width row on its own, below the
+        purchase section. {% endcomment %}
+      <div class="row nj-student-row">
+        <div class="col-12">
+          {% render 'student-experience', product: product %}
+        </div>
+      </div>
+
+<style>
+  @media only screen and (min-width: 1025px) {
+    .product-content-wrapper .product-heading {
+      display: block !important;
+      width: 100%;
+      margin: 0 0 18px !important;
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    /* (2026-07-31) Sticky product image — stays in view while the taller
+       info column (title/price/variant/description/etc) scrolls past,
+       then releases naturally once the row's bottom edge is reached
+       (standard position:sticky behavior, same idea as Amazon's PDP).
+       align-self:flex-start stops the column being stretched to match
+       the row's full height, which would otherwise leave no room to stick. */
+    .product-media-sticky-col {
+      position: sticky;
+      top: calc(var(--dynamicheaderHeight) + 12px);
+      align-self: flex-start;
+    }
+  }
+
+  @media only screen and (max-width: 1024px) {
+    .custom-bb-container {
+      width: 100% !important;       
+      margin-left: 0 !important;  
+      justify-content: center !important; 
+      padding: 0 10px;             
+    }
+    
+    .custom-bb-child {
+       min-width: 100% !important;
+       flex: 1 1 100% !important;
+    }
+  }
+</style>
+
+<div class="accordian-box-popup position-center popup BB-modal" data-side-drawer style="z-index:9999 !important;">
+  <div class="popup-dialog medium">
+    <div class="popup-content" id="bb">
+      <button class="popup-close" title="popup close" aria-label="close" data-side-drawer-close>
+        <svg x="0px" y="0px" viewBox="0 0 11.8 11.8" style="enable-background:new 0 0 11.8 11.8;" fill="currentColor">
+          <path d="M11.5,10.6L6.7,5.9l4.7-4.7c0.2-0.2,0.2-0.6,0-0.8c-0.1-0.1-0.3-0.2-0.4-0.2c0,0,0,0,0,0c-0.2,0-0.3,0.1-0.4,0.2L5.9,5.1 L1.2,0.3c-0.2-0.2-0.6-0.2-0.8,0c-0.2,0.2-0.2,0.6,0,0.8l4.7,4.7l-4.7,4.7c-0.1,0.1-0.2,0.3-0.2,0.4c0,0.3,0.3,0.6,0.6,0.6 c0.2,0,0.3-0.1,0.4-0.2l4.7-4.7l4.7,4.7c0.1,0.1,0.3,0.2,0.4,0.2s0.3-0.1,0.4-0.2C11.7,11.3,11.7,10.9,11.5,10.6z"></path>
+        </svg>
+      </button>
+      <div class="popup-content-inner">
+        <div style="width:98%;background-color:#EB7555;padding:10px 15px;border-radius:10px;margin:0 auto;">
+          <div style="display:flex;justify-content:center;align-items:center;">
+            <img style="width:45px;" src="{{ 'https://cdn.shopify.com/s/files/1/0571/1996/5366/files/indian-rupee.png?v=1730291443'  }}" loading="lazy" alt="Buyback">
+            <h4 style="color:white;">Buyback</h4>
+          </div>
+          <p style="text-align:center;color:#FFC72C;font-size:14px;font-weight:700;">Sell your NewJaisa laptop back to us and get a guaranteed price</p>
+        </div>
+        <p style="text-align:center;color:#353332;letter-spacing:1px;margin:1% 1%;font-weight:700;font-size:12px;">ASSURED BUYBACK PRICE</p>
+        <p style="text-align:center;font-size:25px;font-weight:bold;color:#0DD688;line-height:1;">₹<span class="buy-b-price-2">{{ product.selected_or_first_available_variant.price | times: 0.7351 | divided_by: 100 | floor }}</span></p>
+        <div style="display:flex;justify-content:space-between;align-items:center; margin-top: 1%;width:100%;padding:0px 20px;">
+          <span style="font-size:12px;font-weight:bold;color:#2E4270;">6m</span>
+          <span style="font-size:12px;font-weight:bold;color:#2E4270;">12m</span>
+          <span style="font-size:12px;font-weight:bold;color:#2E4270;">18m</span>
+          <span style="font-size:12px;font-weight:bold;color:#2E4270;">24m</span>
+          <span style="font-size:12px;font-weight:bold;color:#2E4270;">30m</span>
+          <span style="font-size:12px;font-weight:bold;color:#2E4270;">36m</span>
+        </div>
+        <input type="range" id="yearRange" min="6" max="36" value="6" style="width: 100%;min-height:14px !important;color:red;cursor:pointer;" step="6" oninput="updatePriceBB2(this.value)">
+        <p style="text-align:center;font-size:14px;color:#353332;font-weight:bold;margin-left:1%;margin-top:0;padding-top:0;">Within <span id="selectedYear">6</span> Months of Ownership</p>
+        <p style="text-align:center;"><a href="{% render 'locale-prefix' %}/pages/buy-back-policy" style="color:#E50047;">Click Here to Know More<span style="font-style:italic;font-size:12px;"> (T&C Apply)</span></a></p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+
+ {% if product.type == 'Desktop Computers' %}
+    <div class="fullset-monitor-notice">
+      <strong>Monitor Notice:</strong>
+      All-in-One desktop sets may include an equivalent compatible monitor and accessories based on stock availability and product configuration.
+    </div>
+  {% endif %}
+
+    {% comment %}
+      LEGACY 6-REASONS SECTION KEPT AS COMMENT — UNTOUCHED
+    {% endcomment %}
+    {% if section.settings.full_width_content %}
+      <div id="description-{{ section.id }}" class="product-description product-detail-item rte fullwidth-description">
+        {{
+          product.description
+          | replace: '1 Year Pan India Warranty', '6 Months Pan India Warranty (extendable by up to 2 years at purchase)'
+          | replace: '1-Year Pan India Warranty', '6 Months Pan India Warranty (extendable by up to 2 years at purchase)'
+          | replace: '<table', '<div class="table-responsive"><table '
+          | replace: '</table>', '</table></div>'
+        }}
+      </div>
+    {% endif %}
+  </div>
+{% render 'nj-qc-reports', product: product %}
+{% render 'tabs-specs', product: product %}
+{% render 'nj-qc-report', product: product %}
+{% render 'scroll_jacking', product: product %} 
+{%  render 'ceo-photo' , product: product %} 
+{%- comment -%} ================= QC REPORT START (kept as comment, untouched) ================= {%- endcomment -%}
+
+    {% comment %}
+      <div style="margin:8%  auto 0% auto;">
+        <section class="uk-section s-2">
+          <div class="uk-container">
+          </div>
+        </section>
+      </div>
+    {% endcomment %}
+
+
+
+  {% comment %} product.metafields.custom.image blocks kept as comment, untouched {% endcomment %}
+
+  {% liquid
+    assign showBundles = false
+    assign currentProductStatus = false
+    assign availableCount = 0
+    for bProduct in section.settings.bundle_products
+      if bProduct.id == product.id
+        if section.settings.bundle_products.count == 1
+          assign currentProductStatus = true
+        endif
+      else
+        if bProduct.available
+          assign availableCount = availableCount | plus: 1
+        endif
+      endif
+    endfor
+    if currentProductStatus == false and availableCount > 0
+      assign showBundles = true
+    endif
+  %}
+  {% if section.settings.enable_bundle_products
+    and section.settings.bundle_products.count > 0
+    and product.available
+    and showBundles
+  %}
+    <div class="bundle-product-main">
+      <div class="container-sm">
+        <div class="bundle-product-wrapper" data-product-bundle-wrapper>
+          {% render 'bundle-products' %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% if section.settings.enable_sticky_product %}
+  {% render 'sticky-product',
+    product: product,
+    section: section,
+    current_variant: current_variant,
+    discountPercent: true,
+    formid: formid
+  %}
+{% endif %}
+<!-- QUICK HEAL -->
+<!--
+  <div style="background-color:#F1F2F6 !important;padding-bottom:3%;">
+   {% comment %} {% render 'quick-heal' %}
+    {% endcomment %}
+  </div>
+-->
+{% liquid
+  assign pickUpBlock = section.blocks | where: 'type', 'pickup'
+  for block in pickUpBlock
+    assign pickupAvailabilities = current_variant.store_availabilities | where: 'pick_up_enabled', true
+    assign nearestLocation = pickupAvailabilities.first
+    render 'pickupavailability-list', product: product, current_variant: current_variant, pickupAvailabilities: pickupAvailabilities, nearestLocation: nearestLocation
+  endfor
+  for block in section.blocks
+    case block.type
+      when 'query_form'
+        render 'product-query-form', block: block, formTrigger: true
+      when 'size-guide'
+        assign optionName = 'test'
+        for option in product.options
+          assign optionList = settings.size_name | downcase
+          assign currentOptionName = option | downcase
+          if optionList contains currentOptionName
+            assign optionName = currentOptionName
+            assign sizeChart = pages[block.settings.size_chart]
+            if sizeChart != blank
+              render 'size-chart', block: block, sizeGuide: true, sizeChart: sizeChart
+            endif
+            break
+          endif
+        endfor
+    endcase
+  endfor
+  if product.media.size > 0
+    render 'product-featured-media-popup', product: product, section: section, current_variant: current_variant
+  endif
+%}
+<style>
+  #shopify-section-{{ section.id }}{
+    --padding-top: {{ section.settings.top_space_desktop}}px;
+    --padding-bottom: {{ section.settings.bottom_space_desktop}}px;
+  }
+  @media only screen and (max-width:767px) {
+    #shopify-section-{{ section.id }}{
+      --padding-top: {{ section.settings.top_space_mobile }}px !important;
+      --padding-bottom: {{ section.settings.bottom_space_mobile }}px !important;
+    }
+  }
+</style>
+<script>
+  let productId = {{ product.id }};
+  let recentlyViewedProductItems = JSON.parse(
+    window.localStorage.getItem("starlite-recently-viewed-products") || "[]"
+  );
+  if (!isNaN(productId)) {
+    if (!recentlyViewedProductItems.includes(productId)) {
+      recentlyViewedProductItems.unshift(productId);
+    }
+    window.localStorage.setItem(
+      "starlite-recently-viewed-products",
+      JSON.stringify(recentlyViewedProductItems.slice(0, 14))
+    );
+  }
+</script>
+<!-- VIEW CONTENT -->
+<script>
+  window.productData = {
+    id: "{{ product.id }}",
+    title: "{{ product.title | escape }}",
+    price: {{ product.price | divided_by: 100 }},
+    currency: "{{ shop.currency }}",
+    content_type: "product"
+  };
+</script>
+
+{% comment %} Shiprocket Input Color {% endcomment %}
+ {% comment %} {% if template.name == 'product' %}
+  {{ 'shiprocket-edd-fix.js' | asset_url | script_tag }}
+{% endif %} {% endcomment %}
+ {% comment %}  {% endcomment %}
+
+{% schema %}
+{
+  "name": "t:sections.product.name",
+  "tag": "section",
+  "class": "section product-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type":"checkbox",
+      "id":"full_width_content",
+      "label":"t:sections.product.settings.full_width_content.label",
+      "default":false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_product",
+      "label": "t:global.general_labels.enable_sticky_product",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "sticky_type",
+      "label": "t:global.sticky_type.label",
+      "options": [
+        {
+          "label": "t:global.sticky_type.options.onscroll.label",
+          "value": "onscroll"
+        },
+        {
+          "label": "t:global.sticky_type.options.stickyform.label",
+          "value": "stickyform"
+        }
+      ]
+    },
+    {
+        "type": "select",
+        "id": "product_image_size",
+        "label": "t:global.product_image_size.label",
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "t:global.product_image_size.options.auto.label"
+          }, {
+            "value": "landscape",
+            "label": "t:global.product_image_size.options.landscape.label"
+          }, {
+            "value": "portrait",
+            "label": "t:global.product_image_size.options.portrait.label"
+          }, {
+            "value": "square",
+            "label": "t:global.product_image_size.options.square.label"
+          }
+        ]
+      },
+
+    {
+      "type": "header",
+      "content": "t:sections.product.settings.bundle_products_header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_bundle_products",
+      "default": false,
+      "label": "t:sections.product.settings.enable_bundle_products.label"
+    },
+    {
+      "type": "text",
+      "id": "bundle_heading",
+      "default": "Bundle products",
+      "label": "t:global.general_labels.heading"
+    },
+    {
+      "type": "textarea",
+      "id": "bundle_description",
+      "label": "t:global.general_labels.description"
+    },
+    {
+      "type": "product_list",
+      "id": "bundle_products",
+      "label": "t:global.general_labels.products",
+      "limit": 2
+    },
+    {
+        "type": "select",
+        "id": "bundle_grid_image_size",
+        "label": "t:global.grid_image_size.label",
+        "default": "square",
+        "options": [
+          {
+            "value": "auto",
+            "label": "t:global.grid_image_size.options.auto.label"
+          }, {
+            "value": "landscape",
+            "label": "t:global.grid_image_size.options.landscape.label"
+          }, {
+            "value": "portrait",
+            "label": "t:global.grid_image_size.options.portrait.label"
+          }, {
+            "value": "square",
+            "label": "t:global.grid_image_size.options.square.label"
+          }
+        ]
+      },
+
+    {
+      "type": "header",
+      "content": "Warranty & Setup Add-Ons"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_warranty_all_products",
+      "label": "Enable warranty block on all product types",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "warranty_included_title",
+      "label": "Included warranty heading",
+      "default": "Free 6 Months Warranty"
+    },
+    {
+      "type": "text",
+      "id": "warranty_included_badge",
+      "label": "Included warranty badge",
+      "default": "Included"
+    },
+    {
+      "type": "text",
+      "id": "warranty_included_note",
+      "label": "Included warranty note",
+      "default": "Covers functional hardware defects from invoice date. Automatically included at no extra cost."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_warranty_6m",
+      "label": "Enable Additional 6 Months Warranty",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "warranty_6m_label",
+      "label": "Additional 6 Months label",
+      "default": "Additional 6 Months"
+    },
+    {
+      "type": "text",
+      "id": "warranty_6m_product",
+      "label": "Additional 6 Months service product handle",
+      "info": "Shopify product handle for the 6-month warranty service product."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_warranty_1y",
+      "label": "Enable Additional 1 Year Warranty",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "warranty_1y_label",
+      "label": "Additional 1 Year label",
+      "default": "Additional 1 Year"
+    },
+    {
+      "type": "text",
+      "id": "warranty_1y_product",
+      "label": "Additional 1 Year service product handle",
+      "info": "Shopify product handle for the 1-year warranty service product."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_warranty_2y",
+      "label": "Enable Additional 2 Years Warranty",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "warranty_2y_label",
+      "label": "Additional 2 Years label",
+      "default": "Additional 2 Years"
+    },
+    {
+      "type": "text",
+      "id": "warranty_2y_product",
+      "label": "Additional 2 Years service product handle",
+      "info": "Shopify product handle for the 2-year warranty service product."
+    },
+    {
+      "type": "text",
+      "id": "addon_monitor_collection",
+      "label": "Monitors collection handle",
+      "default": "refurbished-high-performance-monitors-for-work-and-play",
+      "info": "Shopify collection handle for compatible monitors."
+    },
+    {
+      "type": "text",
+      "id": "addon_monitor_sizes",
+      "label": "Monitor sizes (inches)",
+      "default": "19,22",
+      "info": "Comma-separated screen sizes shown in the desktop monitor dropdown, e.g. 19,22."
+    },
+    {
+      "type": "image_picker",
+      "id": "setup_monitor_image",
+      "label": "Setup tile image: Monitor",
+      "info": "Shown on the Monitor tile before a monitor is chosen. Leave empty to use the monitor's own product photo."
+    },
+    {
+      "type": "image_picker",
+      "id": "setup_kb_image",
+      "label": "Setup tile image: Keyboard & Mouse",
+      "info": "Leave empty to use the keyboard/mouse product photo."
+    },
+    {
+      "type": "image_picker",
+      "id": "setup_speaker_image",
+      "label": "Setup tile image: Speakers",
+      "info": "Leave empty to use the speaker product photo."
+    },
+    {
+      "type": "text",
+      "id": "addon_kb_collection",
+      "label": "Keyboard / combo collection handle",
+      "default": "keyboards",
+      "info": "Shopify collection handle for keyboards and combos."
+    },
+    {
+      "type": "text",
+      "id": "addon_mouse_collection",
+      "label": "Mouse collection handle",
+      "default": "mouse",
+      "info": "Shopify collection handle for mice."
+    },
+    {
+      "type": "text",
+      "id": "addon_accessories_collection",
+      "label": "Speakers & other accessories collection handle",
+      "default": "accessories",
+      "info": "Shopify collection handle for speakers and other accessories."
+    },
+
+    {
+      "type": "header",
+      "content": "t:global.general_labels.colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "primary",
+      "label": "t:global.color_scheme.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_gradient",
+      "label": "t:global.general_labels.gradient",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:global.section_padding.label"
+    },
+    {
+      "type": "range",
+      "id": "top_space_desktop",
+      "label": "t:global.section_padding.options.top_space_desktop.label",
+      "default": 10,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "bottom_space_desktop",
+      "label": "t:global.section_padding.options.bottom_space_desktop.label",
+      "default": 70,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "top_space_mobile",
+      "label": "t:global.section_padding.options.top_space_mobile.label",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "type": "range",
+      "id": "bottom_space_mobile",
+      "label": "t:global.section_padding.options.bottom_space_mobile.label",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+
+    {
+      "type": "sku",
+      "name": "t:global.product_block.sku.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "vendor",
+      "name": "t:global.product_block.vendor.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:global.general_labels.text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:global.product_block.custom_liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:global.product_block.custom_liquid.settings.custom_liquid.label",
+          "info": "t:global.product_block.custom_liquid.settings.custom_liquid.info"
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "t:global.product_block.countdown.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading_text",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "t:global.product_block.countdown.settings.end_date.label",
+          "info": "t:global.product_block.countdown.settings.end_date.info"
+        }
+      ]
+    },
+    {
+      "type": "Icon-with-text",
+      "name": "t:global.product_block.icon_with_text.name",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:global.product_block.icon_with_text.settings.icon_1_header.content"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon1",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text1",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.icon_with_text.settings.icon_2_header.content"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon2",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text2",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.icon_with_text.settings.icon_3_header.content"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon3",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text3",
+          "label": "t:global.general_labels.text"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:global.general_labels.title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "nj_condition_text",
+          "label": "Condition text under the title (refurbished products)",
+          "default": "Superb condition"
+        },
+        {
+          "type": "checkbox",
+          "id": "nj_show_rating",
+          "label": "Show rating row under the title",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "nj_qc_text",
+          "label": "Quality text in the rating row",
+          "default": "72-point quality checked"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "t:global.general_labels.description",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "description_visibility",
+          "label": "t:global.general_labels.description_visibility",
+          "default": "always",
+          "options": [
+            {
+              "label": "t:global.section_visibility.options.always.label",
+              "value": "always"
+            },
+            {
+              "label": "t:global.section_visibility.options.small.label",
+              "value": "small"
+            },
+            {
+              "label": "t:global.section_visibility.options.large.label",
+              "value": "large"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "size-guide",
+      "name": "t:sections.product.blocks.size-guide.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:global.general_labels.heading",
+          "default": "Size guide"
+        },
+        {
+          "type": "page",
+          "id": "size_chart",
+          "label": "t:sections.product.blocks.size-guide.size_chart.label"
+        }
+      ]
+    },
+    {
+      "type": "inventory-status",
+      "name": "t:sections.product.blocks.inventory-status.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "inventory-status",
+          "label": "t:sections.product.blocks.inventory-status.settings.inventory-status.label",
+          "info": "t:sections.product.blocks.inventory-status.settings.inventory-status.info",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "product-accordion",
+      "name": "t:sections.product.blocks.product-accordion.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:global.product_block.icon_with_text.settings.icon_1_header.content"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon1",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text1",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "textarea",
+          "id": "description1",
+          "label": "t:global.general_labels.description"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.icon_with_text.settings.icon_2_header.content"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon2",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text2",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "textarea",
+          "id": "description2",
+          "label": "t:global.general_labels.description"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.icon_with_text.settings.icon_3_header.content"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon3",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text3",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "textarea",
+          "id": "description3",
+          "label": "t:global.general_labels.description"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.icon_with_text.settings.icon_4_header.content"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon4",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text4",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "textarea",
+          "id": "description4",
+          "label": "t:global.general_labels.description"
+        }
+      ]
+    },
+    {
+      "type": "custom-content",
+      "name": "t:global.product_block.custom_content.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "first_discription",
+          "label": "t:global.product_block.custom_content.settings.first_discription.label"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "description_heading",
+          "label": "t:global.product_block.custom_content.settings.description.label"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.custom_content.settings.content_1"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon1",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text1",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "richtext",
+          "id": "description1",
+          "label": "t:global.general_labels.description"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.custom_content.settings.content_2"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon2",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text2",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "richtext",
+          "id": "description2",
+          "label": "t:global.general_labels.description"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.custom_content.settings.content_3"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon3",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text3",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "richtext",
+          "id": "description3",
+          "label": "t:global.general_labels.description"
+        },
+        {
+          "type": "header",
+          "content": "t:global.product_block.custom_content.settings.content_4"
+        },
+        {
+          "type": "textarea",
+          "id": "svg_icon4",
+          "label": "t:global.product_block.icon_with_text.settings.svg_icon.label"
+        },
+        {
+          "type": "text",
+          "id": "text4",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "richtext",
+          "id": "description4",
+          "label": "t:global.general_labels.description"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "t:global.product_block.price.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "nj_show_bf_panel",
+          "label": "Show Black Friday panel next to the price (during the sale)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "nj_price_label",
+          "label": "Label above the price",
+          "default": "Today's price"
+        },
+        {
+          "type": "number",
+          "id": "nj_low_stock",
+          "label": "Show 'Only X left' when stock is at or below",
+          "default": 5
+        },
+        {
+          "type": "select",
+          "id": "nj_bb_style",
+          "label": "Price box colour",
+          "options": [
+            { "value": "blue", "label": "Brand blue" },
+            { "value": "navy", "label": "Navy" },
+            { "value": "light", "label": "Light blue tint" }
+          ],
+          "default": "blue"
+        },
+        {
+          "type": "text",
+          "id": "nj_mrp_label",
+          "label": "MRP label (shown when a compare-at price is set)",
+          "default": "MRP"
+        },
+        {
+          "type": "text",
+          "id": "nj_tax_text",
+          "label": "Tax note under the price",
+          "default": "Inclusive of all taxes"
+        },
+        {
+          "type": "checkbox",
+          "id": "nj_show_bf_timer",
+          "label": "Show Black Friday bar under the price",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_shipping_content",
+          "label": "t:global.product_block.price.settings.hide_shipping_content.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "t:global.product_block.rating.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "pickup",
+      "name": "t:sections.product.blocks.pickup.name",
+      "limit": 1
+    },
+    {
+      "type": "shareicons",
+      "name": "t:sections.product.blocks.shareicons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "facebook",
+          "label": "t:sections.product.blocks.shareicons.options.facebook",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "twitter",
+          "label": "t:sections.product.blocks.shareicons.options.twitter",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "linkedin",
+          "label": "t:sections.product.blocks.shareicons.options.linkedin",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "pininterest",
+          "label": "t:sections.product.blocks.shareicons.options.pinterest",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "query_form",
+      "name": "t:sections.product.blocks.query_form.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.product.blocks.query_form.settings.label",
+          "info": "t:sections.product.blocks.query_form.settings.info",
+          "default": "Ask a question"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_query_form_with_share",
+          "label": "t:sections.product.blocks.query_form.settings.is_query_form_with_share.label",
+          "info": "t:sections.product.blocks.query_form.settings.is_query_form_with_share.info",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "t:global.general_labels.colors"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "default": "primary",
+          "label": "t:global.color_scheme.label"
+        }
+      ]
+    },
+    {
+      "type": "quantity_selector",
+      "name": "t:global.product_block.quantity_selector.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity_label",
+          "label": "t:global.product_block.quantity_selector.settings.show_quantity_label.label",
+          "default": true
+        }
+      ]
+    },
+     {
+      "type":"payu_widget",
+      "name":"payu_widget"
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:global.product_block.variant_picker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_type",
+          "options": [
+            {
+              "value": "dropdown",
+              "label": "t:global.product_block.variant_picker.settings.picker_type.options.dropdown.label"
+            },
+            {
+              "value": "button",
+              "label": "t:global.product_block.variant_picker.settings.picker_type.options.button.label"
+            }
+          ],
+          "default": "button",
+          "label": "t:global.product_block.variant_picker.settings.picker_type.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_varaint_labels",
+          "label": "t:global.product_block.variant_picker.settings.show_varaint_labels.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "t:global.product_block.buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "t:global.product_block.buttons.settings.show_dynamic_checkout.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_recipient_form",
+          "default": false,
+          "label": "t:sections.product.blocks.buttons.settings.label",
+          "info": "t:sections.product.blocks.buttons.settings.info"
+        },
+        {
+          "type": "text",
+          "id": "add_multipliers",
+          "label": "t:global.product_block.buttons.settings.add_multipliers.label",
+          "info": "t:global.product_block.buttons.settings.add_multipliers.info"
+        }
+      ]
+    },
+    {
+      "type": "complementary_products",
+      "name": "t:sections.product.blocks.complementary_products.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.product.blocks.complementary_products.settings.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:global.general_labels.heading",
+          "default": "Pairs well with"
+        },
+        {
+          "type": "range",
+          "id": "products_count",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "label": "t:sections.product.blocks.complementary_products.settings.products_count.label",
+          "default": 8
+        }
+      ]
+    },
+    {
+      "type": "payment-icons",
+      "name": "t:sections.product.blocks.payment-icons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "sticky_form",
+          "label": "t:global.general_labels.sticky_form",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_payment_icons",
+          "label": "t:sections.product.blocks.payment-icons.settings.enable_payment_icons.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "product_variations",
+      "name": "t:global.product_block.product_variations.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:global.product_block.product_variations.settings.info"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:global.product_block.product_variations.settings.heading.label"
+        },
+        {
+          "type": "product_list",
+          "id": "variation_products",
+          "label": "t:global.product_block.product_variations.settings.variation_products.label",
+          "info": "t:global.product_block.product_variations.settings.variation_products.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_image",
+          "default": true,
+          "label": "t:global.product_block.product_variations.settings.show_image.label",
+          "info": "t:global.product_block.product_variations.settings.show_image.info"
+        }
+      ]
+    },
+    {
+      "type":"information_content",
+      "name":"t:global.product_block.information_content.name",
+      "limit":1,
+      "settings":[
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:global.general_labels.text"
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "t:global.product_block.information_content.settings.type.label",
+          "default":"drawer",
+          "options":[
+            {
+              "label":"t:global.product_block.information_content.settings.type.options.drawer",
+              "value":"drawer"
+            },
+            {
+              "label":"t:global.general_labels.link",
+              "value":"link"
+            }
+          ]
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:global.general_labels.link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'bundle-products' section,product %}"
+  to: "{% render 'bundle-products' %}"
+  position: 12761..12791
+{% endcomment %}

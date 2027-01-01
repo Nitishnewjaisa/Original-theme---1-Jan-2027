@@ -1,0 +1,93 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-page": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "banner_image": "shopify://shop_images/shipping.png",
+        "desktop_height": "200px",
+        "mobile_height": "200px",
+        "heading_size": "h1",
+        "seo_heading": "h2",
+        "heading_alignment": "text-center",
+        "page_content": false,
+        "color_scheme": "scheme-d0070b5e-8f91-40a2-951b-38db01eb287d",
+        "enable_gradient": false,
+        "banner_background_color": "#ffffff",
+        "text_color": "",
+        "background_color": "#ffffff",
+        "background_opacity": 0,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "rich_text_eddRy8": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QVDBEm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shipping Policy",
+            "highlight_style": "no_shape",
+            "bg__color": "gradient",
+            "heading_animation": false,
+            "heading_size": "h2",
+            "seo_heading": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QVDBEm"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "section_visibility": "always",
+        "content_width": "large",
+        "content_alignment": "text-center",
+        "content_postion": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 40,
+        "bottom_space_desktop": 10,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 10
+      }
+    },
+    "custom_liquid_AFDNCM": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".policy-container {width: 90%; margin: 0 auto; text-align: left;}",
+        ".policy-title {font-size: 20px; font-weight: 700; margin-top: 2%;}",
+        ".policy-content {margin-top: 1%;}",
+        "@media (max-width: 600px) {.policy-title {font-size: 14px; font-weight: 700; margin-top: 2%; }}"
+      ],
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<div class=\"policy-container\">\n\n  <h3>Shipping & Delivery Policy</h3>\n\n  <ul>\n    <li>\n      All orders are processed within <strong>2–3 business days</strong> (excluding holidays) after receiving your order confirmation email. During this time, the product is prepared and made ready for dispatch.\n    </li>\n\n    <li>\n      Once your product is ready, it will be <strong>dispatched through our courier partners</strong>.\n    </li>\n\n    <li>\n      Delivery typically takes <strong>7–8 business days</strong> to reach your location. Please note that delivery timelines may vary depending on your location.\n    </li>\n\n    <li>\n      After your order is shipped, you will receive a <strong>shipping confirmation email</strong> along with your <strong>tracking ID</strong> to monitor the delivery status.\n    </li>\n\n    <li>\n      <strong>For calculated shipping rates:</strong> Shipping charges for your order will be calculated and displayed at checkout.\n    </li>\n\n    <li>\n      If you haven’t received your order within <strong>15 days</strong> of receiving your shipping confirmation email, please contact us with your name and order number.\n    </li>\n\n    <li>\n      <strong>Email ID :</strong> \n      <a href=\"mailto:support@newjaisa.com\">support@newjaisa.com</a>\n    </li>\n\n    <li>\n      If, for any reason, you are not completely satisfied with a purchase, review our \n      <a href=\"/policies/refund-policy\">Refund and Return Policy</a>.\n    </li>\n  </ul>\n\n  <hr style=\"margin-top:30px;\">\n\n  <p style=\"font-size:14px;color:#555;margin-top:30px;\">\n    <strong>Last Updated:</strong> April 09, 2026\n  </p>\n\n</div>\n<style>\n.policy-container ul {\n  list-style: disc !important;\n  padding-left: 20px !important;\n  margin-left: 0 !important;\n}\n\n.policy-container li {\n  margin-bottom: 10px !important;\n  line-height: 1.6 !important;\n}\n\n.policy-container h3 {\n  font-size: 22px !important;\n  margin-bottom: 15px !important;\n}\n\n.policy-container a {\n  color: #03B4D7 !important;\n  font-weight: bold !important;\n  text-decoration: none;\n}\n\n.policy-container a:hover {\n  text-decoration: underline;\n}\n</style>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 10,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 10,
+        "bottom_space_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "main-page",
+    "rich_text_eddRy8",
+    "custom_liquid_AFDNCM"
+  ]
+}

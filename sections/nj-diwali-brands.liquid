@@ -1,0 +1,231 @@
+{%- comment -%}
+  NJ Diwali — Phase 1.3 Shop by Brands (page.diwali). Grid: desktop up to 6, tablet 3, mobile 2.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign visible_count = 0
+  for block in section.blocks
+    if block.settings.link != blank or block.settings.collection != blank
+      assign visible_count = visible_count | plus: 1
+    endif
+  endfor
+  if request.design_mode
+    assign visible_count = section.blocks.size
+  endif
+  assign desktop_cols = section.settings.desktop_columns | plus: 0
+  if visible_count > 0
+    assign desktop_cols = desktop_cols | at_most: visible_count
+  endif
+-%}
+
+<section
+  class="nj-diwali-section nj-diwali-brands nj-diwali-tone--{{ section.settings.tone }}"
+  id="NjDiwaliBrands-{{ section.id }}"
+  style="--nj-diwali-cols: {{ desktop_cols }};"
+>
+  <div class="nj-diwali-container">
+    {%- render 'nj-diwali-heading',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      subheading: section.settings.subheading
+    -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="nj-diwali-brands__grid" role="list" data-nj-reveal>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign br_collection = block.settings.collection
+            assign br_link = block.settings.link | default: br_collection.url
+            assign br_image = block.settings.image
+            if br_image == blank and br_collection != blank
+              assign br_image = br_collection.featured_image | default: br_collection.products.first.featured_image
+            endif
+          -%}
+          {%- if br_link != blank or request.design_mode -%}
+            <li class="nj-diwali-brands__item" {{ block.shopify_attributes }}>
+              <a
+                class="nj-diwali-brand nj-diwali-brand--{{ block.settings.tint }}{% if br_link == blank %} nj-diwali-is-unlinked{% endif %}"
+                {% if br_link != blank %}href="{% render 'locale-url', url: br_link %}"{% else %}role="link" aria-disabled="true"{% endif %}
+              >
+                <span class="nj-diwali-brand__visual">
+                  {%- if br_image != blank -%}
+                    {{
+                      br_image
+                      | image_url: width: 1000
+                      | image_tag:
+                        class: 'nj-diwali-brand__img',
+                        alt: '',
+                        widths: '300, 400, 500, 600, 800, 1000',
+                        sizes: '(min-width: 990px) 400px, (min-width: 750px) 30vw, 45vw',
+                        loading: 'lazy'
+                    }}
+                  {%- else -%}
+                    {% render 'nj-diwali-icon', name: block.settings.art, art: true %}
+                  {%- endif -%}
+                </span>
+                <span class="nj-diwali-brand__body">
+                  <span class="nj-diwali-brand__name">{{ block.settings.title | escape }}</span>
+                  {%- if block.settings.text != blank -%}
+                    <span class="nj-diwali-brand__text">{{ block.settings.text | escape }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.cta_label != blank -%}
+                    <span class="nj-diwali-brand__cta">{{ block.settings.cta_label | escape }} {% render 'nj-diwali-icon', name: 'arrow' %}</span>
+                  {%- endif -%}
+                </span>
+                {%- if br_link == blank -%}
+                  <span class="nj-diwali-editor-note">Select a collection or link. Hidden on the live page until set.</span>
+                {%- endif -%}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali brands",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "max_blocks": 12,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Top Brands"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting copy",
+      "default": "Trusted Brands. Amazing Value."
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Cards per row on desktop",
+      "info": "Tablet shows 3 and mobile shows 2.",
+      "options": [
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" },
+        { "value": "6", "label": "6" }
+      ],
+      "default": "6"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "white", "label": "Clean white" },
+        { "value": "ivory", "label": "Festive ivory" }
+      ],
+      "default": "white"
+    },
+    {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":56},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":60},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":40},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Brand name",
+          "default": "Brand"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Supplies the link, and the image when no custom image is set."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link",
+          "info": "Optional. Overrides the collection link."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image or brand creative",
+          "info": "Optional."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Supporting text",
+          "info": "Optional."
+        },
+        {
+          "type": "select",
+          "id": "tint",
+          "label": "Card tint",
+          "options": [
+            { "value": "sky", "label": "Sky blue" },
+            { "value": "gold", "label": "Gold" },
+            { "value": "ivory", "label": "Ivory" },
+            { "value": "mint", "label": "Mint" },
+            { "value": "lilac", "label": "Lilac" },
+            { "value": "peach", "label": "Peach" }
+          ],
+          "default": "sky"
+        },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Fallback illustration",
+          "options": [
+            { "value": "laptop", "label": "Laptop" },
+            { "value": "desktop", "label": "Desktop" },
+            { "value": "mini-pc", "label": "Mini PC" },
+            { "value": "aio", "label": "All-in-one" },
+            { "value": "macbook", "label": "MacBook" }
+          ],
+          "default": "laptop"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Call to action",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali brands",
+      "blocks": [
+        { "type": "brand", "settings": { "title": "HP", "tint": "sky" } },
+        { "type": "brand", "settings": { "title": "Dell", "tint": "gold" } },
+        { "type": "brand", "settings": { "title": "Lenovo", "tint": "ivory" } },
+        { "type": "brand", "settings": { "title": "Apple", "tint": "lilac", "art": "macbook" } },
+        { "type": "brand", "settings": { "title": "Acer", "tint": "mint" } },
+        { "type": "brand", "settings": { "title": "Asus", "tint": "peach" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{%- comment -%} Refer & Earn — 5. Why refer (editorial text + value points on hairlines) {%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+{%- assign s = section.settings -%}
+<style>
+  .re-why__copy .re-h2,.re-steps__head .re-h2,.re-faq__head .re-h2{text-wrap:balance}
+  .re-why__copy .re-lead{text-wrap:pretty}
+  .re-why:not(.has-image) .re-why__copy .re-lead{max-width:44ch;margin-top:20px}
+  .re-why:not(.has-image) .re-why__stat span{text-wrap:balance}
+</style>
+{%- capture stats_html -%}
+        <ul class="re-why__stats">
+          {%- for block in section.blocks -%}
+            <li class="re-why__stat" {{ block.shopify_attributes }} data-re-rv data-re-d="{{ forloop.index0 | times: 100 | plus: 160 }}">
+              <b>{{ block.settings.value }}</b><span>{{ block.settings.label }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+{%- endcapture -%}
+
+<section class="re re-why{% if s.image != blank %} has-image{% endif %}" aria-labelledby="re-why-title-{{ section.id }}">
+  <div class="re-w">
+    <div class="re-why__grid">
+      {%- if s.image != blank -%}
+        <div class="re-why__media" data-re-rv>
+          {%- assign why_alt = s.image.alt | default: '' -%}
+          {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(max-width: 767px) 100vw, 50vw', alt: why_alt }}
+        </div>
+      {%- endif -%}
+
+      <div class="re-why__copy">
+        <span class="re-eye" data-re-rv>{{ s.eyebrow }}</span>
+        <h2 class="re-h2" id="re-why-title-{{ section.id }}" data-re-rv data-re-d="80">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="re-lead" data-re-rv data-re-d="140">{{ s.text }}</p>{%- endif -%}
+        {%- if s.image != blank -%}{{ stats_html }}{%- endif -%}
+      </div>
+
+      {%- if s.image == blank -%}
+        {{ stats_html }}
+        <div class="re-why__art" aria-hidden="true">
+          <div class="re-geo re-geo--chamfer"></div>
+          <div class="re-geo re-geo--slash"></div>
+          <div class="re-geo re-geo--line">{%- render 'refer-earn-icon', name: 'chamfer-outline' -%}</div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: Why refer",
+  "tag": "div",
+  "class": "re-section re-section--why",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photograph (optional)", "info": "Leave empty for the typographic layout with brand shapes." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why refer NewJaisa" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You’re sharing more than a discount." },
+    { "type": "textarea", "id": "text", "label": "Supporting text", "default": "You’re helping someone get reliable, high-quality tech for less." }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Value point",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Large text", "default": "72+" },
+        { "type": "text", "id": "label", "label": "Small text", "default": "Quality checks" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Refer & Earn: Why refer",
+    "blocks": [
+      { "type": "point", "settings": { "value": "Certified", "label": "Factory-refurbished technology" } },
+      { "type": "point", "settings": { "value": "72+", "label": "Quality checks before dispatch" } },
+      { "type": "point", "settings": { "value": "6 months", "label": "Free warranty on every purchase" } },
+      { "type": "point", "settings": { "value": "14 days", "label": "Easy returns" } }
+    ]
+  }]
+}
+{% endschema %}

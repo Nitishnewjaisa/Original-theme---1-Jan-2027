@@ -1,0 +1,398 @@
+{%- comment -%}
+  NewJaisa Product Add-Ons & Warranty Configurator (Local Theme Implementation)
+  - Mobile-first, desktop-adaptive customer-facing experience.
+  - Serializes real Shopify catalog data (product, variants, metafields, collections)
+    with zero hardcoded business prices in JavaScript.
+  - Expects: product, current_variant, section, formid.
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = current_variant | default: product.selected_or_first_available_variant
+  assign nj_ptype_lc = product.type | downcase | strip
+  assign nj_title_lc = product.title | downcase
+
+  assign nj_kind = 'other'
+  if nj_ptype_lc contains 'laptop' or nj_ptype_lc contains 'notebook' or nj_ptype_lc contains 'chromebook' or nj_ptype_lc contains 'macbook'
+    assign nj_kind = 'laptop'
+  elsif nj_ptype_lc contains 'desktop' or nj_ptype_lc contains 'mini pc' or nj_ptype_lc == 'aio'
+    assign nj_kind = 'desktop'
+  endif
+
+  assign nj_is_fullset = false
+  if nj_title_lc contains 'computer set' or nj_title_lc contains 'full set' or nj_title_lc contains 'fullset'
+    assign nj_is_fullset = true
+  endif
+
+  assign nj_is_macbook = false
+  if nj_title_lc contains 'macbook' or nj_ptype_lc contains 'macbook'
+    assign nj_is_macbook = true
+  endif
+
+  assign nj_is_chromebook = false
+  assign nj_tags_lc = product.tags | join: ',' | downcase
+  assign nj_values_lc = product.variants | map: 'title' | join: ',' | downcase
+  if nj_title_lc contains 'chromebook' or nj_ptype_lc contains 'chromebook' or nj_tags_lc contains 'chromebook' or nj_values_lc contains 'microsd'
+    assign nj_is_chromebook = true
+  endif
+
+  assign nj_monitor_sizes = section.settings.addon_monitor_sizes | default: '19,22' | strip
+
+  assign nj_eligible_warranty = false
+  if nj_kind == 'laptop' or nj_kind == 'desktop' or section.settings.enable_warranty_all_products
+    assign nj_eligible_warranty = true
+  endif
+
+  assign nj_show_monitors = false
+  if nj_kind == 'desktop' and nj_is_fullset == false
+    assign nj_show_monitors = true
+  endif
+
+  assign nj_brand_raw = product.metafields.custom.brand.value | default: product.vendor | strip
+  assign nj_brand_norm = nj_brand_raw | downcase | strip
+
+  comment
+    Resolve warranty options dynamically from:
+      1. Product metafield `custom.warranty_plans` (JSON/metaobject list)
+      2. Shop metafield `custom.warranty_config`
+      3. Section-configured warranty service products (`warranty_6m_product`, `warranty_1y_product`, `warranty_2y_product`)
+      4. Legacy Shopify warranty variant price deltas (if the product still has a Warranty option)
+    Disabled options or options without a valid configured price are omitted automatically.
+  endcomment
+  assign nj_wty_plans_mf = product.metafields.custom.warranty_plans.value | default: shop.metafields.custom.warranty_config.value
+
+  assign w6_handle = section.settings.warranty_6m_product | append: '' | strip
+  assign w1_handle = section.settings.warranty_1y_product | append: '' | strip
+  assign w2_handle = section.settings.warranty_2y_product | append: '' | strip
+  assign w6_prod = blank
+  assign w1_prod = blank
+  assign w2_prod = blank
+  if w6_handle != blank
+    assign w6_prod = all_products[w6_handle]
+  endif
+  if w1_handle != blank
+    assign w1_prod = all_products[w1_handle]
+  endif
+  if w2_handle != blank
+    assign w2_prod = all_products[w2_handle]
+  endif
+
+  assign col_monitors_handle = section.settings.addon_monitor_collection.handle | default: section.settings.addon_monitor_collection | append: '' | strip
+  if col_monitors_handle == blank
+    assign col_monitors_handle = 'refurbished-high-performance-monitors-for-work-and-play'
+  endif
+  assign col_monitors = collections[col_monitors_handle]
+
+  assign col_kb_handle = section.settings.addon_kb_collection.handle | default: section.settings.addon_kb_collection | append: '' | strip
+  if col_kb_handle == blank
+    assign col_kb_handle = 'keyboards'
+  endif
+  assign col_kb = collections[col_kb_handle]
+
+  assign col_mouse_handle = section.settings.addon_mouse_collection.handle | default: section.settings.addon_mouse_collection | append: '' | strip
+  if col_mouse_handle == blank
+    assign col_mouse_handle = 'mouse'
+  endif
+  assign col_mouse = collections[col_mouse_handle]
+
+  assign col_acc_handle = section.settings.addon_accessories_collection.handle | default: section.settings.addon_accessories_collection | append: '' | strip
+  if col_acc_handle == blank
+    assign col_acc_handle = 'accessories'
+  endif
+  assign col_acc = collections[col_acc_handle]
+
+  assign seen_ids = '|' | append: product.id | append: '|'
+-%}
+
+{%- if product != blank -%}
+  {{ 'nj-product-addons.css' | asset_url | stylesheet_tag }}
+
+  <div
+    class="nj-addons"
+    id="nj-addons-{{ section.id }}"
+    data-nj-addons-root
+    data-product-id="{{ product.id }}"
+    data-product-kind="{{ nj_kind }}"
+    data-product-brand="{{ nj_brand_raw | escape }}"
+    data-product-brand-norm="{{ nj_brand_norm | escape }}"
+    data-form-id="{{ formid }}"
+    data-warranty-eligible="{{ nj_eligible_warranty }}"
+    data-show-monitors="{{ nj_show_monitors }}"
+    data-chromebook="{{ nj_is_chromebook }}"
+    data-warranty-fixed="{{ nj_is_macbook }}"
+    data-monitor-sizes="{{ nj_monitor_sizes | escape }}"
+  >
+    {%- if nj_eligible_warranty -%}
+      {%- render 'product-warranty-selector',
+        product: product,
+        current_variant: current_variant,
+        section: section
+      -%}
+    {%- endif -%}
+
+    {%- comment -%} Chromebooks: warranty (above), then the microSD storage add-on {%- endcomment -%}
+    {%- if nj_is_chromebook -%}
+      {%- render 'product-microsd-selector', product: product, section: section -%}
+    {%- endif -%}
+
+    {%- comment -%} Desktops / mini PCs (not full sets): Monitor, Keyboard & Mouse, Speakers in one setup card (22 Dec 2026).
+      The older product-monitor-selector / product-accessory-selector snippets are no longer rendered. {%- endcomment -%}
+    {%- if nj_show_monitors -%}
+      {%- render 'product-setup-builder', product: product, section: section -%}
+    {%- endif -%}
+
+    {%- comment -%} Real Shopify Data Payload for Client-Side Logic (No Hardcoded Business Prices) {%- endcomment -%}
+    <script type="application/json" data-nj-addons-data>
+      {
+        "currency": {{ shop.currency | json }},
+        "mainProduct": {
+          "id": {{ product.id | json }},
+          "handle": {{ product.handle | json }},
+          "title": {{ product.title | json }},
+          "type": {{ product.type | json }},
+          "kind": {{ nj_kind | json }},
+          "isFullSet": {{ nj_is_fullset | json }},
+          "brand": {{ nj_brand_raw | json }},
+          "brandNorm": {{ nj_brand_norm | json }},
+          "options": {{ product.options | json }},
+          "variants": [
+            {%- for v in product.variants -%}
+              {
+                "id": {{ v.id | json }},
+                "title": {{ v.title | json }},
+                "sku": {{ v.sku | default: '' | json }},
+                "price": {{ v.price | json }},
+                "compare_at_price": {{ v.compare_at_price | default: 0 | json }},
+                "available": {{ v.available | json }},
+                "options": {{ v.options | json }}
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]
+        },
+        "warranty": {
+          "eligible": {{ nj_eligible_warranty | json }},
+          "includedTitle": {{ section.settings.warranty_included_title | default: 'Free 6 Months Warranty' | json }},
+          "includedBadge": {{ section.settings.warranty_included_badge | default: 'Included' | json }},
+          "includedNote": {{ section.settings.warranty_included_note | default: 'Covers functional hardware defects from invoice date. Automatically included at no extra cost.' | json }},
+          "metafieldPlans": {% if nj_wty_plans_mf != blank %}{{ nj_wty_plans_mf | json }}{% else %}null{% endif %},
+          "serviceProducts": [
+            {%- assign w_slots = 'add_6m,add_1y,add_2y' | split: ',' -%}
+            {%- for slot in w_slots -%}
+              {%- liquid
+                case slot
+                  when 'add_6m'
+                    assign w_enabled = section.settings.enable_warranty_6m
+                    assign w_label = section.settings.warranty_6m_label | default: 'Additional 6 Months'
+                    assign w_prod = w6_prod
+                  when 'add_1y'
+                    assign w_enabled = section.settings.enable_warranty_1y
+                    assign w_label = section.settings.warranty_1y_label | default: 'Additional 1 Year'
+                    assign w_prod = w1_prod
+                  when 'add_2y'
+                    assign w_enabled = section.settings.enable_warranty_2y
+                    assign w_label = section.settings.warranty_2y_label | default: 'Additional 2 Years'
+                    assign w_prod = w2_prod
+                endcase
+              -%}
+              {
+                "key": {{ slot | json }},
+                "enabled": {{ w_enabled | default: true | json }},
+                "label": {{ w_label | json }},
+                "product": {% if w_prod != blank %}{
+                  "id": {{ w_prod.id | json }},
+                  "handle": {{ w_prod.handle | json }},
+                  "title": {{ w_prod.title | json }},
+                  "variants": [
+                    {%- for wv in w_prod.variants -%}
+                      {
+                        "id": {{ wv.id | json }},
+                        "title": {{ wv.title | json }},
+                        "price": {{ wv.price | json }},
+                        "category": {{ wv.metafields.custom.device_category.value | default: '' | json }},
+                        "minPrice": {{ wv.metafields.custom.min_price.value | default: 0 | plus: 0 | json }},
+                        "maxPrice": {{ wv.metafields.custom.max_price.value | default: 0 | plus: 0 | json }}
+                      }{%- unless forloop.last -%},{%- endunless -%}
+                    {%- endfor -%}
+                  ]
+                }{% else %}null{% endif %}
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]
+        },
+        "catalog": {
+          "monitors": [
+            {%- assign mon_first = true -%}
+            {%- assign mon_refs = product.metafields.custom.recommended_monitors.value -%}
+            {%- if mon_refs != blank -%}
+              {%- for p in mon_refs -%}
+                {%- assign p_key = '|' | append: p.id | append: '|' -%}
+                {%- unless seen_ids contains p_key -%}
+                  {%- if true -%}
+                  {%- assign v = p.selected_or_first_available_variant -%}
+                  {%- if v -%}
+                    {%- assign p_brand = p.metafields.custom.brand.value | default: p.vendor | strip -%}
+                    {%- assign p_size = p.metafields.custom.display_size.value | default: '' -%}
+                    {%- unless mon_first -%},{%- endunless -%}
+                    {%- assign mon_first = false -%}
+                    {
+                      "id": {{ p.id | json }},
+                      "variantId": {{ v.id | json }},
+                      "handle": {{ p.handle | json }},
+                      "url": {{ p.url | json }},
+                      "title": {{ p.title | json }},
+                      "brand": {{ p_brand | json }},
+                      "brandNorm": {{ p_brand | downcase | strip | json }},
+                      "screenSize": {{ p_size | json }},
+                      "price": {{ v.price | json }},
+                      "compareAtPrice": {{ v.compare_at_price | default: 0 | json }},
+                      "available": {{ v.available | json }},
+                      "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 320 | json }}{% else %}""{% endif %},
+                      "category": "monitor"
+                    }
+                    {%- assign seen_ids = seen_ids | append: p.id | append: '|' -%}
+                  {%- endif -%}
+                {%- endif -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+            {%- if col_monitors != blank -%}
+              {%- paginate col_monitors.products by 60 -%}
+                {%- for p in col_monitors.products -%}
+                  {%- assign p_key = '|' | append: p.id | append: '|' -%}
+                  {%- unless seen_ids contains p_key -%}
+                    {%- if true -%}
+                      {%- assign v = p.selected_or_first_available_variant -%}
+                      {%- if v -%}
+                        {%- assign p_brand = p.metafields.custom.brand.value | default: p.vendor | strip -%}
+                        {%- assign p_size = p.metafields.custom.display_size.value | default: '' -%}
+                        {%- unless mon_first -%},{%- endunless -%}
+                        {%- assign mon_first = false -%}
+                        {
+                          "id": {{ p.id | json }},
+                          "variantId": {{ v.id | json }},
+                          "handle": {{ p.handle | json }},
+                          "url": {{ p.url | json }},
+                          "title": {{ p.title | json }},
+                          "brand": {{ p_brand | json }},
+                          "brandNorm": {{ p_brand | downcase | strip | json }},
+                          "screenSize": {{ p_size | json }},
+                          "price": {{ v.price | json }},
+                          "compareAtPrice": {{ v.compare_at_price | default: 0 | json }},
+                          "available": {{ v.available | json }},
+                          "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 320 | json }}{% else %}""{% endif %},
+                          "category": "monitor"
+                        }
+                        {%- assign seen_ids = seen_ids | append: p.id | append: '|' -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- endpaginate -%}
+            {%- endif -%}
+          ],
+          "accessories": [
+            {%- assign acc_first = true -%}
+            {%- assign acc_refs = product.metafields.custom.recommended_accessories.value -%}
+            {%- if acc_refs != blank -%}
+              {%- for p in acc_refs -%}
+                {%- assign p_key = '|' | append: p.id | append: '|' -%}
+                {%- unless seen_ids contains p_key -%}
+                  {%- if true -%}
+                    {%- assign v = p.selected_or_first_available_variant -%}
+                    {%- if v -%}
+                      {%- assign p_brand = p.metafields.custom.brand.value | default: p.vendor | strip -%}
+                      {%- assign p_type_lc = p.type | downcase -%}
+                      {%- assign p_title_lc = p.title | downcase -%}
+                      {%- assign p_cat = 'accessory' -%}
+                      {%- if p_type_lc contains 'speaker' or p_title_lc contains 'speaker' or p_title_lc contains 'soundbar' -%}
+                        {%- assign p_cat = 'speaker' -%}
+                      {%- elsif p_type_lc contains 'keyboard' or p_title_lc contains 'keyboard' -%}
+                        {%- assign p_cat = 'kb_mouse' -%}
+                      {%- elsif p_type_lc contains 'mouse' or p_title_lc contains 'mouse' -%}
+                        {%- assign p_cat = 'mouse' -%}
+                      {%- endif -%}
+                      {%- unless acc_first -%},{%- endunless -%}
+                      {%- assign acc_first = false -%}
+                      {
+                        "id": {{ p.id | json }},
+                        "variantId": {{ v.id | json }},
+                        "handle": {{ p.handle | json }},
+                        "url": {{ p.url | json }},
+                        "title": {{ p.title | json }},
+                        "type": {{ p.type | json }},
+                        "brand": {{ p_brand | json }},
+                        "brandNorm": {{ p_brand | downcase | strip | json }},
+                        "price": {{ v.price | json }},
+                        "compareAtPrice": {{ v.compare_at_price | default: 0 | json }},
+                        "available": {{ v.available | json }},
+                        "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 320 | json }}{% else %}""{% endif %},
+                        "category": {{ p_cat | json }}
+                      }
+                      {%- assign seen_ids = seen_ids | append: p.id | append: '|' -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+            {%- assign acc_collections = '' -%}
+            {%- if col_kb != blank -%}{%- assign acc_collections = acc_collections | append: col_kb_handle | append: ',' -%}{%- endif -%}
+            {%- if col_mouse != blank -%}{%- assign acc_collections = acc_collections | append: col_mouse_handle | append: ',' -%}{%- endif -%}
+            {%- if col_acc != blank -%}{%- assign acc_collections = acc_collections | append: col_acc_handle | append: ',' -%}{%- endif -%}
+            {%- assign acc_col_handles = acc_collections | split: ',' -%}
+            {%- for ch in acc_col_handles -%}
+              {%- if ch == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign c_obj = collections[ch] -%}
+              {%- if c_obj != blank -%}
+                {%- paginate c_obj.products by 60 -%}
+                  {%- for p in c_obj.products -%}
+                    {%- assign p_key = '|' | append: p.id | append: '|' -%}
+                    {%- unless seen_ids contains p_key -%}
+                      {%- if true -%}
+                        {%- assign v = p.selected_or_first_available_variant -%}
+                        {%- if v -%}
+                          {%- assign p_brand = p.metafields.custom.brand.value | default: p.vendor | strip -%}
+                          {%- assign p_type_lc = p.type | downcase -%}
+                          {%- assign p_title_lc = p.title | downcase -%}
+                          {%- if p_type_lc contains 'laptop' or p_type_lc contains 'desktop' or p_type_lc contains 'monitor' or p_type_lc contains 'mini pc' or p_type_lc contains 'warranty' or p_type_lc contains 'spare' -%}
+                            {%- continue -%}
+                          {%- endif -%}
+                          {%- assign p_cat = 'accessory' -%}
+                          {%- if p_type_lc contains 'speaker' or p_title_lc contains 'speaker' or p_title_lc contains 'soundbar' -%}
+                            {%- assign p_cat = 'speaker' -%}
+                          {%- elsif p_type_lc contains 'keyboard' or p_title_lc contains 'keyboard' -%}
+                            {%- assign p_cat = 'kb_mouse' -%}
+                          {%- elsif p_type_lc contains 'mouse' or p_title_lc contains 'mouse' -%}
+                            {%- assign p_cat = 'mouse' -%}
+                          {%- endif -%}
+                          {%- unless acc_first -%},{%- endunless -%}
+                          {%- assign acc_first = false -%}
+                          {
+                            "id": {{ p.id | json }},
+                            "variantId": {{ v.id | json }},
+                            "handle": {{ p.handle | json }},
+                            "url": {{ p.url | json }},
+                            "title": {{ p.title | json }},
+                            "type": {{ p.type | json }},
+                            "brand": {{ p_brand | json }},
+                            "brandNorm": {{ p_brand | downcase | strip | json }},
+                            "price": {{ v.price | json }},
+                            "compareAtPrice": {{ v.compare_at_price | default: 0 | json }},
+                            "available": {{ v.available | json }},
+                            "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 320 | json }}{% else %}""{% endif %},
+                            "category": {{ p_cat | json }}
+                          }
+                          {%- assign seen_ids = seen_ids | append: p.id | append: '|' -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endunless -%}
+                  {%- endfor -%}
+                {%- endpaginate -%}
+              {%- endif -%}
+            {%- endfor -%}
+          ]
+        }
+      }
+    </script>
+  </div>
+
+  <script src="{{ 'nj-product-addons.js' | asset_url }}" defer></script>
+{%- endif -%}

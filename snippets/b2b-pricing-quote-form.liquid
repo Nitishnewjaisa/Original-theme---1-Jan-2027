@@ -1,0 +1,136 @@
+{% comment %}
+  snippets/pricing-quote-form.liquid
+  Contains: quote request form with validation + success state
+{% endcomment %}
+
+<section class="prc-section prc-section-alt" id="prc-quote" aria-labelledby="prc-qf-heading">
+  <div class="prc-wrap">
+    <div class="prc-quote-wrap">
+
+      <div id="prc-form-area">
+        <h2 class="prc-qf-title" id="prc-qf-heading">Get Your Custom Quote</h2>
+        <p class="prc-qf-sub">Tell us your requirement — our enterprise team responds with a detailed proposal within 4 hours.</p>
+
+        <div class="prc-form-row">
+          <div class="prc-form-group" id="prc-fg-company">
+            <label for="prc-f-company">Company Name <span class="prc-req">*</span></label>
+            <input id="prc-f-company" type="text" placeholder="Acme Technologies Pvt Ltd" autocomplete="organization">
+            <div class="prc-err-msg">Please enter your company name</div>
+          </div>
+          <div class="prc-form-group" id="prc-fg-name">
+            <label for="prc-f-name">Your Name <span class="prc-req">*</span></label>
+            <input id="prc-f-name" type="text" placeholder="Priya Sharma" autocomplete="name">
+            <div class="prc-err-msg">Please enter your name</div>
+          </div>
+        </div>
+
+        <div class="prc-form-row">
+          <div class="prc-form-group" id="prc-fg-phone">
+            <label for="prc-f-phone">Phone / WhatsApp <span class="prc-req">*</span></label>
+            <input id="prc-f-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel">
+            <div class="prc-err-msg">Enter a valid 10-digit number</div>
+          </div>
+          <div class="prc-form-group">
+            <label for="prc-f-email">Work Email</label>
+            <input id="prc-f-email" type="email" placeholder="priya@company.com" autocomplete="email">
+          </div>
+        </div>
+
+        <div class="prc-form-row">
+          <div class="prc-form-group" id="prc-fg-devices">
+            <label for="prc-f-devices">Devices Needed <span class="prc-req">*</span></label>
+            <input id="prc-f-devices" type="text" placeholder="e.g. 50 Laptops i5/8GB, 20 Desktops">
+            <div class="prc-err-msg">Please describe what you need</div>
+          </div>
+          <div class="prc-form-group">
+            <label for="prc-f-model">Procurement Model</label>
+            <div class="prc-sel-wrap">
+              <select id="prc-f-model">
+                <option value="">Select (optional)</option>
+                <option>Outright Buy</option>
+                <option>OpEx Lease — 12 Months</option>
+                <option>OpEx Lease — 24 Months</option>
+                <option>OpEx Lease — 36 Months</option>
+                <option>Short-Term Rental</option>
+                <option>Advise Me</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="prc-form-group prc-form-group--full">
+          <label for="prc-f-notes">Additional Notes</label>
+          <textarea id="prc-f-notes" placeholder="Special configurations, delivery locations, timelines, compliance requirements..."></textarea>
+        </div>
+
+        <button class="prc-btn-submit" id="prc-quote-submit" type="button">
+          <span class="prc-spin" aria-hidden="true"></span>
+          <span class="prc-btn-lbl">Submit Request</span>
+        </button>
+
+        <p class="prc-qf-note">Or reach us directly — your details will be pre-filled and ready to send:</p>
+
+        {% comment %} <div class="prc-alt-contacts">
+          <a class="prc-alt-btn" id="prc-wa-btn" href="https://wa.me/919535698866" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+             WhatsApp — Details Pre-filled
+          </a>
+          <a class="prc-alt-btn" id="prc-email-btn" href="mailto:business@newjaisa.com" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D77B6" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+             Email — Details Pre-filled
+          </a>
+          <a class="prc-alt-btn" href="tel:+919535698866">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.22 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+             Call 9535698866
+          </a>
+        </div> {% endcomment %}
+        <div class="prc-alt-contacts">
+
+  <!-- WhatsApp -->
+  <a class="prc-alt-btn" href="https://wa.me/919535698866" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+  <circle cx="16" cy="16" r="16" fill="#25D366"/>
+  <path d="M23.5 18.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.5-.2-.7.2-.2.4-.8 1.2-1 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.1-.8.1-.1.3-.4.4-.6.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6 0-.2-.7-1.7-1-2.3-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.3 3.3 1.5 3.6c.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.2.8.9.3 1.7.2 2.4.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z" fill="white"/>
+</svg>
+    <span>WhatsApp Us</span>
+  </a>
+
+  <!-- Email -->
+  <a class="prc-alt-btn" href="mailto:business@newjaisa.com">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2">
+      <rect x="2" y="4" width="20" height="16" rx="3"/>
+      <path d="M2 7l10 7 10-7"/>
+    </svg>
+    <span>Email Us</span>
+  </a>
+
+  <!-- Call -->
+  <a class="prc-alt-btn" href="tel:+919535698866">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D77B6" stroke-width="2">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 
+      19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 
+      19.79 19.79 0 01.01 2.22 2 2 0 012 .04h3a2 2 0 
+      012 1.72c.127.96.361 1.903.7 2.81a2 2 0 
+      01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 
+      2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 
+      0122 14.92z"/>
+    </svg>
+    <span>Call Us</span>
+  </a>
+
+</div>
+
+        <p class="prc-qf-note">No spam · We never sell your data · <a href="{% render 'locale-prefix' %}/policies/privacy-policy">Privacy Policy</a></p>
+      </div>
+
+      <div class="prc-success-box" id="prc-success-box" role="status" aria-live="polite">
+        <div class="prc-success-icon" aria-hidden="true">✅</div>
+        <h3>Quote Request Received!</h3>
+        <p>Our team will send a detailed proposal to <strong id="prc-s-email"></strong> within <strong>4 business hours</strong>.</p>
+        <div class="prc-success-ref">Ref: <span id="prc-s-ref"></span></div>
+        <button class="prc-btn-reset" id="prc-btn-reset" type="button">Submit another request</button>
+      </div>
+
+    </div>
+  </div>
+</section>

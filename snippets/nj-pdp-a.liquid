@@ -1,0 +1,266 @@
+{%- comment -%}
+  NJ PDP Buy Box (26 Nov 2026). Accepts: part = 'head' | 'price', product, variant, block.
+  - head:  rating row under the product title (badge, review count, condition + quality tags).
+  - price: top of the Buy Box card: Black Friday strip, price, % off, crossed-out MRP, savings, tax note.
+           The variant picker (snippets/new-product-options.liquid, class nj-bb-bottom) is the card's bottom half,
+           shown as option chips; the script below adds each chip's add-on price for that product.
+  List price and % off come from snippets/nj-list-price.liquid: the real compare-at price when set, otherwise a tiered formula.
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+-%}
+{%- case part -%}
+  {%- when 'head' -%}
+    {{ 'nj-pdp-a.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'nj-cfg-panel.js' | asset_url }}" defer></script>
+    <script src="{{ 'nj-mobile-pdp.js' | asset_url }}" defer></script>
+    {%- liquid
+      assign nj_avg = product.metafields.loox.avg_rating.value | plus: 0
+      assign nj_num = product.metafields.loox.num_reviews.value | plus: 0
+      assign nj_refurb = false
+      if product.title contains 'Refurbished'
+        assign nj_refurb = true
+      endif
+    -%}
+    <div class="nj-pdp-a-rating">
+      {%- if block.settings.nj_show_rating and nj_num > 0 -%}
+        <a href="#looxReviews" class="nj-bb-stars" aria-label="Rated {{ nj_avg | round: 1 }} out of 5 from {{ nj_num }} {% if nj_num == 1 %}review{% else %}reviews{% endif %}">
+          <span class="nj-bb-stars__row" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              {%- liquid
+                assign full_at = i | minus: 0.25
+                assign half_at = i | minus: 0.75
+                assign star = 'empty'
+                if nj_avg >= full_at
+                  assign star = 'full'
+                elsif nj_avg >= half_at
+                  assign star = 'half'
+                endif
+              -%}
+              <svg width="16" height="16" viewBox="0 0 24 24" class="nj-bb-star nj-bb-star--{{ star }}" focusable="false"><defs><linearGradient id="njbbhalf{{ i }}"><stop offset="50%" stop-color="#F5A300"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" {% if star == 'full' %}fill="#F5A300"{% elsif star == 'half' %}fill="url(#njbbhalf{{ i }})"{% else %}fill="none"{% endif %} stroke="#F5A300" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            {%- endfor -%}
+          </span>
+          <span class="nj-bb-stars__avg" aria-hidden="true">{{ nj_avg | round: 1 }}</span>
+          <span class="nj-bb-stars__count" aria-hidden="true">{{ nj_num }} {% if nj_num == 1 %}review{% else %}reviews{% endif %}</span>
+        </a>
+      {%- endif -%}
+      {%- if nj_refurb and block.settings.nj_condition_text != blank -%}
+        <span class="nj-bb-tag">{{ block.settings.nj_condition_text | escape }}</span>
+      {%- endif -%}
+      {%- if block.settings.nj_qc_text != blank -%}
+        <span class="nj-bb-tag">{{ block.settings.nj_qc_text | escape }}</span>
+      {%- endif -%}
+    </div>
+
+  {%- when 'price' -%}
+    {%- liquid
+      assign nj_price = v.price
+      capture nj_cmp_s
+        render 'nj-list-price', product: product, price: v.price, compare: v.compare_at_price
+      endcapture
+      assign nj_cmp = nj_cmp_s | strip | plus: 0
+      assign nj_has = false
+      assign nj_off = 0
+      assign nj_save = 0
+      if nj_cmp > nj_price
+        assign nj_has = true
+        assign nj_save = nj_cmp | minus: nj_price
+        assign nj_off = nj_save | times: 100 | divided_by: nj_cmp
+      endif
+      assign nj_low = block.settings.nj_low_stock | default: 5
+      assign nj_q = -1
+      if v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+        assign nj_q = v.inventory_quantity
+      endif
+      assign nj_ptype = product.type | downcase
+      assign nj_noun = 'product'
+      if nj_ptype contains 'laptop' or nj_ptype contains 'chromebook' or nj_ptype contains 'macbook'
+        assign nj_noun = 'laptop'
+      elsif nj_ptype contains 'desktop' or nj_ptype contains 'aio' or nj_ptype contains 'mini pc'
+        assign nj_noun = 'desktop'
+      elsif nj_ptype contains 'monitor'
+        assign nj_noun = 'monitor'
+      endif
+    -%}
+    {%- if block.settings.nj_show_bf_timer -%}
+      <div class="nj-pdp-a-bf">{% render 'nj-bf-pdp', part: 'timer', product: product %}</div>
+    {%- endif -%}
+    {%- liquid
+      assign bfp_on = false
+      if block.settings.nj_show_bf_panel and settings.nj_bf_enable
+        assign bfp_end = settings.nj_bf_end | default: '2026-11-30T23:59:59+05:30'
+        assign bfp_now = 'now' | date: '%s' | plus: 0
+        assign bfp_end_s = bfp_end | date: '%s' | plus: 0
+        assign bfp_start_s = settings.nj_bf_start | date: '%s' | plus: 0
+        if bfp_now < bfp_end_s and bfp_now >= bfp_start_s
+          assign bfp_on = true
+        endif
+      endif
+    -%}
+    <div class="nj-pp{% if bfp_on %} nj-pp--bf{% endif %}">
+      <div class="price-rating-row nj-pdp-a-price nj-pp__row">
+        <span class="price-item actual-price nj-pdp-a-price__now" data-regular-price>{{- nj_price | money | replace: '.00', '' | replace: 'Rs. ', '₹' -}}</span>
+        <s class="nj-pp__mrp{% unless nj_has %} hidden{% endunless %}" data-nj-pdp-mrpline aria-label="{{ block.settings.nj_mrp_label | escape }}"><span data-compare-price>{%- if nj_has -%}{{ nj_cmp | money | replace: '.00', '' | replace: 'Rs. ', '₹' }}{%- endif -%}</span></s>
+        <span class="nj-pp__off{% unless nj_has %} hidden{% endunless %}" data-nj-pdp-savebar><span data-nj-pdp-off>{{ nj_off }}% off</span></span>
+      </div>
+      <p class="nj-pdp-a-price__note nj-pp__note"><span class="{% unless nj_has %}hidden{% endunless %}" data-nj-pdp-savebar>You save <b data-nj-pdp-save>{{ nj_save | money | replace: '.00', '' | replace: 'Rs. ', '₹' }}</b><span class="nj-pp__sep"> · </span></span><span>{{ block.settings.nj_tax_text | escape }}</span><span class="nj-pp__wty-tag" data-nj-pdp-wty-tag hidden></span></p>
+      {%- if bfp_on -%}
+        <div class="nj-pp__bf" data-nj-bf-end="{{ bfp_end | escape }}"><i>Black Friday price</i><span class="nj-pp__dot" aria-hidden="true">·</span><span>Ends in <b data-nj-bf-left>--:--:--</b></span></div>
+      {%- endif -%}
+    </div>
+    <div class="nj-bb-urgency">
+      <span class="nj-bb-pill nj-bb-pill--stock{% unless nj_q > 0 and nj_q <= nj_low %} hidden{% endunless %}" data-nj-stock><span class="nj-bb-pill__dot" aria-hidden="true"></span><span data-nj-stock-text>Only {{ nj_q }} left{% if nj_has %} at this price{% endif %}</span></span>
+    </div>
+    <script type="application/json" data-nj-pdp-a-map>{
+      {%- for x in product.variants -%}"{{ x.id }}":{"p":{{ x.price }},"c":{%- capture xc -%}{%- render 'nj-list-price', product: product, price: x.price, compare: x.compare_at_price -%}{%- endcapture -%}{{ xc | strip | plus: 0 }},"q":{% if x.inventory_management == 'shopify' and x.inventory_policy == 'deny' %}{{ x.inventory_quantity }}{% else %}-1{% endif %},"o":[{{ x.option1 | json }},{{ x.option2 | json }},{{ x.option3 | json }}]}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+    }</script>
+    <script>
+      (function () {
+        var mapEl = document.querySelector('[data-nj-pdp-a-map]');
+        if (!mapEl) return;
+        var map;
+        try { map = JSON.parse(mapEl.textContent); } catch (e) { return; }
+        var LOW = {{ nj_low | json }};
+        var byKey = {};
+        Object.keys(map).forEach(function (k) { byKey[map[k].o.join('\u0001')] = map[k]; });
+        function inr(paise) { return '₹' + Math.round(paise / 100).toLocaleString('en-IN'); }
+        function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+        function deltas(v) {
+          each('.nj-bb-bottom .product-selector-option-list[data-index]', function (list) {
+            var idx = parseInt(String(list.getAttribute('data-index')).replace('option', ''), 10) - 1;
+            if (isNaN(idx) || idx < 0 || idx > 2) return;
+            var rows = [];
+            Array.prototype.forEach.call(list.querySelectorAll('.variant-option'), function (li) {
+              var inp = li.querySelector('input[type="radio"]');
+              var lab = li.querySelector('label.option');
+              if (!inp || !lab) return;
+              var o = v.o.slice();
+              o[idx] = inp.value;
+              var hit = byKey[o.join('\u0001')];
+              rows.push({ lab: lab, price: hit ? hit.p : null });
+            });
+            var min = null;
+            rows.forEach(function (r) { if (r.price !== null && (min === null || r.price < min)) min = r.price; });
+            rows.forEach(function (r) {
+              var tag = r.lab.querySelector('.nj-bb-delta');
+              var d = (r.price !== null && min !== null) ? r.price - min : 0;
+              if (d > 0) {
+                if (!tag) { tag = document.createElement('span'); tag.className = 'nj-bb-delta'; r.lab.appendChild(tag); }
+                tag.textContent = '+' + inr(d);
+              } else if (tag) {
+                tag.remove();
+              }
+            });
+          });
+        }
+        function currentWarrantyAddon() {
+          var p = Number(window.__njWarrantyAddonPaise);
+          return (!isNaN(p) && p > 0) ? Math.round(p) : 0;
+        }
+        function currentWarrantyLabel() {
+          return String(window.__njWarrantyAddonLabel || '');
+        }
+        function apply(id) {
+          var v = map[id];
+          if (!v) return;
+          var wtyExtra = currentWarrantyAddon();
+          var displayPrice = v.p + wtyExtra;
+          var has = v.c > v.p;
+          var off = has ? Math.floor((v.c - v.p) * 100 / v.c) : 0;
+          each('[data-nj-pdp-off]', function (el) { el.textContent = off + '% off'; });
+          each('[data-nj-pdp-mrpline]', function (el) { el.classList.toggle('hidden', !has); });
+          each('.nj-pp [data-compare-price]', function (el) { if (has) { el.textContent = inr(v.c); el.classList.remove('hidden'); } });
+          each('.nj-pp [data-regular-price]', function (el) { el.textContent = inr(displayPrice); });
+          each('[data-nj-pdp-wty-tag]', function (el) {
+            if (wtyExtra > 0) {
+              var lbl = currentWarrantyLabel();
+              el.textContent = ' · Incl. ' + inr(wtyExtra) + (lbl ? ' (' + lbl + ')' : ' extended warranty');
+              el.hidden = false;
+            } else {
+              el.textContent = '';
+              el.hidden = true;
+            }
+          });
+          each('[data-nj-pdp-savebar]', function (el) { el.classList.toggle('hidden', !has); });
+          each('[data-nj-pdp-save]', function (el) { el.textContent = inr(has ? v.c - v.p : 0); });
+          var low = v.q > 0 && v.q <= LOW;
+          each('[data-nj-stock]', function (el) { el.classList.toggle('hidden', !low); });
+          each('[data-nj-stock-text]', function (el) { el.textContent = 'Only ' + v.q + ' left' + (has ? ' at this price' : ''); });
+          deltas(v);
+        }
+        window.__njPdpPriceRefresh = function () {
+          var inp = document.querySelector('form[action*="/cart/add"]:not([id^="product-form-installment"]) [name="id"]');
+          var id = (inp && inp.value) || last;
+          if (id && map[id]) {
+            last = id;
+            apply(id);
+          }
+        };
+        function syncShip() {
+          var src = document.querySelector('.product-dispatch-info');
+          var txtEl = src && src.querySelector('[data-dispatch-text]');
+          var txt = txtEl ? txtEl.textContent.trim() : '';
+          var on = !!(src && src.style.display !== 'none' && txt);
+          each('[data-nj-ship]', function (el) { el.classList.toggle('hidden', !on); });
+          if (on) each('[data-nj-ship-text]', function (el) { var t = 'Dispatch within ' + txt.toLowerCase(); if (el.textContent !== t) el.textContent = t; });
+        }
+        var last = null;
+        function check() {
+          syncShip();
+          var inp = document.querySelector('form[action*="/cart/add"]:not([id^="product-form-installment"]) [name="id"]');
+          if (!inp) return;
+          if (inp.value === last) {
+            var cv = map[last];
+            if (cv) {
+              var wtyExtra = currentWarrantyAddon();
+              var tp = inr(cv.p + wtyExtra);
+              each('.nj-pp [data-regular-price]', function (el) { if (el.textContent !== tp) el.textContent = tp; });
+              if (cv.c > cv.p) each('.nj-pp [data-compare-price]', function (el) { var tx = inr(cv.c); if (el.textContent !== tx) el.textContent = tx; });
+              each('[data-nj-pdp-wty-tag]', function (el) {
+                if (wtyExtra > 0) {
+                  var lbl = currentWarrantyLabel();
+                  var txt = ' · Incl. ' + inr(wtyExtra) + (lbl ? ' (' + lbl + ')' : ' extended warranty');
+                  if (el.textContent !== txt) el.textContent = txt;
+                  el.hidden = false;
+                } else {
+                  el.textContent = '';
+                  el.hidden = true;
+                }
+              });
+            }
+            return;
+          }
+          last = inp.value;
+          apply(last);
+        }
+        document.addEventListener('change', function () { setTimeout(check, 60); });
+        document.addEventListener('nj:warranty-changed', function () { if (window.__njPdpPriceRefresh) window.__njPdpPriceRefresh(); });
+        ['variant:changed', 'variantChange', 'variant-change'].forEach(function (n) {
+          document.addEventListener(n, function () { setTimeout(check, 60); });
+        });
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', check); } else { check(); }
+        setInterval(check, 800);
+        (function () {
+          var box = document.querySelector('[data-nj-bf-end]');
+          if (!box) return;
+          var end = Date.parse(box.getAttribute('data-nj-bf-end'));
+          function pad(n) { return (n < 10 ? '0' : '') + n; }
+          function tick() {
+            var ms = end - Date.now();
+            if (isNaN(end) || ms <= 0) { box.style.display = 'none'; each('.nj-bb-bfmid', function (el) { el.style.display = 'none'; }); return; }
+            var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+            each('[data-nj-bf-left]', function (el) { el.textContent = (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(x); });
+          }
+          tick();
+          setInterval(tick, 1000);
+          each('[data-nj-bf-copy]', function (btn) {
+            btn.addEventListener('click', function () {
+              var code = btn.getAttribute('data-nj-bf-copy');
+              var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+              if (navigator.clipboard) { navigator.clipboard.writeText(code).then(done, done); } else { done(); }
+            });
+          });
+        })();
+      })();
+    </script>
+{%- endcase -%}

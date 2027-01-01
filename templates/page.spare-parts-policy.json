@@ -1,0 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "policy": {
+      "type": "nj-parts-policy",
+      "blocks": {
+        "p1": { "type": "point", "settings": { "label": "Replacement", "text": "7 days from delivery, if the part is dead on arrival (DOA)" } },
+        "p2": { "type": "point", "settings": { "label": "Warranty", "text": "No warranty after 7 days" } },
+        "p3": { "type": "point", "settings": { "label": "Shipping charge", "text": "Extra, shown at checkout" } },
+        "p4": { "type": "point", "settings": { "label": "Delivery", "text": "Usually 7 to 8 business days after dispatch" } },
+        "p5": { "type": "point", "settings": { "label": "Cancellation", "text": "Any time before the order is shipped" } },
+        "t1": { "type": "topic", "settings": { "heading": "Before you order", "text": "<p>Match the FRU / part number and laptop model with your existing part. Each product page shows the part's grade and the models it fits.</p>" } },
+        "t2": { "type": "topic", "settings": { "heading": "Returns and replacement", "text": "<p>If the part does not work when it arrives, or you received a damaged or wrong part, tell us within 7 days of delivery and we will replace it.</p><p>We do not accept returns for these reasons:</p><ul><li>Change of mind, or a part ordered for the wrong laptop model</li><li>Damage caused during installation, or by misuse, liquid or a power surge</li><li>A part that was repaired or altered, or has its label removed</li></ul><p>The 14-day return and 6-month warranty on our laptops do not apply to spare parts.</p>" } },
+        "t3": { "type": "topic", "settings": { "heading": "How to ask for a replacement", "text": "<ul><li>Email <a href=\"mailto:support@newjaisa.com\">support@newjaisa.com</a> within 7 days of delivery with your order number and a photo or video of the problem.</li><li>Wait for our approval before you send the part back. Pack it safely in its original packaging.</li><li>We check the part when it reaches us and send the replacement in 24 to 48 hours. We pay the shipping for an approved replacement.</li></ul><p>If we cannot replace the part, we refund it.</p>" } },
+        "t4": { "type": "topic", "settings": { "heading": "Delivery", "text": "<ul><li>Orders are processed in 2 to 3 business days, excluding holidays.</li><li>Delivery usually takes 7 to 8 business days after dispatch, depending on your location.</li><li>Shipping is charged extra on spare parts. The charge is shown at checkout.</li><li>We email you the tracking ID when the order is shipped. If it has not reached you within 15 days of that email, contact us.</li></ul>" } },
+        "t5": { "type": "topic", "settings": { "heading": "Cancellation", "text": "<ul><li><strong>Before shipping:</strong> you can cancel the order. Payment gateway charges, if any, are deducted from the refund.</li><li><strong>After shipping:</strong> shipping charges both ways and payment gateway charges, if any, are deducted from the refund.</li></ul>" } },
+        "t6": { "type": "topic", "settings": { "heading": "Refunds", "text": "<p>Approved refunds go back to your original payment method within 14 business days. For cash on delivery orders, we pay the refund to the bank account you give us.</p>" } },
+        "t7": { "type": "topic", "settings": { "heading": "Contact us", "text": "<p>Email <a href=\"mailto:support@newjaisa.com\">support@newjaisa.com</a> or call <a href=\"tel:+919026265699\">+91 90262 65699</a>. Please keep your order number ready.</p>" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "t1", "t2", "t3", "t4", "t5", "t6", "t7"],
+      "settings": { "heading": "Spare Parts Policy", "intro": "<p>This policy applies only to laptop spare parts bought from NewJaisa.</p>", "updated": "24 December 2026" }
+    }
+  },
+  "order": ["policy"]
+}

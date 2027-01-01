@@ -1,0 +1,28 @@
+{%- comment -%}
+  NJ Home Diwali styling. Renders nothing visible: it only loads assets/nj-home-diwali.css, which restyles the
+  theme's own home page sections (ivory backgrounds, royal blue headings, marigold garlands) to match the
+  Diwali page. Add it to the home page only; remove it to undo the restyle.
+{%- endcomment -%}
+{{ 'nj-home-diwali.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "NJ Home Diwali styling",
+  "tag": "div",
+  "class": "nj-home-diwali-style",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Applies the Diwali look (ivory backgrounds, royal blue headings, marigold garlands) to the other sections on this page. Remove this section to undo it."
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Home Diwali styling"
+    }
+  ]
+}
+{% endschema %}

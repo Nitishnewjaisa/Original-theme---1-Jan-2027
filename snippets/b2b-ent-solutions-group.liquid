@@ -1,0 +1,440 @@
+{% comment %}
+  snippets/solutions-top.liquid
+  Contains: hero · sticky section nav · section 01 (sell) · section 02 (buy) · section 03 (raas)
+{% endcomment %}
+
+{%- comment -%} ── HERO ───────────────────────────────────────── {%- endcomment -%}
+<section class="sol-hero" aria-labelledby="sol-hero-h1">
+  <div class="sol-wrap">
+    <div class="sol-hero-eyebrow">⚡ Enterprise Solutions</div>
+    <h1 class="sol-hero-heading" id="sol-hero-h1">
+      {{ section.settings.hero_title_line1 | default: 'Three Ways NewJaisa' }}<br>
+      <span>{{ section.settings.hero_title_line2 | default: 'Works for Your Business' }}</span>
+    </h1>
+    <p class="sol-hero-desc">{{ section.settings.hero_desc | default: 'Whether you need to deploy hardware, recover value from idle assets, or upgrade your existing fleet — we have a solution purpose-built for Indian enterprises.' }}</p>
+
+    <div class="sol-hero-cards">
+      <div class="sol-hvc sol-sell" data-scroll-to="sol-sec-sell" role="button" tabindex="0" aria-label="Learn about Refurbished Laptop & Desktop">
+        <div class="sol-hvc-num">01</div>
+        <div class="sol-hvc-icon">🖥️</div>
+        <div class="sol-hvc-title sol-cyan">Refurbished Laptop & Desktop</div>
+        <div class="sol-hvc-desc">Deploy certified factory-refurbished desktops and laptops at 50–70% savings with flexible buy, lease, or rent options.</div>
+        <div class="sol-hvc-link sol-cyan">Explore →</div>
+      </div>
+      <div class="sol-hvc sol-buy" data-scroll-to="sol-sec-buy" role="button" tabindex="0" aria-label="Learn about Assets Liquidation & Disposal">
+        <div class="sol-hvc-num">02</div>
+        <div class="sol-hvc-icon">💼</div>
+        <div class="sol-hvc-title sol-green">Assets Liquidation & Disposal</div>
+        <div class="sol-hvc-desc">Turn your end-of-life or idle IT assets into working capital with fair market valuations and EPR-compliant disposal.</div>
+        <div class="sol-hvc-link sol-green">Explore →</div>
+      </div>
+      <div class="sol-hvc sol-raas" data-scroll-to="sol-sec-raas" role="button" tabindex="0" aria-label="Learn about Refurbishment as a Service">
+        <div class="sol-hvc-num">03</div>
+        <div class="sol-hvc-icon">🏭</div>
+        <div class="sol-hvc-title sol-yellow">REFURBISHMENT AS A SERVICE</div>
+        <div class="sol-hvc-desc">Let us refurbish and upgrade your existing fleet at our 50,000+ sq ft state-of-the-art facility in Bengaluru.</div>
+        <div class="sol-hvc-link sol-yellow">Explore + Watch Video →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ── STICKY NAV ─────────────────────────────────── {%- endcomment -%}
+<nav class="sol-snav" aria-label="Solution sections" id="sol-snav">
+  <div class="sol-snav-inner">
+    <button class="sol-snav-btn active" id="sol-nav-sell"    data-scroll-to="sol-sec-sell">🖥️ Refurbished Laptop & Desktop</button>
+    <button class="sol-snav-btn"        id="sol-nav-buy"     data-scroll-to="sol-sec-buy">💼 Assets Liquidation & Disposal</button>
+    <button class="sol-snav-btn"        id="sol-nav-raas"    data-scroll-to="sol-sec-raas">🏭 RaaS Facility</button>
+    <button class="sol-snav-btn"        id="sol-nav-amc"     data-scroll-to="sol-sec-amc">⏱️ AMC</button>
+    <button class="sol-snav-btn"        id="sol-nav-csr"     data-scroll-to="sol-sec-csr">❤️ CSR </button>
+    <button class="sol-snav-btn"        id="sol-nav-process" data-scroll-to="sol-sec-process">⚙️ How It Works</button>
+    <button class="sol-snav-btn"        id="sol-nav-faq"     data-scroll-to="sol-sec-faq">❓ FAQ</button>
+  </div>
+</nav>
+
+
+{%- comment -%} ── SECTION 01 — Refurbished Laptop & Desktop ───────────────── {%- endcomment -%}
+<section class="sol-section" id="sol-sec-sell" aria-labelledby="sol-h-sell">
+  <div class="sol-wrap">
+
+    <div class="sol-reveal" style="margin-bottom:52px;">
+      <div class="sol-sec-eyebrow">Solution 01</div>
+      <h2 class="sol-sec-h2" id="sol-h-sell">Refurbished Laptops & Desktops — <span>Certified IT Assets</span></h2>
+      <p class="sol-sec-desc">Deploy enterprise-grade refurbished desktops and laptops at 50–70% below new market price. Every device comes with a 72+ QC check, and 1-year pan-India warranty. Available on buy, lease, or rent — flexible for any procurement model.</p>
+    </div>
+
+    <div class="sol-two-col">
+      <div>
+        <div class="sol-sec-divider"><span>What You Get</span></div>
+        <ul class="sol-check-list sol-reveal">
+          <li><span class="sol-chk sol-chk-cyan">✔</span><span><strong>50–70% savings</strong> vs equivalent new hardware. Desktop i5/8GB from ₹14,999 vs ₹40,000+ new.</span></li>
+          <li><span class="sol-chk sol-chk-cyan">✔</span><span><strong>72+ QC checks on every device</strong> — display, battery (&gt;2hr), keyboard, ports, thermals, benchmarks.</span></li>
+          {% comment %} <li><span class="sol-chk sol-chk-cyan">✔</span><span><strong>DoD 5220.22-M data wipe</strong> with a per-device certificate. ISO & R2 certified facility.</span></li> {% endcomment %}
+          <li><span class="sol-chk sol-chk-cyan">✔</span><span><strong>1-year pan-India warranty</strong> as standard. Advance replacement within 48 hours for critical seats.</span></li>
+          <li><span class="sol-chk sol-chk-cyan">✔</span><span><strong>Flexible procurement</strong> — outright buy, OpEx lease (Siemens Financial Services), or short-term rental.</span></li>
+          <li><span class="sol-chk sol-chk-cyan">✔</span><span><strong>Pan-India delivery</strong> to 20,000+ pincodes. Pre-configured, asset-tagged, plug-and-work on arrival.</span></li>
+          {% comment %} <li><span class="sol-chk sol-chk-cyan">✔</span><span><strong>Volume discounts</strong> — 5% (10+ units) to 15% (500+ units). Custom pricing for 1,000+ units.</span></li> {% endcomment %}
+        </ul>
+
+        <div class="sol-sec-divider" style="margin-top:28px;"><span>Procurement Models</span></div>
+        <div class="sol-three-col sol-reveal" style="margin-top:20px;">
+          <div class="sol-feat-card">
+            <div class="sol-fc-icon">🛒</div>
+            <div class="sol-fc-title">Outright Buy</div>
+            <div class="sol-fc-desc">Own the hardware outright. One-time invoice, full asset on balance sheet. Lifetime buyback guaranteed.</div>
+            <span class="sol-fc-tag sol-tag-cyan">CapEx</span>
+          </div>
+          <div class="sol-feat-card">
+            <div class="sol-fc-icon">📄</div>
+            <div class="sol-fc-title">OpEx Lease</div>
+            <div class="sol-fc-desc">12 / 24 / 36-month lease via Siemens Financial Services. Zero upfront, fully tax-deductible monthly cost.</div>
+            <span class="sol-fc-tag sol-tag-cyan">OpEx</span>
+          </div>
+          <div class="sol-feat-card">
+            <div class="sol-fc-icon">🔄</div>
+            <div class="sol-fc-title">Short-Term Rent</div>
+            <div class="sol-fc-desc">3–11 month rental for project-based needs, seasonal hiring surges, or interim fleet cover.</div>
+            <span class="sol-fc-tag sol-tag-cyan">Flexible</span>
+          </div>
+        </div>
+
+        <div class="sol-btn-row sol-reveal">
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="sol-btn-primary">Request a Quote →</a>
+          <a href="{% render 'locale-url', url: section.settings.pricing_url, fallback: '/pages/about-newjaisa?view=b2b-pricing' %}" class="sol-btn-ghost">View Pricing →</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="sol-stat-card sol-dark sol-reveal">
+          <div class="sol-sc-label">ResultsCX · Real Deployment Numbers</div>
+          <div class="sol-stat-grid">
+            <div><div class="sol-sg-num sol-white">1,000</div><div class="sol-sg-lbl sol-white">Seats delivered</div></div>
+            <div><div class="sol-sg-num sol-white">15</div><div class="sol-sg-lbl sol-white">Days — first 200 seats</div></div>
+            <div><div class="sol-sg-num sol-green">₹2.4Cr</div><div class="sol-sg-lbl sol-white">Total cost saved</div></div>
+            <div><div class="sol-sg-num sol-green">Zero</div><div class="sol-sg-lbl sol-white">Downtime on go-live</div></div>
+          </div>
+        </div>
+        <div class="sol-stat-card sol-reveal" style="margin-top:16px;">
+          <div class="sol-sc-label">Leasing Rates · Siemens Financial Services</div>
+          <div class="sol-data-rows">
+            <div class="sol-data-row"><span class="sol-dr-key">12-month lease</span><span class="sol-dr-val sol-cyan">9.5% / yr</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">24-month lease (popular)</span><span class="sol-dr-val sol-cyan">5.2% / yr</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">36-month lease</span><span class="sol-dr-val sol-cyan">3.8% / yr</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">Min. fleet size for lease</span><span class="sol-dr-val sol-cyan">50 devices</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sol-mini-strip sol-reveal">
+      <div class="sol-ms-item"><div class="sol-ms-num">₹14,999</div><div class="sol-ms-lbl">Desktop i5 from</div></div>
+      <div class="sol-ms-item"><div class="sol-ms-num">₹16,000</div><div class="sol-ms-lbl">Laptop i3 from</div></div>
+      <div class="sol-ms-item"><div class="sol-ms-num">1 Year</div><div class="sol-ms-lbl">Free Warranty</div></div>
+      <div class="sol-ms-item"><div class="sol-ms-num">20k+</div><div class="sol-ms-lbl">Pincodes Covered</div></div>
+    </div>
+
+  </div>
+</section>
+
+
+{%- comment -%} ── SECTION 02 — BUY BACK ──────────────── {%- endcomment -%}
+<section class="sol-section sol-section-alt" id="sol-sec-buy" aria-labelledby="sol-h-buy">
+  <div class="sol-wrap">
+
+    <div class="sol-reveal" style="margin-bottom:52px;">
+      <div class="sol-sec-eyebrow sol-eyebrow-green">Solution 02</div>
+      <h2 class="sol-sec-h2 sol-h2-green" id="sol-h-buy">Assets Liquidation & Disposal — <span>Asset Recovery &amp; EPR Disposal</span></h2>
+      <p class="sol-sec-desc">Your end-of-life laptops, desktops, servers, and peripherals sitting in storage are working capital locked in hardware. NewJaisa offers fair market valuations, instant pickup, and full EPR compliance documentation — so you can close your books clean.</p>
+    </div>
+
+    <div class="sol-two-col sol-reveal">
+      <div>
+        <div class="sol-sec-divider"><span>What We Accept</span></div>
+        <ul class="sol-check-list" style="margin-bottom:28px;">
+          <li><span class="sol-chk sol-chk-green">✔</span>Laptops and desktops (any brand, any condition)</li>
+          <li><span class="sol-chk sol-chk-green">✔</span>Servers and networking equipment</li>
+          <li><span class="sol-chk sol-chk-green">✔</span>Monitors, printers, and peripherals</li>
+          <li><span class="sol-chk sol-chk-green">✔</span>Idle or surplus fleet — even if deployed but no longer needed</li>
+          <li><span class="sol-chk sol-chk-green">✔</span>End-of-lease returns requiring disposal</li>
+          <li><span class="sol-chk sol-chk-green">✔</span>Mixed or unaudited batches (we handle asset audit)</li>
+        </ul>
+
+        <div class="sol-sec-divider"><span>Why Companies Choose NewJaisa for Buyback</span></div>
+        <div class="sol-four-col sol-reveal" style="margin-top:20px;">
+          <div class="sol-feat-card sol-green-hover">
+            <div class="sol-fc-icon">💰</div>
+            <div class="sol-fc-title">Fair Valuations</div>
+            <div class="sol-fc-desc">We provide written quotes within 48 hours based on age, condition, and current market demand.</div>
+          </div>
+          {% comment %} <div class="sol-feat-card sol-green-hover">
+            <div class="sol-fc-icon">🔒</div>
+            <div class="sol-fc-title">DoD Data Wipe</div>
+            <div class="sol-fc-desc">Military-grade DoD 5220.22-M data destruction with a per-device certificate — required by BFSI and healthcare.</div>
+          </div> {% endcomment %}
+          <div class="sol-feat-card sol-green-hover">
+            <div class="sol-fc-icon">📋</div>
+            <div class="sol-fc-title">EPR Compliance</div>
+            <div class="sol-fc-desc">CPCB-registered e-waste recycler. Full EPR documentation for your environment ministry and BRSR reporting.</div>
+          </div>
+          <div class="sol-feat-card sol-green-hover">
+            <div class="sol-fc-icon">🚚</div>
+            <div class="sol-fc-title">Free Pickup</div>
+            <div class="sol-fc-desc">Logistics handled end-to-end. We collect from your office, warehouse, or multiple branch locations.</div>
+          </div>
+        </div>
+
+        <div class="sol-btn-row sol-reveal">
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="sol-btn-primary sol-btn-green">Request a Buyback Quote →</a>
+          <a href="#" class="sol-btn-ghost sol-btn-ghost-green">Download EPR Documentation →</a>
+        </div>
+      </div>
+
+      <div class="sol-reveal">
+        <div class="sol-stat-card">
+          <div class="sol-sc-label">Buyback Process — 5 Steps</div>
+          <div class="sol-steps-vertical">
+            <div class="sol-step-item">
+              <div class="sol-step-num sol-step-green">1</div>
+              <div><div class="sol-step-title">Submit your asset list</div><div class="sol-step-desc">Share quantity, brand, model, approximate age and condition. A spreadsheet or even a photo works.</div></div>
+            </div>
+            <div class="sol-step-item">
+              <div class="sol-step-num sol-step-green">2</div>
+              <div><div class="sol-step-title">Receive written valuation</div><div class="sol-step-desc">Our team provides a written quote with per-device and total values within 48 business hours.</div></div>
+            </div>
+            <div class="sol-step-item">
+              <div class="sol-step-num sol-step-green">3</div>
+              <div><div class="sol-step-title">Schedule free pickup</div><div class="sol-step-desc">We send our logistics team to collect from your premises. Single or multi-location. You don't move a thing.</div></div>
+            </div>
+            {% comment %} <div class="sol-step-item">
+              <div class="sol-step-num sol-step-green">4</div>
+              <div><div class="sol-step-title">EPR processing</div><div class="sol-step-desc">All data is destroyed on-site or at our ISO & R2 certified facility. EPR certificates issued per device.</div></div>
+            </div> {% endcomment %}
+            <div class="sol-step-item">
+              <div class="sol-step-num" style="background:#0DD688;color:#fff;">✓</div>
+              <div><div class="sol-step-title">Payment + compliance docs</div><div class="sol-step-desc">Payment transferred within 5 working days. Full compliance documentation pack delivered for your records.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sol-mini-strip sol-strip-green sol-reveal">
+      <div class="sol-ms-item"><div class="sol-ms-num">48 hrs</div><div class="sol-ms-lbl">Valuation turnaround</div></div>
+      <div class="sol-ms-item"><div class="sol-ms-num">Free</div><div class="sol-ms-lbl">Pan-India pickup</div></div>
+    <div class="sol-ms-item"><div class="sol-ms-num">Warranty</div><div class="sol-ms-lbl">1 Year Warranty Included</div></div>
+      <div class="sol-ms-item"><div class="sol-ms-num">EPR</div><div class="sol-ms-lbl">Compliant disposal</div></div>
+    </div>
+
+    <div class="sol-case-callout sol-reveal">
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#2E4270;margin-bottom:4px;">Case Study: CGS Inc India</div>
+        <div style="font-size:12px;color:#6B7280;margin-bottom:20px;">Global BPO · Hyderabad · ESG Compliance-led deal</div>
+        <div class="sol-cc-label sol-cc-red">Challenge</div>
+        <div class="sol-cc-point"><span class="sol-x">✗</span>Global ESG policy required ISO certifications from vendor</div>
+        <div class="sol-cc-point"><span class="sol-x">✗</span>Previous vendors couldn't provide credible public-facing certifications</div>
+        <div class="sol-cc-point"><span class="sol-x">✗</span>Entire procurement needed to close 100% remotely</div>
+        <div class="sol-cc-label sol-cc-green" style="margin-top:16px;">Outcome</div>
+        <div class="sol-cc-point"><span class="sol-v">✔</span>NSE listing + ISO & R2 certs satisfied all compliance requirements</div>
+        <div class="sol-cc-point"><span class="sol-v">✔</span>Full documentation pack delivered digitally — contract signed remotely</div>
+        <div class="sol-cc-point"><span class="sol-v">✔</span>Devices deployed across India. EPR records filed.</div>
+      </div>
+      <div class="sol-cc-outcome">
+        <div class="sol-co-eyebrow">Outcome</div>
+        <div class="sol-co-stats">
+          <div class="sol-cos-item"><div class="sol-cos-num sol-cos-green">100%</div><div class="sol-cos-lbl">Remote closure</div></div>
+          <div class="sol-cos-item"><div class="sol-cos-num sol-cos-cyan">✓ EPR</div><div class="sol-cos-lbl">Fully compliant</div></div>
+        </div>
+        <div class="sol-co-quote">"The NSE listing gave our global compliance team the confidence to proceed entirely remotely. No other refurb vendor could provide this level of institutional credibility."</div>
+        <a href="#" class="sol-co-link">Read Full Case Study →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+{%- comment -%} ── SECTION 03 — REFURBISHMENT AS A SERVICE ───── {%- endcomment -%}
+<section class="sol-section" id="sol-sec-raas" aria-labelledby="sol-h-raas">
+  <div class="sol-wrap">
+
+    <div class="sol-reveal" style="margin-bottom:52px;">
+      <div class="sol-sec-eyebrow sol-eyebrow-yellow">Solution 03</div>
+      <h2 class="sol-sec-h2 sol-h2-yellow" id="sol-h-raas">Refurbishment as a Service — <span>Upgrade Your Existing Fleet</span></h2>
+      <p class="sol-sec-desc">Already own your hardware but performance has degraded? Don't replace — refurbish. Send your fleet to our 50,000+ sq ft state-of-the-art facility in Bengaluru. We clean, repair, upgrade, and return them certified, under warranty, and looking new.</p>
+    </div>
+
+    <div class="sol-two-col">
+      <div>
+        <div class="sol-sec-divider"><span>What the RaaS Process Covers</span></div>
+        <ul class="sol-check-list sol-reveal">
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Deep hardware audit</strong> — full diagnostic on every device to identify what needs repair vs replacement.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>RAM &amp; SSD upgrades</strong> — we source and install certified components. Your i5 suddenly feels new again.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Battery replacement</strong> — every battery tested and replaced if below our &gt;2hr promise.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Display repair &amp; lamination</strong> — white patch removal, screen swap, delamination. Clean Room procedure.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Chassis restoration</strong> — Paint Booth + 3D-printed part replacement. Our 0-scratch guarantee applies.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>BGA chip-level board repair</strong> — extends device life, avoids unnecessary replacement.</li>
+          {% comment %} <li><span class="sol-chk sol-chk-yellow">✔</span><strong>OS rebuild +</strong> — clean install, licensed software, DoD certificate per device on return.</li> {% endcomment %}
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>1-year NewJaisa warranty</strong> issued on every refurbished device returned to you.</li>
+        </ul>
+
+        <div class="sol-btn-row sol-reveal">
+          <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="sol-btn-primary sol-btn-yellow">Enquire About RaaS →</a>
+          <button class="sol-btn-ghost" id="sol-video-btn">▶ Watch Facility Video</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sol-video-card sol-reveal" id="sol-video-card" role="button" tabindex="0" aria-label="Watch NewJaisa facility video">
+          <div class="sol-video-thumb">
+            {% comment %} Youtube Videos {% endcomment %}
+              <iframe
+               id="sol-yt-iframe"
+               src=""
+               data-src="https://www.youtube.com/embed/X2HkgghG4ew?autoplay=1&mute=1&loop=1&playlist=X2HkgghG4ew&controls=0&rel=0&modestbranding=1"
+               title="NewJaisa Bengaluru Facility Tour"
+               allow="autoplay; encrypted-media"
+               allowfullscreen
+               style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;z-index:1;"
+></iframe>
+             <div class="sol-play-btn" aria-hidden="true" id="sol-play-overlay"></div>
+
+            {% comment %} Youtube Videos {% endcomment %}
+
+            <div class="sol-video-icons">
+              <div class="sol-vi-item"><div class="sol-vi-num">50k+</div><div class="sol-vi-lbl">sq ft</div></div>
+              <div class="sol-vi-item"><div class="sol-vi-num">300</div><div class="sol-vi-lbl">units/day</div></div>
+              <div class="sol-vi-item"><div class="sol-vi-num">72+</div><div class="sol-vi-lbl">QC checks</div></div>
+            </div>
+          </div>
+          <div class="sol-video-caption">
+            <div>
+              <div class="sol-vc-title">NewJaisa Bengaluru Facility Tour</div>
+              <div class="sol-vc-sub">50,000 sq ft · Clean Room · BGA Lab · Paint Booth · 24×7 CCTV</div>
+            </div>
+            <div class="sol-vc-arrow">▶</div>
+          </div>
+        </div>
+
+        <div class="sol-stat-card sol-reveal" style="margin-top:16px;">
+          <div class="sol-sc-label">Bengaluru Facility Capabilities</div>
+          <div class="sol-data-rows">
+            <div class="sol-data-row"><span class="sol-dr-key">Facility size</span><span class="sol-dr-val sol-cyan">50,000+ sq ft</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">Production capacity</span><span class="sol-dr-val sol-cyan">300 units / day</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">Seat capacity</span><span class="sol-dr-val sol-cyan">600 seats</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">Clean Room</span><span class="sol-dr-val sol-green">Yes — display lam/delam</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">BGA chip repair lab</span><span class="sol-dr-val sol-green">Yes — board-level repair</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">Paint Booth</span><span class="sol-dr-val sol-green">Yes — 0-scratch guarantee</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">3D printing</span><span class="sol-dr-val sol-green">Yes — custom part fabrication</span></div>
+            <div class="sol-data-row"><span class="sol-dr-key">Surveillance</span><span class="sol-dr-val sol-green">24×7 CCTV · Chain of custody</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sol-mini-strip sol-strip-yellow sol-reveal">
+      <div class="sol-ms-item"><div class="sol-ms-num">50k+</div><div class="sol-ms-lbl">sq ft facility</div></div>
+      <div class="sol-ms-item"><div class="sol-ms-num">300/day</div><div class="sol-ms-lbl">Production capacity</div></div>
+      <div class="sol-ms-item"><div class="sol-ms-num">1 Yr</div><div class="sol-ms-lbl">Warranty on return</div></div>
+       <div class="sol-ms-item"><div class="sol-ms-num">ISO/R2 Certified</div><div class="sol-ms-lbl">Recycling + Certifications</div></div>
+    </div>
+
+  </div>
+</section>
+
+{% comment %} 3rd April 2026 CSR and AMC {% endcomment %}
+ <section class="sol-section" id="sol-sec-amc" aria-labelledby="sol-sec-amc">
+  <div class="sol-wrap">
+    <div class="sol-reveal" style="margin-bottom:52px;">
+      <div class="sol-sec-eyebrow sol-eyebrow-voilet">Solution 04</div>
+      <h2 class="sol-sec-h2 sol-h2-voilet" id="sol-sec-amc">AMC &amp; <span>Uptime Management</span></h2>
+      <p class="sol-sec-desc">Annual Maintenance Contracts with defined SLAs and fast-swap protocols to keep every deployed device mission-ready — so schools never lose a learning session to a hardware failure.</p>
+     <ul class="sol-check-list sol-reveal">
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Dedicated technical support</strong> and a virtual call centre for rapid issue resolution across all programme schools.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Advance replacement protocols</strong> for mission-critical lab terminals — minimising classroom downtime.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Lab-in-charge and programme manager</strong> personnel costs covered within the maintenance scope.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Structured 45–60 day go-live timelines</strong> with post-deployment monitoring to sustain learning continuity.</li>
+          <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Periodic device health audits</strong> aligned to academic calendar cycles, ensuring readiness at the start of each year.</li>
+        </ul>
+    </div>
+
+    <!-- CSR Redeployment -->
+     <div class="sol-reveal" style="margin-bottom:52px;">
+      <div class="sol-sec-eyebrow sol-eyebrow-pink">Solution 05</div>
+      <h2 class="sol-sec-h2 sol-h2-pink" id="sol-sec-csr">CSR <span>Redeployment</span></h2>
+      <p class="sol-sec-desc">End-of-life corporate assets redirected through verified CSR channels — giving used laptops a second life in government school labs, with full visibility reporting for ESG disclosures and CPCB/EPR certified disposal included.</p>
+     <ul class="sol-check-list sol-reveal">
+        <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Corporates donate used devices;</strong> NewJaisa refurbishes them to quality-certified standard, significantly reducing the cost of ownership per student.</li>
+        <li><span class="sol-chk sol-chk-yellow">✔</span><strong>CSR funds channelled through GALF</strong> cover laptop refurbishment, software subscriptions, and programme management end-to-end.</li>
+        <li><span class="sol-chk sol-chk-yellow">✔</span><strong>India generates 1.71 million metric tonnes</strong> of e-waste annually — this model diverts devices from landfill into active education use.</li>
+        <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Full ESG reporting pack provided:</strong> asset traceability, impact metrics, and CPCB/EPR certified disposal documentation for donor disclosures.</li>
+        <li><span class="sol-chk sol-chk-yellow">✔</span><strong>Proven at scale</strong> — 70,000+ students reached across 6 states through the P&amp;G Shiksha programme using this exact redeployment model.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+ {% comment %} 3rd April 2026 CSR and AMC {% endcomment %}
+
+{% comment %}30th March {% endcomment %}
+{%- comment -%} ── SECTION 06 — HOW IT ALL WORKS ──────────────── {%- endcomment -%}
+<section class="sol-section sol-section-alt" id="sol-sec-process" aria-labelledby="sol-h-process">
+  <div class="sol-wrap">
+
+    <div class="sol-reveal" style="text-align:center;margin-bottom:48px;">
+      <div class="sol-sec-eyebrow">Simple Process</div>
+      <h2 class="sol-sec-h2" id="sol-h-process">How to Get Started with <span>Any Solution</span></h2>
+      <p class="sol-sec-desc" style="margin:0 auto;">Every engagement starts with a single conversation. Here's what happens after you reach out.</p>
+    </div>
+
+    <div class="sol-steps-row">
+      <div class="sol-step-card sol-reveal">
+        <div class="sol-sc-num sol-sc-cyan">1</div>
+        <div class="sol-sc-title">Tell us your situation</div>
+        <div class="sol-sc-desc">Buying hardware? Selling idle assets? Upgrading a fleet? A 15-minute call or a WhatsApp message is all it takes.</div>
+      </div>
+      <div class="sol-step-card sol-reveal">
+        <div class="sol-sc-num sol-sc-cyan">2</div>
+        <div class="sol-sc-title">Receive a custom proposal</div>
+        <div class="sol-sc-desc">Within 4 business hours our enterprise team sends a detailed proposal — pricing, timelines, warranty terms, and financing options.</div>
+      </div>
+      <div class="sol-step-card sol-reveal">
+        <div class="sol-sc-num sol-sc-cyan">3</div>
+        <div class="sol-sc-title">Review &amp; approve</div>
+        <div class="sol-sc-desc">No pressure. Review at your pace. Our team is available to answer every question before you sign a single thing.</div>
+      </div>
+      <div class="sol-step-card sol-reveal">
+        <div class="sol-sc-num sol-sc-green">✓</div>
+        <div class="sol-sc-title">Execution begins</div>
+        <div class="sol-sc-desc">Devices ship, assets are collected, or fleet arrives at our facility. You get tracking, reporting, and a dedicated account manager.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:64px;">
+      <div class="sol-reveal" style="text-align:center;margin-bottom:32px;">
+        <h3 class="sol-compare-h3">Why NewJaisa vs Anyone Else?</h3>
+        <p class="sol-compare-sub">The full-stack advantage of working with India's only NSE-listed certified refurb IT company.</p>
+      </div>
+      <div class="sol-table-scroll sol-reveal">
+        <table class="sol-cmp-table" aria-label="NewJaisa vs industry comparison">
+          <thead>
+            <tr>
+              <th>What you expect</th>
+              <th class="sol-right">Industry standard</th>
+              <th class="sol-right sol-th-nj">NewJaisa standard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="sol-td-rowlabel">Device quality guarantee</td><td>❌ No formal guarantee</td><td>✅ 72+ QC + 0-scratch guarantee</td></tr>
+            {% comment %} <tr><td class="sol-td-rowlabel">Data security</td><td>❌ Basic wipe, no certificate</td><td>✅ DoD 5220.22-M + per-device cert</td></tr> {% endcomment %}
+            <tr><td class="sol-td-rowlabel">Warranty</td><td>❌ None or 30 days</td><td>✅ 1-year pan-India + lifetime buyback</td></tr>
+            <tr><td class="sol-td-rowlabel">Compliance documentation</td><td>❌ Not available</td><td>✅ ISO & R2 Certified, EPR, NSE listed</td></tr>
+            <tr><td class="sol-td-rowlabel">Financing options</td><td>❌ Buy only</td><td>✅ Buy, lease (Siemens), rent</td></tr>
+            <tr><td class="sol-td-rowlabel">Asset buyback</td><td>❌ Rarely offered</td><td>✅ Lifetime buyback + EPR disposal</td></tr>
+            <tr><td class="sol-td-rowlabel">Fleet refurbishment service</td><td>❌ Not offered</td><td>✅ RaaS at our 50k sqft facility</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+

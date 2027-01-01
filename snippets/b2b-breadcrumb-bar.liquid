@@ -1,0 +1,313 @@
+{% comment %}
+  B2B breadcrumb:
+  1. Liquid renders a safe fallback from page.handle
+  2. JS upgrades it from the real ?view= URL when Shopify alternate views are used
+{% endcomment %}
+
+{%- assign current_handle = page.handle | default: '' -%}
+{%- assign breadcrumb_key = current_handle -%}
+{%- assign crumb_trail = '' -%}
+{%- assign b2b_home_url = '/pages/b2b-enterprise' -%}
+{%- assign resources_url = '/pages/b2b-case-studies' -%}
+{%- assign playbooks_url = '/pages/b2b-resources-playbook' -%}
+{%- assign quote_url = '/pages/about-newjaisa?view=b2b-quote' -%}
+
+{%- if request.page_type == 'page' and breadcrumb_key != blank -%}
+  {%- case breadcrumb_key -%}
+    {%- when 'b2b-pricing', 'pricing' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Pricing|' -%}
+    {%- when 'b2b-enterprise-solutions', 'solutions' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Solutions|' -%}
+    {%- when 'about-newjaisa', 'company' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Company|' -%}
+    {%- when 'bpo-call-centers', 'industry-bpo' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,BPO & Call Centers|' -%}
+    {%- when 'industry-bfsi', 'bfsi' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,BFSI|' -%}
+    {%- when 'industry-edtech', 'edtech' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,EdTech|' -%}
+    {%- when 'industry-fintech', 'fintech' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,Fintech|' -%}
+    {%- when 'industry-healthcare', 'healthcare' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,Healthcare|' -%}
+    {%- when 'industry-government', 'government' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,Government|' -%}
+    {%- when 'industry-startups', 'startups' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,Startups|' -%}
+    {%- when 'industry-manufacturing', 'manufacturing' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Industries|/pages/industries,Manufacturing|' -%}
+    {%- when 'quote', 'get-quote', 'request-quote' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Get a Quote|' -%}
+    {%- when 'b2b-resources', 'resources' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Resources|' -%}
+    {%- when 'b2b-resource-playbook', 'resource-playbook', 'playbook', 'playbooks' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Resources|' | append: resources_url | append: ',PlayBooks|' -%}
+    {%- when 'case-studies' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url | append: ',Resources|' | append: resources_url | append: ',Case Studies|' -%}
+    {%- when 'b2b-enterprise' -%}
+      {%- assign crumb_trail = 'Home|/,' | append: 'B2B Enterprise|' | append: b2b_home_url -%}
+  {%- endcase -%}
+{%- endif -%}
+
+<nav
+  class="nj-breadcrumb"
+  aria-label="Breadcrumb"
+  data-page-handle="{{ current_handle | escape }}"
+  data-crumb-trail="{{ crumb_trail | escape }}">
+  <div class="nj-bc-wrap" data-breadcrumb-content>
+    {%- if crumb_trail != blank -%}
+      {%- assign items = crumb_trail | split: ',' -%}
+      {%- for item in items -%}
+        {%- assign parts = item | split: '|' -%}
+        {%- assign label = parts[0] | strip -%}
+        {%- assign url = parts[1] | strip -%}
+        {%- if forloop.last or url == blank -%}
+          <span class="nj-bc-cur" aria-current="page">{{ label }}</span>
+        {%- else -%}
+          <a class="nj-bc-link" href="{{ url }}">{{ label }}</a>
+          <span class="nj-bc-sep" aria-hidden="true">&rsaquo;</span>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</nav>
+
+<style>
+  .nj-breadcrumb {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background: linear-gradient(90deg, #2b4374 0%, #325790 50%, #3a70ae 100%);
+    padding: 11px 0;
+  }
+
+  .nj-breadcrumb[hidden] {
+    display: none !important;
+  }
+
+  .nj-bc-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nj-bc-link,
+  .nj-bc-cur,
+  .nj-bc-sep {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .nj-bc-link {
+    color: rgba(255, 255, 255, 0.62);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .nj-bc-link:hover {
+    color: #ffffff;
+  }
+
+  .nj-bc-sep {
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  .nj-bc-cur {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .nj-breadcrumb {
+      padding: 10px 0;
+    }
+
+    .nj-bc-wrap {
+      padding: 0 18px;
+      gap: 8px;
+    }
+
+    .nj-bc-link,
+    .nj-bc-cur,
+    .nj-bc-sep {
+      font-size: 11px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.currentScript && document.currentScript.previousElementSibling;
+    while (root && !root.classList.contains('nj-breadcrumb')) {
+      root = root.previousElementSibling;
+    }
+
+    if (!root) {
+      root = document.querySelector('.nj-breadcrumb');
+    }
+
+    if (!root) {
+      return;
+    }
+
+    var content = root.querySelector('[data-breadcrumb-content]');
+    if (!content) {
+      return;
+    }
+
+    var B2B_HOME_URL = '/pages/b2b-enterprise';
+    var RESOURCES_URL = '/pages/b2b-case-studies';
+    var PLAYBOOKS_URL = '/pages/b2b-resources-playbook';
+    var QUOTE_URL = '/pages/about-newjaisa?view=b2b-quote';
+    var crumbMap = {
+      'b2b-enterprise': 'Home|/,B2B Enterprise|' + B2B_HOME_URL,
+      'b2b-pricing': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Pricing|/pages/b2b-pricing',
+      'pricing': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Pricing|/pages/b2b-pricing',
+      'b2b-enterprise-solutions': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Solutions|/pages/b2b-enterprise-solutions',
+      'solutions': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Solutions|/pages/b2b-enterprise-solutions',
+      'about-newjaisa': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Company|/pages/b2b-company',
+      'company': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Company|/pages/b2b-company',
+      'b2b-resources': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL,
+      'resources': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL,
+      'b2b-resource-playbook': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL + ',PlayBooks|' + PLAYBOOKS_URL,
+      'resource-playbook': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL + ',PlayBooks|' + PLAYBOOKS_URL,
+      'playbook': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL + ',PlayBooks|' + PLAYBOOKS_URL,
+      'playbooks': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL + ',PlayBooks|' + PLAYBOOKS_URL,
+      'b2b-case-studies': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL + ',Case Studies|/pages/b2b-case-studies',
+      'case-studies': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Resources|' + RESOURCES_URL + ',Case Studies|/pages/b2b-case-studies',
+      'b2b-industry-bpo': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-bpo,BPO & Call Centers|',
+      'bpo-call-centers': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-bpo,BPO & Call Centers|',
+      'industry-bpo': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-bpo,BPO & Call Centers|',
+      'b2b-industry-bfsi': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-bfsi,BFSI|',
+      'industry-bfsi': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-bfsi,BFSI|',
+      'bfsi': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-bfsi,BFSI|',
+      'b2b-industry-edtech': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-edtech,EdTech|',
+      'industry-edtech': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-edtech,EdTech|',
+      'edtech': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-edtech,EdTech|',
+      'b2b-industry-fintech': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-fintech,Fintech|',
+      'industry-fintech': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-fintech,Fintech|',
+      'fintech': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-fintech,Fintech|',
+      'b2b-industry-healthcare': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-healthcare,Healthcare|',
+      'industry-healthcare': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-healthcare,Healthcare|',
+      'healthcare': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-healthcare,Healthcare|',
+      'b2b-industry-government': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/about-newjaisa?view=b2b-industry-government,Government|',
+      'industry-government': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/about-newjaisa?view=b2b-industry-government,Government|',
+      'government': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/about-newjaisa?view=b2b-industry-government,Government|',
+      'b2b-industry-startups': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-startups,Startups|',
+      'industry-startups': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-startups,Startups|',
+      'startups': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-startups,Startups|',
+      'b2b-industry-manufacturing': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-manufacturing,Manufacturing|',
+      'industry-manufacturing': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-manufacturing,Manufacturing|',
+      'manufacturing': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|/pages/b2b-industry-manufacturing,Manufacturing|',
+      'quote': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Get a Quote|' + QUOTE_URL,
+      'get-quote': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Get a Quote|' + QUOTE_URL,
+      'request-quote': 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Get a Quote|' + QUOTE_URL
+    };
+
+    function inferTrailFromKey(rawKey) {
+      var key = (rawKey || '').toLowerCase();
+      if (!key) {
+        return '';
+      }
+
+      if (crumbMap[key]) {
+        return crumbMap[key];
+      }
+
+      if (key.indexOf('quote') !== -1) {
+        return crumbMap.quote;
+      }
+
+      if (key.indexOf('playbook') !== -1) {
+        return crumbMap['b2b-resource-playbook'];
+      }
+
+      if (key.indexOf('resource') !== -1) {
+        return crumbMap['b2b-resources'];
+      }
+
+      if (key.indexOf('case-stud') !== -1) {
+        return crumbMap['case-studies'];
+      }
+
+      if (key.indexOf('pricing') !== -1) {
+        return crumbMap.pricing;
+      }
+
+      if (key.indexOf('solution') !== -1) {
+        return crumbMap.solutions;
+      }
+
+      if (key.indexOf('industr') !== -1) {
+        return 'Home|/,B2B Enterprise|' + B2B_HOME_URL + ',Industries|';
+      }
+
+      if (key.indexOf('company') !== -1 || key === 'about-newjaisa') {
+        return crumbMap.company;
+      }
+
+      return '';
+    }
+
+    function buildTrailMarkup(trail) {
+      if (!trail) {
+        return '';
+      }
+
+      var items = trail.split(',');
+      var html = '';
+
+      items.forEach(function (item, index) {
+        var parts = item.split('|');
+        var label = (parts[0] || '').trim();
+        var url = (parts[1] || '').trim();
+        var isLast = index === items.length - 1 || !url;
+
+        if (!label) {
+          return;
+        }
+
+        if (isLast) {
+          html += '<span class="nj-bc-cur" aria-current="page">' + escapeHtml(label) + '</span>';
+        } else {
+          html += '<a class="nj-bc-link" href="' + escapeAttr(url) + '">' + escapeHtml(label) + '</a>';
+          html += '<span class="nj-bc-sep" aria-hidden="true">&rsaquo;</span>';
+        }
+      });
+
+      return html;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var view = (params.get('view') || '').trim();
+    var pageHandle = (root.getAttribute('data-page-handle') || '').trim();
+    var key = view || pageHandle;
+    var trail = inferTrailFromKey(key) || root.getAttribute('data-crumb-trail') || '';
+
+    if (!trail) {
+      root.hidden = true;
+      return;
+    }
+
+    content.innerHTML = buildTrailMarkup(trail);
+    root.hidden = false;
+  })();
+</script>

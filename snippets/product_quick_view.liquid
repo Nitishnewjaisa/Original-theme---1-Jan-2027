@@ -1,0 +1,69 @@
+{%- comment -%}
+  Reduce Unused JavaScript (14 Dec 2026): this drawer is on every page. Outside product pages
+  the product blocks skip their 4 script tags (nj_skip_js), and the variant picker, offer card
+  and offer countdown scripts load the first time a shopper hovers, taps or tabs to a Quick View
+  button, before the drawer content arrives. Product pages are unchanged.
+{%- endcomment -%}
+{%- liquid
+  assign nj_qv_lazy = false
+  if template.name != 'product'
+    assign nj_qv_lazy = true
+  endif
+-%}
+{%- capture drawerContent -%}
+<div class="quickview-drawer-content" data-product-wrapper>{{ 'nj-pdp-a.css' | asset_url | stylesheet_tag }} 
+  <div class="row no-gutters">
+    <div class="col-12 col-md-6">
+      <div
+        class="quickview-popup-img"
+        data-type="stacked"
+        data-product-media> 
+        {% render 'product-custom-badge' %}
+        {% render 'product-media', product: product,main_slider:false, featuredProduct: true %}
+      </div>
+    </div>
+    <div class="col-12 col-md-6">
+      <div class="quickview-drawer-content-inner nj-qv" data-featured-content>
+        {% render 'product-blocks', product: product, current_variant: current_variant, section: section, block: block, formid: formid, discountPercent: true, show_rating_without_count: true, quickView: true, nj_skip_js: nj_qv_lazy %}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endcapture -%}
+{% if drawerContent != blank %}
+  {% render 'side-drawer',
+    id: 'productQuickview',
+    class: 'quickview-drawer large-width',
+    quick_attr: true,
+    drawerContent: drawerContent,
+    colorScheme: colorScheme,
+    gradient: gradient
+  %}
+{% endif %}
+{%- if nj_qv_lazy -%}
+<script>
+  (function () {
+    var srcs = [
+      {{ 'nj-pdp-variant-picker.js' | asset_url | json }},
+      {{ 'ott-warranty.js' | asset_url | json }},
+      {{ 'nj-offer-diwali.js' | asset_url | json }}
+    ];
+    var evs = ['mouseover', 'touchstart', 'pointerdown', 'focusin'];
+    var done = false;
+    function load(e) {
+      if (done) return;
+      var t = e.target;
+      if (!t || !t.closest || !t.closest('[data-quick-view]')) return;
+      done = true;
+      evs.forEach(function (ev) { document.removeEventListener(ev, load, true); });
+      srcs.forEach(function (src) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = false;
+        document.head.appendChild(s);
+      });
+    }
+    evs.forEach(function (ev) { document.addEventListener(ev, load, { capture: true, passive: true }); });
+  })();
+</script>
+{%- endif -%}

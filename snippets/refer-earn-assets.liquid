@@ -1,0 +1,7 @@
+{%- comment -%}
+  Refer & Earn — shared page assets. Rendered by every refer-earn-* section so any
+  section works on its own; the JS guards against running twice.
+{%- endcomment -%}
+{{ 'refer-earn.css' | asset_url | stylesheet_tag }}
+<script>document.documentElement.classList.add('re-js');</script>
+<script src="{{ 'refer-earn.js' | asset_url }}" defer></script>

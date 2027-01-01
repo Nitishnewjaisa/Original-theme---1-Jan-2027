@@ -1,0 +1,52 @@
+{%- comment -%} Refer & Earn — 7. Terms & Conditions (quiet, collapsed) {%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+{%- assign s = section.settings -%}
+
+<section class="re re-terms" id="terms" aria-labelledby="re-terms-title-{{ section.id }}">
+  <div class="re-w">
+    <div class="re-terms__row" data-re-rv>
+      <span class="re-terms__icon">{%- render 'refer-earn-icon', name: 'doc' -%}</span>
+      <div class="re-terms__txt">
+        <h2 class="re-eye" id="re-terms-title-{{ section.id }}">{{ s.heading }}</h2>
+        <p>{{ s.summary }}</p>
+      </div>
+      <button type="button" class="re-terms__toggle" aria-expanded="false" aria-controls="re-terms-panel-{{ section.id }}"
+        data-open-label="{{ s.open_label | escape }}" data-close-label="{{ s.close_label | escape }}">
+        <span class="re-terms__label">{{ s.open_label }}</span>{%- render 'refer-earn-icon', name: 'arrow' -%}
+      </button>
+    </div>
+    <div class="re-terms__panel" id="re-terms-panel-{{ section.id }}" role="region" aria-labelledby="re-terms-title-{{ section.id }}">
+      <ol class="re-terms__list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+        {%- endfor -%}
+      </ol>
+      {%- if s.footnote != blank -%}<p class="re-terms__updated">{{ s.footnote }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: Terms",
+  "tag": "div",
+  "class": "re-section re-section--terms",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Terms & Conditions" },
+    { "type": "text", "id": "summary", "label": "Summary line", "default": "Eligibility, reward timeline, returns and the rest of the fine print." },
+    { "type": "text", "id": "open_label", "label": "Open label", "default": "View terms" },
+    { "type": "text", "id": "close_label", "label": "Close label", "default": "Hide terms" },
+    { "type": "text", "id": "footnote", "label": "Footnote (optional)" }
+  ],
+  "blocks": [
+    {
+      "type": "term",
+      "name": "Term",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Term" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Refer & Earn: Terms" }]
+}
+{% endschema %}

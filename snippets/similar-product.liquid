@@ -1,0 +1,49 @@
+{% comment %}
+====================================================
+SIMILAR PRODUCT ENGINE
+====================================================
+{% endcomment %}
+
+{{ 'similar-product.css' | asset_url | stylesheet_tag }}
+{%- unless nj_skip_js -%}<script src="{{ 'similar-product.js' | asset_url }}" defer></script>{%- endunless -%}
+
+<div id="similar-product-wrapper" class="similar-product-wrapper">
+
+  <script id="similar-product-json" type="application/json">
+  {
+    "id": {{ product.id }},
+    "handle": {{ product.handle | json }},
+    "title": {{ product.title | json }},
+    "vendor": {{ product.vendor | json }},
+    "type": {{ product.type | json }},
+    "tags": {{ product.tags | json }},
+
+    "brand": {{ product.metafields.custom.brand | json }},
+    "model": {{ product.metafields.custom.model | json }},
+    "processor_type": {{ product.metafields.custom.processor_type | json }},
+    "generation": {{ product.metafields.custom.generation | json }},
+    "gen": {{ product.metafields.custom.gen | json }},
+    "display_size": {{ product.metafields.custom.display_size | json }},
+    "persona": {{ product.metafields.custom.persona | json }},
+    "laptop_category": {{ product.metafields.custom.laptop_category | json }}
+  }
+  </script>
+
+  <div id="similar-product-result">
+
+      <div class="similar-product-card">
+
+          <div class="similar-heading">
+              This product is currently unavailable.<br>
+              Here is the closest product for you.
+          </div>
+
+          <div class="similar-loading">
+              Loading similar product...
+          </div>
+
+      </div>
+
+  </div>
+
+</div>

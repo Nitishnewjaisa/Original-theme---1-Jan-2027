@@ -1,0 +1,385 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_j7FbBw": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_M87Dyf": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/upscalemedia-transformed.png",
+            "image_mobile": "shopify://shop_images/upscalemedia-transformed_1.png",
+            "subheading": "",
+            "heading": "",
+            "heading_size": "h1",
+            "seo_heading": "h1",
+            "font_family": "heading",
+            "description": "",
+            "button_size": "large",
+            "btn_text": "",
+            "btn_link": "shopify://collections/all",
+            "slide_as_link": false,
+            "button_as_link": false,
+            "btn_text2": "",
+            "btn_link2": "shopify://collections/all",
+            "button_as_link2": false,
+            "content_width": "large",
+            "desktop_content_position": "d-center",
+            "desktop_alignment": "d-text-left",
+            "mobile_content_position": "m-center",
+            "mobile_alignment": "m-text-left",
+            "content_overlay_color": "#ffffff",
+            "content_overlay_opacity": 0,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "subtext_color": "#000000",
+            "text_color": "#000000",
+            "description_color": "#000000",
+            "btn_bg_color": "#0B0E0D",
+            "btn_shadow_color": "#ececec",
+            "btn_text_color": "#ffffff",
+            "btn_border_color": "#5C5B5B",
+            "btn_hover_color": "#0B0E0D",
+            "btn_hover_text_color": "#ffffff",
+            "btn_hover_border_color": "#5C5B5B",
+            "m_subtext_color": "#000000",
+            "m_text_color": "#B3B3B3",
+            "m_description_color": "#B3B3B3",
+            "m_btn_bg_color": "#0B0E0D",
+            "m_btn_shadow_color": "#000000",
+            "m_btn_text_color": "#ffffff",
+            "m_btn_border_color": "#B3B3B3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_M87Dyf"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "section_visibility": "always",
+        "section_style": "section_fullwidth",
+        "auto_rotate": false,
+        "change_slides_speed": 3,
+        "slider_thumbnail": "only-arrow",
+        "slider_transition": "slide",
+        "desktop_height": "adapt_image",
+        "mobile_height": "adapt_image",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 0,
+        "bottom_space_desktop": 0,
+        "top_space_mobile": 0,
+        "bottom_space_mobile": 0
+      }
+    },
+    "main": {
+      "type": "college-student-campaign",
+      "blocks": {
+        "hb-1": {
+          "type": "hero_highlight",
+          "settings": {
+            "icon": "🛡️",
+            "label": "100% Quality Tested"
+          }
+        },
+        "hb-2": {
+          "type": "hero_highlight",
+          "settings": {
+            "icon": "🛡️",
+            "label": "6+6 Months Warranty"
+          }
+        },
+        "hb-3": {
+          "type": "hero_highlight",
+          "settings": {
+            "icon": "♻️",
+            "label": "Lifetime Buyback"
+          }
+        },
+        "hb-4": {
+          "type": "hero_highlight",
+          "settings": {
+            "icon": "🪟",
+            "label": "Original Windows"
+          }
+        },
+        "hs-1": {
+          "type": "hero_strip_item",
+          "settings": {
+            "icon": "✅",
+            "title": "Special Offers",
+            "subtitle": "Only for SSIPMT Students"
+          }
+        },
+        "hs-2": {
+          "type": "hero_strip_item",
+          "settings": {
+            "icon": "🏷️",
+            "title": "Extra Discounts",
+            "subtitle": "With Student Coupon"
+          }
+        },
+        "hs-3": {
+          "type": "hero_strip_item",
+          "settings": {
+            "icon": "📅",
+            "title": "Limited Time",
+            "subtitle": "Grab Before It's Gone"
+          }
+        },
+        "hs-4": {
+          "type": "hero_strip_item",
+          "settings": {
+            "icon": "🚚",
+            "title": "Doorstep Delivery",
+            "subtitle": "To Campus & Hostel"
+          }
+        },
+        "pc-1": {
+          "type": "product_card",
+          "settings": {
+            "product": "lenovo-thinkpad-laptop-l490-intel-i5-8th-14-hd-win-11-pro-refurbished",
+            "ribbon_label": "BEST SELLER",
+            "ribbon_color": "denim"
+          }
+        },
+        "product_card_XhwALz": {
+          "type": "product_card",
+          "settings": {
+            "product": "hp-elitebook-laptop-elitebook-840-g5-core-i7-8th-gen-14-hd-windows-11-refurbished",
+            "ribbon_label": "BEST SELLER",
+            "ribbon_color": "denim"
+          }
+        },
+        "pc-2": {
+          "type": "product_card",
+          "settings": {
+            "product": "lenovo-thinkpad-laptop-l14-gen-1-intel-i5-10th-gen-14-hd-win-11-pro-refurbished",
+            "ribbon_label": "PERFORMANCE",
+            "ribbon_color": "cyan"
+          }
+        },
+        "pc-3": {
+          "type": "product_card",
+          "settings": {
+            "product": "dell-latitude-laptop-5410-intel-i5-10th-gen-14-hd-touchscreen-win-11-pro-refurbished",
+            "ribbon_label": "VALUE PICK",
+            "ribbon_color": "green"
+          }
+        },
+        "product_card_fEb3KP": {
+          "type": "product_card",
+          "settings": {
+            "product": "dell-latitude-laptop-5420-intel-i5-11th-gen-14-hd-win-11-pro-refurbished",
+            "ribbon_label": "BEST SELLER",
+            "ribbon_color": "denim"
+          }
+        },
+        "product_card_FU7Rd3": {
+          "type": "product_card",
+          "settings": {
+            "product": "dell-latitude-laptop-5410-intel-i7-10th-gen-14-hd-touchscreen-win-11-pro-refurbished",
+            "ribbon_label": "BEST SELLER",
+            "ribbon_color": "denim"
+          }
+        },
+        "pc-5": {
+          "type": "product_card",
+          "settings": {
+            "product": "hp-elitebook-laptop-840-g8-intel-i7-11th-gen-14-hd-win-11-pro-refurbished",
+            "ribbon_label": "DURABLE & RELIABLE",
+            "ribbon_color": "coral"
+          }
+        },
+        "why_point-1": {
+          "type": "why_point",
+          "settings": {
+            "icon": "🏆",
+            "title": "NSE-Listed & Trusted",
+            "body": "India's most trusted, publicly listed refurbished laptop brand — founded by IIT & IIM alumni."
+          }
+        },
+        "why_point-2": {
+          "type": "why_point",
+          "settings": {
+            "icon": "♻️",
+            "title": "R2v3 + CPCB Certified",
+            "body": "Every laptop is refurbished under globally recognised, audited e-waste and quality standards."
+          }
+        },
+        "why_point-3": {
+          "type": "why_point",
+          "settings": {
+            "icon": "💸",
+            "title": "Up to 50% Savings",
+            "body": "Get powerful performance for AI/ML, CAD and coding at a fraction of the price of a new laptop."
+          }
+        },
+        "why_point-4": {
+          "type": "why_point",
+          "settings": {
+            "icon": "🔍",
+            "title": "Rigorous Quality Checks",
+            "body": "Every unit passes a multi-point diagnostics and scratchless-body check before it reaches you."
+          }
+        },
+        "why_point-5": {
+          "type": "why_point",
+          "settings": {
+            "icon": "🛡️",
+            "title": "Extendable Warranty",
+            "body": "6 months free warranty plus 6 extra months for verified students, extendable by up to 2 years at purchase."
+          }
+        },
+        "why_point-6": {
+          "type": "why_point",
+          "settings": {
+            "icon": "💳",
+            "title": "Student-Friendly EMI",
+            "body": "Flexible payment plans designed around a student budget — no heavy upfront cost."
+          }
+        },
+        "why_point-7": {
+          "type": "why_point",
+          "settings": {
+            "icon": "🚚",
+            "title": "Fast Delivery to Campus",
+            "body": "Local stocking and pan-India logistics mean your laptop reaches your hostel or campus quickly."
+          }
+        },
+        "why_point-8": {
+          "type": "why_point",
+          "settings": {
+            "icon": "🔁",
+            "title": "Lifetime Buyback Guarantee",
+            "body": "Upgrade anytime — we buy back your old NewJaisa laptop at a fair value."
+          }
+        },
+        "faq-1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you deliver to BIT in Raipur?",
+            "answer": "Yes, we deliver directly to BIT Raipur's campus at Kendri, New Raipur, NH 30, near Abhanpur, Raipur 493661, or your hostel address with tracked, insured shipping."
+          }
+        },
+        "faq-2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What warranty do refurbished laptops come with?",
+            "answer": "Every laptop comes with a free 6-month warranty, plus an extra 6 months for verified students. You can extend it by up to 2 more years at the time of purchase."
+          }
+        },
+        "faq-3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I pay in EMI as a student?",
+            "answer": "Yes, flexible no-cost EMI options are available via Snapmint and Bajaj Finserv — no credit card required."
+          }
+        },
+        "faq-4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are these laptops good enough for engineering coursework?",
+            "answer": "Yes, every laptop is quality-checked and suited for coding, CAD, and AI/ML coursework, not just browsing and office work."
+          }
+        },
+        "faq-5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I sell my old laptop back to NewJaisa?",
+            "answer": "Yes, NewJaisa offers a lifetime buyback guarantee — upgrade anytime and we'll buy back your old laptop at a fair value."
+          }
+        }
+      },
+      "block_order": [
+        "hb-1",
+        "hb-2",
+        "hb-3",
+        "hb-4",
+        "hs-1",
+        "hs-2",
+        "hs-3",
+        "hs-4",
+        "pc-1",
+        "product_card_XhwALz",
+        "pc-2",
+        "pc-3",
+        "product_card_fEb3KP",
+        "product_card_FU7Rd3",
+        "pc-5",
+        "why_point-1",
+        "why_point-2",
+        "why_point-3",
+        "why_point-4",
+        "why_point-5",
+        "why_point-6",
+        "why_point-7",
+        "why_point-8",
+        "faq-1",
+        "faq-2",
+        "faq-3",
+        "faq-4",
+        "faq-5"
+      ],
+      "settings": {
+        "slideshow_autoplay": true,
+        "slideshow_speed": 5,
+        "page_bg_image": "shopify://shop_images/ChatGPT_Image_Jul_11_2026_12_07_27_AM.png",
+        "banner_url": "",
+        "college_code": "ssipmt",
+        "college_name": "Bhilai Institute of Technology, Raipur (BIT Raipur)",
+        "college_short_name": "BIT",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "affiliation": "Affiliated to Chhattisgarh Swami Vivekanand Technical University (CSVTU)",
+        "badge_text": "Limited Period Offer",
+        "headline_line1": "Performance That Matches",
+        "headline_line2": "Your Ambition.",
+        "hero_description": "Experience premium performance, genuine software, and trusted quality—all designed to help you learn, build, and succeed throughout your college journey.",
+        "benefits_ribbon_value": "",
+        "benefits_ribbon_label": "",
+        "primary_cta_url": "/collections/buy-refurbished-laptops-online-in-india",
+        "whatsapp_number": "919535698866",
+        "delivery_point_1_icon": "🚚",
+        "delivery_point_1_label": "Doorstep delivery to campus & hostel",
+        "delivery_point_2_icon": "💳",
+        "delivery_point_2_label": "EMI & student-friendly payment options",
+        "delivery_point_3_icon": "🛡️",
+        "delivery_point_3_label": "72+ Quality Checks on Every Laptop",
+        "products_heading": "Handpicked Laptops for BIT Raipur Students",
+        "products_subheading": "",
+        "feature_1_icon": "",
+        "feature_1_label": "",
+        "feature_2_icon": "",
+        "feature_2_label": "",
+        "feature_3_icon": "",
+        "feature_3_label": "",
+        "feature_4_icon": "",
+        "feature_4_label": "",
+        "feature_5_icon": "",
+        "feature_5_label": "",
+        "trust_strip_url": "",
+        "trust_strip_alt": "",
+        "emi_banner_url": "",
+        "emi_banner_heading": "",
+        "emi_banner_subheading": "",
+        "why_eyebrow": "Why NewJaisa",
+        "why_heading": "Built for BIT Raipur  Students. Backed by India's #1 Refurbished IT Brand.",
+        "faq_eyebrow": "Frequently Asked"
+      }
+    }
+  },
+  "order": [
+    "slideshow_j7FbBw",
+    "main"
+  ]
+}

@@ -1,0 +1,49 @@
+{{ 'b2b-industry-it.css' | asset_url | stylesheet_tag }}
+
+{% render 'b2b-industry-it-top' %}
+{% render 'b2b-industry-it-bottom' %}
+
+<script src="{{ 'b2b-industry-it.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "IT & Tech Industry Page",
+  "tag": "section",
+  "class": "it-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title_line1",
+      "label": "Hero Title Line 1",
+      "default": "High-Performance Certified IT"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_line2",
+      "label": "Hero Title Line 2 (highlighted)",
+      "default": "for Teams That Know Hardware"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "IT companies demand the most from their hardware. We deliver enterprise-grade ThinkPads, EliteBooks, and OptiPlex workstations, performance-benchmarked, pre-configured to your exact build — for dev, QA, ops and remote teams."
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Page URL"
+    },
+    {
+      "type": "url",
+      "id": "pricing_url",
+      "label": "Pricing Page URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "IT & Tech Industry Page"
+    }
+  ]
+}
+{% endschema %}

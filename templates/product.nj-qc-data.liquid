@@ -1,0 +1,38 @@
+{%- layout none -%}
+{%- comment -%}
+  Vryse SEO (Nov 2026): QC report data for all variants of a product, as compact JSON.
+  Requested by snippets/nj-qc-data-loader.liquid (product URL + ?view=nj-qc-data) so the
+  data is no longer printed into the product page HTML (it pushed pages over Google's 2 MB limit).
+  Identical reports are sent once: "q" = unique reports, "v" = [variant id, index into q or null].
+  Do not assign this template to a product in the admin.
+{%- endcomment -%}
+{%- assign nj_sep = '~~NJQC-SEP~~' -%}
+{%- assign nj_seen = '' -%}
+{%- capture nj_map -%}
+  {%- for variant in product.variants -%}
+    {%- if variant.metafields.qcreports.report_json != blank -%}
+      {%- assign nj_json = variant.metafields.qcreports.report_json.value | json -%}
+      {%- assign nj_list = nj_seen | split: nj_sep -%}
+      {%- assign nj_idx = -1 -%}
+      {%- for nj_item in nj_list -%}
+        {%- if nj_item == nj_json -%}
+          {%- assign nj_idx = forloop.index0 -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if nj_idx == -1 -%}
+        {%- assign nj_idx = nj_list.size -%}
+        {%- if nj_seen == '' -%}
+          {%- assign nj_seen = nj_json -%}
+        {%- else -%}
+          {%- assign nj_seen = nj_seen | append: nj_sep | append: nj_json -%}
+        {%- endif -%}
+      {%- endif -%}
+      [{{ variant.id }},{{ nj_idx }}]
+    {%- else -%}
+      [{{ variant.id }},null]
+    {%- endif -%}
+    {%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{"q":[{{ nj_seen | replace: nj_sep, ',' }}],"v":[{{ nj_map }}]}

@@ -1,0 +1,32 @@
+{%- comment -%}
+  Section heading for nj-diwali-* sections.
+  Accepts: eyebrow, heading, subheading, action_label, action_url, controls (true renders a slot for carousel arrows), carousel_id
+{%- endcomment -%}
+{%- if eyebrow != blank or heading != blank or subheading != blank -%}
+  <div class="nj-diwali-heading{% if action_label != blank and action_url != blank %} nj-diwali-heading--with-action{% endif %}{% if controls %} nj-diwali-heading--with-controls{% endif %}" data-nj-reveal>
+    <div class="nj-diwali-heading__text" data-nj-crackers-avoid>
+      {%- if eyebrow != blank -%}
+        <p class="nj-diwali-heading__eyebrow">{{ eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if heading != blank -%}
+        <h2 class="nj-diwali-heading__title">{{ heading | escape }}</h2>
+      {%- endif -%}
+      <span class="nj-diwali-heading__ornament" aria-hidden="true"><i></i><b></b><i></i></span>
+      {%- if subheading != blank -%}
+        <p class="nj-diwali-heading__sub">{{ subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if controls -%}
+      <div class="nj-diwali-heading__controls">
+        <button type="button" class="nj-diwali-arrow" data-nj-prev aria-controls="{{ carousel_id }}" aria-label="Scroll left">{% render 'nj-diwali-icon', name: 'chevron-left' %}</button>
+        <button type="button" class="nj-diwali-arrow" data-nj-next aria-controls="{{ carousel_id }}" aria-label="Scroll right">{% render 'nj-diwali-icon', name: 'chevron-right' %}</button>
+      </div>
+    {%- endif -%}
+    {%- if action_label != blank and action_url != blank -%}
+      <a class="nj-diwali-btn nj-diwali-btn--outline nj-diwali-heading__action" href="{{ action_url }}">
+        <span>{{ action_label | escape }}</span>
+        {% render 'nj-diwali-icon', name: 'arrow' %}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,543 @@
+{%- comment -%}
+  Parts & Accessories PDP. Used only by templates/product.spare-parts.json.
+  Purchase logic is shared, not copied: new-product-options, estimated-dispatch, product-form-buttons and
+  nj-breeze-cart-attributes are the default PDP's own snippets, driven by theme.js, cart.js and nj-qty-limit.js.
+
+  Where the content comes from, first match wins:
+    Compatible models .. newjaisa.compatible_models, then "Compatible models" in the description
+    FRU / part number .. newjaisa.fru_numbers, then the description table
+    Grade .............. Grade / Condition variant option, newjaisa.grade, "grade-x" tag, "Grade X" in the title
+    Brand .............. custom.brand, then vendor
+    Warranty, returns, installation, ordering info
+                         newjaisa.warranty / returns / installation / ordering_info, then the matching <h3> part of
+                         the description, then the section setting. Empty = hidden.
+{%- endcomment -%}
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{{ 'nj-parts-pdp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-parts-pdp.js' | asset_url }}" defer></script>
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign formid = 'productForm' | append: section.id
+  assign nj_meta = product.metafields.newjaisa
+
+  comment
+    Split the description: intro, spec table, then one part per <h3>
+  endcomment
+  assign nj_chunks = product.description | split: '<h3'
+  assign nj_intro = nj_chunks | first
+  assign nj_table = ''
+  if nj_intro contains '<table'
+    assign nj_before = nj_intro | split: '<table' | first
+    assign nj_table_rest = nj_intro | split: '<table' | last
+    assign nj_table = nj_table_rest | split: '</table>' | first
+    assign nj_after = ''
+    if nj_table_rest contains '</table>'
+      assign nj_after = nj_table_rest | split: '</table>' | slice: 1, 1 | join: ''
+    endif
+    assign nj_intro = nj_before | append: nj_after
+  endif
+
+  if nj_table == blank and nj_intro contains 'product_accordion'
+    comment
+      Older accessories: laptop-style accordion (hidden by the theme) with <p>label</p><p>value</p> pairs
+    endcomment
+    assign nj_acc = nj_intro
+    if nj_intro contains 'hideAllVarData'
+      assign nj_acc = nj_intro | split: 'hideAllVarData' | slice: 1, 1 | join: ''
+    endif
+    assign nj_acc_ps = nj_acc | split: '</p>'
+    assign nj_acc_l = ''
+    for p in nj_acc_ps
+      unless p contains '<p'
+        continue
+      endunless
+      assign nj_acc_t = p | split: '<p' | last | prepend: '<p' | strip_html | strip
+      if nj_acc_l == ''
+        assign nj_acc_l = nj_acc_t
+      else
+        assign nj_table = nj_table | append: '<tr><td>' | append: nj_acc_l | append: '</td><td>' | append: nj_acc_t | append: '</td></tr>'
+        assign nj_acc_l = ''
+      endif
+    endfor
+    if nj_table != blank
+      assign nj_intro = ''
+    endif
+  endif
+
+  assign nj_d_compat = ''
+  assign nj_d_warranty = ''
+  assign nj_d_returns = ''
+  assign nj_d_install = ''
+  assign nj_d_order = ''
+  assign nj_d_other = ''
+  for chunk in nj_chunks offset: 1
+    assign nj_head = '<h3' | append: chunk | split: '</h3>' | first | strip_html | strip
+    assign nj_key = nj_head | downcase
+    assign nj_body = chunk | split: '</h3>' | last
+    if nj_key contains 'compatib'
+      assign nj_d_compat = nj_d_compat | append: nj_body
+    elsif nj_key contains 'warranty'
+      assign nj_d_warranty = nj_d_warranty | append: nj_body
+    elsif nj_key contains 'return' or nj_key contains 'replacement'
+      assign nj_d_returns = nj_d_returns | append: nj_body
+    elsif nj_key contains 'install'
+      assign nj_d_install = nj_d_install | append: nj_body
+    elsif nj_key contains 'order' or nj_key contains 'important'
+      assign nj_d_order = nj_d_order | append: nj_body
+    else
+      assign nj_d_other = nj_d_other | append: '<h3>' | append: nj_head | append: '</h3>' | append: nj_body
+    endif
+  endfor
+
+  comment
+    Rows of the description table; known ones feed the fields below, the rest are kept as extra rows
+  endcomment
+  assign nj_t_part = ''
+  assign nj_t_brand = ''
+  assign nj_t_fru = ''
+  assign nj_t_cond = ''
+  assign nj_t_compat = ''
+  assign nj_extra = ''
+  assign nj_trs = nj_table | split: '<tr'
+  for tr in nj_trs
+    assign nj_sep = '</td>'
+    if tr contains '</th>'
+      assign nj_sep = '</th>'
+    endif
+    unless tr contains nj_sep
+      continue
+    endunless
+    assign nj_cells = tr | split: nj_sep
+    assign nj_l = '<tr' | append: nj_cells[0] | strip_html | strip
+    assign nj_v = nj_cells[1] | strip_html | strip
+    assign nj_lk = nj_l | downcase
+    if nj_l == blank or nj_v == blank
+      continue
+    endif
+    if nj_lk == 'part' or nj_lk == 'part type'
+      assign nj_t_part = nj_v
+    elsif nj_lk == 'brand'
+      assign nj_t_brand = nj_v
+    elsif nj_lk contains 'fru' or nj_lk contains 'part number'
+      assign nj_t_fru = nj_v
+    elsif nj_lk contains 'condition' or nj_lk == 'grade'
+      assign nj_t_cond = nj_v
+    elsif nj_lk contains 'compatib'
+      assign nj_t_compat = nj_v
+    else
+      assign nj_extra = nj_extra | append: nj_l | append: '~~' | append: nj_v | append: '||'
+    endif
+  endfor
+
+  comment
+    Part type, brand, FRU
+  endcomment
+  assign nj_part = nj_t_part
+  if nj_part == blank
+    assign nj_part = product.type | split: ' - ' | last | escape
+  endif
+  assign nj_brand = product.metafields.custom.brand.value | escape
+  if nj_brand == blank
+    assign nj_brand = nj_t_brand
+  endif
+  assign nj_vendor = product.vendor | downcase
+  if nj_brand == blank and nj_vendor != 'newjaisa'
+    assign nj_brand = product.vendor | escape
+  endif
+  assign nj_fru = nj_meta.fru_numbers.value | join: ', ' | escape
+  if nj_fru == blank
+    assign nj_fru = nj_t_fru
+  endif
+
+  comment
+    Compatible models as a "||" list
+  endcomment
+  assign nj_models_raw = nj_meta.compatible_models.value | join: ',' | escape | newline_to_br | replace: '<br />', ',' | replace: '<br>', ','
+  if nj_models_raw == blank
+    assign nj_models_raw = nj_t_compat
+  endif
+  if nj_models_raw == blank and nj_d_compat contains '<li'
+    assign nj_models_raw = nj_d_compat | replace: '</li>', ',' | strip_html
+  endif
+  assign nj_models_list = ''
+  assign nj_models_split = nj_models_raw | split: ','
+  for m in nj_models_split
+    assign nj_m = m | strip | strip_newlines
+    if nj_m != blank
+      assign nj_models_list = nj_models_list | append: nj_m | append: '||'
+    endif
+  endfor
+  assign nj_models = nj_models_list | split: '||'
+  assign nj_models_text = nj_models | join: ', '
+
+  comment
+    Grade
+  endcomment
+  assign nj_grade = ''
+  assign nj_grade_pos = 0
+  for option in product.options_with_values
+    assign nj_on = option.name | downcase
+    if nj_on contains 'grade' or nj_on contains 'condition'
+      assign nj_grade_pos = option.position
+      assign nj_grade = option.selected_value | escape
+      break
+    endif
+  endfor
+  if nj_grade == blank
+    assign nj_grade = nj_meta.grade.value | escape
+  endif
+  if nj_grade == blank
+    for tag in product.tags
+      assign nj_tag = tag | downcase
+      assign nj_tag_start = nj_tag | slice: 0, 6
+      if nj_tag_start == 'grade-'
+        assign nj_grade = nj_tag | remove_first: 'grade-' | upcase | prepend: 'Grade ' | escape
+        break
+      endif
+    endfor
+  endif
+  if nj_grade == blank and product.title contains 'Grade '
+    assign nj_grade = product.title | split: 'Grade ' | last | split: ' ' | first | prepend: 'Grade ' | escape
+  endif
+  assign nj_condition = nj_grade
+  if nj_grade_pos == 0 and nj_t_cond != blank
+    assign nj_condition = nj_t_cond
+  endif
+  if nj_grade == blank
+    assign nj_grade = nj_t_cond
+  endif
+
+  comment
+    Warranty, returns, installation, ordering information
+  endcomment
+  assign nj_warranty = nj_meta.warranty | metafield_tag
+  assign nj_warranty = nj_warranty | default: nj_d_warranty | default: section.settings.warranty_text
+  assign nj_returns = nj_meta.returns | metafield_tag
+  assign nj_returns = nj_returns | default: nj_d_returns | default: section.settings.returns_text
+  assign nj_install = nj_meta.installation | metafield_tag
+  assign nj_install = nj_install | default: nj_d_install
+  if nj_install == blank and nj_models.size > 0
+    assign nj_install = section.settings.installation_text
+  endif
+  assign nj_order = nj_meta.ordering_info | metafield_tag
+  assign nj_order = nj_order | default: nj_d_order
+  if nj_order == blank and nj_models.size > 0
+    assign nj_order = section.settings.ordering_text
+  endif
+  assign nj_intro_text = nj_intro | strip_html | replace: '&nbsp;', ' ' | strip
+  assign nj_other_text = nj_d_other | strip_html | replace: '&nbsp;', ' ' | strip
+  assign nj_warranty_text = nj_warranty | replace: '</p>', ' </p>' | strip_html | strip
+
+  comment
+    Specification rows. Values are already escaped (or come from stripped description HTML).
+  endcomment
+  assign nj_rows = ''
+  if nj_part != blank
+    assign nj_rows = nj_rows | append: 'Part~~' | append: nj_part | append: '||'
+  endif
+  if nj_brand != blank
+    assign nj_rows = nj_rows | append: 'Brand~~' | append: nj_brand | append: '||'
+  endif
+  if nj_models_text != blank
+    assign nj_rows = nj_rows | append: 'Compatible Model~~' | append: nj_models_text | append: '||'
+  endif
+  if nj_fru != blank
+    assign nj_rows = nj_rows | append: 'FRU / Part Number~~' | append: nj_fru | append: '||'
+  endif
+  if nj_condition != blank
+    assign nj_rows = nj_rows | append: 'Condition~~' | append: nj_condition | append: '||'
+  endif
+  assign nj_fields = 'colour:Colour|keyboard_backlight:Keyboard Backlight|trackball_status:Trackpoint|touchpad_button:Touchpad Button|display_size_inches:Display Size (inches)|display_resolution:Display Resolution|resolution:Resolution|display_tech:Display Type|display_pin_type:Display Pin Type|display_pin_location:Display Pin Location|display_bracket:Display Bracket|thickness:Thickness|wattage_capacity:Wattage / Capacity|adapter_pin_type:Adapter Pin Type|ram_capacity:RAM Capacity|laptop_ram_type:RAM Type|ram_speed:RAM Speed|storage_capacity:Storage Capacity|storage_type:Storage Type|storage_interface:Storage Interface|storage_length:Storage Length|length:Length|width:Width|special_condition:Special Condition' | split: '|'
+  for field in nj_fields
+    assign nj_f = field | split: ':'
+    assign nj_fk = nj_f[0]
+    assign nj_fv = product.metafields.custom[nj_fk].value | append: '' | strip | escape
+    if nj_fv != blank
+      assign nj_rows = nj_rows | append: nj_f[1] | append: '~~' | append: nj_fv | append: '||'
+    endif
+  endfor
+  assign nj_rows = nj_rows | append: nj_extra | split: '||'
+-%}
+{%- unless settings.seo_microdata -%}
+  {% render 'nj-parts-schema', product: product, brand: nj_brand, part: nj_part, fru: nj_fru, models: nj_models_text, grade: nj_grade, condition_type: section.settings.schema_condition %}
+{%- endunless -%}
+<div class="nj-parts" data-nj-parts data-product-wrapper>
+  <div class="nj-parts__wrap">
+    <div class="nj-parts__top">
+      <div class="nj-parts__media">
+        {% render 'nj-parts-gallery', product: product %}
+      </div>
+
+      <div class="nj-parts__info">
+        <div class="product-title-row" data-product-title-row>
+          <h1 class="product-heading heading-font nj-parts__title">{{ product.title | escape }}</h1>
+        </div>
+
+        {%- comment -%} custom.new_part_price: real market price (in rupees) of a new compatible part. Used only when there is no compare-at price. {%- endcomment -%}
+        {%- assign nj_new_price = product.metafields.custom.new_part_price.value | default: 0 | times: 100 -%}
+        {%- assign nj_show_new = false -%}
+        {%- if nj_new_price > current_variant.price and product.price_varies == false -%}
+          {%- unless current_variant.compare_at_price > current_variant.price -%}{%- assign nj_show_new = true -%}{%- endunless -%}
+        {%- endif -%}
+        <div class="nj-parts__price" data-price data-saving-status="true" data-saving-type="percent-off">
+          <span class="nj-parts__price-now" data-regular-price>{{ current_variant.price | money | replace: '.00', '' | replace: 'Rs. ', '₹' }}</span>
+          <s class="nj-parts__price-was{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}" data-compare-price>{{ current_variant.compare_at_price | money | replace: '.00', '' | replace: 'Rs. ', '₹' }}</s>
+          <span class="nj-parts__price-off{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}" data-price-saving>
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              {{ current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price }}% Off
+            {%- endif -%}
+          </span>
+          <span class="nj-parts__soldout" data-nj-parts-soldout {% if current_variant.available %}hidden{% endif %}>Out of stock</span>
+          {%- if nj_show_new -%}
+            <s class="nj-parts__price-was" aria-label="New part price">{{ nj_new_price | money | replace: '.00', '' | replace: 'Rs. ', '₹' }}</s>
+            <span class="nj-parts__price-off">{{ nj_new_price | minus: current_variant.price | times: 100 | divided_by: nj_new_price }}% Off</span>
+            <span class="nj-parts__price-note">Compared with the price of a new compatible part</span>
+          {%- endif -%}
+        </div>
+        <p class="nj-parts__tax">{{ section.settings.tax_text | escape }}{% if section.settings.tax_text != blank and section.settings.shipping_text != blank %} | {% endif %}{{ section.settings.shipping_text | escape }}</p>
+
+        {%- if nj_grade != blank -%}
+          <p class="nj-parts__grade"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-nj-parts-grade>{{ nj_grade }}</span></p>
+        {%- endif -%}
+
+        {%- if nj_brand != blank or nj_models_text != blank or nj_fru != blank -%}
+          <dl class="nj-parts__facts">
+            {%- if nj_brand != blank -%}<div><dt>Brand</dt><dd>{{ nj_brand }}</dd></div>{%- endif -%}
+            {%- if nj_models_text != blank -%}<div><dt>Compatible model</dt><dd>{{ nj_models_text }}</dd></div>{%- endif -%}
+            {%- if nj_fru != blank -%}<div><dt>FRU / Part number</dt><dd>{{ nj_fru }}</dd></div>{%- endif -%}
+          </dl>
+        {%- endif -%}
+
+        {% render 'nj-parts-offers', section: section %}
+
+        <div class="nj-parts__buy">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when '@app' -%}
+                <div class="nj-parts__app">{% render block %}</div>
+
+              {%- when 'variant_picker' -%}
+                {%- unless product.has_only_default_variant -%}
+                  {% render 'new-product-options', product: product, block: block, section: section, formid: formid, current_variant: current_variant %}
+                {%- endunless -%}
+                {% render 'estimated-dispatch', product: product, current_variant: current_variant, formid: formid %}
+
+              {%- when 'quantity_selector' -%}
+                <div class="product-quantity-wrapper" {{ block.shopify_attributes }}>
+                  {%- if block.settings.show_quantity_label -%}
+                    <span class="variant-title heading-font">{{ 'products.product.quantity.label' | t }}</span>
+                  {%- endif -%}
+                  <div class="product-quantity-inner" data-quantity-wrapper>
+                    <button type="button" class="quantity-button no-js-hidden" data-quantity-decrement title="{{ 'products.product.quantity.decrease' | t }}">
+                      <span class="hidden">{{ 'products.product.quantity.decrease' | t }}</span>
+                      <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><rect y="6" width="14" height="2.1"></rect></svg>
+                    </button>
+                    <input type="number" class="quantity-input product-quantity" min="1" step="1" value="1" data-quantity-input data-desktop-quantity aria-label="{{ 'products.product.quantity.label' | t }}">
+                    <button type="button" class="quantity-button no-js-hidden" data-quantity-increment title="{{ 'products.product.quantity.increase' | t }}">
+                      <span class="hidden">{{ 'products.product.quantity.increase' | t }}</span>
+                      <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><polygon points="14,6 8,6 8,0 6,0 6,6 0,6 0,8 6,8 6,14 8,14 8,8 14,8"></polygon></svg>
+                    </button>
+                  </div>
+                  <p class="nj-qty-limit-msg" data-nj-qty-limit-msg="quantity" role="alert" aria-live="polite" hidden></p>
+                </div>
+
+              {%- when 'buttons' -%}
+                <div class="pdp-form-action-wrapper" {{ block.shopify_attributes }}>
+                  <div class="product_form_wrapper">
+                    {%- form 'product', product, id: formid, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                      <script type="application/json" data-product-variants>{{ product.variants | json }}</script>
+                      <input type="hidden" name="id" value="{{ current_variant.id }}" disabled>
+                      <div class="form-message error hidden" data-form-error></div>
+                      {%- comment -%} The shared snippet has an orange mobile Buy Now and 12px corners; parts use the normal PDP bar's blue and 10px. {%- endcomment -%}
+                      {%- capture nj_buttons -%}{% render 'product-form-buttons', product: product, section: section, block: block, current_variant: current_variant, formid: formid, form: form %}{%- endcapture -%}
+                      {{ nj_buttons | replace: 'buttoncolor="#EB7555"', 'buttoncolor="#0D77B6"' | replace: 'buttonradius="12px"', 'buttonradius="10px"' }}
+                    {%- endform -%}
+                  </div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+          {% render 'nj-breeze-cart-attributes', product: product %}
+        </div>
+      </div>
+    </div>
+
+    <ul class="nj-parts__cards" aria-label="Product quality">
+      {%- if section.settings.tested_text != blank -%}
+        <li class="nj-parts-card">
+          <span class="nj-parts-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.7L16 9.5"/></svg></span>
+          <div><h2>Tested &amp; Verified</h2><p>{{ section.settings.tested_text | escape }}</p></div>
+        </li>
+      {%- endif -%}
+      {%- if nj_grade != blank -%}
+        <li class="nj-parts-card">
+          <span class="nj-parts-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.500-8"/></svg></span>
+          <div><h2>Grade / Condition</h2><p data-nj-parts-grade>{{ nj_grade }}</p></div>
+        </li>
+      {%- endif -%}
+      {%- if nj_models_text != blank -%}
+        <li class="nj-parts-card">
+          <span class="nj-parts-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M2 19.500h20"/></svg></span>
+          <div><h2>Model Compatibility</h2><p>{{ nj_models_text }}</p></div>
+        </li>
+      {%- endif -%}
+      {%- if nj_warranty_text != blank -%}
+        <li class="nj-parts-card">
+          <span class="nj-parts-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5.500c0 4.700-3.300 8.200-8 9.500-4.700-1.300-8-4.800-8-9.500V6z"/><path d="M9 12l2.200 2.100L15.200 10"/></svg></span>
+          <div><h2>Parts Warranty</h2><p>{{ nj_warranty_text | truncatewords: 14 }}</p></div>
+        </li>
+      {%- endif -%}
+    </ul>
+
+    <div class="nj-parts__details">
+      {%- if nj_rows.size > 0 -%}
+        <section class="nj-parts-panel">
+          <h2 class="nj-parts-panel__title">Technical Specifications</h2>
+          <table class="nj-parts-specs">
+            <thead><tr><th scope="col">Specification</th><th scope="col">Details</th></tr></thead>
+            <tbody>
+              {%- for row in nj_rows -%}
+                {%- assign nj_cell = row | split: '~~' -%}
+                <tr><th scope="row">{{ nj_cell[0] }}</th><td{% if nj_cell[0] == 'Condition' and nj_grade_pos > 0 %} data-nj-parts-grade{% endif %}>{{ nj_cell[1] }}</td></tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </section>
+      {%- endif -%}
+
+      {%- if nj_models.size > 0 or nj_d_compat != blank or nj_install != blank or nj_order != blank or nj_intro_text != blank or nj_other_text != blank -%}
+        <section class="nj-parts-panel">
+          <h2 class="nj-parts-panel__title">{% if nj_models.size > 0 or nj_d_compat != blank or nj_install != blank or nj_order != blank %}Compatibility &amp; Installation{% else %}About this product{% endif %}</h2>
+          {%- if nj_intro_text != blank -%}<div class="nj-parts-rte">{{ nj_intro }}</div>{%- endif -%}
+          {%- if nj_models.size > 0 -%}
+            <h3>Supported models</h3>
+            <ul class="nj-parts-models">{%- for m in nj_models -%}<li>{{ m }}</li>{%- endfor -%}</ul>
+          {%- elsif nj_d_compat != blank -%}
+            <h3>Compatibility</h3>
+            <div class="nj-parts-rte">{{ nj_d_compat }}</div>
+          {%- endif -%}
+          {%- if nj_install != blank -%}
+            <h3>Installation</h3>
+            <div class="nj-parts-rte">{{ nj_install }}</div>
+          {%- endif -%}
+          {%- if nj_order != blank -%}
+            <div class="nj-parts-note"><h3>Before you order</h3><div class="nj-parts-rte">{{ nj_order }}</div></div>
+          {%- endif -%}
+          {%- if nj_other_text != blank -%}<div class="nj-parts-rte">{{ nj_d_other }}</div>{%- endif -%}
+        </section>
+      {%- endif -%}
+
+      {%- if nj_warranty != blank or nj_returns != blank -%}
+        <section class="nj-parts-panel nj-parts-panel--wide">
+          <h2 class="nj-parts-panel__title">Warranty &amp; Returns</h2>
+          <div class="nj-parts-policy">
+            {%- if nj_warranty != blank -%}<div><h3>Parts warranty</h3><div class="nj-parts-rte">{{ nj_warranty }}</div></div>{%- endif -%}
+            {%- if nj_returns != blank -%}<div><h3>Returns &amp; replacement</h3><div class="nj-parts-rte">{{ nj_returns }}</div></div>{%- endif -%}
+          </div>
+          {%- assign nj_policy = pages['spare-parts-policy'] -%}
+          {%- if nj_policy.url != blank -%}<p class="nj-parts__policy"><a href="{{ nj_policy.url }}">Read the full spare parts policy</a></p>{%- endif -%}
+        </section>
+      {%- endif -%}
+    </div>
+    {% render 'nj-parts-faq', product: product %}
+  </div>
+
+  {%- if product.has_only_default_variant -%}
+    {%- comment -%} The variant picker prints this for products with options; nj-qty-limit.js needs it to cap quantity at stock. {%- endcomment -%}
+    <script type="application/json" data-name="main-product-inventories">[{"id":{{ current_variant.id }},"inventory_management":{{ current_variant.inventory_management | json }},"inventory_policy":{{ current_variant.inventory_policy | json }},"inventory_quantity":{{ current_variant.inventory_quantity | json }}}]</script>
+  {%- endif -%}
+  <script type="application/json" data-nj-parts-variants>{
+    {%- for v in product.variants -%}
+      {%- assign nj_vg = '' -%}
+      {%- if nj_grade_pos > 0 -%}{%- assign nj_oi = nj_grade_pos | minus: 1 -%}{%- assign nj_vg = v.options[nj_oi] -%}{%- endif -%}
+      "{{ v.id }}":{"grade":{{ nj_vg | json }},"available":{{ v.available | json }},"price":{{ v.price | json }},"media":{{ v.featured_media.id | json }}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  }</script>
+</div>
+<script>
+  (function () {
+    /* Same recently-viewed list and tracking data as the default product page. */
+    try {
+      var key = "starlite-recently-viewed-products";
+      var seen = JSON.parse(window.localStorage.getItem(key) || "[]");
+      if (!seen.includes({{ product.id }})) seen.unshift({{ product.id }});
+      window.localStorage.setItem(key, JSON.stringify(seen.slice(0, 14)));
+    } catch (e) {}
+    window.productData = {
+      id: "{{ product.id }}",
+      title: {{ product.title | json }},
+      price: {{ product.price | divided_by: 100 }},
+      currency: {{ shop.currency | json }},
+      content_type: "product"
+    };
+  })();
+</script>
+{% schema %}
+{
+  "name": "Parts product",
+  "tag": "section",
+  "class": "section product-section nj-parts-section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "header", "content": "Product information" },
+    { "type": "text", "id": "tax_text", "label": "Tax note", "default": "Inclusive of all taxes" },
+    { "type": "text", "id": "shipping_text", "label": "Shipping note", "default": "Shipping charged extra" },
+    { "type": "text", "id": "tested_text", "label": "Tested & Verified card text", "default": "Quality checked before dispatch." },
+    { "type": "select", "id": "schema_condition", "label": "Condition sent to Google", "info": "Used only for products that have a grade.", "default": "RefurbishedCondition", "options": [{ "value": "RefurbishedCondition", "label": "Refurbished" }, { "value": "UsedCondition", "label": "Used" }, { "value": "NewCondition", "label": "New" }] },
+    { "type": "header", "content": "Parts offers" },
+    { "type": "paragraph", "content": "Add or edit \"Parts offer\" blocks. When none is active, the whole offer area is hidden." },
+    { "type": "text", "id": "offers_heading", "label": "Offers heading", "default": "Offers on spare parts" },
+    { "type": "header", "content": "Fallback text", "info": "Used only when the product has no text of its own. Leave empty to hide." },
+    { "type": "richtext", "id": "installation_text", "label": "Installation", "info": "Shown only when the part has compatible models.", "default": "<p>Switch off the device, unplug the charger and disconnect the battery before fitting the part. If you have not replaced a laptop part before, we recommend having a qualified technician install it.</p>" },
+    { "type": "richtext", "id": "ordering_text", "label": "Before you order", "info": "Shown only when the part has compatible models.", "default": "<p>Match the FRU / part number and laptop model with your existing part before placing the order.</p>" },
+    { "type": "richtext", "id": "warranty_text", "label": "Parts warranty" },
+    { "type": "richtext", "id": "returns_text", "label": "Parts returns" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "offer",
+      "name": "Parts offer",
+      "limit": 6,
+      "settings": [
+        { "type": "checkbox", "id": "enabled", "label": "Offer is active", "default": true },
+        { "type": "select", "id": "style", "label": "Style", "default": "coupon", "options": [
+          { "value": "coupon", "label": "Coupon" },
+          { "value": "discount", "label": "Discount" },
+          { "value": "message", "label": "Message" }
+        ] },
+        { "type": "text", "id": "badge", "label": "Small label" },
+        { "type": "text", "id": "title", "label": "Offer title" },
+        { "type": "richtext", "id": "text", "label": "Offer text" },
+        { "type": "text", "id": "code", "label": "Coupon code", "info": "Display and copy only. Create the discount in Shopify Admin > Discounts first." },
+        { "type": "image_picker", "id": "image", "label": "Banner image" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "text", "id": "start_at", "label": "Starts at", "info": "Optional. Example: 2026-12-25T00:00:00+05:30" },
+        { "type": "text", "id": "end_at", "label": "Ends at", "info": "Optional. Example: 2026-12-31T23:59:59+05:30" },
+        { "type": "checkbox", "id": "show_countdown", "label": "Show countdown to end time", "default": false }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        { "type": "select", "id": "picker_type", "label": "Type", "default": "button", "options": [{ "value": "button", "label": "Buttons" }] },
+        { "type": "checkbox", "id": "show_varaint_labels", "label": "Show option names", "default": true }
+      ]
+    },
+    {
+      "type": "quantity_selector",
+      "name": "Quantity selector",
+      "limit": 1,
+      "settings": [{ "type": "checkbox", "id": "show_quantity_label", "label": "Show label", "default": true }]
+    },
+    {
+      "type": "buttons",
+      "name": "Add to Cart / Buy Now",
+      "limit": 1,
+      "settings": [{ "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy It Now", "default": true }]
+    }
+  ]
+}
+{% endschema %}

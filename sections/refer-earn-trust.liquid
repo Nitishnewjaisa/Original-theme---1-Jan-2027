@@ -1,0 +1,49 @@
+{%- comment -%} Refer & Earn — 2. Trust strip (thin separators, no cards) {%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+
+<section class="re re-trust" aria-label="Why NewJaisa">
+  <div class="re-trust__bg" aria-hidden="true"><i></i><i></i></div>
+  <div class="re-w">
+    <ul class="re-trust__list">
+      {%- for block in section.blocks -%}
+        <li class="re-trust__item" {{ block.shopify_attributes }}>
+          <span class="re-trust__icon">{%- render 'refer-earn-icon', name: block.settings.icon -%}</span>
+          <span class="re-trust__txt"><b>{{ block.settings.title }}</b>{{ block.settings.text }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: Trust strip",
+  "tag": "div",
+  "class": "re-section re-section--trust",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "badge", "options": [
+          { "value": "chart", "label": "Listed / growth" },
+          { "value": "badge", "label": "Certified badge" },
+          { "value": "shield", "label": "Shield" },
+          { "value": "laptop", "label": "Laptop" }
+        ]},
+        { "type": "text", "id": "title", "label": "Bold line", "default": "Certified refurbished" },
+        { "type": "text", "id": "text", "label": "Second line", "default": "72+ quality checks" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Refer & Earn: Trust strip",
+    "blocks": [
+      { "type": "item", "settings": { "icon": "chart", "title": "India’s first NSE-listed", "text": "refurbished IT hardware brand" } },
+      { "type": "item", "settings": { "icon": "badge", "title": "Certified refurbished", "text": "72+ quality checks" } },
+      { "type": "item", "settings": { "icon": "laptop", "title": "Reliable tech.", "text": "A brighter tomorrow." } }
+    ]
+  }]
+}
+{% endschema %}

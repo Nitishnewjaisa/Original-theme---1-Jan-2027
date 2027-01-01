@@ -1,0 +1,274 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale "Today's Deal" receipt for the homepage (25 Nov 2026). Replaces the Hot Deals section during the sale.
+  Each block is one daily deal (product, unlock time, end time; same schedule as the sale page). Only the live deal is
+  sent to the browser; upcoming deals stay secret. The receipt prints out of a till when scrolled into view, the
+  savings sit under a scratch panel (a real, fixed amount from the theme settings), a stamp lands once revealed,
+  the barcode counts down to the deal's real end time, and the coupon line copies the sale code.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+{%- liquid
+  assign bf_now = 'now' | date: '%s' | plus: 0
+  assign rd_live = nil
+  assign rd_next = nil
+  assign rd_close = ''
+  assign sale_end_s = settings.nj_bf_end | date: '%s' | plus: 0
+  for block in section.blocks
+    assign open_s = block.settings.open_at | date: '%s' | plus: 0
+    assign close_s = block.settings.close_at | date: '%s' | plus: 0
+    assign capped = false
+    if sale_end_s > 0 and sale_end_s < close_s
+      assign close_s = sale_end_s
+      assign capped = true
+    endif
+    if rd_live == nil and bf_now >= open_s and bf_now < close_s
+      assign rd_close = block.settings.close_at
+      if capped
+        assign rd_close = settings.nj_bf_end
+      endif
+      assign rd_live = block
+    elsif rd_next == nil and bf_now < open_s and open_s < close_s
+      assign rd_next = block
+    endif
+  endfor
+  if rd_live == nil and request.design_mode and section.blocks.size > 0
+    assign rd_live = section.blocks.first
+    assign rd_close = rd_live.settings.close_at
+  endif
+  assign rd_tnc = section.settings.tnc_url | default: '/pages/new-year-sale-policy'
+-%}
+{%- if settings.nj_bf_enable -%}
+{%- if rd_live != nil and rd_live.settings.product != blank -%}
+  {%- liquid
+    assign p = rd_live.settings.product
+    include 'nj-bf-product-bits'
+    include 'nj-bf-kind'
+    assign g_bag = 0
+    assign g_qh = 0
+    assign g_wty = 0
+    if bf_apple == false and bf_kind == 'laptop'
+      assign g_bag = settings.nj_bf_bag_value | default: 999
+      assign g_qh = settings.nj_bf_qh_value | default: 1900
+      assign g_wty = settings.nj_bf_wty_value | default: 1500
+    elsif bf_apple == false and bf_kind == 'desktop'
+      assign g_wty = settings.nj_bf_wty_value | default: 1500
+    endif
+    capture rd_cut
+      render 'nj-product-coupon', part: 'off', product: p
+    endcapture
+    assign rd_cut = rd_cut | strip | plus: 0
+    capture rd_code
+      render 'nj-product-coupon', part: 'code', product: p
+    endcapture
+    assign rd_code = rd_code | strip
+    if rd_cut == 0 or rd_code == blank
+      assign rd_code = settings.nj_bf_code
+    endif
+    assign rd_cut_rs = rd_cut | divided_by: 100
+    assign rd_cut_txt = rd_cut | money_without_currency | replace: '.00', ''
+    assign rd_pay = bf_variant.price | minus: rd_cut | at_least: 0 | money | replace: '.00', '' | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+    assign g_gifts = g_bag | plus: g_qh | plus: g_wty
+    assign g_extra = g_gifts | plus: rd_cut_rs
+    assign rd_gifts = g_gifts | times: 100 | money_without_currency | replace: '.00', ''
+    assign rd_price = bf_variant.price | money | replace: '.00', '' | replace: 'Rs. ', '₹' | replace: 'Rs.', '₹'
+    assign rd_emi = bf_variant.price | divided_by: 100.0 | times: 1.05 | divided_by: 12 | round | times: 100 | money_without_currency | replace: '.00', ''
+    assign rd_extra = g_extra | times: 100 | money_without_currency | replace: '.00', ''
+    assign rd_bars = '2,1,1,3,1,2,2,1,3,1,1,2,1,1,2,3,1,2,1,1,3,2,1,1,2,1,3,1,1,2,2,1,1,3,1,2,1,2,1,1,3,1,2,1,1,2' | split: ','
+    assign rd_perks = section.settings.perks | split: '|'
+    comment
+      Clean name and key specs for the deal card. Titles look like "HP EliteBook Laptop | EliteBook 840 G5 | Core i7 - 8th Gen | 14" HD | Windows 11 | Refurbished".
+    endcomment
+    assign t_parts = p.title | split: '|'
+    assign t_series = t_parts[0] | replace: ' Laptop', '' | strip
+    assign t_model = t_parts[1] | strip | replace: '(TOUCH)', ' Touch' | replace: 'TOUCH', 'Touch'
+    assign t_model_l = t_model | downcase
+    assign t_words = t_series | split: ' '
+    assign t_first = t_model | split: ' ' | first
+    assign rd_name = t_series
+    if t_model != blank and t_parts.size > 2
+      unless t_model_l contains 'core' or t_model_l contains 'intel' or t_model_l contains 'ryzen'
+        if t_first == t_words.last
+          assign rd_name = t_words.first | append: ' ' | append: t_model
+        else
+          assign rd_name = t_series | append: ' ' | append: t_model
+        endif
+      endunless
+    endif
+    assign rd_cpu = ''
+    assign rd_screen = ''
+    assign rd_os = ''
+    for part in t_parts offset: 1
+      assign pt = part | strip
+      assign pl = pt | downcase
+      if pl contains '"'
+        if rd_screen == blank
+          assign rd_screen = pt
+        endif
+      elsif pl contains 'win' or pl contains 'chrome os' or pl contains 'macos'
+        if rd_os == blank
+          assign rd_os = pt | replace: 'Win ', 'Windows '
+        endif
+      elsif pl contains 'core' or pl contains 'intel' or pl contains 'ryzen' or pl contains 'celeron' or pl contains 'pentium'
+        if rd_cpu == blank
+          assign rd_cpu = pt | replace: ' - ', ' · ' | replace: '-', ' · '
+        endif
+      endif
+    endfor
+    assign rd_ram = ''
+    assign rd_ram_max = ''
+    assign rd_ssd = ''
+    assign rd_ssd_max = ''
+    for opt in p.options_with_values
+      assign on = opt.name | downcase
+      assign sel = bf_variant.options[forloop.index0]
+      if on contains 'ram'
+        assign rd_ram = sel | remove: ' RAM'
+        assign rd_ram_max = opt.values.last | remove: ' RAM'
+      elsif on contains 'storage' or on contains 'disk' or on contains 'ssd'
+        assign rd_ssd = sel
+        assign rd_ssd_max = opt.values.last
+      endif
+    endfor
+  -%}
+  <section class="bf-rd bf-rd--ny" data-bf-rd data-section-id="{{ section.id }}" data-bf-rd-swap="{{ rd_close | escape }}">
+    <span class="bf-rd__lights" aria-hidden="true"></span>
+    <span class="bf-rd__year" aria-hidden="true">2027</span>
+    <div class="bf-wrap bf-rd__grid">
+      <div class="bf-rd__left">
+        {%- if section.settings.eyebrow != blank -%}<p class="bf-head__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="bf-head__title">{{ section.settings.heading_1 | escape }} <em>{{ section.settings.heading_2 | escape }}</em></h2>
+        {%- if section.settings.subheading != blank -%}<p class="bf-head__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+        {%- if section.settings.perks != blank -%}
+          <ul class="bf-rd__perks">{%- for k in rd_perks -%}<li>{{ k | strip | escape }}</li>{%- endfor -%}</ul>
+        {%- endif -%}
+        <a class="bf-rd__show" href="{{ p.url }}" {{ rd_live.shopify_attributes }}>
+          <span class="bf-rd__media">
+            <span class="bf-rd__live"><i></i>Live now</span>
+            {%- if rd_cut > 0 -%}<span class="bf-rd__burst"><b>₹{{ rd_cut_txt }}</b><small>OFF</small></span>{%- endif -%}
+            {%- if p.featured_image != blank -%}
+              {{ p.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: p.featured_image.alt, sizes: '(max-width: 749px) 90vw, 360px' }}
+            {%- endif -%}
+          </span>
+          <span class="bf-rd__info">
+            <span class="bf-rd__day">{{ rd_live.settings.label | escape }}</span>
+            <span class="bf-rd__title">{{ rd_name | escape }}</span>
+            <span class="bf-rd__cond">Certified refurbished · 72-point quality check</span>
+            <span class="bf-rd__price"><b>{{ rd_pay }}</b>{% if rd_cut > 0 %}<s>{{ rd_price }}</s>{% endif %}</span>
+            <span class="bf-rd__specs">
+              {%- if rd_cpu != blank -%}<span><small>Processor</small><b>{{ rd_cpu | escape }}</b></span>{%- endif -%}
+              {%- if rd_ram != blank -%}<span><small>RAM</small><b>{{ rd_ram | escape }}{% if rd_ram_max != rd_ram %} <i>up to {{ rd_ram_max | escape }}</i>{% endif %}</b></span>{%- endif -%}
+              {%- if rd_ssd != blank -%}<span><small>Storage</small><b>{{ rd_ssd | escape }}{% if rd_ssd_max != rd_ssd %} <i>up to {{ rd_ssd_max | remove: ' SSD' | escape }}</i>{% endif %}</b></span>{%- endif -%}
+              {%- if rd_screen != blank or rd_os != blank -%}<span><small>Display &amp; OS</small><b>{{ rd_screen | escape }}{% if rd_screen != blank and rd_os != blank %} · {% endif %}{{ rd_os | escape }}</b></span>{%- endif -%}
+            </span>
+            <span class="bf-rd__mini">{{ rd_cpu | escape }}{% if rd_ram != blank %} · {{ rd_ram | escape }}{% endif %}{% if rd_ssd != blank %} · {{ rd_ssd | escape }}{% endif %}</span>
+            {%- if g_gifts > 0 -%}
+              <span class="bf-rd__offer">
+                <span class="bf-rd__offer-h">{% render 'nj-bf-icon', name: 'gift' %}<span>{% if rd_cut > 0 %}Free with this deal{% else %}Free with code <b>{{ settings.nj_bf_code | escape }}</b>{% endif %}</span><em>Worth ₹{{ rd_gifts }}</em></span>
+                <span class="bf-rd__offer-list">{% if g_bag > 0 %}<span>Laptop bag</span>{% endif %}{% if g_qh > 0 %}<span>QuickHeal 1 yr</span>{% endif %}{% if g_wty > 0 %}<span>+1.5 years warranty</span>{% endif %}</span>
+              </span>
+            {%- elsif bf_apple -%}
+              <span class="bf-rd__gift">{% render 'nj-bf-icon', name: 'shield' %}<span>{{ settings.nj_bf_card_apple_line | escape }}</span></span>
+            {%- endif -%}
+            <span class="bf-rd__view">See full details {% render 'nj-bf-icon', name: 'arrow' %}</span>
+          </span>
+        </a>
+        {%- if settings.nj_bf_url != blank and section.settings.all_label != blank -%}
+          <a class="bf-rd__all" href="{{ settings.nj_bf_url }}">{{ section.settings.all_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+      <div class="bf-rd__machine">
+        <div class="bf-rd__printer">
+          <span class="bf-rd__brand" aria-hidden="true">NewJaisa <em>New Year</em></span>
+          <button type="button" class="bf-rd__reprint" data-bf-reprint aria-label="Print the bill again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Reprint</button>
+          <span class="bf-rd__led" aria-hidden="true"></span>
+        </div>
+        <div class="bf-rd__feed">
+          <div class="bf-receipt__paper bf-rd__paper">
+            <p class="bf-receipt__head"><span>NewJaisa</span><span>Today's deal</span></p>
+            <p class="bf-receipt__meta">{{ rd_live.settings.label | escape }}{% if settings.nj_bf_code != blank %} · Code {{ rd_code | escape }}{% endif %}</p>
+            <div class="bf-rd__body">
+              <ul class="bf-receipt__lines">
+                <li><span>{{ rd_name | escape }}{% if p.price_varies %} (starting config){% endif %}</span><b>{{ rd_price }}</b></li>
+                {%- if rd_cut > 0 -%}<li><span>Coupon {{ rd_code | escape }}</span><b>-₹{{ rd_cut_txt }}</b></li>{%- endif -%}
+                {%- if g_bag > 0 -%}<li><span>Laptop bag</span><b><s>₹{{ g_bag | times: 100 | money_without_currency | replace: '.00', '' }}</s> FREE</b></li>{%- endif -%}
+                {%- if g_qh > 0 -%}<li><span>QuickHeal Total Security, 1 yr</span><b><s>₹{{ g_qh | times: 100 | money_without_currency | replace: '.00', '' }}</s> FREE</b></li>{%- endif -%}
+                {%- if g_wty > 0 -%}<li><span>Extra 1.5-year warranty</span><b><s>₹{{ g_wty | times: 100 | money_without_currency | replace: '.00', '' }}</s> FREE</b></li>{%- endif -%}
+                {%- if bf_kind == 'desktop' and bf_apple == false -%}{%- assign lap_total = settings.nj_bf_bag_value | default: 999 | plus: settings.nj_bf_qh_value | default: 1900 | plus: settings.nj_bf_wty_value | default: 1500 -%}<li class="bf-rd__more"><span>On laptops you also get a free bag + QuickHeal: <b>₹{{ lap_total | times: 100 | money_without_currency | replace: '.00', '' }}</b> in free extras.</span></li>{%- endif -%}
+                {%- if g_extra == 0 -%}<li class="bf-receipt__none"><span>{% if bf_apple %}Free gifts don't apply to Apple products.{% else %}No free gifts on this device.{% endif %}</span></li>{%- endif -%}
+              </ul>
+            </div>
+            {%- if g_extra > 0 and section.settings.show_scratch -%}
+              <div class="bf-rd__scratch" data-bf-scratch>
+                <p class="bf-rd__save"><span>{% if rd_cut > 0 %}Total you save{% else %}Extra value you get{% endif %}</span><b>₹{{ rd_extra }}</b></p>
+                <canvas class="bf-rd__foil" aria-hidden="true"></canvas>
+                <button type="button" class="bf-rd__reveal" data-bf-reveal>Reveal your savings</button>
+              </div>
+            {%- endif -%}
+            <div class="bf-receipt__sum">
+              {%- if g_extra > 0 -%}<div class="bf-rd__stamp" aria-hidden="true"><small>New Year Sale</small><b>Saved ₹{{ rd_extra }}</b></div>{%- endif -%}
+              <p><span>You pay</span><b>{{ rd_pay }}</b></p>
+              {%- if g_extra > 0 and section.settings.show_scratch == false -%}<p class="bf-receipt__extra"><span>{% if rd_cut > 0 %}Total you save{% else %}Extra value you get{% endif %}</span><b>₹{{ rd_extra }}</b></p>{%- endif -%}
+              <p class="bf-receipt__emi"><span>EMI from</span><b>₹{{ rd_emi }}/mo</b></p>
+            </div>
+            <div class="bf-rd__barcode" data-bf-ring data-start="{{ rd_live.settings.open_at | escape }}" data-end="{{ rd_close | escape }}">
+              <div class="bf-rd__bars" aria-hidden="true">{%- for w in rd_bars -%}<i style="--w:{{ w }}"></i>{%- endfor -%}</div>
+              <p class="bf-rd__ends" data-bf-countdown="{{ rd_close | escape }}"><span>Deal ends in</span> <b data-bf-text>--:--:--</b></p>
+            </div>
+            <a class="bf-pill-btn bf-pill-btn--dark bf-receipt__cta" href="{{ p.url }}">{{ section.settings.cta_label | escape }} {% render 'nj-bf-icon', name: 'arrow' %}</a>
+            {%- if section.settings.show_coupon and settings.nj_bf_code != blank -%}
+              <button type="button" class="bf-rd__coupon" data-bf-cut="{{ rd_code | escape }}" aria-label="Copy the code {{ rd_code | escape }}">
+                <svg class="bf-rd__sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+                <span class="bf-rd__ticket"><small>Coupon</small><b>{{ rd_code | escape }}</b></span>
+                <span class="bf-rd__hint" data-bf-cut-hint>Tap to cut &amp; copy</span>
+              </button>
+            {%- endif -%}
+            <p class="bf-receipt__fine">{% if rd_cut > 0 %}₹{{ rd_cut_txt }} off applies with code {{ rd_code | escape }} at checkout. {% elsif g_extra > 0 %}Gifts apply when code {{ rd_code | escape }} is used at checkout. {% endif %}<a href="{{ rd_tnc }}">Sale T&amp;C</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- elsif rd_next != nil -%}
+  <section class="bf-rd bf-rd--wait" data-bf-rd data-section-id="{{ section.id }}" data-bf-rd-swap="{{ rd_next.settings.open_at | escape }}">
+    <div class="bf-wrap bf-rd__waitbox">
+      <p class="bf-head__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="bf-head__title">{{ section.settings.heading_1 | escape }} <em>{{ section.settings.heading_2 | escape }}</em></h2>
+      <p class="bf-head__sub" data-bf-countdown="{{ rd_next.settings.open_at | escape }}">The next deal is revealed in <b data-bf-text>--:--:--</b></p>
+    </div>
+  </section>
+{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NJ BF Deal Receipt",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the deal that is live right now as a New Year Dhamaka Sale receipt. Use the same schedule as the sale page's Deal of the Day. Times use ISO format with the India offset, e.g. 2026-11-24T12:00:00+05:30." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New Year Dhamaka Sale · Deal of the Day" },
+    { "type": "text", "id": "heading_1", "label": "Heading", "default": "Today's New Year" },
+    { "type": "text", "id": "heading_2", "label": "Heading (accent)", "default": "Deal" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "One handpicked device every day at 12 PM. Scratch the bill to see what you save." },
+    { "type": "text", "id": "perks", "label": "Perks (separate with |)", "default": "6 Months Warranty | Quality Tested | Fast & Safe Delivery | 14 Days Returns/Replacement" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Grab today's deal" },
+    { "type": "text", "id": "all_label", "label": "Sale page link", "default": "See all New Year deals" },
+    { "type": "checkbox", "id": "show_scratch", "label": "Scratch to reveal the savings", "default": true },
+    { "type": "checkbox", "id": "show_coupon", "label": "Cut-out coupon with the sale code", "default": true },
+    { "type": "url", "id": "tnc_url", "label": "T&C link" }
+  ],
+  "blocks": [
+    {
+      "type": "drop",
+      "name": "Daily deal",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "label", "label": "Day label", "default": "Mon 23 Nov" },
+        { "type": "text", "id": "open_at", "label": "Goes live at", "default": "2026-11-23T12:00:00+05:30" },
+        { "type": "text", "id": "close_at", "label": "Ends at", "default": "2026-11-24T11:59:59+05:30" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "NJ BF Deal Receipt" } ]
+}
+{% endschema %}

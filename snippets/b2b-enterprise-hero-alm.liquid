@@ -1,0 +1,151 @@
+<style>
+  .nj-alm { padding: 72px 0; background: #fff; }
+  .nj-alm__wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+
+  .nj-alm__eyebrow {
+    display: inline-block; background: #E0F7FC; color: #0D77B6;
+    font-size: 11px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 6px; margin-bottom: 16px;
+  }
+  .nj-alm__title {
+    font-size: clamp(22px, 3vw, 40px); font-weight: 900; color: #0D77B6;
+    line-height: 1.15; letter-spacing: -.4px; margin: 0 0 14px;
+  }
+  .nj-alm__sub {
+    font-size: 15px; color: #374151; line-height: 1.75;
+    max-width: 780px; margin: 0 0 48px;
+  }
+
+  {% comment %} .nj-alm__grid { display: grid; grid-template-columns: 1fr 1fr; } {% endcomment %}
+   .nj-alm__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  gap: 20px; /* spacing between cards */
+}
+
+  .nj-alm__card {
+    {% comment %} display: flex; flex-direction: column; align-items: flex-start;
+    padding: 20px 20px 20px 20px; border-bottom: 1px solid #E5E7EB;
+    text-decoration: none; color: inherit; transition: background .18s; box-sizing: border-box; {% endcomment %}
+     border: none !important;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: all 0.25s ease;
+  }
+  .nj-alm__card:nth-child(even) { padding: 20px 20px 20px 20px; border-left: 1px solid #E5E7EB; }
+  .nj-alm__card:nth-last-child(-n+2) { border-bottom: none; }
+  {% comment %} .nj-alm__card:hover { background: #F9FAFB; } {% endcomment %}
+   .nj-alm__card:hover{
+      transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  background: #ffffff;
+  }
+
+  {% comment %} .nj-alm__icon { width: 44px; height: 44px; margin-bottom: 14px; } {% endcomment %}
+   .nj-alm__icon{
+    background: #F0F9FF;
+  border-radius: 10px;
+  padding: 8px;
+
+  }
+  .nj-alm__icon svg {
+    width: 40px; height: 40px; stroke: #0D77B6; fill: none;
+    stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .18s;
+  }
+  .nj-alm__card:hover .nj-alm__icon svg { stroke: #03B4D7; }
+
+  .nj-alm__name { font-size: 16px; font-weight: 800; color: #111827; margin: 0 0 8px; transition: color .18s; }
+  .nj-alm__card:hover .nj-alm__name { color: #03B4D7; }
+
+  .nj-alm__desc { font-size: 13.5px; color: #6B7280; line-height: 1.7; margin: 0 0 14px; flex: 1; }
+
+  .nj-alm__more {
+    font-size: 12px; font-weight: 700; color: #0D77B6;
+    display: inline-flex; align-items: center; gap: 4px;
+    opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s, color .18s;
+  }
+  .nj-alm__card:hover .nj-alm__more { opacity: 1; transform: translateY(0); color: #03B4D7; }
+  .nj-alm__more svg {
+    width: 12px; height: 12px; stroke: currentColor; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s;
+  }
+  .nj-alm__card:hover .nj-alm__more svg { transform: translateX(3px); }
+
+  @media (max-width: 1023px) {
+    .nj-alm__wrap { padding: 0 28px; }
+    .nj-alm__card { padding: 28px 28px 28px 0; }
+    .nj-alm__card:nth-child(even) { padding: 20px 20px 20px 20px; }
+  }
+  @media (max-width: 767px) {
+    .nj-alm { padding: 52px 0; }
+    .nj-alm__wrap { padding: 0 18px; }
+    .nj-alm__grid { grid-template-columns: 1fr; }
+    .nj-alm__card,
+    .nj-alm__card:nth-child(even) { padding: 24px 0; border-left: none; border-bottom: 1px solid #E5E7EB; }
+    .nj-alm__card:nth-last-child(-n+2) { border-bottom: 1px solid #E5E7EB; }
+    .nj-alm__card:last-child { border-bottom: none; }
+    .nj-alm__more { opacity: 1; transform: none; }
+  }
+</style>
+
+<section class="nj-alm" id="nj-alm" aria-labelledby="nj-alm-title">
+  <div class="nj-alm__wrap">
+
+    {% comment %} <span class="nj-alm__eyebrow">Our Solution</span> {% endcomment %}
+    <h2 class="nj-alm__title" id="nj-alm-title">
+      What NewJaisa Does : Full Asset Lifecycle Management
+    </h2>
+    <p class="nj-alm__sub">
+      NewJaisa delivers a closed-loop IT asset lifecycle programme — from procurement
+      through to certified disposal — designed specifically for compliance-intensive environments.
+    </p>
+
+    <div class="nj-alm__grid">
+
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-buy" class="nj-alm__card">
+        <span class="nj-alm__icon"><svg viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></span>
+        <h3 class="nj-alm__name">Buyback of Old Assets</h3>
+        <p class="nj-alm__desc">Structured buyback of your existing devices to immediately recover residual value and reduce write-off exposure — with certified documentation for every asset collected.</p>
+        <span class="nj-alm__more">Explore Buyback <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-raas" class="nj-alm__card">
+        <span class="nj-alm__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+        <h3 class="nj-alm__name">Refurbish &amp; Redeploy</h3>
+        <p class="nj-alm__desc">Certified refurbishment and internal redeployment ensures assets reach full potential before end-of-life consideration — with a 72+ point QC checklist on every device.</p>
+        <span class="nj-alm__more">See How It Works <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-sell" class="nj-alm__card">
+        <span class="nj-alm__icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></span>
+        <h3 class="nj-alm__name">Refurbished Device Supply</h3>
+        <p class="nj-alm__desc">Grade-A refurbished devices supplied with full QC documentation, warranty coverage, and traceability records — ready for deployment the moment they arrive.</p>
+        <span class="nj-alm__more">View Devices <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-amc" class="nj-alm__card">
+        <span class="nj-alm__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <h3 class="nj-alm__name">AMC &amp; Uptime Management</h3>
+        <p class="nj-alm__desc">Annual Maintenance Contracts with defined SLAs and fast-swap protocols to minimise operational disruption — including advance replacement for mission-critical terminals.</p>
+        <span class="nj-alm__more">Learn About AMC <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      {% comment %} <a href="{% render 'locale-prefix' %}/enterprise/solutions/data-destruction" class="nj-alm__card">
+        <span class="nj-alm__icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <h3 class="nj-alm__name">Certified Data Destruction</h3>
+        <p class="nj-alm__desc">Secure data erasure with certificate issuance — audit-ready documentation for every retired asset, formatted for RBI, SEBI, and internal CAG audit requirements.</p>
+        <span class="nj-alm__more">Explore Data Security <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a> {% endcomment %}
+
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-solutions#sol-sec-csr" class="nj-alm__card">
+        <span class="nj-alm__icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/><path d="M8 12h8M12 8v8"/></svg></span>
+        <h3 class="nj-alm__name">CSR Redeployment</h3>
+        <p class="nj-alm__desc">End-of-life assets redirected through verified CSR channels with full visibility reporting for ESG disclosures — CPCB/EPR certified disposal included.</p>
+        <span class="nj-alm__more">See CSR Programme <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+    </div>
+  </div>
+</section>

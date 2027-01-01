@@ -1,0 +1,33 @@
+{%- comment -%}
+  Account navigation - rendered on /account, order detail and addresses pages.
+  On the account page the links switch panels via the URL hash (handled by the
+  script in sections/main-account.liquid, no page reload). On other account
+  pages they navigate back to the account page.
+  The whole row is clickable; active state is set by JS on the account page.
+{%- endcomment -%}
+<nav class="nj-account-nav" aria-label="Account navigation">
+  <a href="{{ routes.account_url }}#dashboard" class="nj-nav-link" data-panel-link="dashboard">
+    <span>Dashboard</span>
+    <span class="nj-nav-chevron" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1.5 1.5L5.5 5.5L1.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+  <a href="{{ routes.account_url }}#orders" class="nj-nav-link" data-panel-link="orders">
+    <span>Order History</span>
+    <span class="nj-nav-chevron" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1.5 1.5L5.5 5.5L1.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+  <a href="{{ routes.account_url }}#tracking" class="nj-nav-link" data-panel-link="tracking">
+    <span>Order Tracking</span>
+    <span class="nj-nav-chevron" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1.5 1.5L5.5 5.5L1.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+  <a href="{{ routes.account_logout_url }}" class="nj-nav-link" onclick="if (window.breeze && window.breeze.logout) { window.breeze.logout(); }">
+    <span>Log Out</span>
+    <span class="nj-nav-chevron" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1.5 1.5L5.5 5.5L1.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+</nav>

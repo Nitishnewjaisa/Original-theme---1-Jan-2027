@@ -1,0 +1,74 @@
+{{ 'service-locator.css' | asset_url | stylesheet_tag }}
+{% comment %}
+  Vryse 12 Nov 2026 (page weight): Leaflet (map library) CSS + JS used to load here as a
+  render-blocking script on every page with this section. assets/service-locator.js now loads
+  Leaflet and builds the map only when this section comes near the screen.
+{% endcomment %}
+
+<div class="container-sm" style="background: #f8f9fd;">
+
+  <div class="service-card">
+
+    <h2 class="main-service-heading">
+      India's Widest Service Coverage
+    </h2>
+
+    <div class="sl-body-wrapper">
+
+      <div id="sidebar">
+
+        <p style="font-size: 16px; color: #555;">Enter your PIN code to find the nearest service center.</p>
+
+        <div class="search-container">
+          <input type="text" id="pinInput" placeholder="Enter PIN (e.g., 400001)" maxlength="6">
+          <button onclick="searchPincode()">Check</button>
+        </div>
+
+        <div id="map"></div>
+
+        <div id="coverageStatic" class="coverage-static">
+          <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/India_Maps.webp?v=1777030285"
+               alt="350+ service coverage map"
+               loading="lazy"
+               decoding="async">
+        </div>
+
+        <div id="resultCard" class="result-card">
+          <span id="nearestLabel" style="color: #d32f2f; font-size: 13px; font-weight: bold; display:none; margin-bottom: 5px;">
+            Nearest Service Center Found:
+          </span>
+          <h4 id="cityName"></h4>
+          <p id="cityDetails"></p>
+          <div class="result-actions">
+            <a id="directionBtn" class="result-btn result-btn-directions" href="#" target="_blank" rel="noopener">Get Directions</a>
+            <a class="result-btn result-btn-call" href="tel:+919026265699">Call Now</a>
+          </div>
+          <p style="color: #007bff; font-weight: bold; font-size: 16px; margin: 5px 0;">📞 +91-9026265699</p>
+          <p style="color: #007bff; font-weight: bold; font-size: 16px; margin: 5px 0;">✉️ support@newjaisa.com</p>
+        </div>
+
+      </div>
+
+      <div id="image-container">
+        <img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Frame2.webp?v=1795847497"
+             alt="Service Support"
+             loading="lazy"
+             decoding="async">
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  window.serviceLocatorDataUrl = "{{ 'service-centers.json' | asset_url }}";
+</script>
+<script src="{{ 'service-locator.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Service Locator",
+  "settings": [],
+  "presets": [{ "name": "Service Locator" }]
+}
+{% endschema %}

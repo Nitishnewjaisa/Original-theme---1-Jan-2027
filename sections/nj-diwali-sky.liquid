@@ -1,0 +1,118 @@
+{%- comment -%}
+  NJ Diwali crackers band (page.diwali). A night-sky greeting strip with canvas fireworks and anar fountains.
+  The fireworks are drawn by nj-diwali-page.js, never over the text ([data-nj-crackers-avoid]), and
+  are replaced by a still frame for prefers-reduced-motion.
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="nj-diwali-section nj-diwali-sky nj-diwali-sky--{{ section.settings.height }}"
+  id="NjDiwaliSky-{{ section.id }}"
+>
+  <span class="nj-diwali-sky__stars" aria-hidden="true"></span>
+  {%- if section.settings.show_crackers -%}
+    <canvas class="nj-diwali-crackers" aria-hidden="true" data-nj-crackers data-rate="1.4" data-anar="true"></canvas>
+  {%- endif -%}
+  <span class="nj-diwali-sky__lights" aria-hidden="true"></span>
+
+  <div class="nj-diwali-container">
+    <div class="nj-diwali-sky__content" data-nj-crackers-avoid>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nj-diwali-sky__eyebrow">
+          <span class="nj-diwali-sky__spark" aria-hidden="true"></span>
+          {{- section.settings.eyebrow | escape -}}
+          <span class="nj-diwali-sky__spark" aria-hidden="true"></span>
+        </p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nj-diwali-sky__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="nj-diwali-sky__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="nj-diwali-btn nj-diwali-btn--gold nj-diwali-sky__cta" href="{{ section.settings.button_link }}">
+          <span>{{ section.settings.button_label | escape }}</span>
+          {% render 'nj-diwali-icon', name: 'arrow' %}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="nj-diwali-sky__ground" aria-hidden="true">
+    {%- for i in (1..9) -%}
+      <span class="nj-diwali-diya nj-diwali-sky__diya">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali crackers band",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shubh Deepavali"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Celebrate the festival of lights with NewJaisa"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "The button shows only when both a label and a link are set."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crackers",
+      "label": "Show crackers animation",
+      "default": true,
+      "info": "Visitors who prefer reduced motion see a still image instead."
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "standard", "label": "Standard" }
+      ],
+      "default": "standard"
+    },
+    {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":112},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":124},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":96},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":112}
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali crackers band"
+    }
+  ]
+}
+{% endschema %}

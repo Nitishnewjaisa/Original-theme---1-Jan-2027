@@ -1,0 +1,73 @@
+{%- comment -%} Refer & Earn — 1. Editorial hero {%- endcomment -%}
+{%- render 'refer-earn-assets' -%}
+{%- assign s = section.settings -%}
+{%- assign hero_alt = s.image.alt | default: '' -%}
+{%- if s.script_note != blank -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" media="print" onload="this.media='all'">
+{%- endif -%}
+
+<section class="re re-hero" aria-labelledby="re-hero-title-{{ section.id }}">
+  <div class="re-hero__media">
+    {%- if s.image != blank -%}
+      {%- if s.image_mobile != blank -%}
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+          {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', alt: hero_alt }}
+        </picture>
+      {%- else -%}
+        {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', alt: hero_alt }}
+      {%- endif -%}
+    {%- else -%}
+      <div class="re-ph">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+  </div>
+  <div class="re-hero__scrim" aria-hidden="true"></div>
+  <div class="re-hero__geo" aria-hidden="true">{%- render 'refer-earn-icon', name: 'chamfer-outline' -%}</div>
+  {%- if s.script_note != blank -%}<p class="re-hero__script" aria-hidden="true">{{ s.script_note }}</p>{%- endif -%}
+
+  <div class="re-w">
+    <div class="re-hero__copy">
+      <span class="re-eye">{{ s.eyebrow }}</span>
+      <h1 class="re-hero__title" id="re-hero-title-{{ section.id }}">{{ s.heading }}</h1>
+      <p class="re-hero__sub">
+        {{ s.sub_before }} <strong>&#8377;{{ s.friend_amount }}</strong> {{ s.sub_middle }} <strong class="re-gold">&#8377;{{ s.reward_amount }}</strong> {{ s.sub_after }}
+      </p>
+      <p class="re-hero__sub--m">{{ s.sub_before }} &#8377;{{ s.friend_amount }}. {{ s.mobile_reward_prefix | default: 'You get' }} <span class="re-gold">&#8377;{{ s.reward_amount }}</span>.</p>
+      <div class="re-hero__cta">
+        <a class="re-btn re-btn--light" href="#{{ s.target_id | default: 'refer-form' }}" data-re-scroll>
+          <span>{{ s.cta_label }}</span>{%- render 'refer-earn-icon', name: 'arrow' -%}
+        </a>
+      </div>
+      {%- if s.note != blank -%}<p class="re-hero__note">{{ s.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Refer & Earn: Hero",
+  "tag": "div",
+  "class": "re-section re-section--hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photograph (desktop)", "info": "Wide lifestyle photo, 2400 × 940 or wider. The left side sits under the headline." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photograph (mobile, optional)", "info": "Shown below the text on phones. 1200 × 900." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Refer & Earn" },
+    { "type": "textarea", "id": "heading", "label": "Headline", "default": "Someone’s next laptop could start with your recommendation." },
+    { "type": "header", "content": "Offer line" },
+    { "type": "text", "id": "friend_amount", "label": "Friend saves (₹)", "default": "499" },
+    { "type": "text", "id": "reward_amount", "label": "Referrer reward (₹)", "default": "1,000" },
+    { "type": "text", "id": "sub_before", "label": "Text before friend amount", "default": "They save" },
+    { "type": "text", "id": "sub_middle", "label": "Text between amounts", "default": "on their first eligible purchase. You get" },
+    { "type": "text", "id": "sub_after", "label": "Text after reward amount", "default": "when their order ships." },
+    { "type": "text", "id": "mobile_reward_prefix", "label": "Mobile: text before reward amount", "default": "You get", "info": "Phones show the short line: They save ₹499. You get ₹1,000." },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get my referral link" },
+    { "type": "text", "id": "target_id", "label": "Scrolls to (section anchor)", "default": "refer-form" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Choose ₹1,000 in NewJaisa Store Credit or an Amazon Voucher." },
+    { "type": "text", "id": "script_note", "label": "Handwritten note (optional)" }
+  ],
+  "presets": [{ "name": "Refer & Earn: Hero" }]
+}
+{% endschema %}

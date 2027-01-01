@@ -1,0 +1,189 @@
+/* ── 1. HIDE SHOPIFY HEADER ── */
+.shopify-section-header, 
+#shopify-section-header,
+.header-wrapper,
+#header {
+  display: none !important;
+}
+
+#MainContent {
+  padding-top: 0 !important;
+}
+
+/* ── 2. BRANDED BACKGROUND & WRAPPER ── */
+.enterprise-quote-wrapper {
+  /* Branding Colors from Guide */
+  --summer-blue: #16B4D8;
+  --denim-blue: #0D77B6;
+  --brand-black: #353332;
+  
+  /* UI Colors */
+  --cyan: #16B4D8;
+  --blue: #0D77B6;
+  --navy: #1C2B4A;
+  --green: #0DD688;
+  --red: #E50047;
+  --border: #E2ECF4;
+  --mist: #F4F8FB;
+  --font: 'Urbanist', sans-serif;
+  --mono: 'DM Mono', monospace;
+  
+  font-family: var(--font);
+  /* REPLACEMENT: Brand Gradient Background */
+  background: linear-gradient(135deg, #16B4D8 0%, #0D77B6 50%, #094d75 100%);
+  
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px 40px;
+  position: relative;
+  overflow-x: hidden;
+  color: var(--navy);
+}
+
+/* Subtle Grid Overlay */
+.enterprise-quote-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ── 3. TOP BAR ── */
+
+
+/* ── 4. CARD STYLING ── */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 32px 80px rgba(0,0,0,.3);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.card-head { 
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a7e 100%); 
+  padding: 28px 32px 22px; 
+}
+.ch-eyebrow { font-size: 10px; font-weight: 800; color: var(--cyan); text-transform: uppercase; margin-bottom: 6px; }
+.ch-title { font-size: 22px; font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 5px; }
+.ch-sub { font-size: 13px; color: rgba(255,255,255,.48); line-height: 1.6; }
+.ch-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.ch-badge { display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.62); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.ch-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+
+.card-body { padding: 26px 32px 32px; }
+.sec-label { font-size: 10px; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* ── 5. FORM FIELDS ── */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { margin-bottom: 12px; text-align: left; }
+.field label { display: block; font-size: 11px; font-weight: 800; color: var(--navy); margin-bottom: 5px; text-transform: uppercase; }
+.field input, .field select { width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 9px; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--navy); background: var(--mist); outline: none; }
+.field .err-msg { font-size: 11px; color: var(--red); font-weight: 700; margin-top: 4px; display: none; }
+.field.has-err .err-msg { display: block; }
+.field.has-err input { border-color: var(--red); }
+
+/* ── 6. TILES & QUANTITY ── */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.tile { border: 1.5px solid var(--border); border-radius: 9px; padding: 11px 6px; text-align: center; cursor: pointer; transition: all .15s; background: var(--mist); }
+.tile.on { border-color: var(--cyan); background: rgba(22, 180, 216, 0.07); }
+.tile-ic { font-size: 20px; margin-bottom: 4px; }
+.tile-tx { font-size: 11px; font-weight: 800; color: var(--navy); }
+
+.qty-wrap { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--mist); margin-bottom: 6px; }
+.qty-btn { width: 42px; height: 44px; border: none; background: none; font-size: 20px; color: var(--navy); cursor: pointer; }
+.qty-num { flex: 1; text-align: center; font-family: var(--mono); font-size: 16px; border: none; background: none; outline: none; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.qty-disc { font-size: 14px; font-weight: 700; color: var(--green); margin-bottom: 14px; font-family: var(--mono); text-align: left; }
+
+/* ── 7. SAVINGS STRIP & BUTTON ── */
+.savings-strip { background: linear-gradient(135deg, #0a1d3f, #1a3a7e); border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.ss-lbl { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.32); text-transform: uppercase; margin-bottom: 3px; }
+.ss-val { font-family: var(--mono); font-size: 22px; color: var(--green); }
+.ss-r .ss-val { font-size: 20px; color: #fff; font-weight: 900; }
+
+.btn-submit { width: 100%; padding: 14px; border-radius: 10px; background: var(--denim-blue); color: #fff; border: none; font-family: var(--font); font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 18px rgba(13, 119, 182, 0.35); margin-bottom: 10px; transition: 0.2s; }
+.btn-submit:hover { background: #095a8a; transform: translateY(-1px); }
+
+/* ── 8. QUICK CONTACT ── */
+.quick-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.quick-btn { padding: 10px 6px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff; font-size: 11px; font-weight: 800; color: var(--navy); text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.quick-btn.wa { border-color: #25D366; color: #128C7E; }
+.quick-btn.em { border-color: var(--cyan); color: var(--blue); }
+.quick-lbl { font-size: 10px; color: #9CA3AF; margin-bottom: 8px; text-align: center; font-weight: 700; }
+.form-note { font-size: 11px; color: #9CA3AF; text-align: center; }
+
+@media (max-width: 520px) {
+  .row2, .tiles, .quick-row { grid-template-columns: 1fr; }
+  
+}
+/*6th Arpil*/
+/* ================= SUCCESS STATE FIX ================= */
+
+.success-overlay {
+  display: none;
+  position: relative;
+  padding: 30px;
+  border-radius: 16px;
+  background: #ffffff;
+  
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Title */
+.success-overlay h2 {
+  font-size: 28px;
+  font-weight: 900;
+  color: #000;
+  margin: 0;
+}
+
+/* Content layout */
+.success-overlay p {
+  font-size: 15px;
+  color: #1C2B4A;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Reference */
+.s-ref {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1C2B4A;
+}
+
+/* Button FIX */
+.btn-reset {
+  align-self: flex-start;   /* 👈 prevents weird right shift */
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #0D77B6;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reset:hover {
+  background: #095a8a;
+}
+
+/* ICON */
+.s-icon {
+  font-size: 28px;
+}

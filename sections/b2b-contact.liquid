@@ -1,0 +1,39 @@
+<section class="b2b-enterprise b2b-section b2b-contact" id="b2b-contact">
+  <div class="b2b-wrap">
+    <h2 class="b2b-title">{{ section.settings.heading }}</h2>
+    <p class="b2b-subtitle">{{ section.settings.subheading }}</p>
+
+    {% form 'contact', class: 'b2b-form' %}
+      <div class="b2b-form-grid">
+        {% render 'b2b-form-field', id: 'b2b-name', label: 'Full name', name: 'name', required: true %}
+        {% render 'b2b-form-field', id: 'b2b-email', label: 'Work email', name: 'email', type: 'email', required: true %}
+      </div>
+      <div class="b2b-form-grid">
+        {% render 'b2b-form-field', id: 'b2b-phone', label: 'Phone', name: 'phone', type: 'tel' %}
+        {% render 'b2b-form-field', id: 'b2b-company', label: 'Company', name: 'company' %}
+      </div>
+      {% render 'b2b-form-field', id: 'b2b-message', label: 'Requirement', name: 'body', type: 'textarea', rows: 5, required: true %}
+
+      <button class="b2b-btn b2b-btn-primary" type="submit">{{ section.settings.submit_label }}</button>
+
+      {% if form.posted_successfully? %}
+        <p>Thanks. Our enterprise team will reach out shortly.</p>
+      {% endif %}
+      {% if form.errors %}
+        <p>{{ form.errors | default_errors }}</p>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "B2B Contact",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Talk to Enterprise Sales" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Share your fleet size, use case, and timeline. We will send a tailored proposal." },
+    { "type": "text", "id": "submit_label", "label": "Submit button", "default": "Request Proposal" }
+  ],
+  "presets": [{ "name": "B2B Contact" }]
+}
+{% endschema %}

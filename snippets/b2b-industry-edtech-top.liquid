@@ -1,0 +1,245 @@
+{% comment %}
+  snippets/edtech-top.liquid
+  hero · stats bar · trust strip · solutions · products · ROI calculator · case studies
+  No topbar · No breadcrumb (handled globally) · No footer
+{% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+<section class="ed-hero" aria-labelledby="ed-h1">
+  <div class="ed-wrap">
+    <span class="ed-hero-badge">🎓 EdTech &amp; Education · IT Solutions</span>
+    <h1 id="ed-h1" class="ed-h1">
+      {{ section.settings.hero_title_line1 | default: 'Affordable, Reliable IT for' }}<br>
+      <em>{{ section.settings.hero_title_line2 | default: 'Schools, Colleges & EdTech Platforms' }}</em>
+    </h1>
+    <p class="ed-hero-sub">{{ section.settings.hero_desc | default: 'From computer labs to remote learning setups, NewJaisa makes quality IT accessible for educational institutions across India — at 70% less than new equipment costs.' }}</p>
+    <div class="ed-hero-pills">
+      <span class="ed-hero-pill"><span class="ed-dot"></span> 3,000+ devices in education</span>
+      <span class="ed-hero-pill"><span class="ed-dot"></span> 70% savings vs new</span>
+      <span class="ed-hero-pill"><span class="ed-dot"></span> i3 to i7 range available</span>
+      <span class="ed-hero-pill"><span class="ed-dot"></span> Full lab setup service</span>
+    </div>
+    <div class="ed-hero-ctas">
+      <a href="#ed-cta" class="ed-btn-primary">Get EdTech IT Quote →</a>
+      <button class="ed-btn-ghost" id="ed-dl-guide">📥 Download Education Guide</button>
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="ed-stats-bar" role="region" aria-label="EdTech deployment stats">
+  <div class="ed-stats-inner ed-wrap">
+    <div class="ed-stat-item"><span class="ed-stat-num">3,000+</span><span class="ed-stat-lbl">Devices in Education</span></div>
+    <div class="ed-stat-item"><span class="ed-stat-num">70%</span><span class="ed-stat-lbl">Savings vs New</span></div>
+    <div class="ed-stat-item"><span class="ed-stat-num">₹15,000</span><span class="ed-stat-lbl">Starting Price</span></div>
+    <div class="ed-stat-item"><span class="ed-stat-num">1-Year</span><span class="ed-stat-lbl">Warranty Included</span></div>
+  </div>
+</div>
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="ed-trust-strip">
+  <div class="ed-trust-inner ed-wrap">
+    <span class="ed-trust-item">🏆 NSE Listed</span>
+    <span class="ed-trust-item">🔒 ISO & R2 Certified</span>
+    <span class="ed-trust-item">✅ 72+ Quality Checks</span>
+    <span class="ed-trust-item">⭐ 4.4★ Google Rating</span>
+    <span class="ed-trust-item">🌍 20,000+ Pincodes</span>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="ed-section" aria-labelledby="ed-sol-h">
+  <div class="ed-wrap">
+    <div class="ed-sec-head ed-reveal">
+      <span class="ed-eyebrow">Solutions for EdTech &amp; Education</span>
+      <h2 class="ed-sec-h2" id="ed-sol-h">Everything Your <span>Institution Needs</span></h2>
+      <p class="ed-sec-sub">From budget computer labs to hybrid learning setups — designed for every type of educational institution, at every scale.</p>
+    </div>
+    <div class="ed-sol-grid">
+      <div class="ed-sol-card ed-reveal">
+        <span class="ed-sc-icon">🖥️</span>
+        <span class="ed-sc-title">Computer Lab Setup</span>
+        <span class="ed-sc-desc">Complete lab kits: desktop + monitor + keyboard + mouse. Standardised specs, single invoice, asset-tagged and ready to plug in. On-site installation available.</span>
+        <span class="ed-sc-link">Learn More →</span>
+      </div>
+      <div class="ed-sol-card ed-reveal">
+        <span class="ed-sc-icon">📚</span>
+        <span class="ed-sc-title">Hybrid Learning Kits</span>
+        <span class="ed-sc-desc">Laptops for faculty and students supporting online and offline learning. Light, certified, 1-year warranty. Ideal for K12 and higher education institutions.</span>
+        <span class="ed-sc-link">Learn More →</span>
+      </div>
+      <div class="ed-sol-card ed-reveal">
+        <span class="ed-sc-icon">🔧</span>
+        <span class="ed-sc-title">On-Site Lab Installation</span>
+        <span class="ed-sc-desc">Dedicated engineer for large lab setups. Configuration, asset tagging, network setup, and faculty handover included for 10+ seat labs.</span>
+        <span class="ed-sc-link">Learn More →</span>
+      </div>
+      <div class="ed-sol-card ed-reveal">
+        <span class="ed-sc-icon">💸</span>
+        <span class="ed-sc-title">EdTech Startup Programme</span>
+        <span class="ed-sc-desc">Special pricing for EdTech companies equipping remote teams or pilot cohorts. No minimum order. Rent for short cohorts or buy for the long term.</span>
+        <span class="ed-sc-link">Learn More →</span>
+      </div>
+      <div class="ed-sol-card ed-reveal">
+        <span class="ed-sc-icon">♻️</span>
+        <span class="ed-sc-title">Lab Refresh &amp; Recycling</span>
+        <span class="ed-sc-desc">Certified e-waste disposal for old lab hardware. Sustainability report for NAAC/accreditation documentation. Trade-in value credited to new order.</span>
+        <span class="ed-sc-link">Learn More →</span>
+      </div>
+      <div class="ed-sol-card ed-reveal">
+        <span class="ed-sc-icon">📋</span>
+        <span class="ed-sc-title">Instalment &amp; Leasing</span>
+        <span class="ed-sc-desc">EMI-friendly procurement for educational trusts and private schools. 12–36 month terms. Align payments to your academic calendar cashflows.</span>
+        <span class="ed-sc-link">Learn More →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── PRODUCTS ────────────────────────────────{%- endcomment -%}
+{% comment %} <section class="ed-section ed-alt" aria-labelledby="ed-prod-h">
+  <div class="ed-wrap">
+    <div class="ed-sec-head ed-reveal">
+      <span class="ed-eyebrow">Recommended Devices</span>
+      <h2 class="ed-sec-h2" id="ed-prod-h">Curated for <span>Academic Use</span></h2>
+      <p class="ed-sec-sub">Reliable, affordable, and lab-ready. Selected by our EdTech industry specialists based on real deployments across India.</p>
+    </div>
+    <div class="ed-prod-grid">
+      <div class="ed-prod-card ed-reveal">
+        <span class="ed-prod-emoji">🖥️</span>
+        <span class="ed-prod-badge ed-badge-blue">LAB FAVOURITE</span>
+        <span class="ed-prod-name">Dell OptiPlex 3060 Kit</span>
+        <span class="ed-prod-specs">i3 · 4GB RAM · 256GB SSD · Good condition</span>
+        <span class="ed-prod-price">₹15,000</span>
+        <a href="#ed-cta" class="ed-prod-btn">Add to Quote</a>
+      </div>
+      <div class="ed-prod-card ed-reveal">
+        <span class="ed-prod-emoji">💻</span>
+        <span class="ed-prod-badge ed-badge-navy">FACULTY PICK</span>
+        <span class="ed-prod-name">HP ProBook 450 G6</span>
+        <span class="ed-prod-specs">i5 · 8GB RAM · 256GB SSD · Good condition</span>
+        <span class="ed-prod-price">₹21,000</span>
+        <a href="#ed-cta" class="ed-prod-btn">Add to Quote</a>
+      </div>
+      <div class="ed-prod-card ed-reveal">
+        <span class="ed-prod-emoji">💻</span>
+        <span class="ed-prod-badge ed-badge-blue">BULK AVAILABLE</span>
+        <span class="ed-prod-name">Lenovo IdeaPad 330</span>
+        <span class="ed-prod-specs">i5 · 8GB RAM · 512GB SSD · Superb condition</span>
+        <span class="ed-prod-price">₹23,000</span>
+        <a href="#ed-cta" class="ed-prod-btn">Add to Quote</a>
+      </div>
+      <div class="ed-prod-card ed-reveal">
+        <span class="ed-prod-emoji">📺</span>
+        <span class="ed-prod-badge ed-badge-dark">LAB MONITOR</span>
+        <span class="ed-prod-name">21.5" FHD Lab Monitor</span>
+        <span class="ed-prod-specs">1080p · VGA · Bulk lab pricing available</span>
+        <span class="ed-prod-price">₹6,500</span>
+        <a href="#ed-cta" class="ed-prod-btn">Add to Quote</a>
+      </div>
+    </div>
+    <div class="ed-prod-more">
+      <a href="{% render 'locale-url', url: section.settings.pricing_url, fallback: '/pages/about-newjaisa?view=b2b-pricing' %}" class="ed-btn-primary">View All Education Devices →</a>
+    </div>
+  </div>
+</section> {% endcomment %}
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+
+{%- comment -%}── ROI CALCULATOR ──────────────────────────{%- endcomment -%}
+<div class="ed-roi-section" id="roi-calculator">
+  <div class="ed-wrap ed-roi-layout">
+    <div class="ed-roi-left">
+      <span class="ed-eyebrow" style="color:#03B4D7;">Calculate Your Savings</span>
+      <h2 class="ed-roi-h2">How Much Will Your<br>Institution Save?</h2>
+      <p class="ed-roi-desc">Based on real deployments across 100+ educational clients. Adjust your details to see exact numbers for your institution.</p>
+      <div class="ed-roi-stats">
+        <div>
+          <span class="ed-roi-big ed-cyan">₹80L+</span>
+          <span class="ed-roi-lbl">Saved by EdTech clients</span>
+        </div>
+        <div>
+          <span class="ed-roi-big ed-green">150</span>
+          <span class="ed-roi-lbl">Lab PCs in one week</span>
+        </div>
+      </div>
+    </div>
+    <div class="ed-roi-card">
+      <span class="ed-roi-card-title">Quick Savings Estimator</span>
+      <div class="ed-roi-field">
+        <label for="ed-roi-qty">Number of Devices Needed</label>
+        <input class="ed-roi-input" type="number" id="ed-roi-qty" placeholder="e.g. 50" value="50">
+      </div>
+      <div class="ed-roi-field">
+        <label for="ed-roi-type">Device Category</label>
+        <select class="ed-roi-input" id="ed-roi-type">
+          <option value="desktop">Desktop Lab Kit (i3, 4GB, 256GB)</option>
+          <option value="laptop">Student Laptop (i5, 8GB, 256GB)</option>
+          <option value="faculty">Faculty Laptop (i5, 8GB, 512GB)</option>
+          <option value="premium">Premium Laptop (i7, 16GB, 512GB)</option>
+        </select>
+      </div>
+      <div class="ed-roi-result" aria-live="polite">
+        <div class="ed-result-row">
+          <div>
+            <span class="ed-result-num" id="ed-r-new">—</span>
+            <span class="ed-result-lbl">New equipment cost</span>
+          </div>
+          <div>
+            <span class="ed-result-num ed-result-nj" id="ed-r-nj">—</span>
+            <span class="ed-result-lbl">NewJaisa cost</span>
+          </div>
+        </div>
+        <div class="ed-result-total" id="ed-r-save">—</div>
+      </div>
+      <a href="#ed-cta" class="ed-roi-cta">Get Detailed Proposal →</a>
+    </div>
+  </div>
+</div>
+
+{%- comment -%}── CASE STUDIES ────────────────────────────{%- endcomment -%}
+<section class="ed-section" aria-labelledby="ed-cs-h">
+  <div class="ed-wrap">
+    <div class="ed-sec-head ed-reveal">
+      <span class="ed-eyebrow">Client Success Stories</span>
+      <h2 class="ed-sec-h2" id="ed-cs-h">How Educational Institutions <span>Use NewJaisa</span></h2>
+      <p class="ed-sec-sub">Real deployments. Real savings. Real results from institutions across India.</p>
+    </div>
+    <div class="ed-case-grid">
+      <div class="ed-case-card ed-reveal">
+        <div class="ed-cc-head">
+          <span class="ed-cc-co">BYJU's · Remote Content Team</span>
+        </div>
+        <div class="ed-cc-body">
+          <span class="ed-cc-stat">500</span>
+          <span class="ed-cc-title">Laptops for remote team onboarded in 10 days</span>
+          <span class="ed-cc-quote">"Saved ₹80L vs buying new. Quality exceeded our expectations on every single device."</span>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="ed-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="ed-case-card ed-reveal">
+        <div class="ed-cc-head" style="background:linear-gradient(135deg,#185FA5,#03B4D7)">
+          <span class="ed-cc-co">Private Engineering College · 3 Labs</span>
+        </div>
+        <div class="ed-cc-body">
+          <span class="ed-cc-stat">150</span>
+          <span class="ed-cc-title">Computer lab workstations set up in one week</span>
+          <span class="ed-cc-quote">"Our NAAC accreditation team was genuinely impressed with the quality and documentation."</span>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="ed-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="ed-case-card ed-reveal">
+        <div class="ed-cc-head" style="background:linear-gradient(135deg,#0D77B6,#03B4D7)">
+          <span class="ed-cc-co">K12 School Chain · 8 Campuses</span>
+        </div>
+        <div class="ed-cc-body">
+          <span class="ed-cc-stat">400</span>
+          <span class="ed-cc-title">Lab refresh across 8 schools in one academic term</span>
+          <span class="ed-cc-quote">"They managed the entire rollout end-to-end. We just unlocked the doors."</span>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="ed-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,380 @@
+<!-- sections/hot-deals.liquid -->
+{{ 'hot-deals.css' | asset_url | stylesheet_tag }}
+{%- render 'nj-card-assets' -%}
+
+{%- style -%}
+  #nj-hot-deals-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+{%- endstyle -%}
+
+<section class="nj-hot-deals-section" id="nj-hot-deals-{{ section.id }}" data-section-id="{{ section.id }}">
+  <!-- Background Decorations -->
+  <svg class="nj-decor-shape nj-decor-dots-top-left" viewBox="0 0 100 100" fill="currentColor">
+    <defs>
+      <pattern id="nj-dots-pat-left-{{ section.id }}" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="2" fill="#03B4D7" fill-opacity="0.18"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#nj-dots-pat-left-{{ section.id }})"/>
+  </svg>
+  
+  <svg class="nj-decor-shape nj-decor-dots-top-right" viewBox="0 0 100 100" fill="currentColor">
+    <defs>
+      <pattern id="nj-dots-pat-right-{{ section.id }}" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="2" fill="#03B4D7" fill-opacity="0.18"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#nj-dots-pat-right-{{ section.id }})"/>
+  </svg>
+
+  <svg class="nj-decor-shape nj-decor-triangle-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <polygon points="12 2, 22 22, 2 22"/>
+  </svg>
+  <svg class="nj-decor-shape nj-decor-triangle-2" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5">
+    <polygon points="10 2, 18 18, 2 18"/>
+  </svg>
+
+  <div class="nj-container">
+    <div class="nj-hot-deals-grid">
+      
+      <!-- LEFT COLUMN: Promo Banner -->
+      <div class="nj-promo-column">
+
+        <!-- Heading Container -->
+        <div class="nj-heading-container">
+          <div class="nj-exclusive-wrapper">
+            <!-- Left doodle line -->
+            <svg style="width: 36px; height: 12px; fill: none; stroke: #0D77B6; stroke-width: 3.5; opacity: 0.8;" viewBox="0 0 30 12">
+              <path d="M2 10C8 8 18 5 28 2" stroke-linecap="round"/>
+              <path d="M8 8C12 7 18 5 24 3" stroke-linecap="round"/>
+            </svg>
+            <span class="nj-exclusive-text">Exclusive</span>
+            <!-- Right doodle line -->
+            <svg style="width: 36px; height: 12px; fill: none; stroke: #0D77B6; stroke-width: 3.5; opacity: 0.8;" viewBox="0 0 30 12">
+              <path d="M28 10C22 8 12 5 2 2" stroke-linecap="round"/>
+              <path d="M22 8C18 7 12 5 6 3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          
+          <h2 class="nj-deals-title-main">
+            <span class="nj-deals-text-hot">
+              DEALS
+              <span class="nj-fire-emoji-wrapper">
+                <!-- Premium SVG flame -->
+                <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M50 120C77.6142 120 100 97.6142 100 70C100 45 80 15 50 0C20 15 0 45 0 70C0 97.6142 22.3858 120 50 120Z" fill="url(#nj-fire-grad-outer-{{ section.id }})"/>
+                  <path d="M50 110C69.33 110 85 94.33 85 75C85 57 70 35 50 20C30 35 15 57 15 75C15 94.33 30.67 110 50 110Z" fill="url(#nj-fire-grad-inner-{{ section.id }})"/>
+                  <defs>
+                    <linearGradient id="nj-fire-grad-outer-{{ section.id }}" x1="50" y1="0" x2="50" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FF5A00"/>
+                      <stop offset="100%" stop-color="#FF9900"/>
+                    </linearGradient>
+                    <linearGradient id="nj-fire-grad-inner-{{ section.id }}" x1="50" y1="20" x2="50" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFC72C"/>
+                      <stop offset="100%" stop-color="#FF9900"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+            </span>
+            <span class="nj-deals-text-deals">OF THE DAY</span>
+          </h2>
+        </div>
+
+        <!-- Ribbon -->
+        <div class="nj-promo-banner-ribbon">
+          {{ section.settings.ribbon_text }}
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="nj-trust-badges-grid">
+          <div class="nj-trust-badge-item">
+            <div class="nj-trust-badge-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <span class="nj-trust-badge-text">{{ section.settings.badge_1_text }}</span>
+          </div>
+
+          <div class="nj-trust-badge-item">
+            <div class="nj-trust-badge-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138zM9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <span class="nj-trust-badge-text">{{ section.settings.badge_2_text }}</span>
+          </div>
+
+          <div class="nj-trust-badge-item">
+            <div class="nj-trust-badge-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+              </svg>
+            </div>
+            <span class="nj-trust-badge-text">{{ section.settings.badge_3_text }}</span>
+          </div>
+
+          <div class="nj-trust-badge-item">
+            <div class="nj-trust-badge-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3 3 3m-3-3v12"/>
+              </svg>
+            </div>
+            <span class="nj-trust-badge-text">{{ section.settings.badge_4_text }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Products (Exactly 2 cards) -->
+      <div class="nj-products-column">
+        {%- assign cards_rendered = 0 -%}
+        {%- assign nj_badge_css_done = false -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product_card' -%}
+            {%- assign cards_rendered = cards_rendered | plus: 1 -%}
+            {%- assign product_ref = block.settings.product -%}
+
+            {%- comment -%} 27 Oct 2026: main collection card (snippets/collection-card-grid.liquid), same as every other product grid. Original card markup: assets/nj-card-hot-deals-backup-27oct.liquid.txt {%- endcomment -%}
+            {%- if product_ref != blank -%}
+              {%- comment -%} Vryse (18 Nov 2026): product-badge stylesheet with the first card only {%- endcomment -%}
+              {%- assign hideBadgeStyle = nj_badge_css_done -%}
+              {%- assign nj_badge_css_done = true -%}
+              <div class="nj-hd-card" {{ block.shopify_attributes }}>
+                {%- render 'collection-card-grid', cardProduct: product_ref, comparePrice: true, unitPrice: true, showCount: true, cycleIndex: cards_rendered, compareTrue: true, quickViewtrue: true, gridImageSize: '', hideBadgeStyle: hideBadgeStyle -%}
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        <!-- Onboarding Placeholder (Renders if no blocks are defined) -->
+        {%- if cards_rendered == 0 -%}
+          {%- for i in (1..2) -%}
+            <div class="nj-product-card">
+              <div class="nj-discount-tag-ribbon">
+                <span class="nj-ribbon-percent">70%</span>
+                <span class="nj-ribbon-off">OFF</span>
+              </div>
+
+              <svg class="nj-card-decor-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="12 2, 22 22, 2 22"/>
+              </svg>
+              <svg class="nj-card-decor-triangle-2" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="10 2, 18 18, 2 18"/>
+              </svg>
+
+              <div class="nj-card-image-box">
+                <div class="nj-card-image-circle-bg"></div>
+                <svg viewBox="0 0 200 120" style="width: 72%; height: 100%; z-index: 2;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="15" width="150" height="90" rx="4" fill="#1A202C" />
+                  <rect x="29" y="19" width="142" height="82" rx="2" fill="#0D77B6" fill-opacity="0.9" />
+                  <path d="M29 101 C 70 80, 110 95, 171 70 L 171 101 Z" fill="#03B4D7" fill-opacity="0.5"/>
+                  <path d="M50 40 C 90 25, 130 50, 171 30" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.3" fill="none"/>
+                  <path d="M10 105 L 190 105 L 182 114 L 18 114 Z" fill="#718096" />
+                  <rect x="15" y="105" width="170" height="2" fill="#E2E8F0" />
+                  <rect x="85" y="107" width="30" height="5" rx="1" fill="#4A5568" />
+                  <rect x="25" y="106" width="150" height="1" fill="#2D3748" />
+                  <circle cx="100" cy="60" r="10" fill="#FFFFFF" fill-opacity="0.2"/>
+                  <text x="100" y="63" font-family="sans-serif" font-weight="900" font-size="8" fill="#FFFFFF" text-anchor="middle">NJ</text>
+                </svg>
+              </div>
+
+              <div class="nj-card-details">
+                <h3 class="nj-card-product-title">
+                  {%- if i == 1 -%}Dell Latitude 5420{%- else -%}HP EliteBook 840 G8{%- endif -%}
+                </h3>
+
+                <div class="nj-card-product-specs">
+                  Intel Core i5 11th Gen | 16GB RAM | 512GB SSD
+                </div>
+
+                <div class="nj-card-ratings">
+                  {%- for j in (1..5) -%}
+                    <svg class="nj-star-icon" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                  {%- endfor -%}
+                  <span class="nj-rating-count-text">({%- if i == 1 -%}128{%- else -%}96{%- endif -%})</span>
+                </div>
+
+                <div class="nj-card-pricing">
+                  <span class="nj-price-sale">{%- if i == 1 -%}₹14,999{%- else -%}₹15,499{%- endif -%}</span>
+                  <span class="nj-price-compare">{%- if i == 1 -%}₹49,999{%- else -%}₹51,999{%- endif -%}</span>
+                </div>
+
+                <div class="nj-card-savings">
+                  {%- if i == 1 -%}
+                    You Save ₹35,000 (70%)
+                  {%- else -%}
+                    You Save ₹36,500 (70%)
+                  {%- endif -%}
+                </div>
+
+                <a href="#" class="nj-btn-quickview">
+                  <span>Quick View</span>
+                </a>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+    </div>
+
+    <!-- BOTTOM BAR: Features -->
+    <div class="nj-bottom-features-bar">
+      <div class="nj-bottom-feature-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581a1.5 1.5 0 002.122 0l4.317-4.317a1.5 1.5 0 000-2.122L11.16 3.659A1.5 1.5 0 0010.165 3z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 7.5h.008v.008H6V7.5z"/>
+        </svg>
+        <span>Unbeatable Prices</span>
+      </div>
+
+      <div class="nj-bottom-feature-divider"></div>
+
+      <div class="nj-bottom-feature-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0110 21a3.745 3.745 0 01-3.068-1.593 3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+        </svg>
+        <span>Certified Refurbished</span>
+      </div>
+
+      <div class="nj-bottom-feature-divider"></div>
+
+      <div class="nj-bottom-feature-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>Trust of Thousands</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NewJaisa Hot Deals",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#F8F9FD"
+    },
+    {
+      "type": "text",
+      "id": "ribbon_text",
+      "label": "Ribbon Text",
+      "default": "BEST LAPTOP OFFERS – LIMITED TIME ONLY!"
+    },
+    {
+      "type": "header",
+      "content": "Trust Badges"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "Badge 1 Text",
+      "default": "6 Months Warranty"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "Badge 2 Text",
+      "default": "Quality Tested"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_text",
+      "label": "Badge 3 Text",
+      "default": "Fast & Safe Delivery"
+    },
+    {
+      "type": "text",
+      "id": "badge_4_text",
+      "label": "Badge 4 Text",
+      "default": "7 Days Easy Returns"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "text",
+          "id": "title_override",
+          "label": "Title Override",
+          "info": "Leave blank to use Shopify product title"
+        },
+        {
+          "type": "text",
+          "id": "specifications",
+          "label": "Specifications",
+          "default": "Intel Core i5 11th Gen | 16GB RAM | 512GB SSD"
+        },
+        {
+          "type": "text",
+          "id": "discount_badge_text",
+          "label": "Discount Badge Text",
+          "info": "Leave blank to auto-calculate from product page compare-at price"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Quick View"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating Stars (Fallback)",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "review_count",
+          "label": "Review Count (Fallback)",
+          "default": "125"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NewJaisa Hot Deals",
+      "blocks": [
+        {
+          "type": "product_card",
+          "settings": {
+            "title_override": "Dell Latitude 5420",
+            "specifications": "Intel Core i5 11th Gen | 16GB RAM | 512GB SSD",
+            "review_count": "128"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "title_override": "HP EliteBook 840 G8",
+            "specifications": "Intel Core i5 11th Gen | 16GB RAM | 512GB SSD",
+            "review_count": "96"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

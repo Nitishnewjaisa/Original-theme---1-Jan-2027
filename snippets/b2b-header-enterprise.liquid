@@ -1,0 +1,328 @@
+<div class="page-frame active" id="page-home">
+
+  <nav class="navbar" id="nj-navbar">
+    <div class="nav-utility">
+      {% comment %} <a href="#">Support</a> {% endcomment %}
+     {% comment %} <a style="font-size:16px" href="tel:9535698866">📞 9535698866</a>
+      <a style="font-size:16px" href="mailto:business@newjaisa.com">business@newjaisa.com</a> {% endcomment %}
+      {% comment %} <a href="#">Partner Program</a> {% endcomment %}
+      {% comment %} <a href="">NSE: NEWJAISA ▲ 2.3%</a> {% endcomment %}
+    </div>
+    {% comment %} <div class="nav-main">
+      <a href="{% render 'locale-prefix' %}/pages/b2b-enterprise" class="nav-logo-link">
+        <div class="nav-logo">New<span>Jaisa</span></div>
+      </a> {% endcomment %}
+      <div class="nav-main">
+     <a href="{% render 'locale-prefix' %}/pages/b2b-enterprise" class="nav-logo-link">
+      <div class="nav-logo"> 
+       <img class="logo-icon" src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/logo_white_530222c4-f905-44fc-8dfc-64a729b4e989.png?v=1738391131" alt="NewJaisa Logo">
+        <span class="nav-logo-sub">Business</span></div>
+      </a>
+
+      <div class="nav-item mega-trigger" onclick="switchMega('solutions',this)">Solutions <span class="chevron">▼</span></div>
+      <div class="nav-item mega-trigger" onclick="switchMega('industries',this)">Industries <span class="chevron">▼</span></div>
+      <div class="nav-item mega-trigger" onclick="switchMega('products',this)">Products <span class="chevron">▼</span></div>
+      <div class="nav-item mega-trigger" onclick="switchMega('resources',this)">Resources <span class="chevron">▼</span></div>
+      <div class="nav-item mega-trigger" onclick="switchMega('company',this)">Company <span class="chevron">▼</span></div>
+
+      {% comment %} <a href="{% render 'locale-prefix' %}/collections/all"><div class="nav-item mega-trigger" onclick="switchMega('products',this)">Products <span class="chevron">▼</span></div></a>
+      <a href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions"><div class="nav-item mega-trigger" onclick="switchMega('solutions',this)">Solutions <span class="chevron">▼</span></div></a>
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-bpo"><div class="nav-item mega-trigger" onclick="switchMega('industries',this)">Industries <span class="chevron">▼</span></div></a>
+      <a href="{% render 'locale-prefix' %}/blogs/news"><div class="nav-item mega-trigger" onclick="switchMega('resources',this)">Resources <span class="chevron">▼</span></div></a>
+      <a href="{% render 'locale-prefix' %}/pages/b2b-company"><div class="nav-item mega-trigger" onclick="switchMega('company',this)">Company <span class="chevron">▼</span></div></a>  {% endcomment %}
+
+      <a href="{% render 'locale-prefix' %}/pages/b2b-pricing"><div class="nav-item">Pricing</div></a>
+      <div class="nav-spacer"></div>
+
+       {% comment %} 7th April Stack {% endcomment %}
+       <!-- RIGHT: CONTACT STACK -->
+    <div class="nav-contact-stack">
+      <a href="tel:9535698866">📞 9535698866</a>
+      <a href="mailto:business@newjaisa.com">business@newjaisa.com</a>
+    </div>
+       {% comment %} 7th April Stack {% endcomment %}
+
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote" class="nav-cta-link"><button class="nav-cta"><span class="nav-cta__label-desktop">Request Quote →</span><span class="nav-cta__label-mobile">Quote →</span></button></a>
+      {% comment %} <a href="javascript:openBreezeLoginModal()"><button class="nav-login">Login</button></a> {% endcomment %}
+      <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Open menu" aria-expanded="false" id="nj-hamburger">
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+      </button>
+    </div>
+
+    <div class="mega-menu" id="nj-mega-menu">
+
+      <div class="mega-panel" id="mega-products">
+        <div class="mega-col">
+          <div class="mega-col-head">Laptops</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/collections/b2b-enterprise-laptops"><div class="mega-nav-icon">🏢</div><div><div class="mega-nav-title">Enterprise Laptops</div><div class="mega-nav-sub">ThinkPad, Latitude, EliteBook — fleet ready</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/collections/b2b-workstation-laptops"><div class="mega-nav-icon">⚡</div><div><div class="mega-nav-title">Workstation Laptops</div><div class="mega-nav-sub">Mobile workstations for power users</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/collections/b2b-budget-friendly-laptop"><div class="mega-nav-icon">💰</div><div><div class="mega-nav-title">Budget Friendly (BFO)</div><div class="mega-nav-sub">From ₹15,000 · Entry to mid-range</div></div></a>
+          <a href="{% render 'locale-prefix' %}/collections/buy-refurbished-laptops-online-in-india"><div class="mega-view-all">View All Laptops →</div></a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-head">Desktop &amp; AIO</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/collections/b2b-enterprise-tower"><div class="mega-nav-icon">🗼</div><div><div class="mega-nav-title">Enterprise Tower</div><div class="mega-nav-sub">OptiPlex, ProDesk, ThinkCentre</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/collections/b2b-enterprise-all-in-one"><div class="mega-nav-icon">🖥️</div><div><div class="mega-nav-title">All-in-One (AIO)</div><div class="mega-nav-sub">Complete workspace, plug &amp; play</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/collections/b2b-sff-and-mini-pcs"><div class="mega-nav-icon">📦</div><div><div class="mega-nav-title">Small Form Factor</div><div class="mega-nav-sub">SFF &amp; Mini PCs for compact spaces</div></div></a>
+          <a href="{% render 'locale-prefix' %}/collections/buy-high-quality-refurbished-desktops"><div class="mega-view-all">View All Desktops →</div></a>
+        </div>
+        {% comment %} <div class="mega-col">
+          <div class="mega-col-head">Accessories &amp; Peripherals</div>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon">📺</div><div><div class="mega-nav-title">Business Monitors</div><div class="mega-nav-sub">Single &amp; multi-display solutions</div></div></a>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon">⌨️</div><div><div class="mega-nav-title">Keyboards &amp; Mice</div><div class="mega-nav-sub">Bulk business peripherals</div></div></a>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon">🔌</div><div><div class="mega-nav-title">Docking Stations</div><div class="mega-nav-sub">Universal docks for hybrid teams</div></div></a>
+          <a class="mega-nav-link" href="about-newjaisa?view=b2b-bpo"><div class="mega-nav-icon">🎧</div><div><div class="mega-nav-title">Headsets &amp; Audio</div><div class="mega-nav-sub">BPO &amp; call centre headsets</div></div></a>
+          <div class="mega-view-all">View All Accessories →</div>
+        </div> {% endcomment %}
+        <div class="mega-col">
+          <div class="mega-col-head mega-col-head--green">Dedicated Solutions</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-bpo"><div class="mega-nav-icon mega-nav-icon--green">🚀</div><div><div class="mega-nav-title">Rapid Bulk Deployment</div><div class="mega-nav-sub">500 devices in 5 days, pan-India</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-raas"><div class="mega-nav-icon mega-nav-icon--green">🔄</div><div><div class="mega-nav-title">Device Refresh Program</div><div class="mega-nav-sub">Trade-in old fleet, upgrade seamlessly</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote"><div class="mega-nav-icon mega-nav-icon--green">⚙️</div><div><div class="mega-nav-title">Custom Configuration</div><div class="mega-nav-sub">Pre-configured to your IT specs</div></div></a>
+          <div class="mega-view-all">📋 Products FAQ →</div>
+        </div>
+        
+        <div class="mega-col mega-col--promo">
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote"><div class="mega-promo-card">
+            <div class="mega-promo-tag">🔥 BULK SPECIAL</div>
+            <div class="mega-promo-title">100+ Units</div>
+            <div class="mega-promo-desc">Up to <strong style="color:var(--primary);">15% off</strong> on bulk orders.</div>
+            <button class="mega-promo-btn">Request Bulk Quote →</button>
+          </div></a>
+          {% comment %} <div class="mega-promo-light">
+            <div class="mega-promo-light-title">📦 Need a custom config?</div>
+            <div class="mega-promo-light-sub">Tell us your specs — we'll source, test and deliver.</div>
+            <div class="mega-promo-light-link">Build Custom Config →</div>
+          </div> {% endcomment %}
+        </div>
+      </div>
+
+      <div class="mega-panel" id="mega-solutions">
+        <div class="mega-col">
+          <div class="mega-col-head">Full Asset Lifecycle Management</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-sell"><div class="mega-nav-icon">🏢</div><div><div class="mega-nav-title">Refurbished Device Supply</div><div class="mega-nav-sub">Device Supply</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-buy"><div class="mega-nav-icon">🚀</div><div><div class="mega-nav-title">Buyback of Old Assets</div><div class="mega-nav-sub">Asset Recovery</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-raas"><div class="mega-nav-icon">🏠</div><div><div class="mega-nav-title">Refurbish &amp; Redeploy</div><div class="mega-nav-sub">Asset Optimization</div></div></a>
+          {% comment %} <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-amc"><div class="mega-nav-icon">⏱️</div><div><div class="mega-nav-title">AMC &amp; Uptime Management</div><div class="mega-nav-sub">Uptime Suppport</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-csr"><div class="mega-nav-icon">❤️</div><div><div class="mega-nav-title">CSR Redeployment</div><div class="mega-nav-sub">ESG Compliance</div></div></a> {% endcomment %}
+        </div>
+
+         <div class="mega-col">
+           <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-amc"><div class="mega-nav-icon">⏱️</div><div><div class="mega-nav-title">AMC &amp; Uptime Management</div><div class="mega-nav-sub">Uptime Suppport</div></div></a>
+           <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-csr"><div class="mega-nav-icon">❤️</div><div><div class="mega-nav-title">CSR Redeployment</div><div class="mega-nav-sub">ESG Compliance</div></div></a>
+        </div>
+        {% comment %} <div class="mega-col">
+          <div class="mega-col-head">Operations & Life-Cycle Management</div>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon">💰</div><div><div class="mega-nav-title">Procurement</div><div class="mega-nav-sub">Source Optimal IT Assets</div></div></a>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon mega-nav-icon--navy">📊</div><div><div class="mega-nav-title">Financing</div><div class="mega-nav-sub">Flexible Financial Models for Cost-Effective Scaling</div></div></a>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon">🔄</div><div><div class="mega-nav-title">Deployment</div><div class="mega-nav-sub">Seamlessly Deplay, Support & Manage IT Assets</div></div></a>
+        </div> {% endcomment %}
+        {% comment %} <div class="mega-col">
+          <div class="mega-col-head mega-col-head--green">ESG &amp; Compliance</div>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon mega-nav-icon--green">♻️</div><div><div class="mega-nav-title">ESG IT Disposal</div><div class="mega-nav-sub">, e-waste cert, BRSR docs</div></div></a>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon mega-nav-icon--green">🔒</div><div><div class="mega-nav-title">Secure Data Destruction</div><div class="mega-nav-sub">ISO & R2 certified facility</div></div></a>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon mega-nav-icon--green">🌍</div><div><div class="mega-nav-title">Carbon Reduction Report</div><div class="mega-nav-sub">70% lower carbon vs buying new</div></div></a>
+        </div> {% endcomment %}
+        <div class="mega-col mega-col--promo">
+          <div class="mega-promo-card">
+            <div class="mega-promo-tag">🧮 ROI CALCULATOR</div>
+            <div class="mega-promo-title">See Your Savings</div>
+            <div class="mega-promo-desc">₹18 Cr+ saved by clients in FY24. Calculate in 60 seconds.</div>
+            <a href="{% render 'locale-prefix' %}/pages/b2b-industry-edtech#roi-calculator"><button class="mega-promo-btn">Calculate Now →</button></a>
+          </div>
+          <div class="mega-promo-light">
+            <div class="mega-promo-light-title">📞 Talk to a Specialist</div>
+            <div class="mega-promo-light-sub">30-minute call. Custom proposal in 24 hours.</div>
+            <div class="mega-promo-light-link">Book a Call →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-panel" id="mega-industries">
+        <div class="mega-col">
+          <div class="mega-col-head">Main Verticals</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-bpo"><div class="mega-nav-icon mega-nav-icon--green">📞</div><div><div class="mega-nav-title">BPO &amp; Call Centerss</div><div class="mega-nav-sub">Agent seats, rapid deployment</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-bfsi"><div class="mega-nav-icon mega-nav-icon--green">🏦</div><div><div class="mega-nav-title">BFSI</div><div class="mega-nav-sub">Banks, NBFCs, insurance firms</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-it"><div class="mega-nav-icon mega-nav-icon--green">💻</div><div><div class="mega-nav-title">IT &amp; Tech Companies</div><div class="mega-nav-sub">Dev workstations, SaaS teams</div></div></a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-head mega-col-head--green">Growth Sectors</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-edtech"><div class="mega-nav-icon mega-nav-icon--green">🎓</div><div><div class="mega-nav-title">EdTech &amp; Education</div><div class="mega-nav-sub">Schools, colleges, ed-platforms</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-fintech"><div class="mega-nav-icon mega-nav-icon--green">💳</div><div><div class="mega-nav-title">Fintech</div><div class="mega-nav-sub">Payments, lending, wealth-tech</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-healthcare"><div class="mega-nav-icon mega-nav-icon--green">🏥</div><div><div class="mega-nav-title">Healthcare &amp; Pharma</div><div class="mega-nav-sub">Hospitals, clinics, HIPAA compliant</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-startup"><div class="mega-nav-icon mega-nav-icon--green">🚀</div><div><div class="mega-nav-title">Startups &amp; SMBs</div><div class="mega-nav-sub">Seed to Series B — scale fast</div></div></a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-head">Traditional</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-manufacturing"><div class="mega-nav-icon">🏭</div><div><div class="mega-nav-title">Industrial / Mfg.</div><div class="mega-nav-sub">Shop floor, warehouse, ERP</div></div></a>
+          {% comment %} <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-govt"><div class="mega-nav-icon">🏛️</div><div><div class="mega-nav-title">Government &amp; PSU</div><div class="mega-nav-sub">GeM-listed, compliance ready</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-industry-private"><div class="mega-nav-icon">🏢</div><div><div class="mega-nav-title">Private Enterprises</div><div class="mega-nav-sub">Conglomerates &amp; holding cos.</div></div></a> {% endcomment %}
+        </div>
+        <div class="mega-col mega-col--promo">
+          <div class="mega-promo-card" style="background:linear-gradient(135deg,#0D5545,#0D7A4E);">
+            <div class="mega-promo-tag" style="color:var(--green);">INDUSTRY SPOTLIGHT</div>
+            <div class="mega-promo-title">100+ Enterprise Clients</div>
+            <div class="mega-promo-desc">Across BFSI, BPO, EdTech &amp; more.</div>
+            <button class="mega-promo-btn" style="background:var(--green);color:#0D4A30;">View Case Studies →</button>
+          </div>
+          <div class="mega-promo-light">
+            <div class="mega-promo-light-title">🎯 Industry ROI Calculator</div>
+            <div class="mega-promo-light-sub">See your industry-specific savings in 60 seconds.</div>
+            <a href="{% render 'locale-prefix' %}/pages/b2b-industry-edtech#roi-calculator"><div class="mega-promo-light-link">Calculate Now →</div></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-panel" id="mega-resources">
+        <div class="mega-col">
+          <div class="mega-col-head">Learn</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-case-studies"><div class="mega-nav-icon">📖</div><div><div class="mega-nav-title">Case Studies</div><div class="mega-nav-sub">Real results from real enterprise clients</div></div></a>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-resources-playbook"><div class="mega-nav-icon">📝</div><div><div class="mega-nav-title">PlayBooks</div><div class="mega-nav-sub">IT procurement trends &amp; strategy</div></div></a>
+          {% comment %} <a class="mega-nav-link" href="#"><div class="mega-nav-icon">📄</div><div><div class="mega-nav-title">Guides &amp; Whitepapers</div><div class="mega-nav-sub">In-depth procurement playbooks</div></div></a> {% endcomment %}
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-head">Tools</div>
+          <a class="mega-nav-link" href="{% render 'locale-prefix' %}/pages/b2b-industry-edtech#roi-calculator"><div class="mega-nav-icon">🧮</div><div><div class="mega-nav-title">ROI Calculator</div><div class="mega-nav-sub">Calculate your savings vs buying new</div></div></a>
+          {% comment %} <a class="mega-nav-link" href="#"><div class="mega-nav-icon">📊</div><div><div class="mega-nav-title">Lease Calculator</div><div class="mega-nav-sub">Monthly payments for device leasing</div></div></a> {% endcomment %}
+          {% comment %} <a class="mega-nav-link" href="#"><div class="mega-nav-icon">⚙️</div><div><div class="mega-nav-title">Custom Config Builder</div><div class="mega-nav-sub">Spec your fleet, get instant quote</div></div></a> {% endcomment %}
+        </div>
+        <div class="mega-col">
+          <div class="mega-col-head">Support</div>
+          <a class="mega-nav-link" href="#"><div class="mega-nav-icon">❓</div><div><div class="mega-nav-title">FAQs</div><div class="mega-nav-sub">Common enterprise procurement questions</div></div></a>
+          {% comment %} <a class="mega-nav-link" href="#"><div class="mega-nav-icon">🎙️</div><div><div class="mega-nav-title">Webinars</div><div class="mega-nav-sub">Live sessions on IT procurement strategy</div></div></a> {% endcomment %}
+          {% comment %} <a class="mega-nav-link" href="#"><div class="mega-nav-icon">🤝</div><div><div class="mega-nav-title">Partner Program</div><div class="mega-nav-sub">Resell NewJaisa — earn commissions</div></div></a> {% endcomment %}
+        </div>
+        {% comment %} <div class="mega-col mega-col--promo">
+          <div class="mega-promo-card">
+            <div class="mega-promo-tag">📋 FEATURED GUIDE</div>
+            <div class="mega-promo-title">Enterprise IT Buyer's Guide 2025</div>
+            <div class="mega-promo-desc">How India's top 100 enterprises cut IT costs by 60%+. Free.</div>
+            <button class="mega-promo-btn">Download Free →</button>
+          </div>
+          <div class="mega-promo-light">
+            <div class="mega-promo-light-title">🎓 Upcoming Webinar</div>
+            <div class="mega-promo-light-sub">OpEx vs CapEx IT — which model wins in 2025?</div>
+            <div class="mega-promo-light-link">Register Free →</div>
+          </div>
+        </div> {% endcomment %}
+      </div>
+
+      <div class="mega-panel" id="mega-company">
+        <div class="mega-col">
+          <div style="width:44px;height:44px;background:var(--primary-lt);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;">🏢</div>
+          <div style="font-family:var(--font);font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px;">About NewJaisa</div>
+          <div style="font-size:11px;color:var(--gray-500);line-height:1.65;margin-bottom:12px;">India's largest refurbished electronics company. NSE-listed, IIT/IIM alumni-founded.</div>
+         <a href="{% render 'locale-prefix' %}/pages/b2b-company"><div class="mega-view-all" style="border:none;padding:0;margin:0;">Our Story →</div></a>
+        </div>
+        <div class="mega-col">
+          <div style="width:44px;height:44px;background:var(--primary-lt);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;">🏆</div>
+          <div style="font-family:var(--font);font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px;">Trust &amp; Quality</div>
+          <div style="font-size:11px;color:var(--gray-500);line-height:1.65;margin-bottom:12px;">ISO certified, 72+ quality checks, 4.4★ Google rating, 1000+ enterprise clients.</div>
+          <a href="{% render 'locale-prefix' %}/pages/b2b-company?tab=trust"><div class="mega-view-all" style="border:none;padding:0;margin:0;">View Certifications →</div></a>
+        </div>
+        <div class="mega-col">
+          <div style="width:44px;height:44px;background:var(--primary-lt);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;">👥</div>
+          <div style="font-family:var(--font);font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px;">Leadership Team</div>
+          <div style="font-size:11px;color:var(--gray-500);line-height:1.65;margin-bottom:12px;">Join a fast-growing NSE-listed tech company. Open roles across tech, ops, and sales.</div>
+          <a href="{% render 'locale-prefix' %}/pages/b2b-company?tab=team"><div class="mega-view-all" style="border:none;padding:0;margin:0;">View Open Roles →</div></a>
+        </div>
+        <div class="mega-col">
+          <div style="width:44px;height:44px;background:var(--primary-lt);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;">📈</div>
+          <div style="font-family:var(--font);font-size:13px;font-weight:800;color:var(--navy);margin-bottom:6px;">Infrastructure</div>
+          <div style="font-size:11px;color:var(--gray-500);line-height:1.65;margin-bottom:12px;">NSE-listed (NEWJAISA). Annual reports, financials, board info.</div>
+          <a href="{% render 'locale-prefix' %}/pages/b2b-company?tab=infra"><div class="mega-view-all" style="border:none;padding:0;margin:0;">Investor Portal →</div></a>
+        </div>
+        <div class="mega-col mega-col--promo">
+          <div class="mega-promo-card">
+            <div style="font-size:10px;font-family:var(--font);font-weight:700;color:var(--primary);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;">COMPANY AT A GLANCE</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+              <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:10px;text-align:center;"><div style="font-family:var(--font);font-size:18px;font-weight:800;color:var(--primary);">NSE</div><div style="font-size:9px;color:rgba(255,255,255,.55);margin-top:2px;">Listed</div></div>
+              <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:10px;text-align:center;"><div style="font-family:var(--font);font-size:18px;font-weight:800;color:var(--primary);">2L+</div><div style="font-size:9px;color:rgba(255,255,255,.55);margin-top:2px;">Devices sold</div></div>
+              <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:10px;text-align:center;"><div style="font-family:var(--font);font-size:18px;font-weight:800;color:var(--primary);">1000+</div><div style="font-size:9px;color:rgba(255,255,255,.55);margin-top:2px;">Clients</div></div>
+              <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:10px;text-align:center;"><div style="font-family:var(--font);font-size:18px;font-weight:800;color:var(--primary);">4.4★</div><div style="font-size:9px;color:rgba(255,255,255,.55);margin-top:2px;">Google</div></div>
+            </div>
+            <button class="mega-promo-btn">Download Company Profile →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <div class="mega-backdrop" id="nj-mega-backdrop"></div>
+
+   <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <a href="{{ routes.root_url }}" class="mobile-nav-logo">New<span>Jaisa</span></a>
+      <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-nav-items">
+      <button class="mobile-nav-item" id="mobile-btn-products" onclick="toggleMobileSubMenu('products')" aria-expanded="false">Products <span class="mobile-chevron">▼</span></button>
+      <div class="mobile-sub-menu" id="mobile-sub-products">
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/collections/b2b-enterprise-laptops">Enterprise Laptops</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/collections/b2b-workstation-laptops">Desktop Workstations</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/collections/b2b-enterprise-all-in-one">All-in-One PCs</a>
+        {% comment %} <a class="mobile-sub-item" href="#">Monitors &amp; Displays</a>
+        <a class="mobile-sub-item" href="#">Accessories</a>
+        <a class="mobile-sub-item" href="#">Custom Config</a> {% endcomment %}
+      </div>
+      <button class="mobile-nav-item" id="mobile-btn-solutions" onclick="toggleMobileSubMenu('solutions')" aria-expanded="false">Solutions <span class="mobile-chevron">▼</span></button>
+      <div class="mobile-sub-menu" id="mobile-sub-solutions">
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-sell">Refurbished Device Supply</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-buy">Buyback of Old Assets</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-raas">Refurbish &amp; Redeploy</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-amc">AMC &amp; Uptime Management</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-enterprise-solutions#sol-sec-csr">CSR Redeployment</a>
+        {% comment %} <a class="mobile-sub-item" href="#">ESG Disposal</a> {% endcomment %}
+      </div>
+      <button class="mobile-nav-item" id="mobile-btn-industries" onclick="toggleMobileSubMenu('industries')" aria-expanded="false">Industries <span class="mobile-chevron">▼</span></button>
+      <div class="mobile-sub-menu" id="mobile-sub-industries">
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-bpo">BPO &amp; Call Centers</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-bfsi">BFSI</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-it">IT &amp; Tech Companies</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-edtech">EdTech &amp; Education</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-fintech">Fintech</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-healthcare">Healthcare</a>
+        {% comment %} <a class="mobile-sub-item" href="">Government &amp; PSU</a> {% endcomment %}
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-startup">Startups</a>
+      </div>
+      <button class="mobile-nav-item" id="mobile-btn-resources" onclick="toggleMobileSubMenu('resources')" aria-expanded="false">Resources <span class="mobile-chevron">▼</span></button>
+      <div class="mobile-sub-menu" id="mobile-sub-resources">
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-case-studies">Case Studies</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-resources-playbook">PlayBooks</a>
+        {% comment %} <a class="mobile-sub-item" href="#">Blog &amp; Insights</a> {% endcomment %}
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-industry-edtech#roi-calculator">ROI Calculator</a>
+        {% comment %} <a class="mobile-sub-item" href="#">Guides &amp; Whitepapers</a> {% endcomment %}
+        <a class="mobile-sub-item" href="#">FAQs</a>
+        {% comment %} <a class="mobile-sub-item" href="#">Partner Program</a> {% endcomment %}
+      </div>
+      <button class="mobile-nav-item" id="mobile-btn-company" onclick="toggleMobileSubMenu('company')" aria-expanded="false">Company <span class="mobile-chevron">▼</span></button>
+      <div class="mobile-sub-menu" id="mobile-sub-company">
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-company?tab=about">About NewJaisa</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-company?tab=trust">Trust &amp; Quality</a>
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/b2b-company?tab=team">Leadership Team</a>
+        {% comment %} <a class="mobile-sub-item" href="#">Careers</a>
+        <a class="mobile-sub-item" href="#">Investor Relations</a> {% endcomment %}
+        <a class="mobile-sub-item" href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote">Contact Us</a>
+      </div>
+      <div class="mobile-sub-divider"></div>
+      <a class="mobile-nav-item" href="{% render 'locale-prefix' %}/pages/b2b-pricing" style="text-decoration:none;">Pricing</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote"><button class="mobile-nav-cta-btn">Request Enterprise Quote →</button></a>
+      <div style="margin-top:10px;text-align:center;">
+        <a href="tel:9535698866" style="font-size:12px;color:rgba(255,255,255,.55);text-decoration:none;font-family:var(--font);">📞 9535698866</a>
+      </div>
+    </div>
+    <div class="mobile-nav-utility">
+      <a href="#">Support</a>
+      <span style="color:rgba(255,255,255,.2);">·</span>
+      <a href="#">Partner Program</a>
+      <span style="color:rgba(255,255,255,.2);">·</span>
+      <a href="#">NSE: NEWJAISA</a>
+    </div>
+  </div>
+  {% render 'b2b-breadcrumb-bar' %}

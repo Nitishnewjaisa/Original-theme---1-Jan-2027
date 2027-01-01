@@ -1,0 +1,410 @@
+/* ================================================================
+   NewJaisa — College Student Campaign Landing Page
+   File    : assets/college-campaign.css
+   Scope   : .ncp-page (zero global overrides)
+   Palette : matches newjaisa.com brand — navy #2E4270 · denim #0D77B6
+             cyan #03B4D7 · green #0DD688 · gold #FFC72C · coral #EB7555
+   Font    : Urbanist (already loaded site-wide)
+   ================================================================ */
+
+.ncp-page {
+  --ncp-navy:    #2E4270;
+  --ncp-denim:   #0D77B6;
+  --ncp-cyan:    #03B4D7;
+  --ncp-green:   #0DD688;
+  --ncp-gold:    #FFC72C;
+  --ncp-coral:   #EB7555;
+  --ncp-ink:     #1A1D29;
+  --ncp-muted:   #6b7a99;
+
+  --ncp-bg:      #f5f8fc;
+  --ncp-bg-alt:  #eef3fa;
+  --ncp-surface: #FFFFFF;
+  --ncp-border:  rgba(46,66,112,.10);
+  --ncp-border-md: rgba(46,66,112,.16);
+
+  --ncp-r-sm: 12px;
+  --ncp-r:    16px;
+  --ncp-r-lg: 22px;
+  --ncp-r-xl: 28px;
+
+  --ncp-shadow-sm: 0 4px 16px rgba(20,33,61,.06);
+  --ncp-shadow-md: 0 10px 28px rgba(20,33,61,.09);
+  --ncp-shadow-lg: 0 20px 48px rgba(20,33,61,.14);
+
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--ncp-bg);
+  color: var(--ncp-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.ncp-page *, .ncp-page *::before, .ncp-page *::after { box-sizing: border-box; }
+.ncp-page img { max-width: 100%; display: block; }
+
+/* ── Optional full-page background image ────────────────
+   Set via section.settings.page_bg_image (writes --ncp-page-bg-image
+   inline). Section backgrounds are lightened to translucent so the
+   image shows through everywhere it's active. */
+.ncp-page.ncp-page--has-bg {
+  background-image: var(--ncp-page-bg-image);
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+@media (max-width: 900px) {
+  .ncp-page.ncp-page--has-bg { background-attachment: scroll; }
+}
+/* Give every section its own translucent panel + a hairline seam so
+   consecutive sections read as distinct bands over the background image,
+   instead of blurring together. Alternates two tints. */
+.ncp-page.ncp-page--has-bg .ncp-hero {
+  background: linear-gradient(155deg, rgba(234,243,251,.8) 0%, rgba(238,248,243,.8) 100%);
+}
+.ncp-page.ncp-page--has-bg .ncp-section--alt {
+  background: rgba(238,243,250,.85);
+}
+.ncp-page.ncp-page--has-bg .ncp-section:not(.ncp-section--alt) {
+  background: rgba(255,255,255,.72);
+}
+.ncp-page.ncp-page--has-bg .ncp-section,
+.ncp-page.ncp-page--has-bg .ncp-hero {
+  padding-block: 5rem;
+  box-shadow: 0 1px 0 rgba(46,66,112,.12), 0 -1px 0 rgba(46,66,112,.12);
+  position: relative;
+  z-index: 1;
+}
+.ncp-page.ncp-page--has-bg .ncp-trust-strip-section {
+  box-shadow: 0 1px 0 rgba(46,66,112,.12), 0 -1px 0 rgba(46,66,112,.12);
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 640px) {
+  .ncp-page.ncp-page--has-bg .ncp-section,
+  .ncp-page.ncp-page--has-bg .ncp-hero {
+    padding-block: 3.5rem;
+  }
+}
+
+/* ── Reveal-on-scroll ─────────────────────────────────────────── */
+.ncp-page [data-ncp-animate] {
+  opacity: 0;
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+}
+.ncp-page [data-ncp-animate="up"]    { transform: translateY(28px); }
+.ncp-page [data-ncp-animate="scale"] { transform: scale(.94); }
+.ncp-page [data-ncp-animate].ncp-in-view { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ncp-page [data-ncp-animate] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Layout ───────────────────────────────────────────────────── */
+.ncp-page .ncp-wrap { max-width: 1220px; margin-inline: auto; padding-inline: 2.5rem; }
+.ncp-page .ncp-wrap--narrow { max-width: 960px; }
+.ncp-page .ncp-section { padding-block: 4.5rem; position: relative; }
+.ncp-page .ncp-section--alt { background: var(--ncp-bg-alt); }
+
+.ncp-page .ncp-eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ncp-cyan);
+  margin-bottom: .6rem;
+}
+.ncp-page .ncp-sec-head { max-width: 640px; margin-bottom: 2.75rem; }
+.ncp-page .ncp-sec-head--center { margin-inline: auto; text-align: center; }
+.ncp-page .ncp-sec-title { font-size: clamp(1.5rem, 2.8vw, 2.15rem); font-weight: 900; letter-spacing: -.02em; color: var(--ncp-navy); margin: 0 0 .5rem; }
+.ncp-page .ncp-sec-sub { font-size: 15px; color: var(--ncp-muted); line-height: 1.7; margin: 0; }
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.ncp-page .ncp-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: inherit; font-size: 14.5px; font-weight: 800;
+  padding: 13px 26px; border-radius: 10px; border: none;
+  text-decoration: none; cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.ncp-page .ncp-btn--primary {
+  background: linear-gradient(120deg, var(--ncp-denim), var(--ncp-cyan));
+  color: #fff; box-shadow: 0 10px 24px rgba(13,119,182,.3);
+}
+.ncp-page .ncp-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(13,119,182,.4); }
+.ncp-page .ncp-btn--ghost {
+  background: #fff; color: var(--ncp-navy);
+  border: 1.5px solid var(--ncp-border-md);
+}
+.ncp-page .ncp-btn--ghost:hover { border-color: var(--ncp-cyan); background: var(--ncp-bg-alt); transform: translateY(-2px); }
+
+/* ================================================================
+   0. SLIDESHOW (top of page, full-bleed carousel)
+   ================================================================ */
+.ncp-page .ncp-slideshow { position: relative; }
+.ncp-page .ncp-slideshow__track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.ncp-page .ncp-slideshow__track::-webkit-scrollbar { display: none; }
+.ncp-page .ncp-slideshow__slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; min-width: 100%; }
+.ncp-page .ncp-slideshow__link { display: block; position: relative; }
+.ncp-page .ncp-slideshow__img { width: 100%; height: auto; aspect-ratio: 2400 / 900; object-fit: cover; display: block; }
+.ncp-page .ncp-slideshow__overlay {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 2.5rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .5rem;
+  background: linear-gradient(0deg, rgba(20,33,61,.65) 0%, rgba(20,33,61,0) 65%);
+}
+.ncp-page .ncp-slideshow__heading { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 900; color: #fff; letter-spacing: -.01em; }
+.ncp-page .ncp-slideshow__subheading { font-size: 14px; color: rgba(255,255,255,.9); }
+.ncp-page .ncp-slideshow__cta { margin-top: .5rem; pointer-events: none; }
+
+.ncp-page .ncp-slideshow__arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,.85); color: var(--ncp-navy); font-size: 22px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--ncp-shadow-sm);
+  transition: background .2s ease;
+}
+.ncp-page .ncp-slideshow__arrow:hover { background: #fff; }
+.ncp-page .ncp-slideshow__arrow--prev { left: 16px; }
+.ncp-page .ncp-slideshow__arrow--next { right: 16px; }
+
+.ncp-page .ncp-slideshow__dots {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 2;
+  display: flex; gap: 8px;
+}
+.ncp-page .ncp-slideshow__dot {
+  width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.55); transition: background .2s ease, width .2s ease;
+}
+.ncp-page .ncp-slideshow__dot.is-active { background: #fff; width: 22px; border-radius: 100px; }
+
+@media (max-width: 640px) {
+  .ncp-page .ncp-slideshow__overlay { padding: 1.25rem 1.5rem; }
+  .ncp-page .ncp-slideshow__arrow { width: 34px; height: 34px; font-size: 18px; }
+}
+
+/* ================================================================
+   1. BANNER IMAGE
+   ================================================================ */
+.ncp-page .ncp-banner { display: block; line-height: 0; }
+.ncp-page .ncp-banner__img { width: 100%; height: auto; object-fit: cover; }
+
+/* ================================================================
+   2. HERO
+   ================================================================ */
+.ncp-page .ncp-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(155deg, #eaf3fb 0%, #eef8f3 100%);
+  padding-block: 4.5rem 4rem;
+}
+.ncp-page .ncp-hero__blob { position: absolute; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.ncp-page .ncp-hero__blob--1 { width: 340px; height: 340px; background: var(--ncp-cyan); opacity: .12; top: -140px; left: -100px; }
+.ncp-page .ncp-hero__blob--2 { width: 280px; height: 280px; background: var(--ncp-green); opacity: .14; bottom: -120px; right: 10%; }
+
+.ncp-page .ncp-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+.ncp-page .ncp-hero__copy { }
+
+.ncp-page .ncp-hero__badge-pill {
+  display: inline-flex; align-items: center; gap: 7px; background: rgba(13,214,136,.12);
+  border: 1px solid rgba(13,214,136,.3); border-radius: 100px; padding: 7px 16px;
+  font-size: 12px; font-weight: 800; color: #0A9E68; letter-spacing: .03em; margin-bottom: 1.5rem;
+}
+
+.ncp-page .ncp-hero__h1 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 900; line-height: 1.16; letter-spacing: -.03em; color: var(--ncp-navy); margin: 0 0 1rem; }
+.ncp-page .ncp-hero__h1-accent { color: var(--ncp-denim); }
+.ncp-page .ncp-hero__squiggle { position: relative; display: inline-block; }
+.ncp-page .ncp-hero__squiggle::after {
+  content: ''; position: absolute; left: 2px; right: 2px; bottom: -10px; height: 10px;
+  /* background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 6 Q 5 1 10 6 T 20 6 T 30 6 T 40 6' stroke='%230DD688' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); */
+  background-repeat: repeat-x; background-size: 26px 10px; background-position: left center;
+}
+.ncp-page .ncp-hero__sub { font-size: 15px; color: var(--ncp-muted); line-height: 1.7; max-width: 460px; margin: 0 0 1.6rem; }
+
+.ncp-page .ncp-hero__trust { display: flex; gap: 1.4rem; flex-wrap: wrap; background: var(--ncp-surface); border: 1px solid var(--ncp-border); border-radius: var(--ncp-r-lg); padding: 1.2rem 1.4rem; }
+.ncp-page .ncp-hero__trust-item {
+  display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--ncp-navy);
+  line-height: 1.3; max-width: 110px;
+}
+.ncp-page .ncp-hero__trust-item span { font-size: 17px; flex-shrink: 0; }
+
+/* right-side photo + floating ribbon */
+.ncp-page .ncp-hero__photo { position: relative; display: flex; align-items: center; justify-content: center; }
+.ncp-page .ncp-hero__photo-img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--ncp-r-xl); box-shadow: var(--ncp-shadow-lg); }
+.ncp-page .ncp-hero__photo-fallback {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: .6rem; color: rgba(255,255,255,.85); border-radius: var(--ncp-r-xl); box-shadow: var(--ncp-shadow-lg);
+  background: linear-gradient(135deg, var(--ncp-navy), var(--ncp-denim), var(--ncp-cyan));
+}
+.ncp-page .ncp-hero__photo-fallback-icon { font-size: 40px; }
+.ncp-page .ncp-hero__photo-fallback-txt { font-size: 12px; font-weight: 600; line-height: 1.5; }
+
+.ncp-page .ncp-hero__delivery-card {
+  background: #fff;
+  border-radius: var(--ncp-r-xl);
+  padding: 36px 34px;
+  box-shadow: var(--ncp-shadow-lg);
+  width: 100%;
+  max-width: 460px;
+}
+.ncp-page .ncp-hero__delivery-logo { display: block; max-height: 44px; max-width: 160px; object-fit: contain; margin-bottom: 16px; }
+.ncp-page .ncp-hero__delivery-eyebrow {
+  display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ncp-denim); margin-bottom: 10px;
+}
+.ncp-page .ncp-hero__delivery-college { font-size: 22px; font-weight: 700; color: var(--ncp-navy); line-height: 1.3; margin: 0 0 16px; }
+.ncp-page .ncp-hero__delivery-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.ncp-page .ncp-hero__delivery-meta-row { font-size: 14.5px; color: #64748b; line-height: 1.5; }
+.ncp-page .ncp-hero__delivery-divider { height: 1px; background: #e5e9f0; margin-bottom: 20px; }
+.ncp-page .ncp-hero__delivery-list { display: flex; flex-direction: column; gap: 14px; }
+.ncp-page .ncp-hero__delivery-item { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: #1e293b; line-height: 1.4; }
+
+.ncp-page .ncp-hero__ribbon {
+  position: absolute; top: 18px; right: 18px; z-index: 2;
+  background: #fff; border-radius: 14px; padding: 12px 18px; text-align: center;
+  box-shadow: var(--ncp-shadow-lg); transform: rotate(4deg);
+}
+.ncp-page .ncp-hero__ribbon-label { display: block; font-size: 9.5px; font-weight: 700; color: var(--ncp-muted); text-transform: uppercase; letter-spacing: .05em; }
+.ncp-page .ncp-hero__ribbon-value { display: block; font-size: 1.3rem; font-weight: 900; color: var(--ncp-green); line-height: 1.2; }
+.ncp-page .ncp-hero__ribbon-sub { display: block; background: var(--ncp-navy); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .03em; padding: 3px 8px; border-radius: 6px; margin-top: 4px; }
+
+/* bottom dark strip */
+.ncp-page .ncp-hero__strip {
+  margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  background: linear-gradient(120deg, var(--ncp-navy), #24356A); border-radius: var(--ncp-r-lg);
+  padding: 1.5rem 2rem;
+}
+.ncp-page .ncp-hero__strip-item { display: flex; align-items: center; gap: 12px; }
+.ncp-page .ncp-hero__strip-icon {
+  width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.12); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.ncp-page .ncp-hero__strip-title { display: block; font-size: 13px; font-weight: 800; color: #fff; }
+.ncp-page .ncp-hero__strip-sub { display: block; font-size: 11px; color: rgba(255,255,255,.65); margin-top: 1px; }
+
+/* ================================================================
+   4. PRODUCTS
+   ================================================================ */
+.ncp-page .ncp-features-row {
+  display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  margin-bottom: 2rem; font-size: 12.5px; font-weight: 700; color: var(--ncp-navy);
+}
+
+.ncp-page .ncp-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.ncp-page .ncp-product-card {
+  background: var(--ncp-surface); border-radius: var(--ncp-r-lg); border: 1px solid var(--ncp-border);
+  overflow: hidden; text-decoration: none; color: inherit; position: relative;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.ncp-page .ncp-product-card:hover { transform: translateY(-6px); box-shadow: var(--ncp-shadow-lg); border-color: transparent; }
+.ncp-page .ncp-product-card__badge {
+  position: absolute; top: 14px; left: 14px; z-index: 1;
+  background: var(--ncp-denim); color: #fff; font-size: 11px; font-weight: 800;
+  padding: 5px 12px; border-radius: 100px;
+}
+.ncp-page .ncp-product-card__badge--denim { background: var(--ncp-denim); color: #fff; }
+.ncp-page .ncp-product-card__badge--cyan  { background: var(--ncp-cyan); color: #fff; }
+.ncp-page .ncp-product-card__badge--green { background: var(--ncp-green); color: #0D3B2E; }
+.ncp-page .ncp-product-card__badge--gold  { background: var(--ncp-gold); color: #5c3d00; }
+.ncp-page .ncp-product-card__badge--coral { background: var(--ncp-coral); color: #fff; }
+.ncp-page .ncp-product-card__badge--navy  { background: var(--ncp-navy); color: #fff; }
+.ncp-page .ncp-product-card__img-wrap { background: var(--ncp-bg-alt); padding: 1.6rem; display: flex; align-items: center; justify-content: center; aspect-ratio: 1/1; }
+.ncp-page .ncp-product-card__body { padding: 1.3rem 1.3rem 1.5rem; }
+.ncp-page .ncp-product-card__title { font-size: 14.5px; font-weight: 800; color: var(--ncp-navy); margin: 0 0 .55rem; line-height: 1.35; min-height: 2.7em; }
+.ncp-page .ncp-product-card__price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: .3rem; }
+.ncp-page .ncp-product-card__price { font-size: 1.1rem; font-weight: 900; color: var(--ncp-green); }
+.ncp-page .ncp-product-card__compare { font-size: 12.5px; color: var(--ncp-muted); text-decoration: line-through; }
+.ncp-page .ncp-product-card__emi { display: block; font-size: 11.5px; color: var(--ncp-muted); margin-bottom: .8rem; }
+.ncp-page .ncp-product-card__link { font-size: 12.5px; font-weight: 800; color: var(--ncp-denim); }
+.ncp-page .ncp-products__note { font-size: 11.5px; color: var(--ncp-muted); margin-top: 1.15rem; }
+.ncp-page .ncp-products__empty {
+  background: var(--ncp-surface); border: 1.5px dashed var(--ncp-border-md); border-radius: var(--ncp-r-lg);
+  padding: 3rem; text-align: center; color: var(--ncp-muted); font-size: 14px;
+}
+
+/* ================================================================
+   4.5 TRUST BADGES STRIP (image, full-bleed like top banner)
+   ================================================================ */
+.ncp-page .ncp-trust-strip-section { display: block; line-height: 0; }
+.ncp-page .ncp-trust-strip__img { width: 100%; height: auto; object-fit: cover; display: block; }
+
+/* ================================================================
+   5. WHY NEWJAISA — COMBINED POINTS GRID
+   ================================================================ */
+.ncp-page .ncp-why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.ncp-page .ncp-why-card {
+  background: var(--ncp-surface); border: 1px solid var(--ncp-border); border-radius: var(--ncp-r-lg);
+  padding: 1.75rem 1.6rem; transition: transform .2s ease, box-shadow .2s ease;
+}
+.ncp-page .ncp-why-card:hover { transform: translateY(-4px); box-shadow: var(--ncp-shadow-md); }
+.ncp-page .ncp-why-card__icon { display: block; font-size: 28px; margin-bottom: 1rem; }
+.ncp-page .ncp-why-card__title { font-size: 16px; font-weight: 800; color: var(--ncp-navy); margin: 0 0 .5rem; }
+.ncp-page .ncp-why-card__body { font-size: 13px; color: var(--ncp-muted); line-height: 1.6; margin: 0; }
+
+/* ================================================================
+   6. EMI BANNER (image)
+   ================================================================ */
+.ncp-page .ncp-emi-banner { position: relative; border-radius: var(--ncp-r-xl); overflow: hidden; box-shadow: var(--ncp-shadow-md); }
+.ncp-page .ncp-emi-banner__link { display: block; }
+.ncp-page .ncp-emi-banner__img { width: 100%; height: auto; object-fit: cover; }
+.ncp-page .ncp-emi-banner__overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; background: linear-gradient(90deg, rgba(46,66,112,.55), rgba(3,180,215,.35));
+  padding: 1.5rem;
+}
+.ncp-page .ncp-emi-banner__title { font-size: clamp(1.2rem, 2.6vw, 1.8rem); font-weight: 900; color: #fff; letter-spacing: -.01em; }
+.ncp-page .ncp-emi-banner__sub { font-size: 13px; color: rgba(255,255,255,.9); margin-top: .35rem; }
+
+/* ================================================================
+   7. FAQ (accordion, no JS needed — native details/summary)
+   ================================================================ */
+.ncp-page .ncp-faq-list { display: flex; flex-direction: column; gap: 1rem; }
+.ncp-page .ncp-faq-item {
+  background: var(--ncp-surface); border: 1px solid var(--ncp-border); border-radius: var(--ncp-r-lg);
+  overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.ncp-page .ncp-faq-item[open] { border-color: var(--ncp-border-md); box-shadow: var(--ncp-shadow-sm); }
+.ncp-page .ncp-faq-item__q {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.25rem 1.5rem; cursor: pointer; list-style: none;
+  font-size: 15.5px; font-weight: 700; color: var(--ncp-navy);
+}
+.ncp-page .ncp-faq-item__q::-webkit-details-marker { display: none; }
+.ncp-page .ncp-faq-item__q::marker { content: ''; }
+.ncp-page .ncp-faq-item__icon {
+  position: relative; width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%;
+  background: var(--ncp-bg-alt); transition: background .25s ease;
+}
+.ncp-page .ncp-faq-item__icon::before,
+.ncp-page .ncp-faq-item__icon::after {
+  content: ''; position: absolute; top: 50%; left: 50%; background: var(--ncp-denim);
+  transform: translate(-50%, -50%); border-radius: 2px;
+}
+.ncp-page .ncp-faq-item__icon::before { width: 10px; height: 2px; }
+.ncp-page .ncp-faq-item__icon::after { width: 2px; height: 10px; transition: opacity .2s ease; }
+.ncp-page .ncp-faq-item[open] .ncp-faq-item__icon::after { opacity: 0; }
+.ncp-page .ncp-faq-item[open] .ncp-faq-item__icon { background: var(--ncp-denim); }
+.ncp-page .ncp-faq-item[open] .ncp-faq-item__icon::before,
+.ncp-page .ncp-faq-item[open] .ncp-faq-item__icon::after { background: #fff; }
+.ncp-page .ncp-faq-item__a {
+  padding: 0 1.5rem 1.25rem; font-size: 14px; color: var(--ncp-muted); line-height: 1.7;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 1080px) {
+  .ncp-page .ncp-why-grid { grid-template-columns: repeat(2, 1fr); }
+  .ncp-page .ncp-products { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .ncp-page .ncp-hero__grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .ncp-page .ncp-hero__strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .ncp-page .ncp-wrap { padding-inline: 1.25rem; }
+  .ncp-page .ncp-section { padding-block: 3rem; }
+  .ncp-page .ncp-hero { padding-block: 3rem 2.5rem; }
+  .ncp-page .ncp-hero__trust { flex-direction: column; align-items: flex-start; gap: .9rem; }
+  .ncp-page .ncp-hero__strip { grid-template-columns: 1fr; }
+  .ncp-page .ncp-why-grid { grid-template-columns: 1fr; }
+  .ncp-page .ncp-products { grid-template-columns: 1fr; }
+}

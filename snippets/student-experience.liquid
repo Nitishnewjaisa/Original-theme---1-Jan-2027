@@ -1,0 +1,240 @@
+{%- comment -%}
+  ================================================================
+  NewJaisa — Student Experience
+  File    : snippets/student-experience.liquid
+  Purpose : Complete, self-contained HTML structure for the
+            student experience block. Hidden by default.
+            Populated entirely by student-mode.js / student-renderer.js
+            at runtime based on the njc_student_college cookie.
+
+  Integration: render this snippet ONCE on the existing PDP,
+  immediately after Price / Variants / Add to Cart / Buy Now /
+  Breeze / EMI and before Reviews / QC Report / Similar Products.
+
+    {% render 'student-experience', product: product %}
+
+  Nothing in this file is conditional at the Liquid level — Liquid
+  cannot read cookies at render time. Every visitor gets this same
+  hidden markup; JS decides whether to reveal it.
+
+  Sections (in order): Hero, Benefits, Coupon, EMI, Service Center,
+  Support, Placement, Success Stories, Accessories, Delivery, FAQ,
+  Final CTA. This file only owns Student Experience markup — it does
+  not touch the product form, variant selector, Add to Cart, Buy Now,
+  Breeze button, or any other purchase-flow markup, which live in
+  snippets/product-blocks.liquid / product-form-buttons.liquid and
+  are rendered separately by sections/main-product.liquid.
+
+  NOTE: This file was originally (incorrectly) pushed to
+  sections/student-experience.liquid. Liquid's {% render %} tag only
+  resolves files under snippets/, so that copy was never actually
+  included on any product page. This is the corrected copy, moved to
+  the correct path with identical content. The orphaned sections/ file
+  is left in place, unused, per instructions not to delete unrelated
+  files without explicit approval.
+
+  ARCHITECTURE FREEZE (2026-07-10): the render call lives in its own
+  full-width row below the purchase section in sections/main-product.liquid
+  (not inside the gallery/purchase column) — see comment there. All
+  6 colleges use the same shared student collection.
+  Liquid can't read cookies at render time, so it can't know which
+  college the visitor belongs to — instead this file exposes every
+  collection handle the CURRENT PRODUCT actually belongs to as a JSON
+  list. student-mode.js reads the expected handle from
+  STUDENT_CONFIG[collegeCode].collectionHandle (single source of
+  truth, set in assets/student-config.js) and checks it against this
+  list.
+
+  ARCHITECTURE CLEANUP (2026-07-10): collection handles moved out of
+  JS derivation logic and into STUDENT_CONFIG as explicit
+  collectionHandle fields. This file's data exposure mechanism is
+  unchanged.
+  ================================================================
+{%- endcomment -%}
+
+{{ 'student-mode.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Collection-membership data (Condition 3). Computed server-side —
+  Liquid can't read cookies, but CAN read real product/collection
+  data at render time. This does not touch product.collections
+  anywhere else on the page, only reads it to build this one list.
+{%- endcomment -%}
+{%- capture nj_product_collection_handles -%}
+  [{%- for c in product.collections -%}"{{ c.handle }}"{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+{%- endcapture -%}
+
+<div class="nj-student" data-nj-student-root data-nj-product-collections='{{ nj_product_collection_handles | strip }}' hidden>
+
+  {%- comment -%} HERO {%- endcomment -%}
+  <div class="nj-student__section nj-student__hero" data-nj-hero>
+    <span class="nj-student__badge" data-nj-badge></span>
+    <img class="nj-student__hero-logo" data-nj-hero-logo alt="" hidden>
+    <h3 class="nj-student__hero-title" data-nj-hero-title></h3>
+    <p class="nj-student__hero-subtitle" data-nj-hero-subtitle></p>
+  </div>
+
+  {%- comment -%} BENEFITS — 6 fixed slots {%- endcomment -%}
+  <div class="nj-student__section">
+    <h4 class="nj-student__section-title" data-nj-benefits-heading>Why Students Choose Us</h4>
+    <p class="nj-student__benefits-value" data-nj-benefits-value></p>
+    <div class="nj-student__benefits-grid">
+      {%- for i in (1..6) -%}
+        <div class="nj-student__benefit" data-nj-benefit-item hidden>
+          <img class="nj-student__benefit-icon" data-nj-benefit-icon alt="" hidden>
+          <p class="nj-student__benefit-title" data-nj-benefit-title></p>
+          <p class="nj-student__benefit-desc" data-nj-benefit-desc></p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} COUPON {%- endcomment -%}
+  <div class="nj-student__section">
+    <div class="nj-student__coupon">
+      <div class="nj-student__coupon-info">
+        <p class="nj-student__coupon-discount" data-nj-coupon-discount></p>
+        <p class="nj-student__coupon-desc" data-nj-coupon-desc></p>
+        <span class="nj-student__coupon-expiry" data-nj-coupon-expiry></span>
+      </div>
+      <div>
+        <span class="nj-student__coupon-code" data-nj-coupon-code></span>
+        <button type="button" class="nj-student__coupon-copy" data-nj-coupon-copy>Copy</button>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} EMI {%- endcomment -%}
+  <div class="nj-student__section">
+    <div class="nj-student__info-row">
+      <div>
+        <p class="nj-student__info-title" data-nj-emi-title></p>
+        <p class="nj-student__info-desc" data-nj-emi-desc></p>
+        <span class="nj-student__info-meta" data-nj-emi-tenure></span>
+        <span class="nj-student__info-badge" data-nj-emi-highlight hidden></span>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} SERVICE CENTER {%- endcomment -%}
+  <div class="nj-student__section">
+    <h4 class="nj-student__section-title" data-nj-service-center-title>Nearest Service Center</h4>
+    <div class="nj-student__service-center">
+      <p class="nj-student__service-center-name" data-nj-service-center-name></p>
+      <p class="nj-student__service-center-city" data-nj-service-center-city></p>
+      <p class="nj-student__service-center-address" data-nj-service-center-address></p>
+      <span class="nj-student__info-meta" data-nj-service-center-hours></span>
+      <div class="nj-student__service-center-actions">
+        <a class="nj-student__service-center-action" data-nj-service-center-call href="#">📞 Call</a>
+        <a class="nj-student__service-center-action" data-nj-service-center-whatsapp href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="nj-student__service-center-action" data-nj-service-center-maps href="#" target="_blank" rel="noopener">📍 Directions</a>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} SUPPORT {%- endcomment -%}
+  <div class="nj-student__section">
+    <div class="nj-student__info-row">
+      <div>
+        <p class="nj-student__info-title" data-nj-support-title></p>
+        <p class="nj-student__info-desc" data-nj-support-desc></p>
+        <span class="nj-student__info-meta" data-nj-support-response></span>
+        <div class="nj-student__support-links">
+          <a class="nj-student__support-link" data-nj-support-link href="#" target="_blank" rel="noopener">
+            Chat on WhatsApp
+          </a>
+          <a class="nj-student__support-link" data-nj-support-call href="#">
+            Call Support
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} PLACEMENT / TECHNOLOGIES — 6 fixed slots {%- endcomment -%}
+  <div class="nj-student__section">
+    <h4 class="nj-student__section-title" data-nj-placement-title></h4>
+    <p class="nj-student__info-desc" data-nj-placement-desc></p>
+    <ul class="nj-student__placement-list">
+      {%- for i in (1..6) -%}
+        <li class="nj-student__placement-item" data-nj-placement-item hidden></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {%- comment -%} SUCCESS STORIES — 3 fixed slots. Hidden entirely
+    when no stories are configured (see student-renderer.js). Does
+    NOT replace Loox — this is an additional, separate block. {%- endcomment -%}
+  <div class="nj-student__section" data-nj-success-stories-section hidden>
+    <h4 class="nj-student__section-title">Student Success Stories</h4>
+    <div class="nj-student__stories-grid">
+      {%- for i in (1..3) -%}
+        <div class="nj-student__story" data-nj-story-item hidden>
+          <img class="nj-student__story-avatar" data-nj-story-avatar alt="" hidden>
+          <p class="nj-student__story-quote" data-nj-story-quote></p>
+          <p class="nj-student__story-name" data-nj-story-name></p>
+          <p class="nj-student__story-course" data-nj-story-course></p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} ACCESSORIES — 4 fixed slots {%- endcomment -%}
+  <div class="nj-student__section">
+    <h4 class="nj-student__section-title">Recommended Accessories</h4>
+    <div class="nj-student__accessories-grid">
+      {%- for i in (1..4) -%}
+        <div class="nj-student__accessory" data-nj-accessory-item hidden>
+          <img class="nj-student__accessory-image" data-nj-accessory-image alt="" hidden>
+          <p class="nj-student__accessory-title" data-nj-accessory-title></p>
+          <p class="nj-student__accessory-desc" data-nj-accessory-desc></p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} DELIVERY {%- endcomment -%}
+  <div class="nj-student__section">
+    <div class="nj-student__info-row">
+      <div>
+        <p class="nj-student__info-title" data-nj-delivery-title></p>
+        <p class="nj-student__info-desc" data-nj-delivery-desc></p>
+        <span class="nj-student__info-meta" data-nj-delivery-days></span>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} FAQ — 5 fixed slots {%- endcomment -%}
+  <div class="nj-student__section">
+    <h4 class="nj-student__section-title">Student FAQs</h4>
+    <div class="nj-student__faq-list" data-nj-faq-list>
+      {%- for i in (1..5) -%}
+        <div class="nj-student__faq-item" data-nj-faq-item data-nj-open="false" hidden>
+          <button type="button" class="nj-student__faq-question" data-nj-faq-question>
+            <span data-nj-faq-question-text></span>
+            <span class="nj-student__faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="nj-student__faq-answer" data-nj-faq-answer></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} FINAL CTA {%- endcomment -%}
+  <div class="nj-student__section">
+    <div class="nj-student__final-cta">
+      <p class="nj-student__final-title" data-nj-final-title></p>
+      <p class="nj-student__final-subtitle" data-nj-final-subtitle></p>
+      <div class="nj-student__final-actions">
+        <a class="nj-student__final-primary" data-nj-final-primary href="#"></a>
+        <a class="nj-student__final-secondary" data-nj-final-secondary href="#" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ 'student-cookie.js' | asset_url }}" defer></script>
+<script src="{{ 'student-config.js' | asset_url }}" defer></script>
+<script src="{{ 'student-renderer.js' | asset_url }}" defer></script>
+<script src="{{ 'student-mode.js' | asset_url }}" defer></script>

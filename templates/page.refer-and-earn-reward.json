@@ -1,0 +1,152 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "refer-earn-hero",
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Sep_22_2026_11_09_43_AM.png",
+        "eyebrow": "Refer & Earn",
+        "heading": "Someone’s next laptop could start with your recommendation.",
+        "friend_amount": "499",
+        "reward_amount": "1,000",
+        "sub_before": "They save",
+        "sub_middle": "on their first eligible purchase. You get",
+        "sub_after": "for every friend who buys.",
+        "cta_label": "Get my referral link",
+        "target_id": "refer-form",
+        "note": "Choose ₹1,000 in NewJaisa Store Credit or an Amazon Voucher.",
+        "script_note": ""
+      }
+    },
+    "trust": {
+      "type": "refer-earn-trust",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "chart", "title": "India’s first NSE-listed", "text": "refurbished IT hardware brand" } },
+        "t2": { "type": "item", "settings": { "icon": "badge", "title": "Certified refurbished", "text": "72+ quality checks" } },
+        "t3": { "type": "item", "settings": { "icon": "laptop", "title": "Reliable tech.", "text": "A brighter tomorrow." } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {}
+    },
+    "steps": {
+      "type": "refer-earn-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Get your link", "text": "Enter your details and generate your unique referral link." } },
+        "s2": { "type": "step", "settings": { "title": "Share it", "text": "Send it to friends and family via WhatsApp, email or anywhere you normally share." } },
+        "s3": { "type": "step", "settings": { "title": "Get rewarded", "text": "We’ll email your ₹1,000 reward code once their order goes through. Prefer an Amazon Voucher? It’s sent 14 days after delivery." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "From a link to a brighter tomorrow.",
+        "sub": "Three simple steps. No sign-up fee. No limits."
+      }
+    },
+    "form": {
+      "type": "refer-earn-form",
+      "blocks": {
+        "loox": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-referrals-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "max_width": 1100,
+            "layout": "without-photo",
+            "primary_color": "#152036",
+            "text_color": "#152036",
+            "text_field_border_color": "#D9E0E9",
+            "background": "#FFFFFF"
+          }
+        }
+      },
+      "block_order": ["loox"],
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Sep_22_2026_11_09_55_AM_1.png",
+        "eyebrow": "Get your referral link",
+        "heading": "Get started in seconds.",
+        "sub": "Enter your details and we’ll generate your personal referral link.",
+        "fine": "Your reward: ₹1,000 in NewJaisa Store Credit or an Amazon Voucher — your choice.",
+        "loading_text": "Loading your referral form…",
+        "error_text": "<p>The referral form didn’t load. Please refresh the page, or email <a href=\"mailto:referral@newjaisa.com\">referral@newjaisa.com</a> and we’ll send your link.</p>",
+        "anchor": "refer-form"
+      }
+    },
+    "why": {
+      "type": "refer-earn-why",
+      "blocks": {
+        "w1": { "type": "point", "settings": { "value": "Certified", "label": "Factory-refurbished technology" } },
+        "w2": { "type": "point", "settings": { "value": "72+", "label": "Quality checks before dispatch" } },
+        "w3": { "type": "point", "settings": { "value": "6 months", "label": "Free warranty on every purchase" } },
+        "w4": { "type": "point", "settings": { "value": "14 days", "label": "Easy returns" } }
+      },
+      "block_order": ["w1", "w2", "w3", "w4"],
+      "settings": {
+        "eyebrow": "Why refer NewJaisa",
+        "heading": "You’re sharing more than a discount.",
+        "text": "You’re helping someone get reliable, high-quality tech for less. It’s a more accessible way to buy, and a more sustainable way to upgrade."
+      }
+    },
+    "faq": {
+      "type": "refer-earn-faq",
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "How does Refer & Earn work?", "answer": "<p>Enter your name and email in the form above to get your personal referral link, then share it. When a friend uses your link for their first NewJaisa order, they get ₹499 off. Once their eligible order goes through, we email you a ₹1,000 reward.</p>" } },
+        "q2": { "type": "faq", "settings": { "question": "When do I get my ₹1,000 reward?", "answer": "<p>Your reward code is emailed to you once your friend’s eligible order goes through, to the address you entered when you generated your link. If you’d rather have an Amazon Voucher, that is sent 14 days after your friend’s delivery, once the return window has closed.</p>" } },
+        "q3": { "type": "faq", "settings": { "question": "Can I choose between Store Credit and an Amazon Voucher?", "answer": "<p>Yes. Your reward is issued as a ₹1,000 NewJaisa discount code (store credit) by default. To take a ₹1,000 Amazon Voucher instead, email <a href=\"mailto:referral@newjaisa.com\">referral@newjaisa.com</a> with your reward code. Vouchers are sent 14 days after your friend’s delivery, once the return window has closed, and the store-credit code is then cancelled. Each reward can be taken once, either way.</p>" } },
+        "q4": { "type": "faq", "settings": { "question": "Is there a minimum purchase value for the referred customer?", "answer": "<p>Yes. Your friend’s first order must be ₹20,000 or more to use the ₹499 discount. The same ₹20,000 minimum applies when you spend your ₹1,000 store-credit reward at NewJaisa.</p>" } },
+        "q5": { "type": "faq", "settings": { "question": "Can I refer more than one friend?", "answer": "<p>Yes, there’s no limit. Every friend who places an eligible first order through your link earns you another ₹1,000.</p>" } },
+        "q6": { "type": "faq", "settings": { "question": "What happens if the referred order is cancelled or returned?", "answer": "<p>Cancelled or returned orders reverse the referral, so no reward is due for that order. This is why Amazon Vouchers are sent only once the 14-day return window has closed.</p>" } },
+        "q7": { "type": "faq", "settings": { "question": "Who is eligible to participate?", "answer": "<p>The programme is open to customers with at least one delivered NewJaisa order. Your friend must be a first-time NewJaisa customer. Self-referrals, and orders that share your phone number, email or delivery address, do not qualify.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"],
+      "settings": {
+        "eyebrow": "Refer & Earn FAQ",
+        "heading": "Frequently asked questions",
+        "single_open": true
+      }
+    },
+    "terms": {
+      "type": "refer-earn-terms",
+      "blocks": {
+        "c1": { "type": "term", "settings": { "text": "Open to customers with at least one delivered NewJaisa order." } },
+        "c2": { "type": "term", "settings": { "text": "Your friend gets ₹499 off their first NewJaisa order of ₹20,000 or more when they use your referral link." } },
+        "c3": { "type": "term", "settings": { "text": "A referral counts when your friend is a first-time customer, orders ₹20,000 or more, receives delivery, and does not return it." } },
+        "c4": { "type": "term", "settings": { "text": "You receive a ₹1,000 reward for each successful referral. Rewards are issued as a NewJaisa discount code (store credit) once your friend’s order has been processed. You may instead request a ₹1,000 Amazon gift voucher by emailing <a href=\"mailto:referral@newjaisa.com\">referral@newjaisa.com</a> with your reward code; vouchers are sent 14 days after your friend’s delivery, once the return window has closed, and the discount code is then cancelled. Each reward can be taken once, either way." } },
+        "c5": { "type": "term", "settings": { "text": "The ₹20,000 minimum order also applies when you spend your ₹1,000 store-credit reward at NewJaisa." } },
+        "c6": { "type": "term", "settings": { "text": "Self-referrals and orders sharing your phone, email or delivery address do not qualify." } },
+        "c7": { "type": "term", "settings": { "text": "Referral links must not be posted on coupon or deal websites." } },
+        "c8": { "type": "term", "settings": { "text": "Cancelled or returned orders reverse the referral." } },
+        "c9": { "type": "term", "settings": { "text": "NewJaisa may change or close this programme with notice on this page. Confirmed referrals are honoured." } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9"],
+      "settings": {
+        "heading": "Terms & Conditions",
+        "summary": "View full terms and conditions, including eligibility, reward timeline, returns and more.",
+        "open_label": "View terms",
+        "close_label": "Hide terms",
+        "footnote": ""
+      }
+    },
+    "final": {
+      "type": "refer-earn-final",
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Sep_22_2026_11_09_43_AM.png",
+        "focus": "right",
+        "heading": "Good tech travels further.",
+        "friend_amount": "499",
+        "reward_amount": "1,000",
+        "sub_before": "They save",
+        "sub_after": "You get",
+        "cta_label": "Get my referral link",
+        "target_id": "refer-form",
+        "note": "Store credit or an Amazon Voucher — your choice."
+      }
+    }
+  },
+  "order": ["hero", "trust", "steps", "form", "why", "faq", "terms", "final"]
+}

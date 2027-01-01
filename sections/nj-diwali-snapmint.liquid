@@ -1,0 +1,270 @@
+{%- comment -%}
+  NJ Diwali — Phase 2.2 Snapmint promotional strip (page.diwali). Purely promotional: it links out and does not
+  load or touch the Snapmint payment integration. No financing claim is shown unless entered in "Offer highlight".
+{%- endcomment -%}
+{{ 'nj-diwali-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-diwali-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign img_desktop = section.settings.image
+  assign img_mobile = section.settings.image_mobile | default: img_desktop
+  assign image_only = false
+  if section.settings.layout == 'image' and img_desktop != blank
+    assign image_only = true
+  endif
+  assign has_cta = false
+  if section.settings.cta_label != blank and section.settings.cta_link != blank
+    assign has_cta = true
+  endif
+-%}
+
+<section class="nj-diwali-section nj-diwali-snap nj-diwali-tone--{{ section.settings.tone }}" id="NjDiwaliSnapmint-{{ section.id }}">
+  <div class="nj-diwali-container">
+    {%- if image_only -%}
+      {%- if section.settings.cta_link != blank -%}<a class="nj-diwali-snap__image-link" href="{{ section.settings.cta_link }}">{%- endif -%}
+      <picture class="nj-diwali-snap__picture" data-nj-reveal>
+        {%- if section.settings.image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ img_mobile | image_url: width: 750 }} 750w, {{ img_mobile | image_url: width: 1100 }} 1100w" sizes="100vw" width="{{ img_mobile.width }}" height="{{ img_mobile.height }}">
+        {%- endif -%}
+        {{
+          img_desktop
+          | image_url: width: 2400
+          | image_tag:
+            class: 'nj-diwali-snap__banner-img',
+            alt: section.settings.image_alt,
+            widths: '750, 1100, 1500, 1920, 2400',
+            sizes: '(min-width: 1320px) 1264px, 100vw',
+            loading: 'lazy'
+        }}
+      </picture>
+      {%- if section.settings.cta_link != blank -%}</a>{%- endif -%}
+      {%- if section.settings.terms != blank -%}
+        <p class="nj-diwali-snap__terms nj-diwali-snap__terms--below">{{ section.settings.terms | escape }}</p>
+      {%- endif -%}
+    {%- else -%}
+      <div class="nj-diwali-snap__strip{% if img_desktop != blank %} nj-diwali-snap__strip--with-image{% endif %}" data-nj-reveal>
+        <span class="nj-diwali-snap__glow" aria-hidden="true"></span>
+        <span class="nj-diwali-snap__diya nj-diwali-snap__diya--l" aria-hidden="true">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+        <span class="nj-diwali-snap__diya nj-diwali-snap__diya--r" aria-hidden="true">{% render 'nj-diwali-icon', name: 'diya' %}</span>
+
+        <div class="nj-diwali-snap__intro">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="nj-diwali-snap__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 class="nj-diwali-snap__heading">
+            {%- if section.settings.heading != blank -%}<span class="nj-diwali-snap__lead">{{ section.settings.heading | escape }}</span>{%- endif -%}
+            {%- if section.settings.logo != blank -%}
+              {{ section.settings.logo | image_url: width: 480 | image_tag: class: 'nj-diwali-snap__logo', alt: section.settings.brand_name, loading: 'lazy', widths: '240, 360, 480' }}
+            {%- elsif section.settings.brand_name != blank -%}
+              <span class="nj-diwali-snap__brand">{{ section.settings.brand_name | escape }}</span>
+            {%- endif -%}
+          </h2>
+          {%- if section.settings.offer_text != blank -%}
+            <p class="nj-diwali-snap__offer">{{ section.settings.offer_text | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <p class="nj-diwali-snap__text">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="nj-diwali-snap__benefits" role="list">
+            {%- for block in section.blocks -%}
+              <li class="nj-diwali-snap__benefit" {{ block.shopify_attributes }}>
+                <span class="nj-diwali-snap__benefit-icon">{% render 'nj-diwali-icon', name: block.settings.icon %}</span>
+                <span>{{ block.settings.label | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if img_desktop != blank -%}
+          <picture class="nj-diwali-snap__visual">
+            {%- if section.settings.image_mobile != blank -%}
+              <source media="(max-width: 749px)" srcset="{{ img_mobile | image_url: width: 600 }} 600w, {{ img_mobile | image_url: width: 900 }} 900w" sizes="90vw" width="{{ img_mobile.width }}" height="{{ img_mobile.height }}">
+            {%- endif -%}
+            {{
+              img_desktop
+              | image_url: width: 800
+              | image_tag:
+                class: 'nj-diwali-snap__visual-img',
+                alt: section.settings.image_alt,
+                widths: '300, 500, 800',
+                sizes: '(min-width: 990px) 320px, 80vw',
+                loading: 'lazy'
+            }}
+          </picture>
+        {%- endif -%}
+
+        {%- if has_cta or section.settings.terms != blank -%}
+          <div class="nj-diwali-snap__action">
+            {%- if has_cta -%}
+              <a class="nj-diwali-btn nj-diwali-btn--gold" href="{{ section.settings.cta_link }}">
+                <span>{{ section.settings.cta_label | escape }}</span>
+                {% render 'nj-diwali-icon', name: 'arrow' %}
+              </a>
+            {%- endif -%}
+            {%- if section.settings.terms != blank -%}
+              <p class="nj-diwali-snap__terms">{{ section.settings.terms | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+
+{% schema %}
+{
+  "name": "NJ Diwali Snapmint strip",
+  "tag": "div",
+  "class": "nj-diwali-shell",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "designed", "label": "Festive designed strip" },
+        { "value": "image", "label": "Approved banner image only" }
+      ],
+      "default": "designed"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "In 'Approved banner image only' layout this is the full banner. In the designed strip it is shown beside the text."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Optional. Uses the desktop image when empty."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Snapmint EMI options at NewJaisa"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Pay your way this Diwali"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop Now, Pay Later with"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Snapmint logo",
+      "info": "Optional. Upload the approved Snapmint logo (white version). The brand name text is shown when empty."
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "Snapmint"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer highlight",
+      "info": "Optional. Only enter an EMI offer that is approved and valid for this campaign."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting copy",
+      "default": "Spread the cost of your Diwali upgrade into easy instalments on eligible orders."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Know More"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link",
+      "info": "The button is hidden until a link is set."
+    },
+    {
+      "type": "text",
+      "id": "terms",
+      "label": "Terms or eligibility note",
+      "default": "EMI availability, tenure and approval are subject to Snapmint's eligibility checks. T&C apply."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Section background",
+      "options": [
+        { "value": "white", "label": "Clean white" },
+        { "value": "ivory", "label": "Festive ivory" }
+      ],
+      "default": "white"
+    },
+    {"type":"header","content":"Section padding"},
+    {"type":"range","id":"nj_pad_top","label":"Top padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":56},
+    {"type":"range","id":"nj_pad_bottom","label":"Bottom padding (desktop)","min":0,"max":160,"step":2,"unit":"px","default":60},
+    {"type":"range","id":"nj_pad_top_m","label":"Top padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":40},
+    {"type":"range","id":"nj_pad_bottom_m","label":"Bottom padding (mobile)","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "calendar", "label": "Calendar" },
+            { "value": "card", "label": "Card" },
+            { "value": "cart", "label": "Cart" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "sparkle", "label": "Sparkle" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Simple Process"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NJ Diwali Snapmint strip",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "check", "label": "Simple Process" } },
+        { "type": "benefit", "settings": { "icon": "calendar", "label": "Flexible EMIs" } },
+        { "type": "benefit", "settings": { "icon": "card", "label": "Easy Instalments" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

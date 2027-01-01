@@ -1,0 +1,108 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "overlay_text": false,
+        "heading": "Refurbished Laptop & Desktop Collections",
+        "heading_size": "h3",
+        "seo_heading": "h1",
+        "description": "",
+        "heading_alignment": "text-center",
+        "banner_height_desktop": "200px",
+        "banner_height_mobile": "350px",
+        "title_alignment": "left",
+        "title_position": "above-image",
+        "collections_per_page": 20,
+        "sort": "date",
+        "grid_image_size": "square",
+        "color_scheme": "",
+        "enable_gradient": false,
+        "bgcolor": "#f8f3eb",
+        "bgcoloropacity": "#000000",
+        "textcolor": "#ffffff",
+        "overlay_opacity": 50,
+        "top_space_desktop": 40,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 40
+      }
+    },
+    "collection_list_JMTGFD": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_Akck8z": {
+          "type": "collection",
+          "settings": {
+            "collection": "budget-student-laptops"
+          }
+        },
+        "collection_8TMxNR": {
+          "type": "collection",
+          "settings": {
+            "collection": "finance-accounting-ready"
+          }
+        },
+        "collection_RXT7ar": {
+          "type": "collection",
+          "settings": {
+            "collection": "trading-stock-market-setup"
+          }
+        },
+        "collection_yJ7RE6": {
+          "type": "collection",
+          "settings": {
+            "collection": "creative-design-workstations"
+          }
+        },
+        "collection_p9phib": {
+          "type": "collection",
+          "settings": {
+            "collection": "developer-data-science-picks"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Akck8z",
+        "collection_8TMxNR",
+        "collection_RXT7ar",
+        "collection_yJ7RE6",
+        "collection_p9phib"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "section_visibility": "always",
+        "heading": "Built for Every Need",
+        "highlight_style": "underline",
+        "bg__color": "gradient",
+        "heading_animation": false,
+        "heading_size": "h3",
+        "seo_heading": "h3",
+        "heading_alignment": "text-center",
+        "list_style": "stacked",
+        "title_alignment": "center",
+        "title_position": "below-image",
+        "grid_image_size": "square",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 70,
+        "bottom_space_desktop": 70,
+        "top_space_mobile": 40,
+        "bottom_space_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collection_list_JMTGFD"
+  ]
+}

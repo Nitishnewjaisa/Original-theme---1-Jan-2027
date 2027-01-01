@@ -1,0 +1,211 @@
+{% comment %}
+  snippets/bpo-top.liquid
+  breadcrumb · hero + estimator · stats bar · solutions · products · case studies · trust strip
+{% endcomment %}
+ {{ 'b2b-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}── BREADCRUMB ──────────────────────────────{%- endcomment -%}
+{% render 'b2b-header-enterprise' %}
+{% comment %} <div class="bpo-breadcrumb">
+  <div class="bpo-wrap">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span class="bpo-sep">›</span>
+    <a href="{% render 'locale-prefix' %}/pages/industries">Industries</a>
+    <span class="bpo-sep">›</span>
+    <span class="bpo-cur">BPO &amp; Call Centers</span>
+  </div>
+</div> {% endcomment %}
+
+{%- comment -%}── HERO ────────────────────────────────────{%- endcomment -%}
+<section class="bpo-hero" aria-labelledby="bpo-h1">
+  <div class="bpo-wrap">
+    <div class="bpo-hero-layout">
+
+      <div class="bpo-hero-copy">
+        <div class="bpo-hero-pill">📞 BPO &amp; Call Centers · IT Solutions</div>
+        <h1 id="bpo-h1" class="bpo-hero-h1">
+          {{ section.settings.hero_title_line1 | default: 'Scale Your BPO Operation' }}<br>
+          <span>{{ section.settings.hero_title_line2 | default: 'Without the IT Headache' }}</span>
+        </h1>
+        <p class="bpo-hero-desc">{{ section.settings.hero_desc | default: 'From 50-seat startups to 5,000-seat operations — NewJaisa equips BPO & call centres across India with reliable certified refurbished workstations, deployed fast, within budget, with zero downtime on go-live.' }}</p>
+        <div class="bpo-bullets">
+          <span><b class="bpo-chk">✔</b> 500+ seats deployed/month</span>
+          <span><b class="bpo-chk">✔</b> Dedicated Support</span>
+          <span><b class="bpo-chk">✔</b> 70% CapEx savings vs new</span>
+          <span><b class="bpo-chk">✔</b> Pan-India · 20,000+ pincodes</span>
+        </div>
+        <div class="bpo-btn-row">
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-enterprise-quote" class="bpo-btn-primary">Get Request Quote →</a>
+          <a href="{% render 'locale-url', url: section.settings.pricing_url, fallback: '/pages/about-newjaisa?view=b2b-pricing' %}" class="bpo-btn-ghost">Download BPO Guide</a>
+        </div>
+      </div>
+
+      <div class="bpo-hero-card bpo-reveal">
+        <div class="bpo-hc-label">⚡ Quick Seat Cost Estimator</div>
+        <div class="bpo-hc-field">
+          <label for="bpo-qty">Agent Seats Needed</label>
+          <input class="bpo-hc-input" id="bpo-qty" type="number" min="1" value="100">
+        </div>
+        <div class="bpo-hc-field">
+          <label for="bpo-type">Workstation Type</label>
+          <select class="bpo-hc-input" id="bpo-type">
+            <option value="18500,50000">Desktop i5/8GB/256GB + Monitor</option>
+            <option value="22000,58000">Desktop i5/8GB/512GB + Monitor</option>
+            <option value="14999,40000">All-in-One i5/8GB/19" (AiO)</option>
+            <option value="22000,55000">Laptop i5/8GB/256GB</option>
+          </select>
+        </div>
+        <div class="bpo-hc-result" aria-live="polite">
+          <div class="bpo-hcr-item">
+            <span class="bpo-hcr-lbl">NewJaisa Total</span>
+            <span class="bpo-hcr-val" id="bpo-nj">—</span>
+          </div>
+          <div class="bpo-hcr-item">
+            <span class="bpo-hcr-lbl">Buying New</span>
+            <span class="bpo-hcr-val bpo-hcr-strike" id="bpo-new">—</span>
+          </div>
+          <div class="bpo-hcr-item bpo-hcr-save">
+            <span class="bpo-hcr-lbl">You Save</span>
+            <span class="bpo-hcr-val bpo-hcr-green" id="bpo-save">—</span>
+          </div>
+        </div>
+        <a href="#bpo-cta" class="bpo-hc-cta">Get Detailed BPO Proposal →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── STATS BAR ───────────────────────────────{%- endcomment -%}
+<div class="bpo-stats-bar" role="region" aria-label="BPO deployment stats">
+  <div class="bpo-stats-inner bpo-wrap">
+    <div class="bpo-stat-item"><div class="bpo-stat-num">500/mo</div><div class="bpo-stat-lbl">Seats Deployed</div></div>
+    <div class="bpo-stat-item"><div class="bpo-stat-num">Fast-Track</div><div class="bpo-stat-lbl">Dedicated, rapid-response support</div></div>
+    <div class="bpo-stat-item"><div class="bpo-stat-num">70%</div><div class="bpo-stat-lbl">CapEx Savings</div></div>
+    <div class="bpo-stat-item"><div class="bpo-stat-num">20k+</div><div class="bpo-stat-lbl">Pincodes Covered</div></div>
+  </div>
+</div>
+
+{%- comment -%}── SOLUTIONS ───────────────────────────────{%- endcomment -%}
+<section class="bpo-section" aria-labelledby="bpo-sol-h">
+  <div class="bpo-wrap">
+    <div class="bpo-sec-head bpo-center bpo-reveal">
+      <div class="bpo-eyebrow">Solutions for BPO</div>
+      <h2 class="bpo-sec-h2" id="bpo-sol-h">Everything Your BPO Operation <span>Needs</span></h2>
+      <p class="bpo-sec-sub">Purpose-built IT procurement programmes for BPO &amp; call centre operations of every scale — from 50-seat startups to 5,000-seat enterprises.</p>
+    </div>
+    <div class="bpo-sol-grid">
+      <div class="bpo-sol-card bpo-reveal">
+        <div class="bpo-sc-icon">🖥️</div>
+        <div class="bpo-sc-title">Agent Workstation Kits</div>
+        <div class="bpo-sc-desc">Standardised desktop + monitor + keyboard + mouse bundles. Consistent specs across every seat, bulk pricing, rapid fulfilment to any location.</div>
+        <span class="bpo-sc-link">Learn More →</span>
+      </div>
+      <div class="bpo-sol-card bpo-reveal">
+        <div class="bpo-sc-icon">🚀</div>
+        <div class="bpo-sc-title">Rapid Seat Ramp</div>
+        <div class="bpo-sc-desc">100 to 5,000 seats. We handle sourcing, 70-point testing, configuration &amp; logistics to any pincode. Dedicated account manager from day one.</div>
+        <span class="bpo-sc-link">Learn More →</span>
+      </div>
+      <div class="bpo-sol-card bpo-reveal">
+        <div class="bpo-sc-icon">💰</div>
+        <div class="bpo-sc-title">Cost-Per-Seat Optimisation</div>
+        <div class="bpo-sc-desc">Detailed TCO analysis. OpEx lease models. Reduce cost-per-agent-seat by up to 70% vs new — without touching quality or reliability.</div>
+        <span class="bpo-sc-link">Learn More →</span>
+      </div>
+      <div class="bpo-sol-card bpo-reveal">
+        <div class="bpo-sc-icon">🔄</div>
+        <div class="bpo-sc-title">Refresh &amp; Buyback</div>
+        <div class="bpo-sc-desc">Planned device refresh cycles with trade-in credit. Keep your fleet current without CapEx spikes. Lifetime buyback guarantee on every device.</div>
+        <span class="bpo-sc-link">Learn More →</span>
+      </div>
+      <div class="bpo-sol-card bpo-reveal">
+        <div class="bpo-sc-icon">🌱</div>
+        <div class="bpo-sc-title">ESG IT Disposal</div>
+        <div class="bpo-sc-desc">Certified CPCB e-waste disposal. EPR documentation for your ESG and BRSR reporting.</div>
+        <span class="bpo-sc-link">Learn More →</span>
+      </div>
+      <div class="bpo-sol-card bpo-reveal">
+        <div class="bpo-sc-icon">📄</div>
+        <div class="bpo-sc-title">OpEx Leasing</div>
+        <div class="bpo-sc-desc">12–36 month lease with Siemens Financial Services. Convert hardware CapEx to OpEx. Upgrade at end of term, zero residual risk.</div>
+        <span class="bpo-sc-link">Learn More →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── PRODUCTS ────────────────────────────────{%- endcomment -%}
+{% render 'b2b-product-collection',
+  collection_handle: 'b2b-featured-devices'
+%}
+
+{%- comment -%}── CASE STUDIES ────────────────────────────{%- endcomment -%}
+<section class="bpo-section" aria-labelledby="bpo-cs-h">
+  <div class="bpo-wrap">
+    <div class="bpo-sec-head bpo-reveal">
+      <div class="bpo-eyebrow">Case Studies</div>
+      <h2 class="bpo-sec-h2" id="bpo-cs-h">How BPO Leaders <span>Use NewJaisa</span></h2>
+      <p class="bpo-sec-sub">Real deployments. Real savings. Real results from India's leading BPO operations.</p>
+    </div>
+    <div class="bpo-case-grid">
+      <div class="bpo-case-card bpo-reveal">
+        <div class="bpo-cc-head">
+          <div class="bpo-cc-co">Firstsource · 5,000+ employees</div>
+          <div class="bpo-cc-tags"><span class="bpo-cc-tag">Rapid Scale-Up</span><span class="bpo-cc-tag">Multi-City</span></div>
+          <div class="bpo-cc-stat">1,200</div>
+          <div class="bpo-cc-stat-lbl">Agent seats deployed</div>
+        </div>
+        <div class="bpo-cc-body">
+          <div class="bpo-cc-title">New LOB launch. 1,200 workstations needed across 3 cities in 14 days. Zero delays allowed.</div>
+          <div class="bpo-cc-outcome">✅ All 1,200 seats live on go-live day. Phased delivery across Bengaluru, Chennai, Hyderabad.</div>
+          <div class="bpo-cc-quote">"NewJaisa is our go-to partner for any rapid deployment need. They've never missed a deadline."</div>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="bpo-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="bpo-case-card bpo-reveal">
+        <div class="bpo-cc-head">
+          <div class="bpo-cc-co">ResultsCX · Pan-India Operations</div>
+          <div class="bpo-cc-tags"><span class="bpo-cc-tag">OpEx Model</span><span class="bpo-cc-tag">CapEx Savings</span></div>
+          <div class="bpo-cc-stat">65%</div>
+          <div class="bpo-cc-stat-lbl">Reduction in hardware CapEx</div>
+        </div>
+        <div class="bpo-cc-body">
+          <div class="bpo-cc-title">Switched from CapEx buy to OpEx lease model. 1,000 seats. Measured over 18 months.</div>
+          <div class="bpo-cc-outcome">✅ ₹2.4 Cr saved. First 200 seats in 15 days. Zero downtime on go-live.</div>
+          <div class="bpo-cc-quote">"The OpEx model completely transformed how we think about IT infrastructure budgeting."</div>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="bpo-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="bpo-case-card bpo-reveal">
+        <div class="bpo-cc-head">
+          <div class="bpo-cc-co">FiveS Digital · Growing BPO</div>
+          <div class="bpo-cc-tags"><span class="bpo-cc-tag">Siemens Lease</span><span class="bpo-cc-tag">India First</span></div>
+          <div class="bpo-cc-stat">500</div>
+          <div class="bpo-cc-stat-lbl">Seats on India's first refurb IT lease</div>
+        </div>
+        <div class="bpo-cc-body">
+          <div class="bpo-cc-title">300 new agent seats across 3 cities — then India's first Siemens-backed refurb IT lease.</div>
+          <div class="bpo-cc-outcome">✅ Zero upfront CapEx. Siemens SLA-backed lease. Set industry precedent.</div>
+          <div class="bpo-cc-quote">"Consistent quality and responsive support every single time. The lease deal was a game-changer."</div>
+          <a href="{% render 'locale-prefix' %}/pages/about-newjaisa?view=b2b-case-studies" class="bpo-cc-link">Read Case Study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%}── TRUST STRIP ─────────────────────────────{%- endcomment -%}
+<div class="bpo-trust-strip">
+  <div class="bpo-trust-inner bpo-wrap">
+    <div class="bpo-ti"><div class="bpo-ti-icon">🔒</div><div><div class="bpo-ti-title">ISO & R2 Certified</div><div class="bpo-ti-sub">Data security guaranteed</div></div></div>
+    <div class="bpo-ti-sep"></div>
+    <div class="bpo-ti"><div class="bpo-ti-icon">🛡️</div><div><div class="bpo-ti-title">1-Year Free Warranty</div><div class="bpo-ti-sub">Hassle-free support on every device</div></div></div>
+    <div class="bpo-ti-sep"></div>
+    <div class="bpo-ti"><div class="bpo-ti-icon">📈</div><div><div class="bpo-ti-title">NSE Listed · NEWJAISA</div><div class="bpo-ti-sub">Institutional credibility</div></div></div>
+    <div class="bpo-ti-sep"></div>
+    <div class="bpo-ti"><div class="bpo-ti-icon">🤝</div><div><div class="bpo-ti-title">Siemens Lease Partner</div><div class="bpo-ti-sub">India's only refurb IT lease</div></div></div>
+    <div class="bpo-ti-sep"></div>
+    <div class="bpo-ti"><div class="bpo-ti-icon">⭐</div><div><div class="bpo-ti-title">4.4★ Google Rating</div><div class="bpo-ti-sub">1,200+ verified reviews</div></div></div>
+  </div>
+</div>

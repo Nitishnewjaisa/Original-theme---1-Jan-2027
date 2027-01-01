@@ -1,0 +1,65 @@
+{%- comment -%}
+  NJ New Year Dhamaka Sale Top 10 (23 Nov 2026): the first N products of a collection, in the collection's own order
+  (Top Selling Products is ordered by the team), shown as a ranked rail.
+{%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nj-black-friday.js' | asset_url }}" defer></script>
+{%- assign col = section.settings.collection -%}
+<section class="bf-top10 bf-on-dark" id="bf-top10">
+  <div class="bf-wrap" data-bf-rail-wrap>
+    <div class="bf-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="bf-head__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="bf-head__title">{{ section.settings.heading_1 | escape }} <em>{{ section.settings.heading_2 | escape }}</em></h2>
+        {%- if section.settings.subheading != blank -%}<p class="bf-head__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      </div>
+      <div class="bf-rail-nav" style="color:#fff">
+        <button type="button" data-bf-rail-dir="prev" aria-label="Previous">{% render 'nj-bf-icon', name: 'prev' %}</button>
+        <button type="button" data-bf-rail-dir="next" aria-label="Next">{% render 'nj-bf-icon', name: 'next' %}</button>
+      </div>
+    </div>
+    <ol class="bf-rail" data-bf-rail style="list-style:none;margin:0">
+      {%- if col != blank -%}
+        {%- assign shown = 0 -%}
+        {%- for p in col.products limit: 40 -%}
+          {%- if shown >= section.settings.count -%}{%- break -%}{%- endif -%}
+          {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- include 'nj-bf-product-bits' -%}
+          <li class="bf-rank">
+            <span class="bf-rank__num" aria-hidden="true">{% if shown < 10 %}0{% endif %}{{ shown }}</span>
+            <a class="bf-rank__card" href="{{ p.url }}">
+              <span class="bf-rank__media">
+                {%- if p.featured_image != blank -%}{%- assign bf_alt = p.featured_image.alt | default: bf_title -%}{{ p.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: bf_alt, sizes: '(max-width: 749px) 60vw, 250px' }}{%- endif -%}
+              </span>
+              <span class="bf-rank__body">
+                <span class="bf-sr">Rank {{ shown }}:</span>
+                <h3 class="bf-rank__title">{{ bf_title | escape }}</h3>
+                {%- if bf_spec != blank -%}<p class="bf-rank__spec">{{ bf_spec | escape }}</p>{%- endif -%}
+                <span class="bf-rank__price">{%- if p.price_varies -%}<small>From</small>{%- endif -%}{{ bf_variant.price | money | replace: '.00', '' | replace: 'Rs.', '₹' }}</span>
+                {%- render 'nj-bf-stock', variant: bf_variant -%}
+                <span class="bf-rank__go">View deal {% render 'nj-bf-icon', name: 'arrow' %}</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ol>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NJ BF Top 10",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The New Year Dhamaka Sale shortlist" },
+    { "type": "text", "id": "heading_1", "label": "Heading", "default": "Top" },
+    { "type": "text", "id": "heading_2", "label": "Heading (outline)", "default": "10 Picks" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Our most-loved laptops and desktops, picked by the NewJaisa team. Sold-out items drop off the list automatically." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Products show in the collection's own order." },
+    { "type": "range", "id": "count", "label": "How many", "min": 4, "max": 12, "step": 1, "default": 10 }
+  ],
+  "presets": [ { "name": "NJ BF Top 10" } ]
+}
+{% endschema %}
+{%- comment -%}bf-v2{%- endcomment -%}

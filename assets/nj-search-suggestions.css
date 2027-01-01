@@ -1,0 +1,70 @@
+/* NewJaisa Search CSS
+   Empty state: trending keywords only. Typing state: Suggestions | Products two-column. */
+
+/* Empty state: trending keywords only */
+.predictive-search-suggestion-wrapper { display: block !important; }
+.predictive-search-suggestion-wrapper > .predictive-search-products { display: none !important; }
+.predictive-suggestion-list > *:nth-child(n + 6) { display: none !important; }
+
+/* Typing state: hide trending section once dynamic results appear */
+[data-search-drawer]:has([data-result-container]:not(.hidden)) [data-suggestions-container] { display: none !important; }
+
+/* Typing state: two-column layout */
+.nj-search-two-col {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.nj-col-suggestions {
+  flex: 0 0 200px !important;
+  width: 200px !important;
+  min-width: 200px !important;
+  max-width: 200px !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.nj-col-products {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.nj-col-products .tranding-product-item:nth-child(n + 6) { display: none !important; }
+
+/* Search bar */
+.header-search.search-bar-small { position: relative; }
+.header-search,
+.header-search:focus-within {
+  max-width: 620px !important;
+  transition: none !important;
+}
+.header-search.search-bar-small:focus-within {
+  width: 620px !important;
+  max-width: 620px !important;
+  z-index: 200;
+}
+
+/* Mobile */
+@media (max-width: 1024px) {
+  .header-search.search-bar-small:focus-within {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .nj-search-two-col { flex-direction: column !important; }
+  .nj-col-suggestions {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+  [data-search-drawer] {
+    max-height: 75vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}

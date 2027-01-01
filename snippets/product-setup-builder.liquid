@@ -1,0 +1,64 @@
+{%- comment -%}
+  NewJaisa "Make it a Complete Desktop Setup" (desktops / mini PCs, 22 Dec 2026)
+  - Three tiles: Monitor (19" / 22"), Keyboard & Mouse, Speakers. Tapping a tile opens its chooser.
+  - Same-brand products in stock come first; other brands only when the brand has none in stock.
+  - Tile images: section settings "Setup tile image" (replaceable); otherwise the product's own photo.
+  - "Your Selected Setup" is collapsed by default and shows the total; tap it to see the breakdown.
+  - Filled in by assets/nj-product-addons.js. Add to Cart sends the desktop and the chosen add-ons together.
+{%- endcomment -%}
+<section
+  class="nj-setup"
+  aria-labelledby="nj-setup-title-{{ section.id }}"
+  data-nj-setup
+  data-img-monitor="{% if section.settings.setup_monitor_image %}{{ section.settings.setup_monitor_image | image_url: width: 320 }}{% endif %}"
+  data-img-kb_mouse="{% if section.settings.setup_kb_image %}{{ section.settings.setup_kb_image | image_url: width: 320 }}{% endif %}"
+  data-img-speaker="{% if section.settings.setup_speaker_image %}{{ section.settings.setup_speaker_image | image_url: width: 320 }}{% endif %}"
+  hidden
+>
+  <div class="nj-setup__head">
+    <span class="nj-setup__head-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    </span>
+    <div>
+      <h3 class="nj-setup__title" id="nj-setup-title-{{ section.id }}">Make it a Complete Desktop Setup</h3>
+      <p class="nj-setup__sub">Add a monitor, keyboard &amp; mouse and speakers to get a ready-to-use setup.</p>
+    </div>
+  </div>
+
+  <div class="nj-setup__tiles" data-nj-setup-tiles></div>
+
+  <details class="nj-setup__sum" data-nj-setup-sum>
+    <summary class="nj-setup__sum-head">
+      <span class="nj-setup__sum-title">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+        Your Selected Setup
+        <span class="nj-setup__sum-count" data-nj-setup-count></span>
+      </span>
+      <span class="nj-setup__sum-right">
+        <b class="nj-setup__sum-total" data-nj-setup-total></b>
+        <svg class="nj-setup__sum-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </summary>
+    <div class="nj-setup__sum-body">
+      <dl class="nj-setup__lines" data-nj-setup-lines></dl>
+      <div class="nj-setup__total">
+        <span>Total</span>
+        <b data-nj-setup-total></b>
+      </div>
+      <p class="nj-setup__note" data-nj-setup-note hidden>Add-ons are added to your cart together with this desktop.</p>
+    </div>
+  </details>
+
+  <dialog class="nj-sheet" aria-labelledby="nj-sheet-title-{{ section.id }}" data-nj-sheet>
+    <div class="nj-sheet__head">
+      <div>
+        <p class="nj-sheet__title" id="nj-sheet-title-{{ section.id }}" data-nj-sheet-title></p>
+        <p class="nj-sheet__sub" data-nj-sheet-sub></p>
+      </div>
+      <button type="button" class="nj-sheet__close" data-nj-sheet-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nj-sheet__list" role="radiogroup" data-nj-sheet-list></div>
+  </dialog>
+</section>

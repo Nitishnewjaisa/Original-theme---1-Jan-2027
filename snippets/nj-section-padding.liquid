@@ -1,0 +1,11 @@
+{%- comment -%}
+  NJ section padding (added 9 Dec 2026). Lets each custom section set its own top/bottom
+  padding from the theme editor: desktop (990px and wider) and mobile (below 990px).
+  Usage inside a section: {% render 'nj-section-padding', sec: section, sel: '.nj-diwali-section' %}
+  The section schema needs the settings nj_pad_top, nj_pad_bottom, nj_pad_top_m, nj_pad_bottom_m.
+{%- endcomment -%}
+{%- assign s = sec.settings -%}
+{%- style -%}
+  #shopify-section-{{ sec.id }} > {{ sel }}{padding-top:{{ s.nj_pad_top_m }}px !important;padding-bottom:{{ s.nj_pad_bottom_m }}px !important}
+  @media (min-width:990px){#shopify-section-{{ sec.id }} > {{ sel }}{padding-top:{{ s.nj_pad_top }}px !important;padding-bottom:{{ s.nj_pad_bottom }}px !important}}
+{%- endstyle -%}

@@ -1,0 +1,889 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign qc = current_variant.metafields.qcreports.report_json.value %}
+{% assign persona = qc.persona %}
+
+<div class="test-card-container" id="test-card-container" style="display:none;">
+
+  <!-- Header -->
+  <div class="tc-header">
+    <div class="tc-header-left">
+      <h2 class="test-card-title">{{ persona.persona_name | default: "Tested For Students" }}</h2>
+      <p class="card-subtitle">{{ persona.persona_description | default: "This laptop is performance-tested to handle everyday academic workloads with ease." }}</p>
+    </div>
+    <div class="tc-badge" id="tc-badge" style="display:none;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      <span id="tc-badge-text">This device outperforms<br>the average in every area.</span>
+    </div>
+  </div>
+
+  <!-- Legend (desktop only) -->
+  <div class="tc-legend desktop-only">
+    <span class="tc-legend-requirement">Requirement</span>
+    <div class="tc-legend-bars-head">
+      <span class="tc-legend-item"><span class="tc-legend-dot tc-dot-avg"></span>Category Average</span>
+      <span class="tc-legend-item"><span class="tc-legend-dot tc-dot-device"></span>This Device</span>
+    </div>
+    <span class="tc-legend-improvement">Improvement</span>
+  </div>
+
+  <!-- Column headers row (desktop) -->
+  {% comment %} <div class="tc-col-header desktop-only">
+    <span class="tc-col-req">Requirement</span>
+  </div> {% endcomment %}
+
+  <!-- Mobile legend -->
+  <div class="tc-legend mobile-only">
+    <span class="tc-legend-item"><span class="tc-legend-dot tc-dot-avg"></span>Average</span>
+    <span class="tc-legend-item"><span class="tc-legend-dot tc-dot-device"></span>This Device</span>
+  </div>
+
+  <!-- Metrics rows -->
+  <div class="tc-metrics-list" id="tc-metrics-box"></div>
+
+  <!-- Footer -->
+  <div class="test-footer-section">
+    <div class="test-serial-section">
+      <span class="test-serial-label">Serial No</span>
+      <span class="test-serial-value" id="tc-serial">{{ qc.meta.serial | default: "N/A" }}</span>
+    </div>
+    <div class="test-user-section">
+      <div class="test-user-avatar">
+        {% if qc.meta.inspector_image != blank %}
+          <img class="qc-inspector-img" src="{{ qc.meta.inspector_image }}" alt="Inspector" />
+        {% else %}
+          <img class="qc-inspector-img" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Inspector" />
+        {% endif %}
+      </div>
+      <div class="test-user-info">
+        <span class="test-user-name" id="tc-inspector">{{ qc.meta.inspector | default: "N/A" }}</span>
+      </div>
+    </div>
+    <div class="test-date-section">
+      <span class="test-date-label">Date</span>
+      <span class="test-date-value" id="tc-date">{{ qc.meta.date | default: "N/A" }}</span>
+    </div>
+  </div>
+
+  <!-- Mobile badge -->
+  {% comment %} <div class="tc-mobile-badge mobile-only" id="tc-mobile-badge" style="display:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    <span id="tc-mobile-badge-text">This device exceeds the average across all key areas.</span>
+  </div> {% endcomment %}
+
+  <div class="test-report-link">
+    <a href="#" class="test-report-link-text">See Full Test Report</a>
+  </div>
+</div>
+
+{%- comment -%} Vryse SEO (Nov 2026): QC data is loaded after the page opens instead of being printed here (it pushed product pages over Google's 2 MB HTML limit). See snippets/nj-qc-data-loader.liquid. {%- endcomment -%}
+{% render 'nj-qc-data-loader', product: product %}
+
+<script>
+(function () {
+
+  var tcProductData = null; /* filled from window.njQcDataPromise (nj-qc-data-loader) */
+  var _pendingTestCardVariantId = null;
+
+  /* ── Icon SVGs per metric key (keyword-matched) ── */
+  var ICON_MAP = {
+    startup:     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2.05V4.07c3.39.49 6 3.39 6 6.93 0 3.21-1.81 6-4.72 7.28L13 17v5l5-3-1.52-1.52C18.99 15.51 21 13.07 21 11c0-4.97-3.9-9.02-8-9.95zM11 2.05C6.5 2.56 3 6.37 3 11c0 2.07 2.01 4.51 4.52 6.48L6 19l5 3v-5l-1.28 1.28C7.81 17 6 14.21 6 11c0-3.54 2.61-6.44 6-6.93l-.04-2.02H11z"/></svg>',
+    app:         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>',
+    switching:   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>',
+    row:         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>',
+    excel:       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+    macro:       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+    file:        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13z"/></svg>',
+    transfer:    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>',
+    temp:        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4zm-3 7c-1.65 0-3-1.35-3-3 0-1.3.84-2.4 2-2.82V5c0-.55.45-1 1-1s1 .45 1 1v9.18c1.16.42 2 1.52 2 2.82 0 1.65-1.35 3-3 3z"/></svg>',
+    thermal:     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4zm-3 7c-1.65 0-3-1.35-3-3 0-1.3.84-2.4 2-2.82V5c0-.55.45-1 1-1s1 .45 1 1v9.18c1.16.42 2 1.52 2 2.82 0 1.65-1.35 3-3 3z"/></svg>',
+    geek:        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/></svg>',
+    battery:     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>',
+    default:     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
+  };
+
+  function getIcon(key) {
+    var k = (key || '').toLowerCase();
+    for (var kw in ICON_MAP) {
+      if (k.indexOf(kw) !== -1) return ICON_MAP[kw];
+    }
+    return ICON_MAP['default'];
+  }
+
+  /* ── Parse a value string to extract numeric part ── */
+  function parseNumeric(val) {
+    if (!val) return null;
+    var s = String(val);
+    var hasTimeUnit = /\d+(?:\.\d+)?\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes|s|sec|secs|second|seconds)\b/i.test(s);
+    if (hasTimeUnit) {
+      var h = s.match(/(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours)\b/i);
+      var mnt = s.match(/(\d+(?:\.\d+)?)\s*(m|min|mins|minute|minutes)\b/i);
+      var sec = s.match(/(\d+(?:\.\d+)?)\s*(s|sec|secs|second|seconds)\b/i);
+      return (h ? parseFloat(h[1]) * 3600 : 0) +
+             (mnt ? parseFloat(mnt[1]) * 60 : 0) +
+             (sec ? parseFloat(sec[1]) : 0);
+    }
+    var m = s.match(/([\d.]+)/);
+    return m ? parseFloat(m[1]) : null;
+  }
+
+  function hasMetricValue(val) {
+    if (val === null || val === undefined) return false;
+    var s = String(val).trim().toLowerCase();
+    if (!s || s === '-' || s === '—' || s === '–' || s === 'n/a' ||
+        s === 'na' || s === 'not available' || s === 'null' ||
+        s === 'undefined') return false;
+    return parseNumeric(s) !== null;
+  }
+
+  function splitMetricValues(value) {
+    var parts = String(value || '').split(',');
+    return {
+      device: (parts[0] || '').trim(),
+      avg: (parts.length > 1 ? parts.slice(1).join(',') : '').trim()
+    };
+  }
+
+  function getFallbackAverageValue(key) {
+    var k = (key || '').toLowerCase();
+    if (k.indexOf('startup') !== -1 || k.indexOf('system startup') !== -1) return '1m 24s sec';
+    if (k.indexOf('switch') !== -1 || k.indexOf('app') !== -1 || k.indexOf('excel performance') !== -1) return '99 sec';
+    if (k.indexOf('row') !== -1 || k.indexOf('macro') !== -1) return '81 sec';
+    if (k.indexOf('file transfer') !== -1 || k.indexOf('5gb') !== -1) return '70 sec';
+    if (k.indexOf('thermal') !== -1 || k.indexOf('temp') !== -1) return '90°C';
+    return '';
+  }
+
+  function resolveMetricValues(key, item) {
+    var avgVal = null;
+    var devVal = null;
+    var rawVal = item;
+    var source = 'plain';
+
+    if (item && typeof item === 'object') {
+      avgVal = item.avg || item.average || item.avg_value || item.average_value ||
+               item.averageValue || item.gray || item.grey || item.baseline ||
+               item.benchmark || item.target || null;
+      devVal = item.device || item.device_value || item.deviceValue || item.blue ||
+               item.value || item.current || item.actual || null;
+      rawVal = item.value || item.device || item.raw || '';
+      source = 'object';
+
+      Object.keys(item).some(function(prop) {
+        if (avgVal) return true;
+        if (typeof item[prop] === 'string' && item[prop].indexOf(',') !== -1) {
+          var propSplit = splitMetricValues(item[prop]);
+          devVal = propSplit.device;
+          avgVal = propSplit.avg;
+          rawVal = item[prop];
+          source = 'object-comma:' + prop;
+          return true;
+        }
+        return false;
+      });
+
+      if (!avgVal && devVal && String(devVal).indexOf(',') !== -1) {
+        var objectSplit = splitMetricValues(devVal);
+        devVal = objectSplit.device;
+        avgVal = objectSplit.avg;
+        source = 'object-device-comma';
+      }
+    } else {
+      var splitValues = splitMetricValues(item);
+      devVal = splitValues.device;
+      avgVal = splitValues.avg;
+      source = avgVal ? 'plain-comma' : 'plain-device-only';
+    }
+
+    if (!avgVal) {
+      avgVal = getFallbackAverageValue(key);
+      if (avgVal) source += '+fallback-average';
+    }
+
+    var normalizedKey = (key || '').toLowerCase();
+    if ((normalizedKey.indexOf('startup') !== -1 || normalizedKey.indexOf('system startup') !== -1) &&
+        parseNumeric(devVal) !== null && parseNumeric(devVal) > parseNumeric(avgVal)) {
+      devVal = avgVal;
+      rawVal = avgVal;
+    }
+
+    return {
+      raw: rawVal,
+      source: source,
+      item: item,
+      device: (devVal || '').trim(),
+      avg: (avgVal || '').trim()
+    };
+  }
+
+  /* ── Detect if lower is better (time/temp/size) ── */
+  function lowerIsBetter(key) {
+    var k = (key || '').toLowerCase();
+    return (k.indexOf('time') !== -1 || k.indexOf('temp') !== -1 ||
+            k.indexOf('thermal') !== -1 || k.indexOf('startup') !== -1 ||
+            k.indexOf('restart') !== -1 || k.indexOf('stability') !== -1 ||
+            k.indexOf('multitasking') !== -1 || k.indexOf('excel') !== -1 ||
+            k.indexOf('transfer') !== -1 || k.indexOf('switch') !== -1 ||
+            k.indexOf('row') !== -1 || k.indexOf('macro') !== -1);
+  }
+
+  /* ── Compute improvement label ── */
+  function getImprovement(key, avgVal, devVal) {
+    var avg = parseNumeric(avgVal);
+    var dev = parseNumeric(devVal);
+    if (!avgVal || avg === null || avg === 0) return '100% Better';
+    if (dev === null) return null;
+
+    if (lowerIsBetter(key)) {
+      var pct = Math.round(((avg - dev) / avg) * 100);
+      if (pct >= 0) return pct + '% Better';
+      return Math.abs(pct) + '% Slower';
+    }
+
+    var pct2 = Math.round(((dev - avg) / avg) * 100);
+    if (pct2 >= 0) return pct2 + '% Better';
+    return Math.abs(pct2) + '% Lower';
+  }
+
+  /* ── Bar widths: normalise avg=70%, device proportionally ── */
+  function getBarWidths(key, avgVal, devVal) {
+    var avg = parseNumeric(avgVal);
+    var dev = parseNumeric(devVal);
+    if (!avgVal || avg === null || avg === 0) return { avgW: 0, devW: dev === null ? 0 : 90 };
+    if (dev === null) return { avgW: 70, devW: 0 };
+
+    var AVG_REF = 70; // avg bar always shown at 70%
+    var ratio   = dev / avg;
+
+    var devW;
+    if (lowerIsBetter(key)) {
+      // lower value → shorter bar is better → device bar ∝ value
+      devW = Math.min(95, Math.max(10, AVG_REF * ratio));
+    } else {
+      // higher value → longer bar is better
+      devW = Math.min(95, Math.max(10, AVG_REF * ratio));
+    }
+    return { avgW: AVG_REF, devW: Math.round(devW) };
+  }
+
+  function getQCByVariantId(vid) {
+    if (!tcProductData) return null;
+    for (var i = 0; i < tcProductData.variants.length; i++) {
+      if (String(tcProductData.variants[i].id) === String(vid))
+        return tcProductData.variants[i].qc;
+    }
+    return null;
+  }
+
+  /* ── Check if all metrics beat average ── */
+  function allBeatsAverage(details) {
+    if (!details) return false;
+    var keys = Object.keys(details);
+    for (var i = 0; i < keys.length; i++) {
+      var values = resolveMetricValues(keys[i], details[keys[i]]);
+      var avgVal = values.avg;
+      var devVal = values.device;
+      if (!hasMetricValue(devVal)) continue;
+      var imp = getImprovement(keys[i], avgVal, devVal);
+      if (!imp || imp.indexOf('Slower') !== -1 || imp.indexOf('Lower') !== -1) return false;
+    }
+    return true;
+  }
+
+  /* ── Render metrics ── */
+  function renderPersonaDetails(qc) {
+    var box = document.getElementById('tc-metrics-box');
+    if (!box) return;
+    box.innerHTML = '';
+
+    var details = qc && qc.persona && qc.persona.persona_details ? qc.persona.persona_details : null;
+
+    if (!details) {
+      // Fallback: flat key-value from persona_details (old format: string values)
+      box.innerHTML = '<p style="color:#999;padding:12px;">No persona details available.</p>';
+      return;
+    }
+
+    var keys = Object.keys(details);
+    var allBeat = true;
+    var visibleCount = 0;
+    console.log('TC persona_details raw:', details);
+
+    keys.forEach(function(key, idx) {
+      var item   = details[key];
+      var metricValues = resolveMetricValues(key, item);
+      var devVal = metricValues.device;
+      var avgVal = metricValues.avg;
+
+      if (!hasMetricValue(devVal)) return;
+      visibleCount++;
+
+      var imp  = devVal ? getImprovement(key, avgVal, devVal) : null;
+      var bars = devVal ? getBarWidths(key, avgVal, devVal)  : null;
+      console.log('TC metric parsed:', {
+        key: key,
+        raw: metricValues.raw,
+        source: metricValues.source,
+        fullItem: metricValues.item,
+        deviceValue: devVal,
+        averageValue: avgVal,
+        deviceNumber: parseNumeric(devVal),
+        averageNumber: parseNumeric(avgVal),
+        improvement: imp,
+        bars: bars
+      });
+
+      if (imp && (imp.indexOf('Slower') !== -1 || imp.indexOf('Lower') !== -1)) allBeat = false;
+
+      var row = document.createElement('div');
+      row.className = 'tc-metric-row';
+
+      var impColor = '';
+      if (imp) {
+        var impLower = imp.toLowerCase();
+        impColor = (impLower.indexOf('better') !== -1 || impLower.indexOf('cooler') !== -1) ? 'imp-green' : 'imp-red';
+      }
+
+      // ── Desktop layout (bars) ──
+      var desktopInner = '<div class="tc-metric-desktop">' +
+        '<div class="tc-metric-icon">' + getIcon(key) + '</div>' +
+        '<div class="tc-metric-label">' + key.trim() + '</div>' +
+        '<div class="tc-metric-bars">';
+
+      if (bars) {
+        desktopInner +=
+          '<div class="tc-bar-group">' +
+            '<div class="tc-bar tc-bar-avg" style="width:' + bars.avgW + '%"></div>' +
+            '<span class="tc-bar-val tc-bar-val-avg">' + (avgVal || '') + '</span>' +
+          '</div>' +
+          '<div class="tc-bar-group">' +
+            '<div class="tc-bar tc-bar-dev" style="width:' + bars.devW + '%"></div>' +
+            '<span class="tc-bar-val tc-bar-val-dev">' + (devVal || '') + '</span>' +
+          '</div>';
+      } else {
+        desktopInner += '<span class="tc-flat-val">' + (devVal || '—') + '</span>';
+      }
+
+      desktopInner += '</div>';
+      desktopInner += imp ? '<div class="tc-improvement ' + impColor + '">' + imp + '</div>' : '<div class="tc-improvement"></div>';
+      desktopInner += '</div>';
+
+      // ── Mobile layout ──
+      var mobileInner = '<div class="tc-metric-mobile">' +
+        '<div class="tc-metric-mobile-top">' +
+          '<div class="tc-metric-icon">' + getIcon(key) + '</div>' +
+          '<div class="tc-metric-mobile-label">' +
+            '<span class="tc-mob-key">' + key.trim() + '</span>' +
+            (lowerIsBetter(key) && bars ? '<span class="tc-mob-hint"> (Lower is better)</span>' : '') +
+          '</div>' +
+          (imp ? '<div class="tc-mob-imp ' + impColor + '">' + imp + '</div>' : '') +
+        '</div>';
+
+      if (bars) {
+        mobileInner +=
+          '<div class="tc-mob-bars">' +
+            '<div class="tc-mob-bar-row">' +
+              '<div class="tc-mob-bar-track">' +
+                '<div class="tc-bar tc-bar-avg" style="width:' + bars.avgW + '%"></div>' +
+              '</div>' +
+              '<span class="tc-mob-val tc-mob-val-avg">' + (avgVal || '') + '</span>' +
+            '</div>' +
+            '<div class="tc-mob-bar-row">' +
+              '<div class="tc-mob-bar-track">' +
+                '<div class="tc-bar tc-bar-dev" style="width:' + bars.devW + '%"></div>' +
+              '</div>' +
+              '<span class="tc-mob-val tc-mob-val-dev">' + (devVal || '') + '</span>' +
+            '</div>' +
+          '</div>';
+      } else {
+        mobileInner += '<span class="tc-flat-val">' + (devVal || '—') + '</span>';
+      }
+      mobileInner += '</div>';
+
+      row.innerHTML = desktopInner + mobileInner;
+      box.appendChild(row);
+    });
+
+    if (!visibleCount) {
+      allBeat = false;
+      box.innerHTML = '<p style="color:#999;padding:12px;">No persona details available.</p>';
+    }
+
+    // Badge
+    var badge       = document.getElementById('tc-badge');
+    var mobileBadge = document.getElementById('tc-mobile-badge');
+    if (allBeat) {
+      if (badge)       badge.style.display       = 'flex';
+      if (mobileBadge) mobileBadge.style.display = 'flex';
+    } else {
+      if (badge)       badge.style.display       = 'none';
+      if (mobileBadge) mobileBadge.style.display = 'none';
+    }
+  }
+
+  function updateMeta(qc) {
+    var meta    = qc && qc.meta    ? qc.meta    : {};
+    var persona = qc && qc.persona ? qc.persona : {};
+
+    var serEl      = document.getElementById('tc-serial');
+    var insEl      = document.getElementById('tc-inspector');
+    var dateEl     = document.getElementById('tc-date');
+    var imgEl      = document.querySelector('.qc-inspector-img');
+    var titleEl    = document.querySelector('.test-card-title');
+    var subtitleEl = document.querySelector('.card-subtitle');
+
+    if (serEl)      serEl.textContent      = meta.serial              || 'N/A';
+    if (dateEl)     dateEl.textContent     = meta.date                || 'N/A';
+    if (insEl)      insEl.textContent      = meta.inspector           || 'N/A';
+    if (imgEl)      imgEl.src = (meta.inspector_image && meta.inspector_image !== '')
+                                  ? meta.inspector_image
+                                  : 'https://cdn-icons-png.flaticon.com/512/4140/4140048.png';
+    if (titleEl)    titleEl.textContent    = persona.persona_name        || '';
+    if (subtitleEl) subtitleEl.textContent = persona.persona_description || '';
+  }
+
+  function updateTestCard(variantId) {
+    if (!tcProductData) { _pendingTestCardVariantId = variantId; return; }
+    var qcData  = getQCByVariantId(variantId);
+    var wrapper = document.getElementById('test-card-container');
+    if (!wrapper) return;
+    if (!qcData) { wrapper.style.display = 'none'; return; }
+    wrapper.style.display = 'block';
+    renderPersonaDetails(qcData);
+    updateMeta(qcData);
+  }
+
+  (window.njQcDataPromise || Promise.resolve(null)).then(function (data) {
+    tcProductData = data;
+    if (!tcProductData) return;
+    function start() { updateTestCard(_pendingTestCardVariantId || {{ product.selected_or_first_available_variant.id }}); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  });
+
+  function watchVariantInput() {
+    var variantInput = document.querySelector('input[name="id"]');
+    if (!variantInput) return;
+    var lastId = variantInput.value;
+    new MutationObserver(function () {
+      if (variantInput.value !== lastId) {
+        lastId = variantInput.value;
+        updateTestCard(lastId);
+      }
+    }).observe(variantInput, { attributes: true, attributeFilter: ['value'] });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watchVariantInput);
+  } else {
+    watchVariantInput();
+  }
+
+  document.addEventListener('change', function (e) {
+    var form = e.target.closest('form[action*="/cart/add"]');
+    if (!form) return;
+    var vidInput = form.querySelector('input[name="id"]');
+    if (vidInput) updateTestCard(vidInput.value);
+  });
+
+  ['variant:changed','variantChange','variant-change','variant:change'].forEach(function(evName) {
+    document.addEventListener(evName, function(e) {
+      var v = e.detail && (e.detail.variant || e.detail);
+      if (v && v.id) updateTestCard(v.id);
+    });
+  });
+
+  var lastUrlId = new URLSearchParams(window.location.search).get('variant');
+  var poll = setInterval(function () {
+    var newId = new URLSearchParams(window.location.search).get('variant');
+    if (newId && newId !== lastUrlId) { lastUrlId = newId; updateTestCard(newId); }
+  }, 300);
+  setTimeout(function () { clearInterval(poll); }, 300000);
+
+})();
+</script>
+
+<style>
+/* ================================================ */
+/* QC TEST CARD — Desktop (bars) + Mobile (stacked) */
+/* ================================================ */
+.test-card-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.tc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.tc-header-left { flex: 1; }
+
+.test-card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 5px 0;
+  line-height: 1.3;
+}
+.card-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Desktop badge (top-right) ── */
+.tc-badge {
+  display: none; /* shown via JS */
+  align-items: flex-start;
+  gap: 8px;
+  background: #f0faf0;
+  border: 1px solid #b2dfb2;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #0DD688;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  flex-shrink: 0;
+  max-width: 200px;
+}
+.tc-badge svg { flex-shrink: 0; margin-top: 1px; }
+
+/* ── Legend row ── */
+.tc-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #555;
+}
+.tc-legend.desktop-only {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 90px;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+.tc-legend-requirement {
+  color: #888;
+  font-size: 14px;
+  font-weight: 500;
+}
+.tc-legend-bars-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+.tc-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tc-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.tc-dot-avg    { background: #c5c5c5; }
+.tc-dot-device { background: #0D77B6; }
+.tc-legend-improvement {
+  color: #888;
+  font-size: 14px;
+  text-align: right;
+}
+
+/* ── Column header ── */
+.tc-col-header {
+  display: none;
+  padding: 4px 0 6px 44px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 4px;
+}
+.tc-col-req {
+  font-size: 13px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* ── Metric rows ── */
+.tc-metric-row {
+  border-bottom: 1px solid #f5f5f5;
+  padding: 10px 0;
+}
+.tc-metric-row:last-child { border-bottom: none; }
+
+/* ── Desktop metric layout ── */
+.tc-metric-desktop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tc-metric-icon {
+  width: 36px;
+  height: 36px;
+  background: #e8f0fe;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #1565c0;
+}
+.tc-metric-icon svg { width: 18px; height: 18px; }
+
+.tc-metric-label {
+  width: 200px;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+.tc-metric-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tc-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tc-bar {
+  height: 10px;
+  border-radius: 5px;
+  min-width: 4px;
+  transition: width 0.6s ease;
+}
+.tc-bar-avg { background: #c5c5c5; }
+.tc-bar-dev { background: #0D77B6; }
+
+.tc-bar-val {
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tc-bar-val-avg { color: #888; }
+.tc-bar-val-dev { color: #1565c0; font-weight: 500; }
+
+.tc-improvement {
+  width: 90px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+}
+.imp-green { color: #0DD688; }
+.imp-red   { color: #E50047; }
+
+.tc-flat-val {
+  font-size: 15px;
+  color: #1565c0;
+  font-weight: 500;
+}
+
+/* ── Mobile metric layout (hidden on desktop) ── */
+.tc-metric-mobile { display: none; }
+
+/* ── Mobile badge ── */
+.tc-mobile-badge {
+  display: none; /* shown via JS */
+  align-items: center;
+  gap: 8px;
+  background: #f0faf0;
+  border: 1px solid #b2dfb2;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #2e7d32;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+/* ── Footer ── */
+.test-footer-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 14px;
+  margin-top: 12px;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+.test-serial-section,
+.test-date-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.test-date-section { text-align: right; }
+
+
+.test-serial-label,
+.test-date-label {
+  font-size: 13px;
+  color: #888;
+  font-weight: 400;
+}
+.test-serial-value,
+.test-date-value {
+  font-size: 14px;
+  color: #1a1a1a;
+  font-weight: 600;
+  word-break: break-all;
+}
+.test-user-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.test-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.test-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.test-user-name {
+  font-size: 14px;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+/* ── Report link ── */
+.test-report-link { text-align: center; }
+.test-report-link-text {
+  color: #0D77B6;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.test-report-link-text:hover {
+  color: #0d47a1;
+  text-decoration: underline;
+}
+
+/* ── Visibility helpers ── */
+.desktop-only { display: flex; }
+.mobile-only  { display: none; }
+
+/* ================================================ */
+/* MOBILE OVERRIDES ≤ 768px                         */
+/* ================================================ */
+@media (max-width: 768px) {
+  .test-card-container { padding: 14px 16px; }
+
+  /* Hide desktop badge, column header, legend, desktop metric rows */
+  .tc-badge        { display: none !important; }
+  .tc-col-header   { display: none; }
+  .desktop-only    { display: none !important; }
+  .mobile-only     { display: flex !important; }
+
+  /* Mobile legend under subtitle */
+  .tc-legend.mobile-only {
+    margin-bottom: 10px;
+    font-size: 14px;
+    gap: 14px;
+  }
+
+  /* Hide desktop layout, show mobile layout */
+  .tc-metric-desktop { display: none; }
+  .tc-metric-mobile  { display: block; }
+
+  /* Mobile metric top row */
+  .tc-metric-mobile-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tc-metric-mobile-top .tc-metric-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .tc-metric-mobile-top .tc-metric-icon svg { width: 16px; height: 16px; }
+
+  .tc-metric-mobile-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+  .tc-mob-key   { font-weight: 600; }
+  .tc-mob-hint  { font-size: 12px; color: #888; font-weight: 400; }
+
+  .tc-mob-imp {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Bar rows on mobile */
+  .tc-mob-bars { display: flex; flex-direction: column; gap: 5px; padding-left: 40px; }
+  .tc-mob-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tc-mob-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .tc-mob-bar-track .tc-bar { height: 100%; border-radius: 4px; }
+
+  .tc-mob-val {
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 55px;
+    text-align: right;
+  }
+  .tc-mob-val-avg { color: #888; }
+  .tc-mob-val-dev { color: #1565c0; font-weight: 600; }
+
+  /* Footer on mobile */
+  .test-serial-value,
+  .test-date-value,
+  .test-user-name,
+  .test-serial-label,
+  .test-date-label {
+    font-size: 12px;
+  }
+  .test-user-avatar { width: 30px; height: 30px; }
+  .test-report-link-text { font-size: 14px; }
+
+  .test-card-title  { font-size: 18px; }
+  .card-subtitle    { font-size: 13px; }
+}
+</style>

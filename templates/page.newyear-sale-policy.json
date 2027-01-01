@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_clearance_tc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_black_friday_tc": {
+          "type": "heading",
+          "settings": {
+            "heading": "[Stock Clearance Sale] – Terms & Conditions",
+            "highlight_style": "no_shape",
+            "bg__color": "gradient",
+            "heading_animation": false,
+            "heading_size": "h2",
+            "seo_heading": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_black_friday_tc"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "section_visibility": "always",
+        "content_width": "large",
+        "content_alignment": "text-center",
+        "content_postion": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 30,
+        "bottom_space_desktop": 5,
+        "top_space_mobile": 35,
+        "bottom_space_mobile": 5
+      }
+    },
+    "custom_liquid_clearance_tc": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".policy-container {width: 90%; margin: 0 auto; text-align: left;}",
+        ".policy-title {font-size: 20px; font-weight: 700; margin-top: 2%;}",
+        ".policy-content {margin-top: 1%;}",
+        "@media (max-width: 600px) {.policy-title {font-size: 14px; font-weight: 700; margin-top: 2%; }}"
+      ],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_visibility": "always",
+        "custom_liquid": "<div class=\"policy-container\">\n  <p class=\"policy-content\">\n    At NewJaisa, we are excited to bring you our New Year Dhamaka Sale! New Year mein Bachao Paisa, Laptop Lo NewJaisa. Please read the following policy carefully to take full advantage of these limited-time offers.\n  </p>\n\n  <br>\n\n  <p class=\"policy-title\" style=\"text-transform:uppercase;\">New Year Dhamaka Sale – Exclusive Offer Details</p>\n  <p class=\"policy-content\">\n    <strong>This offer includes everything mentioned below (offers worth up to ₹10,000)</strong>\n  </p>\n\n  <ul class=\"policy-content\">\n    <li><b>1. 2 Year Warranty (Regular 6 Months + 1.5 Years FREE):</b></li>\n    <li>- Every eligible purchase comes with the regular 6-month NewJaisa warranty plus an additional 1.5-year warranty FREE, for a total of 2 years of cover from the invoice date.</li>\n  </ul>\n\n  <ul class=\"policy-content\">\n    <li><b>2. Free Quick Heal Total Security (1 Year):</b></li>\n    <li>- Customers purchasing a laptop will receive a free 1-year Quick Heal Total Security antivirus licence worth <b>₹ 1,900</b>.</li>\n    <li>- To avail the licence key, the customer has to connect with our Support Team (+91-9026265699 or support@newjaisa.com).</li>\n    <li>- This offer is not applicable for desktop purchases.</li>\n  </ul>\n\n  <ul class=\"policy-content\">\n    <li><b>3. Up to 70% Off:</b></li>\n    <li>- Discounts of up to 70% are available across the New Year Dhamaka Sale. The discount varies by product; the final price is shown on the product page and at checkout.</li>\n  </ul>\n\n  <ul class=\"policy-content\">\n    <li><b>4. EMI Starting from ₹999/month:</b></li>\n    <li>- EMI is available through Snapmint, Bajaj Finance, UPI Credit Line and credit cards, subject to the provider's eligibility checks and approval. The monthly amount depends on the product price and tenure chosen.</li>\n  </ul>\n\n  <br>\n\n  <ul class=\"policy-content\">\n    <li>- <b>Please note:</b></li>\n    <li><b>1.</b> All the above offers <b>(New Year Dhamaka Sale Offers)</b> can be availed at checkout by applying the code <b>‘NEWSAAL’</b>.</li>\n    <li><b>2.</b> The <b>New Year Dhamaka Sale Offers</b> benefits are applicable only when the coupon code <b>‘NEWSAAL’</b> is applied at checkout. Orders placed without applying the coupon will not be eligible for the above offers.</li>\n    <li><b>3.</b> The offers are valid only during the NewJaisa New Year Dhamaka Sale period, until <b>25 December 2026, 11:59 PM IST</b>, or while stocks last.</li>\n  </ul>\n\n  <p class=\"policy-title\" style=\"text-transform:uppercase;\">Offer Terms & Conditions</p>\n\n  <ul>\n    <li><b>1. </b>This offer can be availed only once per user and once per purchase. Any other offers listed above cannot be combined.</li>\n    <li><b>2. </b>This policy does not apply to <b>Apple products, Wi-Fi routers and Accessories</b>. All terms, conditions, and offers <b>(New Year Dhamaka Sale Offers)</b> mentioned in this policy exclude <b>Apple products</b>, unless specifically stated otherwise.</li>\n    <li><b>3. </b>Customers are solely responsible for applying the code mentioned at checkout to avail this offer. If they fail to apply the coupon code, the company will not be responsible for fulfilling the offer.</li>\n    <li><b>4. </b>Sale stock is limited. Products and configurations are available on a first-come, first-served basis.</li>\n  </ul>\n\n  <br>\n  <br>\n\n  <p class=\"policy-title\" style=\"text-transform:uppercase;\">Changes to this Policy</p>\n\n  <p class=\"policy-content\"><strong>Right to Modify</strong></p>\n\n  <ul>\n    <li><b>1. </b>NewJaisa reserves the right to modify or update this policy at any time without prior notice. Any changes will be effective immediately upon posting on our website. It is your responsibility to review this policy periodically for any updates.</li>\n  </ul>\n\n  <p class=\"policy-content\"><b>2.</b> We appreciate your understanding and look forward to serving you during our New Year Dhamaka Sale! Happy shopping!</p>\n\n  <p class=\"policy-content\"><b>3.</b> For any inquiries, please contact our customer service team at +91-9026265699 or email at support@newjaisa.com.</p>\n\n  <hr style=\"margin-top:30px;\">\n\n  <p style=\"font-size:14px; color:#555; margin-bottom:20px; margin-top:30px;\">\n    <strong>Last Updated:</strong> December 19, 2026\n  </p>\n</div>",
+        "text_alignment": "center",
+        "color_scheme": "scheme-f51d8e2c-a9ca-400f-a79f-58a9cdd68a44",
+        "enable_gradient": false,
+        "top_space_desktop": 5,
+        "bottom_space_desktop": 60,
+        "top_space_mobile": 5,
+        "bottom_space_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "rich_text_clearance_tc",
+    "custom_liquid_clearance_tc"
+  ]
+}

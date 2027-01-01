@@ -1,0 +1,30 @@
+{%- comment -%} NJ New Year Dhamaka Sale slash ticker (23 Nov 2026): a slanted band of scrolling offer text. {%- endcomment -%}
+{{ 'nj-clearance.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 0 -%}
+<div class="bf-ticker bf-ticker--{{ section.settings.tone }}" style="--bf-speed: {{ section.settings.speed }}s">
+  <div class="bf-ticker__band">
+    {%- for i in (1..2) -%}
+      <div class="bf-ticker__track"{% if i == 2 %} aria-hidden="true"{% endif %}>
+        {%- for k in (1..2) -%}
+          {%- for block in section.blocks -%}
+            <span class="bf-ticker__item" {% if i == 1 and k == 1 %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}</span>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "NJ BF Slash ticker",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "tone", "label": "Colour", "default": "dark", "options": [ { "value": "dark", "label": "Charcoal" }, { "value": "blue", "label": "NewJaisa blue" } ] },
+    { "type": "range", "id": "speed", "label": "Loop time", "min": 15, "max": 60, "step": 5, "unit": "s", "default": 35 }
+  ],
+  "blocks": [ { "type": "item", "name": "Text", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "New Year Dhamaka Sale" } ] } ],
+  "presets": [ { "name": "NJ BF Slash ticker", "blocks": [ { "type": "item", "settings": { "text": "New Year Dhamaka Sale" } }, { "type": "item", "settings": { "text": "Up to 70% off" } } ] } ]
+}
+{% endschema %}
+{%- comment -%}bf-v2{%- endcomment -%}

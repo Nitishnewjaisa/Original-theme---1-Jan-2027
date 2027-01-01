@@ -1,0 +1,415 @@
+{% comment %}
+  snippets/company-top.liquid
+  Contains: topbar · hero · stats bar · tabs nav · tab panels (about, team, infra, trust, investors, careers)
+{% endcomment %}
+
+<!-- ═══ TOPBAR ════════════════════════════════════ -->
+{% render 'b2b-header-enterprise' %}
+{% comment %} <header class="co-topbar">
+  
+  <div class="co-container">
+    <a href="{{ routes.root_url }}" class="co-topbar-back">← Back to Home</a>
+    <a href="{{ routes.root_url }}" class="co-topbar-logo">New<span>Jaisa</span></a>
+    <a href="{% render 'locale-url', url: section.settings.quote_url, fallback: '/pages/about-newjaisa?view=b2b-enterprise-quote' %}" class="co-topbar-cta">Get a Quote →</a>
+  </div>
+</header>  {% endcomment %}
+
+
+<!-- ═══ HERO ═════════════════════════════════════ -->
+<section class="co-hero" aria-labelledby="co-hero-heading">
+  <div class="co-container">
+    <div class="co-hero-pill co-reveal">{{ section.settings.hero_eyebrow | default: '🏢 NSE-Listed · IIT/IIM Founded · Est. 2020' }}</div>
+    <h1 id="co-hero-heading" class="co-reveal">
+      {{ section.settings.hero_title_line1 | default: "India's Largest" }}<br>
+      <span>{{ section.settings.hero_title_line2 | default: 'Refurbished IT Company' }}</span>
+    </h1>
+    <p class="co-hero-desc co-reveal">
+      {{ section.settings.hero_desc | default: "Founded by IIT and IIM alumni. NSE-listed. 1,000+ enterprise clients. 2L+ devices delivered. 300 units/day from our 50,000 sq ft Bengaluru facility. We make technology New Jaisa — new-like quality at half the price." }}
+    </p>
+    <div class="co-hero-btns co-reveal">
+      <a href="{% render 'locale-url', url: section.settings.cta_primary_url, fallback: '#' %}" class="co-btn-hero-primary">
+        {{ section.settings.cta_primary_label | default: 'Download Company Profile' }}
+      </a>
+      <a href="#co-tab-trust" class="co-btn-hero-ghost" onclick="coOpenTab('trust')">
+        {{ section.settings.cta_ghost_label | default: '📖 View Case Studies →' }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ═════════════════════════════════ -->
+<div class="co-stats-bar" role="region" aria-label="Company statistics">
+  <div class="co-stats-grid co-container">
+    <div class="co-stat-item"><div class="co-stat-num">2020</div><div class="co-stat-lbl">Founded</div></div>
+    <div class="co-stat-item"><div class="co-stat-num">NSE</div><div class="co-stat-lbl">Listed · NEWJAISA</div></div>
+    <div class="co-stat-item"><div class="co-stat-num">2L+</div><div class="co-stat-lbl">Devices Sold</div></div>
+    <div class="co-stat-item"><div class="co-stat-num">1,000+</div><div class="co-stat-lbl">Enterprise Clients</div></div>
+    <div class="co-stat-item"><div class="co-stat-num">300</div><div class="co-stat-lbl">Skilled Employees</div></div>
+    <div class="co-stat-item"><div class="co-stat-num">4.4★</div><div class="co-stat-lbl">Google Rating</div></div>
+  </div>
+</div>
+
+<!-- ═══ TABS BAR ══════════════════════════════════ -->
+<nav class="co-tabs-bar" role="tablist" aria-label="Company sections" id="co-tabs-bar">
+  <div class="co-tabs-inner">
+    <button class="co-tab-btn active" role="tab" aria-selected="true"  aria-controls="co-tab-about"     onclick="coOpenTab('about')">🏢 About</button>
+    <button class="co-tab-btn"        role="tab" aria-selected="false" aria-controls="co-tab-team"      onclick="coOpenTab('team')">👥 Leadership Team</button>
+    <button class="co-tab-btn"        role="tab" aria-selected="false" aria-controls="co-tab-infra"     onclick="coOpenTab('infra')">🏭 Infrastructure</button>
+    <button class="co-tab-btn"        role="tab" aria-selected="false" aria-controls="co-tab-trust"     onclick="coOpenTab('trust')">🏆 Trust &amp; Quality</button>
+    {% comment %} <button class="co-tab-btn"        role="tab" aria-selected="false" aria-controls="co-tab-investors" onclick="coOpenTab('investors')">📈 Investors</button>
+    <button class="co-tab-btn"        role="tab" aria-selected="false" aria-controls="co-tab-careers"   onclick="coOpenTab('careers')">💼 Careers</button> {% endcomment %}
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: ABOUT
+═══════════════════════════════════════════════ -->
+<div class="co-tab-panel active co-section" id="co-tab-about" role="tabpanel">
+  <div class="co-container">
+    <div class="co-about-grid">
+
+      <div class="co-about-text co-reveal">
+        <div class="co-eyebrow">Our Story</div>
+        <h2 class="co-section-title">Rethink. Refurb. Rescale.</h2>
+        <p>NewJaisa was founded in 2020 by IIT and IIM alumni with one conviction: refurbished electronics were untapped and misunderstood. The market had no trusted, full-stack player that could deliver <em>New Jaisa</em> — "just like new" — quality at scale.</p>
+        <p>We built the infrastructure from scratch: a 50,000 sq ft refurbishment facility in Bengaluru, an automated QC tool, a complex multi-SKU ERP, and a pan-India B2B channel serving 1,000+ enterprise clients across BPO, BFSI, EdTech, and more.</p>
+        <p>Today we are NSE-listed, manage 300 skilled employees, produce 300 units per day, and are India's most trusted certified refurbished IT company — combining institutional credibility with startup agility.</p>
+        <div class="co-about-btns">
+          <a href="#co-tab-trust" class="co-btn-solid" onclick="coOpenTab('trust')">View Case Studies →</a>
+          <a href="https://www.nseindia.com/get-quotes/equity?symbol=NEWJAISA" target="_blank" rel="noopener" class="co-btn-outline">NSE: NEWJAISA ↗</a>
+        </div>
+      </div>
+
+      <div class="co-about-cards co-reveal">
+        <div class="co-about-card">
+          <div class="co-ac-icon">🎓</div>
+          <div class="co-ac-title">IIT/IIM Founded</div>
+          <div class="co-ac-sub">Top-tier pedigree, startup DNA</div>
+        </div>
+        <div class="co-about-card">
+          <div class="co-ac-icon">📈</div>
+          <div class="co-ac-title">NSE Listed</div>
+          <div class="co-ac-sub">Public company · NEWJAISA</div>
+        </div>
+        <div class="co-about-card">
+          <div class="co-ac-icon">🏭</div>
+          <div class="co-ac-title">50k sqft Facility</div>
+          <div class="co-ac-sub">300 units/day · Bengaluru</div>
+        </div>
+        <div class="co-about-card">
+          <div class="co-ac-icon">♻️</div>
+          <div class="co-ac-title">Circular Economy</div>
+          <div class="co-ac-sub">Every Bit Matters™</div>
+        </div>
+        <div class="co-about-card">
+          <div class="co-ac-icon">🤝</div>
+          <div class="co-ac-title">Siemens Partner</div>
+          <div class="co-ac-sub">India's only refurb IT lease</div>
+        </div>
+        <div class="co-about-card">
+          <div class="co-ac-icon">🌍</div>
+          <div class="co-ac-title">Pan-India</div>
+          <div class="co-ac-sub">20,000+ pincodes</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: TEAM
+═══════════════════════════════════════════════ -->
+<div class="co-tab-panel co-section" id="co-tab-team" role="tabpanel">
+  <div class="co-container">
+    <div class="co-team-intro co-center co-reveal">
+      <div class="co-eyebrow">Leadership Team</div>
+      <h2 class="co-section-title">60+ Years / $500M+ Business Experience</h2>
+      <p>IIT/IIM alumni and domain experts who've scaled businesses at Google, HSBC, Amex, Mastercard, Western Union and TCS.</p>
+    </div>
+
+    <div class="co-team-grid">
+
+      <div class="co-team-card co-reveal">
+        <div class="co-team-avatar"><img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/handa.webp?v=1771999358" alt="Vishesh"></div>
+        <div class="co-team-name">Vishesh</div>
+        <div class="co-team-role">CEO &amp; Co-Founder</div>
+        <div class="co-team-domain">Strategy · Operations · IT · MIS/Analytics</div>
+        <div class="co-team-tags">
+          <span class="co-tag">IITB</span>
+          <span class="co-tag">IIMC</span>
+          <span class="co-tag">22+ yrs</span>
+        </div>
+        <div class="co-team-prev">Google · HSBC · Amex</div>
+      </div>
+
+      <div class="co-team-card co-reveal">
+        <div class="co-team-avatar"><img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Sharad.webp?v=1721804422" alt="Sharad"></div>
+        <div class="co-team-name">Sharad Somani</div>
+        <div class="co-team-role">CMO &amp; CSO</div>
+        <div class="co-team-domain">Brand · Marketing · Sales · Procurement</div>
+        <div class="co-team-tags">
+          <span class="co-tag">NIT</span>
+          <span class="co-tag">IIMC</span>
+          <span class="co-tag">22+ yrs</span>
+        </div>
+        <div class="co-team-prev">Western Union · Mastercard · TCS</div>
+      </div>
+
+      {% comment %} <div class="co-team-card co-reveal">
+        <div class="co-team-avatar"><img src="YOUR_IMAGE_URL" alt="Vishesh"></div>
+        <div class="co-team-name">Mukunda</div>
+        <div class="co-team-role">CHR &amp; Operations Head</div>
+        <div class="co-team-domain">Desktop Operations · HR · Service Delivery</div>
+        <div class="co-team-tags">
+          <span class="co-tag">28+ yrs</span>
+        </div>
+        <div class="co-team-prev">Electronics Repair &amp; Service</div>
+      </div> {% endcomment %}
+
+      <div class="co-team-card co-reveal">
+        <div class="co-team-avatar"><img src="https://cdn.shopify.com/s/files/1/0571/1996/5366/files/Ashish_nirmal_1.webp?v=1721804453" alt="Ashish"></div>
+        <div class="co-team-name">Ashish Nirmal</div>
+        <div class="co-team-role">CFO</div>
+        <div class="co-team-domain">Finance · Cost Control · Compliance</div>
+        <div class="co-team-tags">
+          <span class="co-tag">CA</span>
+          <span class="co-tag">8+ yrs</span>
+        </div>
+        <div class="co-team-prev">Chartered Accountant</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: INFRASTRUCTURE
+═══════════════════════════════════════════════ -->
+<div class="co-tab-panel co-section co-section-alt" id="co-tab-infra" role="tabpanel">
+  <div class="co-container">
+    <div class="co-infra-intro co-center co-reveal">
+      <div class="co-eyebrow">Bengaluru Facility</div>
+      <h2 class="co-section-title">State-of-the-Art<br>Refurbishment Facility</h2>
+      <p>50,000 sq ft. 600 seats. 300 units/day production capacity. Built from the ground up to deliver <em>New Jaisa</em> quality at enterprise scale.</p>
+    </div>
+
+    <div class="co-infra-grid">
+      <div class="co-infra-card co-reveal">
+        <div class="co-infra-icon">🧹</div>
+        <div class="co-infra-title">Clean Room</div>
+        <div class="co-infra-desc">Controlled environment for display repair and delam/lam operations. Zero contamination — no white patches, no screen scratches on any device.</div>
+      </div>
+      <div class="co-infra-card co-reveal">
+        <div class="co-infra-icon">🔬</div>
+        <div class="co-infra-title">BGA Chip Repair Lab</div>
+        <div class="co-infra-desc">Board-level chip repair extends device life and reduces e-waste. Most competitors skip this entirely — we invest in it.</div>
+      </div>
+      <div class="co-infra-card co-reveal">
+        <div class="co-infra-icon">🎨</div>
+        <div class="co-infra-title">Paint Booth</div>
+        <div class="co-infra-desc">Chassis surface treatment and repainting. Our 0-scratch guarantee is backed by a real paint booth — not stickers. Devices look new.</div>
+      </div>
+      <div class="co-infra-card co-reveal">
+        <div class="co-infra-icon">🖥️</div>
+        <div class="co-infra-title">Display Lam/Delam Machine</div>
+        <div class="co-infra-desc">Proprietary lamination and delamination machine for screen restoration. Eliminates white patches and fully restores display clarity.</div>
+      </div>
+      <div class="co-infra-card co-reveal">
+        <div class="co-infra-icon">🖨️</div>
+        <div class="co-infra-title">3D Printing</div>
+        <div class="co-infra-desc">Custom plastic part fabrication for cosmetic restoration. Replaces cracked bezels and missing components with precision-matched parts.</div>
+      </div>
+      <div class="co-infra-card co-reveal">
+        <div class="co-infra-icon">📹</div>
+        <div class="co-infra-title">24×7 Surveillance</div>
+        <div class="co-infra-desc">Full CCTV coverage across the 50,000 sqft facility. Chain-of-custody tracking for every device from intake to dispatch.</div>
+      </div>
+    </div>
+
+    <div class="co-infra-stats co-reveal">
+      <div class="co-is-item"><div class="co-is-num">50,000</div><div class="co-is-lbl">sq ft facility</div></div>
+      <div class="co-is-item"><div class="co-is-num">600</div><div class="co-is-lbl">seat capacity</div></div>
+      <div class="co-is-item"><div class="co-is-num">300</div><div class="co-is-lbl">units/day output</div></div>
+      <div class="co-is-item"><div class="co-is-num">72+</div><div class="co-is-lbl">quality checks</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: TRUST & QUALITY
+═══════════════════════════════════════════════ -->
+<div class="co-tab-panel co-section" id="co-tab-trust" role="tabpanel">
+  <div class="co-container">
+    <div class="co-trust-intro co-reveal">
+      <div class="co-eyebrow">The NewJaisa Standard</div>
+      <h2 class="co-section-title">Why We're Different</h2>
+      <p>Most refurb companies hide behind "refurbished" as an excuse for inferior quality. We don't. Every device we ship is <em>New Jaisa</em> — new-like in appearance, performance, and reliability.</p>
+    </div>
+
+    <div class="co-reveal" style="overflow-x:auto;margin-bottom:40px;">
+      <table class="co-compare-table" aria-label="NewJaisa vs industry standard comparison">
+        <thead>
+          <tr>
+            <th class="co-th-label">What you expect</th>
+            <th class="co-th-industry">Industry standard</th>
+            <th class="co-th-nj">NewJaisa standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Chassis appearance</td><td>❌ Visible scratches &amp; dents</td><td>✅ 0-scratch guarantee · Paint booth</td></tr>
+          <tr><td>Display quality</td><td>❌ White patches on screen</td><td>✅ Clean Room repair · Zero patches</td></tr>
+          <tr><td>Battery performance</td><td>❌ &lt;30 min backup only</td><td>✅ &gt;2 hour backup promise</td></tr>
+          <tr><td>Keyboard condition</td><td>❌ Imprints, smudges, worn keys</td><td>✅ Zero usage marks · Deep cleaned</td></tr>
+          <tr><td>Software</td><td>❌ Pirated / untested</td><td>✅ Licensed, burn-tested, QC-passed</td></tr>
+          <tr><td>Warranty</td><td>❌ No warranty</td><td>✅ Pan-India warranty + Lifetime buyback</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="co-trust-cards">
+      <div class="co-trust-card co-reveal">
+        <div class="co-tc-icon">🔬</div>
+        <div class="co-tc-title">72+ Quality Checks</div>
+        <div class="co-tc-desc">Hardware diagnostics, display, battery, keyboard, port function, performance benchmark — per device, every time, no exceptions.</div>
+      </div>
+      <div class="co-trust-card co-reveal">
+        <div class="co-tc-icon">🔒</div>
+        <div class="co-tc-title">1-Year Free Warranty</div>
+        <div class="co-tc-desc">Every device comes with a 1-year warranty, ensuring reliable performance and hassle-free support. Dedicated assistance is available whenever you need it.</div>
+      </div>
+      <div class="co-trust-card co-green-top co-reveal">
+        <div class="co-tc-icon">🛡️</div>
+        <div class="co-tc-title">Lifetime Buyback Guarantee</div>
+        <div class="co-tc-desc">We buy your device back at any time. No other refurb company in India offers this. It's our confidence statement in our own quality.</div>
+      </div>
+      <div class="co-trust-card co-green-top co-reveal">
+        <div class="co-tc-icon">📜</div>
+        <div class="co-tc-title">ISO & R2 Certified</div>
+        <div class="co-tc-desc">Our data handling processes are ISO & R2 certified — required by BFSI, healthcare, government and regulated sector enterprise clients.</div>
+      </div>
+      <div class="co-trust-card co-green-top co-reveal">
+        <div class="co-tc-icon">⭐</div>
+        <div class="co-tc-title">4.4★ Google Rating</div>
+        <div class="co-tc-desc">Verified public rating from thousands of customers. Enterprise procurement teams check this before vendor onboarding — we're proud of it.</div>
+      </div>
+      <div class="co-trust-card co-gold-top co-reveal">
+        <div class="co-tc-icon">🤝</div>
+        <div class="co-tc-title">Siemens Financial Partnership</div>
+        <div class="co-tc-desc">India's only refurbished IT company with Siemens Financial Services-backed enterprise leasing. FiveS Digital: 500 seats on India's first refurb IT lease.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: INVESTORS
+═══════════════════════════════════════════════ -->
+<div class="co-tab-panel co-section co-section-alt" id="co-tab-investors" role="tabpanel">
+  <div class="co-container">
+    <div class="co-eyebrow co-reveal">NSE Listed</div>
+    <h2 class="co-section-title co-reveal">Investor Relations</h2>
+
+    <div class="co-investors-grid" style="margin-top:32px;">
+
+      <div class="co-inv-left co-reveal">
+        <p>NewJaisa is publicly listed on the National Stock Exchange of India (NSE). We are committed to transparent governance, timely disclosures, and long-term value creation in India's rapidly growing circular economy for IT hardware.</p>
+        <div class="co-inv-meta">
+          <div class="co-inv-cell"><div class="co-ic-lbl">Exchange</div><div class="co-ic-val">NSE</div></div>
+          <div class="co-inv-cell"><div class="co-ic-lbl">Symbol</div><div class="co-ic-val">NEWJAISA</div></div>
+          <div class="co-inv-cell"><div class="co-ic-lbl">Sector</div><div class="co-ic-val">Technology</div></div>
+          <div class="co-inv-cell"><div class="co-ic-lbl">Founded</div><div class="co-ic-val">2020</div></div>
+        </div>
+        <p class="co-inv-email">Investor enquiries: <a href="mailto:investors@newjaisa.com">investors@newjaisa.com</a></p>
+      </div>
+
+      <div class="co-reveal">
+        <p style="font-size:13px;font-weight:700;color:var(--co-navy);margin-bottom:14px;">Investor Documents</p>
+        <div class="co-doc-list">
+          <div class="co-doc-row">
+            <div><div class="co-doc-name">Annual Report FY24</div><div class="co-doc-meta">PDF · 4.2 MB</div></div>
+            <div class="co-doc-arrow">↓</div>
+          </div>
+          <div class="co-doc-row">
+            <div><div class="co-doc-name">Q3 FY25 Financial Results</div><div class="co-doc-meta">PDF · 1.8 MB</div></div>
+            <div class="co-doc-arrow">↓</div>
+          </div>
+          <div class="co-doc-row">
+            <div><div class="co-doc-name">Corporate Governance Report</div><div class="co-doc-meta">PDF · 1.1 MB</div></div>
+            <div class="co-doc-arrow">↓</div>
+          </div>
+          <div class="co-doc-row">
+            <div><div class="co-doc-name">ESG &amp; Sustainability Report</div><div class="co-doc-meta">PDF · 2.4 MB</div></div>
+            <div class="co-doc-arrow">↓</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: CAREERS
+═══════════════════════════════════════════════ -->
+<div class="co-tab-panel co-section" id="co-tab-careers" role="tabpanel">
+  <div class="co-container">
+    <div class="co-careers-grid">
+
+      <div class="co-careers-left co-reveal">
+        <div class="co-eyebrow">Join the Team</div>
+        <h2 class="co-section-title">Build India's Circular Economy Tech Company</h2>
+        <p>We're a fast-growing NSE-listed company at the intersection of sustainability, technology and enterprise B2B. Our team is lean, ambitious, and deeply mission-driven. We believe every bit matters.</p>
+        <div class="co-career-stats">
+          <div class="co-cs-item"><div class="co-cs-num">300+</div><div class="co-cs-lbl">Team members</div></div>
+          <div class="co-cs-item"><div class="co-cs-num">12+</div><div class="co-cs-lbl">Open roles</div></div>
+          <div class="co-cs-item"><div class="co-cs-num">4 Cities</div><div class="co-cs-lbl">BLR · MUM · DEL · HYD</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--co-gray-500);margin-top:8px;">Send your resume to <a href="mailto:careers@newjaisa.com" style="color:var(--co-cyan);font-weight:700;">careers@newjaisa.com</a></p>
+      </div>
+
+      <div class="co-reveal">
+        <p style="font-size:13px;font-weight:700;color:var(--co-navy);margin-bottom:14px;">Open Positions</p>
+        <div class="co-jobs-list">
+          <div class="co-job-row">
+            <div>
+              <div class="co-job-title">Enterprise Sales Manager</div>
+              <div class="co-job-meta">Bengaluru · Full-time · ₹8–15 LPA</div>
+            </div>
+            <a href="mailto:careers@newjaisa.com?subject=Enterprise Sales Manager Application" class="co-btn-apply">Apply →</a>
+          </div>
+          <div class="co-job-row">
+            <div>
+              <div class="co-job-title">B2B Key Account Manager</div>
+              <div class="co-job-meta">Mumbai / Delhi · Full-time · ₹6–12 LPA</div>
+            </div>
+            <a href="mailto:careers@newjaisa.com?subject=B2B Key Account Manager Application" class="co-btn-apply">Apply →</a>
+          </div>
+          <div class="co-job-row">
+            <div>
+              <div class="co-job-title">Full Stack Developer</div>
+              <div class="co-job-meta">Bengaluru · Full-time · ₹10–20 LPA</div>
+            </div>
+            <a href="mailto:careers@newjaisa.com?subject=Full Stack Developer Application" class="co-btn-apply">Apply →</a>
+          </div>
+          <div class="co-job-row">
+            <div>
+              <div class="co-job-title">Procurement Lead</div>
+              <div class="co-job-meta">Bengaluru · Full-time · ₹7–14 LPA</div>
+            </div>
+            <a href="mailto:careers@newjaisa.com?subject=Procurement Lead Application" class="co-btn-apply">Apply →</a>
+          </div>
+          <div class="co-job-row">
+            <div>
+              <div class="co-job-title">QC Technician</div>
+              <div class="co-job-meta">Bengaluru · Full-time · ₹3–5 LPA</div>
+            </div>
+            <a href="mailto:careers@newjaisa.com?subject=QC Technician Application" class="co-btn-apply">Apply →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
